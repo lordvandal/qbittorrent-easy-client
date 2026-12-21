@@ -76,6 +76,17 @@ export interface TorrentAddOptions {
   sequentialDownload?: boolean;
 }
 
+/**
+ * Whether a torrent of an answer is the one asked for. The pages ask by hash
+ * (ids are only valid for one daemon session), and the answer names it by
+ * number: matching on the id alone never found it, and the details window
+ * failed on every tab.
+ */
+function isTorrent(torrent: { id: number; hashString?: string }, id: TorrentId): boolean {
+  if (typeof id === 'string') return torrent.hashString?.toLowerCase() === id.toLowerCase();
+  return torrent.id === id;
+}
+
 /** tr_tracker_state: the next announce has a date */
 const ANNOUNCE_WAITING = 1;
 
@@ -845,7 +856,7 @@ class TorrentService {
         {
           method: 'torrent-get',
           arguments: {
-            fields: ['id', 'peers'],
+            fields: ['id', 'hashString', 'peers'],
             ids: [id],
           },
         },
@@ -863,9 +874,9 @@ class TorrentService {
           isUTP?: boolean;
           isIncoming?: boolean;
         };
-        type TorrentPeers = { id: number; peers: RawPeer[] };
+        type TorrentPeers = { id: number; hashString?: string; peers: RawPeer[] };
         const torrents = (response.arguments as { torrents: TorrentPeers[] }).torrents;
-        const torrent = torrents.find((t) => t.id === id);
+        const torrent = torrents.find((t) => isTorrent(t, id));
         if (!torrent) return [];
         return torrent.peers.map((peer): PeerData => ({
           address: peer.address,
@@ -884,6 +895,7 @@ class TorrentService {
   getTorrentDetails(id: TorrentId): Promise<TorrentDetailData> {
     const detailFields = [
       'id',
+      'hashString',
       'comment',
       'creator',
       'dateCreated',
@@ -949,6 +961,7 @@ class TorrentService {
         };
         type RawTorrent = {
           id: number;
+          hashString?: string;
           comment: string;
           creator: string;
           dateCreated: number;
@@ -976,7 +989,7 @@ class TorrentService {
           'primary-mime-type'?: string;
         };
         const torrents = (response.arguments as { torrents: RawTorrent[] }).torrents;
-        const torrent = torrents.find((t) => t.id === id);
+        const torrent = torrents.find((t) => isTorrent(t, id));
         if (!torrent) throw new Error(`Torrent ${id} not found`);
         return {
           comment: torrent.comment || '',

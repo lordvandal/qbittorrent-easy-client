@@ -2,8 +2,8 @@
 // File List - Torrent files overlay
 // ===========================================
 
-@use "variables" as *;
-@use "mixins" as *;
+@use 'variables' as *;
+@use 'mixins' as *;
 
 div.file-list-layer-temp {
   position: fixed;

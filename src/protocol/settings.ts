@@ -44,11 +44,13 @@ export interface SettingDescriptor {
 }
 
 export const SETTING_DESCRIPTORS = {
+  // No `enables` here, unlike Transmission's own client: in qBittorrent the
+  // alternative limits are values of their own, and editing one must not
+  // switch the server over to them
   setAltDownloadSpeedLimit: {
     rpcKey: 'alt-speed-down',
     type: 'number',
     arg: 'speed',
-    enables: 'alt-speed-enabled',
   },
   setAltSpeedEnabled: { rpcKey: 'alt-speed-enabled', type: 'boolean', arg: 'enabled' },
   setAltSpeedTimeBegin: { rpcKey: 'alt-speed-time-begin', type: 'number', arg: 'value' },
@@ -59,7 +61,6 @@ export const SETTING_DESCRIPTORS = {
     rpcKey: 'alt-speed-up',
     type: 'number',
     arg: 'speed',
-    enables: 'alt-speed-enabled',
   },
   setBlocklistEnabled: { rpcKey: 'blocklist-enabled', type: 'boolean', arg: 'enabled' },
   setBlocklistUrl: { rpcKey: 'blocklist-url', type: 'string', arg: 'url' },

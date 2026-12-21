@@ -1,1657 +1,1726 @@
 {
-    "appName": {
-        "message": "qBittorrent Easy Client"
-    },
-    "appDesc": {
-        "message": "Extensie voegt qBittorrent web GUI toe aan uw browser"
-    },
-    "lang": {
-        "message": "nl"
-    },
-    "sizeList": {
-        "message": "[\"B\", \"kB\", \"MB\", \"GB\", \"TB\", \"PB\", \"EB\"]"
-    },
-    "sizePsList": {
-        "message": "[\"B/s\", \"kB/s\", \"MB/s\", \"GB/s\", \"TB/s\", \"PB/s\", \"EB/s\"]"
-    },
-    "timeOutList": {
-        "message": "[\"w\", \"d\", \"u\", \"m\", \"s\"]"
-    },
-    "OV_COL_NAME": {
-        "message": "Naam"
-    },
-    "OV_COL_ORDER": {
-        "message": "Wachtrij"
-    },
-    "OV_COL_ORDER_SHORT": {
-        "message": "#"
-    },
-    "OV_COL_SIZE": {
-        "message": "Grootte"
-    },
-    "OV_COL_REMAINING": {
-        "message": "Resterend"
-    },
-    "OV_COL_DONE": {
-        "message": "%"
-    },
-    "OV_COL_STATUS": {
-        "message": "Status"
-    },
-    "OV_COL_SEEDS": {
-        "message": "Seeds"
-    },
-    "OV_COL_PEERS": {
-        "message": "Peers"
-    },
-    "OV_COL_SEEDS_PEERS": {
-        "message": "Seeds/Peers"
-    },
-    "OV_COL_SEEDS_PEERS_SHORT": {
-        "message": "S/P"
-    },
-    "OV_COL_DOWNSPD": {
-        "message": "Download"
-    },
-    "OV_COL_UPSPD": {
-        "message": "Upload"
-    },
-    "OV_COL_ETA": {
-        "message": "ETA"
-    },
-    "OV_COL_UPPED": {
-        "message": "Geüpload"
-    },
-    "OV_COL_DOWNLOADED": {
-        "message": "Gedownload"
-    },
-    "OV_COL_SHARED": {
-        "message": "Ratio"
-    },
-    "OV_COL_LABEL": {
-        "message": "Label"
-    },
-    "OV_COL_DATE_ADDED": {
-        "message": "Toegevoegd"
-    },
-    "OV_COL_DATE_COMPLETED": {
-        "message": "Voltooid op"
-    },
-    "Actions": {
-        "message": "Acties"
-    },
-    "FI_COL_NAME": {
-        "message": "Naam"
-    },
-    "FI_COL_SIZE": {
-        "message": "Grootte"
-    },
-    "FI_COL_PRIO": {
-        "message": "Prioriteit"
-    },
-    "OV_FL_SEEDING": {
-        "message": "Seeding"
-    },
-    "OV_CAT_ACTIVE": {
-        "message": "Actief"
-    },
-    "OV_CAT_ALL": {
-        "message": "Alles"
-    },
-    "OV_CAT_COMPL": {
-        "message": "Voltooid"
-    },
-    "OV_CAT_DL": {
-        "message": "Downloaden"
-    },
-    "OV_CAT_INACTIVE": {
-        "message": "Inactief"
-    },
-    "OV_FL_CHECKED": {
-        "message": "Gecontroleerd"
-    },
-    "OV_FL_DOWNLOADING": {
-        "message": "Downloaden"
-    },
-    "OV_FL_ERROR": {
-        "message": "Fout"
-    },
-    "OV_FL_FINISHED": {
-        "message": "Voltooid"
-    },
-    "OV_FL_PAUSED": {
-        "message": "Gepauzeerd"
-    },
-    "OV_FL_QUEUED": {
-        "message": "In wachtrij"
-    },
-    "OV_FL_QUEUED_SEED": {
-        "message": "Seed in wachtrij"
-    },
-    "OV_FL_STOPPED": {
-        "message": "Gestopt"
-    },
-    "OV_FL_STALLED": {
-        "message": "Vastgelopen"
-    },
-    "MF_DONT": {
-        "message": "Niet downloaden"
-    },
-    "MF_HIGH": {
-        "message": "Hoog"
-    },
-    "MF_LOW": {
-        "message": "Laag"
-    },
-    "MF_NORMAL": {
-        "message": "Normaal"
-    },
-    "ML_START": {
-        "message": "Starten"
-    },
-    "ML_STOP": {
-        "message": "Stoppen"
-    },
-    "ML_FORCE_RECHECK": {
-        "message": "Opnieuw controleren"
-    },
-    "ML_REMOVE": {
-        "message": "Verwijderen"
-    },
-    "ML_REMOVE_AND": {
-        "message": "Verwijderen en"
-    },
-    "ML_DELETE_TORRENT": {
-        "message": ".torrent verwijderen"
-    },
-    "ML_DELETE_DATATORRENT": {
-        "message": ".torrent + data verwijderen"
-    },
-    "MENU_UNLIMITED": {
-        "message": "Onbeperkt"
-    },
-    "Open_file": {
-        "message": "Torrentbestand toevoegen..."
-    },
-    "ST_CAPT_WEBUI": {
-        "message": "Web UI"
-    },
-    "MM_FILE_ADD_URL": {
-        "message": "Torrent van URL toevoegen..."
-    },
-    "STM_TORRENTS_RESUMEALL": {
-        "message": "Alle torrents hervatten"
-    },
-    "STM_TORRENTS_PAUSEALL": {
-        "message": "Alle torrents pauzeren"
-    },
-    "DLG_BTN_CLOSE": {
-        "message": "Sluiten"
-    },
-    "DLG_BTN_CANCEL": {
-        "message": "Annuleren"
-    },
-    "DLG_BTN_APPLY": {
-        "message": "Toepassen"
-    },
-    "DLG_SETTINGS_4_CONN_16": {
-        "message": "Gebruikersnaam"
-    },
-    "DLG_SETTINGS_4_CONN_18": {
-        "message": "Wachtwoord"
-    },
-    "PRS_COL_IP": {
-        "message": "IP/Host"
-    },
-    "PRS_COL_CLIENT": {
-        "message": "Client"
-    },
-    "PRS_COL_PORT": {
-        "message": "Poort"
-    },
-    "defaultPath": {
-        "message": "Standaardmap"
-    },
-    "add": {
-        "message": "Toevoegen"
-    },
-    "up": {
-        "message": "Omhoog"
-    },
-    "down": {
-        "message": "Omlaag"
-    },
-    "update": {
-        "message": "Bijwerken"
-    },
-    "torrentAdded": {
-        "message": "Torrent toegevoegd!"
-    },
-    "unexpectedError": {
-        "message": "Onverwachte fout!"
-    },
-    "fileSizeError": {
-        "message": "Bestand is te groot"
-    },
-    "privateRedirect": {
-        "message": "De link leidt naar een adres in een privénetwerk en is daarom niet gevolgd."
-    },
-    "backupTooBig": {
-        "message": "Deze back-up is te groot voor de online opslag van de browser. De bestaande is bewaard."
-    },
-    "addInTorrentClient": {
-        "message": "Toevoegen aan qBittorrent"
-    },
-    "currentDirectory": {
-        "message": "Huidige map"
-    },
-    "openInTab": {
-        "message": "Openen in tabblad"
-    },
-    "optCtx": {
-        "message": "Contextmenu"
-    },
-    "backup": {
-        "message": "Back-up"
-    },
-    "restore": {
-        "message": "Herstellen"
-    },
-    "restoreHint": {
-        "message": "Importeer instellingen van een eerdere back-up of uit de cloud"
-    },
-    "loadCurrentConfig": {
-        "message": "Huidige configuratie laden"
-    },
-    "configData": {
-        "message": "Configuratiegegevens"
-    },
-    "clickLoadConfig": {
-        "message": "Klik op \"Huidige configuratie laden\" om uw instellingen te bekijken"
-    },
-    "useSSL": {
-        "message": "SSL gebruiken"
-    },
-    "path": {
-        "message": "Pad"
-    },
-    "hideSeedStatusItem": {
-        "message": "Torrents met status \"Seeding\" verbergen"
-    },
-    "hideFinishStatusItem": {
-        "message": "Torrents met status \"Voltooid\" verbergen"
-    },
-    "showSpeedGraph": {
-        "message": "Snelheidsgrafiek tonen"
-    },
-    "popupUpdateInterval": {
-        "message": "Update-interval torrentlijst"
-    },
-    "showNotificationOnDownloadComplete": {
-        "message": "Melding tonen bij voltooiing download"
-    },
-    "displayActiveTorrentCountIcon": {
-        "message": "Aantal downloads tonen op extensie-icoon"
-    },
-    "backgroundUpdateInterval": {
-        "message": "Achtergrond update-interval"
-    },
-    "selectDownloadCategoryOnAddItemFromContextMenu": {
-        "message": "\"Downloaden\" categorie openen bij toevoegen torrent"
-    },
-    "treeViewContextMenu": {
-        "message": "Mappen als boom groeperen"
-    },
-    "showDefaultFolderContextMenuItem": {
-        "message": "\"Standaardpad\" optie tonen"
-    },
-    "dirList": {
-        "message": "Downloadmappen"
-    },
-    "dirListHint": {
-        "message": "Rechtsklik op een torrentlink om bestemming te kiezen"
-    },
-    "options": {
-        "message": "Opties"
-    },
-    "optSaveInCloud": {
-        "message": "Opslaan in cloud"
-    },
-    "toRestore": {
-        "message": "Herstellen"
-    },
-    "optGetFromCloud": {
-        "message": "Ophalen uit cloud"
-    },
-    "optClearCloudStorage": {
-        "message": "Cloud-opslag wissen"
-    },
-    "confirmRestore": {
-        "message": "Weet u zeker dat u deze configuratie wilt herstellen? Alle huidige instellingen worden overschreven."
-    },
-    "confirmClearCloud": {
-        "message": "Weet u zeker dat u de cloud back-up wilt wissen?"
-    },
-    "showFileList": {
-        "message": "Bestandslijst"
-    },
-    "selectAll": {
-        "message": "Alles selecteren"
-    },
-    "refresh": {
-        "message": "Vernieuwen"
-    },
-    "checkSettings": {
-        "message": "Instellingen controleren"
-    },
-    "showFreeSpace": {
-        "message": "Beschikbare schijfruimte tonen"
-    },
-    "freeSpace": {
-        "message": "Vrije ruimte"
-    },
-    "startNow": {
-        "message": "Nu starten"
-    },
-    "rename": {
-        "message": "Hernoemen"
-    },
-    "renameText": {
-        "message": "Voer bestandsnaam in"
-    },
-    "move": {
-        "message": "Verplaatsen"
-    },
-    "moveNewPath": {
-        "message": "Voer nieuw pad in"
-    },
-    "guiPath": {
-        "message": "WebUI-pad"
-    },
-    "altSpeedEnable": {
-        "message": "Tijdelijke snelheidslimieten"
-    },
-    "torrentFileIsExists": {
-        "message": "Torrent is eerder toegevoegd"
-    },
-    "reannounce": {
-        "message": "Meer peers vragen"
-    },
-    "extra": {
-        "message": "Extra"
-    },
-    "queueTop": {
-        "message": "Bovenaan"
-    },
-    "queueBottom": {
-        "message": "Onderaan"
-    },
-    "requireAuthentication": {
-        "message": "Authenticatie vereist"
-    },
-    "badgeColor": {
-        "message": "Badge-kleur icoon"
-    },
-    "magnetUri": {
-        "message": "Magnetlink"
-    },
-    "copy": {
-        "message": "Kopiëren"
-    },
-    "shortName": {
-        "message": "Korte naam"
-    },
-    "search": {
-        "message": "Zoeken"
-    },
-    "theme": {
-        "message": "Thema"
-    },
-    "themeSystem": {
-        "message": "Systeem"
-    },
-    "themeLight": {
-        "message": "Licht"
-    },
-    "themeDark": {
-        "message": "Donker"
-    },
-    "openOptions": {
-        "message": "Instellingen openen"
-    },
-    "properties": {
-        "message": "Eigenschappen"
-    },
-    "copyName": {
-        "message": "Naam kopiëren"
-    },
-    "copyHash": {
-        "message": "Hash kopiëren"
-    },
-    "sessionTotals": {
-        "message": "Sessietotalen"
-    },
-    "responseEmpty": {
-        "message": "Antwoord is leeg"
-    },
-    "clearSearch": {
-        "message": "Zoekopdracht wissen"
-    },
-    "errorRetry": {
-        "message": "Opnieuw proberen"
-    },
-    "errorDetails": {
-        "message": "Details"
-    },
-    "speedGraph": {
-        "message": "Snelheidsgrafiek"
-    },
-    "optServer": {
-        "message": "Server"
-    },
-    "blocklist": {
-        "message": "Blokkeerlijst"
-    },
-    "blocklistEnable": {
-        "message": "Blokkeerlijst inschakelen"
-    },
-    "blocklistUrl": {
-        "message": "Blokkeerlijst-URL"
-    },
-    "blocklistRules": {
-        "message": "Regels"
-    },
-    "peerFlags": {
-        "message": "Vlaggen"
-    },
-    "peerSettings": {
-        "message": "Peers"
-    },
-    "peerLimitGlobal": {
-        "message": "Max. peers totaal"
-    },
-    "peerLimitPerTorrent": {
-        "message": "Max. peers per torrent"
-    },
-    "seedRatioLimited": {
-        "message": "Stoppen met seeden bij ratio"
-    },
-    "seedRatioLimit": {
-        "message": "Seedratiolimiet"
-    },
-    "idleSeedingLimitEnabled": {
-        "message": "Stoppen met seeden indien inactief gedurende"
-    },
-    "idleSeedingLimit": {
-        "message": "Inactiviteitslimiet"
-    },
-    "networkSettings": {
-        "message": "Netwerk"
-    },
-    "peerPort": {
-        "message": "Luisterpoort"
-    },
-    "portForwardingEnabled": {
-        "message": "UPnP / NAT-PMP inschakelen"
-    },
-    "encryption": {
-        "message": "Versleuteling"
-    },
-    "encryptionRequired": {
-        "message": "Vereist"
-    },
-    "encryptionPreferred": {
-        "message": "Voorkeur"
-    },
-    "encryptionTolerated": {
-        "message": "Toegestaan"
-    },
-    "dhtEnabled": {
-        "message": "DHT inschakelen"
-    },
-    "pexEnabled": {
-        "message": "PEX inschakelen"
-    },
-    "lpdEnabled": {
-        "message": "LPD inschakelen"
-    },
-    "utpEnabled": {
-        "message": "uTP inschakelen"
-    },
-    "minutes": {
-        "message": "min"
-    },
-    "OV_CAT_NO_LABEL": {
-        "message": "Geen label"
-    },
-    "startAddedTorrents": {
-        "message": "Toegevoegde torrents starten"
-    },
-    "trashOriginalTorrentFiles": {
-        "message": "Originele .torrent-bestanden verwijderen"
-    },
-    "incompleteDirSettings": {
-        "message": "Onvolledige downloads"
-    },
-    "incompleteDirEnabled": {
-        "message": "Map voor onvolledige downloads gebruiken"
-    },
-    "incompleteDir": {
-        "message": "Map voor onvolledige downloads"
-    },
-    "renamePartialFiles": {
-        "message": "Onvolledige bestanden hernoemen met extensie .part"
-    },
-    "queueSettings": {
-        "message": "Wachtrij"
-    },
-    "downloadQueueEnabled": {
-        "message": "Downloadwachtrij beperken"
-    },
-    "downloadQueueSize": {
-        "message": "Max. gelijktijdige downloads"
-    },
-    "seedQueueEnabled": {
-        "message": "Seedwachtrij beperken"
-    },
-    "seedQueueSize": {
-        "message": "Max. gelijktijdige seeds"
-    },
-    "queueStalledEnabled": {
-        "message": "Als inactief beschouwen na"
-    },
-    "queueStalledMinutes": {
-        "message": "Time-out bij vastlopen"
-    },
-    "altSpeedSchedule": {
-        "message": "Schema voor snelheidslimiet"
-    },
-    "altSpeedTimeEnabled": {
-        "message": "Schema voor snelheidslimiet inschakelen"
-    },
-    "altSpeedTimeBegin": {
-        "message": "Begintijd"
-    },
-    "altSpeedTimeEnd": {
-        "message": "Eindtijd"
-    },
-    "altSpeedTimeDays": {
-        "message": "Actieve dagen"
-    },
-    "daySunday": {
-        "message": "zo"
-    },
-    "dayMonday": {
-        "message": "ma"
-    },
-    "dayTuesday": {
-        "message": "di"
-    },
-    "dayWednesday": {
-        "message": "wo"
-    },
-    "dayThursday": {
-        "message": "do"
-    },
-    "dayFriday": {
-        "message": "vr"
-    },
-    "daySaturday": {
-        "message": "za"
-    },
-    "scriptSettings": {
-        "message": "Script"
-    },
-    "scriptTorrentDoneEnabled": {
-        "message": "Script uitvoeren wanneer download voltooid is"
-    },
-    "scriptTorrentDoneFilename": {
-        "message": "Scriptpad"
-    },
-    "portTest": {
-        "message": "Poort testen"
-    },
-    "portOpen": {
-        "message": "Poort is open"
-    },
-    "portClosed": {
-        "message": "Poort is gesloten"
-    },
-    "portTesting": {
-        "message": "Testen..."
-    },
-    "DT_TAB_INFO": {
-        "message": "Info"
-    },
-    "DT_TAB_TRACKERS": {
-        "message": "Trackers"
-    },
-    "DT_COMMENT": {
-        "message": "Opmerking"
-    },
-    "DT_CREATOR": {
-        "message": "Gemaakt door"
-    },
-    "DT_DATE_CREATED": {
-        "message": "Aanmaakdatum"
-    },
-    "DT_PIECES": {
-        "message": "Delen"
-    },
-    "DT_CORRUPT": {
-        "message": "Beschadigd"
-    },
-    "DT_TIME_DOWNLOADING": {
-        "message": "Downloadtijd"
-    },
-    "DT_TIME_SEEDING": {
-        "message": "Seedtijd"
-    },
-    "DT_WEBSEEDS": {
-        "message": "Webseeds"
-    },
-    "DT_TRACKER_TIER": {
-        "message": "Tier"
-    },
-    "DT_TRACKER_LIST": {
-        "message": "Trackerlijst"
-    },
-    "DT_TRACKER_LIST_HELP": {
-        "message": "Eén URL per regel, lege regel tussen tiers"
-    },
-    "DT_USE_GLOBAL": {
-        "message": "Algemene instellingen gebruiken"
-    },
-    "DT_CUSTOM": {
-        "message": "Aangepast"
-    },
-    "DT_UNLIMITED": {
-        "message": "Onbeperkt"
-    },
-    "OV_COL_ACTIVITY": {
-        "message": "Laatst actief"
-    },
-    "OV_COL_STARTED": {
-        "message": "Gestart"
-    },
-    "OV_COL_EDITED": {
-        "message": "Bewerkt"
-    },
-    "OV_COL_SIZE_WHEN_DONE": {
-        "message": "Eff. grootte"
-    },
-    "DT_METADATA": {
-        "message": "Metadata"
-    },
-    "DT_PRIVATE": {
-        "message": "Privé"
-    },
-    "DT_PEERS_FROM": {
-        "message": "Peer-bronnen"
-    },
-    "DT_PEERS_FROM_TRACKER": {
-        "message": "Tracker"
-    },
-    "DT_PEERS_FROM_DHT": {
-        "message": "DHT"
-    },
-    "DT_PEERS_FROM_PEX": {
-        "message": "PEX"
-    },
-    "DT_PEERS_FROM_LPD": {
-        "message": "LPD"
-    },
-    "DT_PEERS_FROM_LTEP": {
-        "message": "LTEP"
-    },
-    "DT_PEERS_FROM_INCOMING": {
-        "message": "Inkomend"
-    },
-    "DT_PEERS_FROM_CACHE": {
-        "message": "Cache"
-    },
-    "DT_DOWNLOAD_LIMIT": {
-        "message": "Downloadlimiet"
-    },
-    "DT_UPLOAD_LIMIT": {
-        "message": "Uploadlimiet"
-    },
-    "DT_ETA_IDLE": {
-        "message": "Inactiviteits-time-out"
-    },
-    "sessionStats": {
-        "message": "$active$ actief, $paused$ gepauzeerd",
-        "placeholders": {
-            "active": {
-                "content": "$1"
-            },
-            "paused": {
-                "content": "$2"
-            }
-        }
-    },
-    "scriptTorrentAddedEnabled": {
-        "message": "Script uitvoeren wanneer torrent wordt toegevoegd"
-    },
-    "scriptTorrentAddedFilename": {
-        "message": "Scriptpad (toegevoegd)"
-    },
-    "scriptTorrentDoneSeedingEnabled": {
-        "message": "Script uitvoeren wanneer seeden voltooid is"
-    },
-    "scriptTorrentDoneSeedingFilename": {
-        "message": "Scriptpad (seeden voltooid)"
-    },
-    "sequentialDownload": {
-        "message": "Sequentieel downloaden"
-    },
-    "fileCount": {
-        "message": "Aantal bestanden"
-    },
-    "primaryMimeType": {
-        "message": "Inhoudstype"
-    },
-    "warningBasicAuthNoSsl": {
-        "message": "Waarschuwing: zonder SSL worden uw gebruikersnaam en wachtwoord onversleuteld over het netwerk verzonden."
-    },
-    "backupIncludesCredentials": {
-        "message": "De back-up bevat uw gebruikersnaam en wachtwoord voor de server."
-    },
-    "restoreConnectionChanged": {
-        "message": "Deze back-up wijzigt de serververbinding: $changes$. Doorgaan?",
-        "placeholders": {
-            "changes": {
-                "content": "$1"
-            }
-        }
-    },
-    "folderAlreadyExists": {
-        "message": "Deze map staat al in de lijst"
-    },
-    "restoreSkippedKeys": {
-        "message": "Ongeldige waarden genegeerd"
-    },
-    "notATorrentFile": {
-        "message": "Deze link is geen torrentbestand (de server gaf een webpagina terug)"
-    },
-    "noTorrentCaptured": {
-        "message": "Dit element heeft geen torrentbestand opgeleverd"
-    },
-    "bandwidthGroup": {
-        "message": "Bandbreedtegroep"
-    },
-    "noBandwidthGroup": {
-        "message": "Geen groep"
-    },
-    "loading": {
-        "message": "Laden…"
-    },
-    "bandwidthGroups": {
-        "message": "Bandbreedtegroepen"
-    },
-    "honorsSessionLimits": {
-        "message": "Sessielimieten aanhouden"
-    },
-    "noGroupsYet": {
-        "message": "Nog geen bandbreedtegroepen"
-    },
-    "downloadFile": {
-        "message": "Downloaden"
-    },
-    "applyToShownFiles": {
-        "message": "Alle getoonde bestanden"
-    },
-    "defaultTrackers": {
-        "message": "Standaardtrackers"
-    },
-    "DT_PEER_LIMIT": {
-        "message": "Maximum aantal peers"
-    },
-    "optDiagnostic": {
-        "message": "Diagnostiek"
-    },
-    "diagnosticIntro": {
-        "message": "Recente waarschuwingen en fouten, bewaard zodat je een probleem kunt melden. Het serveradres en de inloggegevens worden verwijderd, maar lees het rapport voordat je het deelt."
-    },
-    "diagnosticEmpty": {
-        "message": "Nog niets vastgelegd."
-    },
-    "diagnosticCopied": {
-        "message": "Gekopieerd"
-    },
-    "diagnosticClear": {
-        "message": "Logboek wissen"
-    },
-    "OV_FL_QUEUED_CHECK": {
-        "message": "In wachtrij voor controle"
-    },
-    "addStartMode": {
-        "message": "Bij toevoegen"
-    },
-    "serverDefault": {
-        "message": "Serverstandaard"
-    },
-    "knownDirectories": {
-        "message": "Gebruikt door torrents"
-    },
-    "OV_CAT_PAUSED": {
-        "message": "Gepauzeerd"
-    },
-    "torrentErrorNoData": {
-        "message": "Geen gegevens gevonden. Controleer of de schijf met de bestanden is aangesloten en gebruik daarna \"Opnieuw controleren\". Start de torrent na de controle om opnieuw te downloaden."
-    },
-    "torrentErrorNoDataPaused": {
-        "message": "Gepauzeerd omdat er geen gegevens zijn gevonden. Controleer of de schijf met de bestanden is aangesloten en gebruik daarna opnieuw \"Opnieuw controleren\". Start de torrent om opnieuw te downloaden."
-    },
-    "torrentErrorCorruptPiece": {
-        "message": "Stuk nr. $piece$ is beschadigd: gebruik \"Opnieuw controleren\".",
-        "placeholders": {
-            "piece": {
-                "content": "$1"
-            }
-        }
-    },
-    "torrentErrorSave": {
-        "message": "Kan '$path$' niet opslaan: $error$ ($code$)",
-        "placeholders": {
-            "path": {
-                "content": "$1"
-            },
-            "error": {
-                "content": "$2"
-            },
-            "code": {
-                "content": "$3"
-            }
-        }
-    },
-    "torrentErrorMove": {
-        "message": "Kan '$from$' niet verplaatsen naar '$to$': $error$ ($code$)",
-        "placeholders": {
-            "from": {
-                "content": "$1"
-            },
-            "to": {
-                "content": "$2"
-            },
-            "error": {
-                "content": "$3"
-            },
-            "code": {
-                "content": "$4"
-            }
-        }
-    },
-    "torrentErrorMetainfo": {
-        "message": "Kan de metagegevens uit '$path$' niet gebruiken voor '$magnet$': $error$ ($code$)",
-        "placeholders": {
-            "path": {
-                "content": "$1"
-            },
-            "magnet": {
-                "content": "$2"
-            },
-            "error": {
-                "content": "$3"
-            },
-            "code": {
-                "content": "$4"
-            }
-        }
-    },
-    "torrentErrorResume": {
-        "message": "Kan het hervattingsbestand niet opslaan: $error$",
-        "placeholders": {
-            "error": {
-                "content": "$1"
-            }
-        }
-    },
-    "torrentErrorPermission": {
-        "message": "Toegang geweigerd"
-    },
-    "torrentErrorNoSuchFile": {
-        "message": "Bestand of map bestaat niet"
-    },
-    "torrentErrorNoSpace": {
-        "message": "Geen ruimte meer op het apparaat"
-    },
-    "torrentErrorReadOnly": {
-        "message": "Alleen-lezen bestandssysteem"
-    },
-    "torrentErrorIo": {
-        "message": "Invoer-/uitvoerfout"
-    },
-    "torrentErrorTooManyFiles": {
-        "message": "Te veel geopende bestanden"
-    },
-    "torrentErrorFileTooLarge": {
-        "message": "Bestand te groot"
-    },
-    "torrentErrorQuota": {
-        "message": "Schijfquotum overschreden"
-    },
-    "torrentErrorTrackerTimeout": {
-        "message": "Tracker reageerde niet"
-    },
-    "torrentErrorTrackerConnect": {
-        "message": "Kan geen verbinding maken met de tracker"
-    },
-    "torrentErrorHttp": {
-        "message": "HTTP-antwoord van de tracker: $status$ ($text$)",
-        "placeholders": {
-            "status": {
-                "content": "$1"
-            },
-            "text": {
-                "content": "$2"
-            }
-        }
-    },
-    "torrentErrorUnregistered": {
-        "message": "Torrent niet geregistreerd bij de tracker: $message$",
-        "placeholders": {
-            "message": {
-                "content": "$1"
-            }
-        }
-    },
-    "optSeeding": {
-        "message": "Seeden"
-    },
-    "seedTimeTitle": {
-        "message": "Seeden stoppen na een tijd, per tracker"
-    },
-    "seedTimeHint": {
-        "message": "Een voltooide torrent wordt gestopt zodra hij zoveel uur heeft geseed. Elke torrent wordt maar één keer gestopt: start hem opnieuw en hij blijft verder met rust. Elke paar minuten gecontroleerd zolang de browser open is. Regels die uit een back-up zijn hersteld, staan eerst uit."
-    },
-    "seedTimeTracker": {
-        "message": "Trackerhost of announce-URL"
-    },
-    "seedTimeHours": {
-        "message": "Uren seeden"
-    },
-    "seedTimeNone": {
-        "message": "Nog geen regels."
-    },
-    "seedTimeInvalidTracker": {
-        "message": "Voer een trackerhost in, zoals tracker.example.org, of de announce-URL ervan."
-    },
-    "seedTimeInvalidHours": {
-        "message": "Voer een geheel aantal uren in, van 1 tot $max$.",
-        "placeholders": {
-            "max": {
-                "content": "$1",
-                "example": "8760"
-            }
-        }
-    },
-    "seedTimeDuplicate": {
-        "message": "Er bestaat al een regel voor deze tracker."
-    },
-    "seedTimeConfirmStop": {
-        "message": "Torrents die al zo lang hebben geseed, worden nu gestopt: $count$. Doorgaan?",
-        "placeholders": {
-            "count": {
-                "content": "$1",
-                "example": "3"
-            }
-        }
-    },
-    "seedTimeConfirmUnknown": {
-        "message": "De server was niet bereikbaar om ze te tellen, maar torrents die al zo lang hebben geseed, worden gestopt. Doorgaan?"
-    },
-    "seedTimeRuleHours": {
-        "message": "na $hours$ u",
-        "placeholders": {
-            "hours": {
-                "content": "$1",
-                "example": "48"
-            }
-        }
-    },
-    "seedTimeLimitReached": {
-        "message": "Seeden gestopt: tijdslimiet bereikt"
-    },
-    "andMore": {
-        "message": "en nog $count$",
-        "placeholders": {
-            "count": {
-                "content": "$1",
-                "example": "4"
-            }
-        }
-    },
-    "torrentErrorTrackerProtocol": {
-        "message": "Kan geen verbinding maken met de tracker via $protocol$",
-        "placeholders": {
-            "protocol": {
-                "content": "$1",
-                "example": "IPv4"
-            }
-        }
-    },
-    "torrentErrorUnknown": {
-        "message": "Onbekende fout"
-    },
-    "navExtension": {
-        "message": "Extensie"
-    },
-    "navTools": {
-        "message": "Hulpmiddelen"
-    },
-    "navConnection": {
-        "message": "Verbinding"
-    },
-    "navDisplay": {
-        "message": "Weergave"
-    },
-    "navNotifications": {
-        "message": "Meldingen"
-    },
-    "navDownloads": {
-        "message": "Downloads"
-    },
-    "navSpeed": {
-        "message": "Snelheid"
-    },
-    "settingsSearch": {
-        "message": "Instellingen zoeken"
-    },
-    "settingsNoResult": {
-        "message": "Geen instelling komt overeen met ‘$query$’.",
-        "placeholders": {
-            "query": {
-                "content": "$1",
-                "example": "theme"
-            }
-        }
-    },
-    "save": {
-        "message": "Opslaan"
-    },
-    "settingsSaved": {
-        "message": "Opgeslagen"
-    },
-    "settingsChangedCount": {
-        "message": "Gewijzigde instellingen: $count$",
-        "placeholders": {
-            "count": {
-                "content": "$1",
-                "example": "3"
-            }
-        }
-    },
-    "settingChanged": {
-        "message": "gewijzigd"
-    },
-    "saveFirst": {
-        "message": "Sla eerst je wijzigingen op"
-    },
-    "numberRange": {
-        "message": "Voer een geheel getal in van $min$ tot $max$.",
-        "placeholders": {
-            "min": {
-                "content": "$1",
-                "example": "1"
-            },
-            "max": {
-                "content": "$2",
-                "example": "9999"
-            }
-        }
-    },
-    "numberRangeDecimal": {
-        "message": "Voer een getal in van $min$ tot $max$.",
-        "placeholders": {
-            "min": {
-                "content": "$1",
-                "example": "1"
-            },
-            "max": {
-                "content": "$2",
-                "example": "9999"
-            }
-        }
-    },
-    "increase": {
-        "message": "Verhogen"
-    },
-    "decrease": {
-        "message": "Verlagen"
-    },
-    "showPassword": {
-        "message": "Wachtwoord tonen"
-    },
-    "hidePassword": {
-        "message": "Wachtwoord verbergen"
-    },
-    "removeItem": {
-        "message": "$name$ verwijderen",
-        "placeholders": {
-            "name": {
-                "content": "$1",
-                "example": "/data/films"
-            }
-        }
-    },
-    "seconds": {
-        "message": "s"
-    },
-    "panelAccount": {
-        "message": "Aanmelding"
-    },
-    "panelPaths": {
-        "message": "Paden"
-    },
-    "panelWindow": {
-        "message": "Venster"
-    },
-    "panelTorrentList": {
-        "message": "Torrentlijst"
-    },
-    "panelBackground": {
-        "message": "Op de achtergrond"
-    },
-    "panelIcon": {
-        "message": "Pictogram van de extensie"
-    },
-    "panelAdding": {
-        "message": "Toevoegen"
-    },
-    "panelLimits": {
-        "message": "Limieten"
-    },
-    "panelPort": {
-        "message": "Poort en transport"
-    },
-    "panelDiscovery": {
-        "message": "Peers vinden"
-    },
-    "panelRunProgram": {
-        "message": "Programma uitvoeren"
-    },
-    "panelLog": {
-        "message": "Logboek"
-    },
-    "addressAndPort": {
-        "message": "Adres en poort"
-    },
-    "addressMissing": {
-        "message": "Voer het adres van de server in."
-    },
-    "rpcPath": {
-        "message": "Serverpad"
-    },
-    "scheduleRange": {
-        "message": "Begin en einde"
-    },
-    "folderPath": {
-        "message": "Pad op de server"
-    },
-    "foldersEmpty": {
-        "message": "Nog geen map: het contextmenu voegt toe aan de standaardmap."
-    },
-    "restorePlaceholder": {
-        "message": "Plak hier een back-up."
-    },
-    "groupDuplicate": {
-        "message": "Er bestaat al een groep met deze naam."
-    },
-    "groupSpeedInvalid": {
-        "message": "Voer snelheden in als gehele getallen, of laat het veld leeg voor geen limiet."
-    },
-    "addressHint": {
-        "message": "IP of hostnaam. De standaardpoort is 9091."
-    },
-    "sslHint": {
-        "message": "Versleutelt de communicatie met de server"
-    },
-    "authHint": {
-        "message": "De server vraagt om een gebruikersnaam en wachtwoord"
-    },
-    "rpcPathHint": {
-        "message": "Standaard /transmission/rpc"
-    },
-    "webPathHint": {
-        "message": "Om de webinterface vanuit de extensie te openen"
-    },
-    "themeHint": {
-        "message": "Licht, donker of zoals het systeem"
-    },
-    "speedGraphHint": {
-        "message": "Boven in het venster"
-    },
-    "freeSpaceHint": {
-        "message": "Onder in het venster"
-    },
-    "hideSeedingHint": {
-        "message": "Ze blijven actief, maar staan niet meer in de lijst"
-    },
-    "hideFinishedHint": {
-        "message": "Om alleen te zien wat bezig is"
-    },
-    "uiIntervalHint": {
-        "message": "Korter: een levendigere lijst, maar meer werk voor de server"
-    },
-    "notifyDoneHint": {
-        "message": "Een melding van de browser"
-    },
-    "bgIntervalHint": {
-        "message": "Wanneer het venster van de extensie gesloten is"
-    },
-    "badgeHint": {
-        "message": "Op het pictogram, in de werkbalk van de browser"
-    },
-    "treeViewHint": {
-        "message": "Submenu's in plaats van één lijst"
-    },
-    "defaultFolderHint": {
-        "message": "Voegt de eigen map van de server toe aan de lijst"
-    },
-    "openDownloadsHint": {
-        "message": "Toont deze categorie telkens als er een torrent wordt toegevoegd"
-    },
-    "startAddedHint": {
-        "message": "Anders wachten nieuwe torrents gepauzeerd"
-    },
-    "trashHint": {
-        "message": "Zodra de torrent is toegevoegd"
-    },
-    "incompleteHint": {
-        "message": "De bestanden worden na het downloaden verplaatst"
-    },
-    "partHint": {
-        "message": "Om onvoltooide bestanden te herkennen"
-    },
-    "downloadQueueHint": {
-        "message": "Hoeveel torrents tegelijk downloaden"
-    },
-    "seedQueueHint": {
-        "message": "Hoeveel torrents tegelijk seeden"
-    },
-    "stalledHint": {
-        "message": "Een inactieve torrent geeft zijn plaats in de wachtrij op"
-    },
-    "ratioHint": {
-        "message": "Bij 2 heb je tweemaal de grootte van de torrent geüpload"
-    },
-    "idleHint": {
-        "message": "Wanneer niemand hem nog downloadt"
-    },
-    "peerPortHint": {
-        "message": "Moet op je router worden geopend"
-    },
-    "upnpHint": {
-        "message": "Opent de poort op je router automatisch"
-    },
-    "utpHint": {
-        "message": "Geeft voorrang aan je andere gebruik van de verbinding"
-    },
-    "peerGlobalHint": {
-        "message": "Voor alle torrents samen"
-    },
-    "peerTorrentHint": {
-        "message": "Verbindingen voor één torrent"
-    },
-    "encryptionHint": {
-        "message": "Voor de communicatie met andere peers"
-    },
-    "dhtHint": {
-        "message": "Vindt peers zonder tracker"
-    },
-    "pexHint": {
-        "message": "Peers geven hun contacten aan elkaar door"
-    },
-    "lpdHint": {
-        "message": "Vindt peers op je lokale netwerk"
-    },
-    "blocklistHint": {
-        "message": "Weigert de adressen op de lijst"
-    },
-    "scheduleHint": {
-        "message": "Zet de tijdelijke snelheidslimiet aan op vaste tijden"
-    },
-    "scheduleRangeHint": {
-        "message": "Mag over middernacht heen lopen"
-    },
-    "groupsHint": {
-        "message": "Eén gedeelde limiet voor meerdere torrents"
-    },
-    "scriptHint": {
-        "message": "Pad op de machine van de server"
-    },
-    "language": {
-        "message": "Taal"
-    },
-    "languageBrowser": {
-        "message": "Browsertaal"
-    },
-    "layout": {
-        "message": "Weergave"
-    },
-    "layoutHint": {
-        "message": "Een tabel, of twee regels per torrent met de snelheden"
-    },
-    "layoutClassic": {
-        "message": "Klassiek"
-    },
-    "layoutModern": {
-        "message": "Modern"
-    },
-    "sortBy": {
-        "message": "Sorteren op"
-    },
-    "sortAscending": {
-        "message": "Oplopend"
-    },
-    "sortDescending": {
-        "message": "Aflopend"
-    },
-    "sortProgress": {
-        "message": "Voortgang"
-    },
-    "selectedCount": {
-        "message": "Geselecteerd: $count$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "noMatchingTorrents": {
-        "message": "Geen torrent gevonden"
-    },
-    "startListed": {
-        "message": "Getoonde torrents hervatten: $count$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "stopListed": {
-        "message": "Getoonde torrents pauzeren: $count$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "sequentialDownloadHint": {
-        "message": "Nieuwe torrents worden op volgorde gedownload, zodat een video al eerder kan afspelen"
-    },
-    "optionYes": {
-        "message": "Ja"
-    },
-    "optionNo": {
-        "message": "Nee"
-    },
-    "portNotTested": {
-        "message": "Kon niet worden getest"
-    },
-    "preferredTransports": {
-        "message": "Transportprotocol"
-    },
-    "preferredTransportsHint": {
-        "message": "uTP geeft voorrang aan je andere gebruik van de verbinding, TCP niet"
-    },
-    "transportUtpFirst": {
-        "message": "Eerst uTP"
-    },
-    "transportTcpFirst": {
-        "message": "Eerst TCP"
-    },
-    "transportUtpOnly": {
-        "message": "Alleen uTP"
-    },
-    "transportTcpOnly": {
-        "message": "Alleen TCP"
-    },
-    "DT_TRACKER_COMPLETED": {
-        "message": "Voltooid"
-    },
-    "DT_TRACKER_LAST": {
-        "message": "Laatste contact"
-    },
-    "DT_TRACKER_NEXT": {
-        "message": "Volgend contact"
-    },
-    "peerPortRandomOnStart": {
-        "message": "Willekeurige poort bij het starten"
-    },
-    "peerPortRandomHint": {
-        "message": "De poort verandert bij elke start van de server en is dus niet handmatig op de router te openen"
-    },
-    "severalTorrents": {
-        "message": "Deze pagina biedt meerdere torrents aan. Open de pagina en kies de juiste"
-    },
-    "torrentLoginNeeded": {
-        "message": "Deze site lijkt om een login te vragen. Log daar in en probeer het opnieuw"
-    },
-    "torrentRefused": {
-        "message": "De site weigerde de torrent te geven (fout $status$). Open de link één keer in een tabblad en probeer het opnieuw",
-        "placeholders": {
-            "status": {
-                "content": "$1",
-                "example": "403"
-            }
-        }
-    },
-    "reloadPageFirst": {
-        "message": "Laad de pagina opnieuw en probeer het nog eens"
-    },
-    "setSpeedLimit": {
-        "message": "Snelheidslimiet instellen"
-    },
-    "removeSpeedLimit": {
-        "message": "Limiet verwijderen"
-    },
-    "altSpeedDisable": {
-        "message": "Tijdelijke snelheidslimieten uitschakelen"
-    },
-    "sessionShort": {
-        "message": "Sessie"
-    },
-    "diskSpace": {
-        "message": "Schijfruimte"
-    },
-    "diskSpaceHint": {
-        "message": "Het aandeel vrije ruimte waaronder wordt gewaarschuwd (qBittorrent 4.0+)"
-    },
-    "diskSpaceLow": {
-        "message": "Weinig schijfruimte"
-    },
-    "diskSpaceCritical": {
-        "message": "Schijf bijna vol"
-    },
-    "diskLowHint": {
-        "message": "In oranje onder in het venster. 0: nooit"
-    },
-    "diskCriticalHint": {
-        "message": "In rood onder in het venster. 0: nooit"
-    },
-    "diskSpaceNotification": {
-        "message": "Melden wanneer de ruimte opraakt"
-    },
-    "diskSpaceNotificationHint": {
-        "message": "Eén keer per grens"
-    },
-    "torrentAddress": {
-        "message": "Adres van het torrentbestand of magnetlink"
-    },
-    "labelsHint": {
-        "message": "Gescheiden door komma's"
-    },
-    "removeOne": {
-        "message": "Torrent verwijderen?"
-    },
-    "removeMany": {
-        "message": "Torrents verwijderen?"
-    },
-    "removeDataOne": {
-        "message": "Torrent en bestanden verwijderen?"
-    },
-    "removeDataMany": {
-        "message": "Torrents en hun bestanden verwijderen?"
-    },
-    "removeKeepsData": {
-        "message": "De gedownloade bestanden blijven op de server."
-    },
-    "removeErasesData": {
-        "message": "Alle gedownloade gegevens worden van de server gewist."
-    },
-    "folder": {
-        "message": "Map"
-    },
-    "groupTransfer": {
-        "message": "Overdracht"
-    },
-    "groupDates": {
-        "message": "Datums"
-    },
-    "groupContent": {
-        "message": "Inhoud"
-    },
-    "groupSpeed": {
-        "message": "Snelheid en verbindingen"
-    },
-    "partOf": {
-        "message": "$part$ van $whole$",
-        "placeholders": {
-            "part": {
-                "content": "$1"
-            },
-            "whole": {
-                "content": "$2"
-            }
-        }
-    },
-    "toDownload": {
-        "message": "Te downloaden"
-    },
-    "noMatchingFiles": {
-        "message": "Geen bestand gevonden"
-    },
-    "mixedPriority": {
-        "message": "Gemengd"
-    },
-    "setupBackupTitle": {
-        "message": "Uw instellingen herstellen?"
-    },
-    "setupBackupHint": {
-        "message": "Uw browser bewaart een online back-up van deze extensie. U kunt verdergaan waar u gebleven was."
-    },
-    "setupBackupServer": {
-        "message": "Uw server, met gebruikersnaam en wachtwoord"
-    },
-    "setupBackupPrefs": {
-        "message": "Uw voorkeuren"
-    },
-    "setupBackupPrefsHint": {
-        "message": "Weergave, meldingen, contextmenu en mappen"
-    },
-    "setupManual": {
-        "message": "Handmatig instellen"
-    },
-    "setupStepBackup": {
-        "message": "Uw back-up"
-    },
-    "setupStepAddress": {
-        "message": "Adres"
-    },
-    "setupStepReady": {
-        "message": "Klaar"
-    },
-    "setupAddressTitle": {
-        "message": "Waar is uw server?"
-    },
-    "setupAddressIntro": {
-        "message": "qBittorrent moet actief zijn, met toegang op afstand ingeschakeld."
-    },
-    "setupAddressLabel": {
-        "message": "Adres van qBittorrent"
-    },
-    "setupAddressHint": {
-        "message": "Plak het adres dat u in uw browser opent om qBittorrent te zien. De poort en het pad worden vanzelf herkend."
-    },
-    "setupContinue": {
-        "message": "Doorgaan"
-    },
-    "setupBack": {
-        "message": "Terug"
-    },
-    "setupConnecting": {
-        "message": "Verbinden…"
-    },
-    "setupConnect": {
-        "message": "Verbinden"
-    },
-    "setupAccountTitle": {
-        "message": "Uw server is beveiligd"
-    },
-    "setupAccountHint": {
-        "message": "$server$ vraagt om de gebruikersnaam en het wachtwoord van qBittorrent.",
-        "placeholders": {
-            "server": {
-                "content": "$1"
-            }
-        }
-    },
-    "setupReadyTitle": {
-        "message": "U bent verbonden"
-    },
-    "setupReadyHint": {
-        "message": "$server$ antwoordt. Kies hoe uw torrents worden getoond; u kunt dit later wijzigen.",
-        "placeholders": {
-            "server": {
-                "content": "$1"
-            }
-        }
-    },
-    "setupKeepBackup": {
-        "message": "Een online back-up bewaren"
-    },
-    "setupKeepBackupHint": {
-        "message": "Uw instellingen, inclusief wachtwoord, worden in uw browseraccount opgeslagen voor uw andere computers."
-    },
-    "setupOpenList": {
-        "message": "Mijn torrents bekijken"
-    },
-    "setupUnreachable": {
-        "message": "Geen antwoord op dit adres"
-    },
-    "setupUnreachableHint": {
-        "message": "Controleer het adres en de poort, en of qBittorrent actief is."
-    },
-    "setupCertificateHint": {
-        "message": "Gebruikt uw server een eigen certificaat, open dit adres dan eerst in een tabblad en accepteer het."
-    },
-    "setupDenied": {
-        "message": "De server weigert deze computer"
-    },
-    "setupDeniedHint": {
-        "message": "Voeg in qBittorrent het IP-adres van deze computer toe aan de whitelist voor toegang op afstand en probeer het opnieuw."
-    },
-    "setupHostRefused": {
-        "message": "De server weigert deze naam"
-    },
-    "setupHostRefusedHint": {
-        "message": "Gebruik het IP-adres, of voeg de naam toe aan de host-whitelist van qBittorrent."
-    },
-    "setupNotTransmission": {
-        "message": "Dit is niet qBittorrent"
-    },
-    "setupNotTransmissionHint": {
-        "message": "Er antwoordt iets op dit adres, maar het is niet qBittorrent. Controleer de poort en het pad."
-    },
-    "setupWrongAccount": {
-        "message": "Onjuiste gebruikersnaam of wachtwoord"
-    },
-    "setupWrongAccountHint": {
-        "message": "Gebruik de gegevens die in qBittorrent voor toegang op afstand zijn gekozen."
-    },
-    "setupBackupFailed": {
-        "message": "De online back-up kon niet worden opgeslagen. U kunt het opnieuw proberen in de instellingen."
+  "appName": {
+    "message": "qBittorrent Easy Client"
+  },
+  "appDesc": {
+    "message": "Extensie voegt qBittorrent web GUI toe aan uw browser"
+  },
+  "lang": {
+    "message": "nl"
+  },
+  "sizeList": {
+    "message": "[\"B\", \"kB\", \"MB\", \"GB\", \"TB\", \"PB\", \"EB\"]"
+  },
+  "sizePsList": {
+    "message": "[\"B/s\", \"kB/s\", \"MB/s\", \"GB/s\", \"TB/s\", \"PB/s\", \"EB/s\"]"
+  },
+  "timeOutList": {
+    "message": "[\"w\", \"d\", \"u\", \"m\", \"s\"]"
+  },
+  "OV_COL_NAME": {
+    "message": "Naam"
+  },
+  "OV_COL_ORDER": {
+    "message": "Wachtrij"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SIZE": {
+    "message": "Grootte"
+  },
+  "OV_COL_REMAINING": {
+    "message": "Resterend"
+  },
+  "OV_COL_DONE": {
+    "message": "%"
+  },
+  "OV_COL_STATUS": {
+    "message": "Status"
+  },
+  "OV_COL_SEEDS": {
+    "message": "Seeds"
+  },
+  "OV_COL_PEERS": {
+    "message": "Peers"
+  },
+  "OV_COL_SEEDS_PEERS": {
+    "message": "Seeds/Peers"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/P"
+  },
+  "OV_COL_DOWNSPD": {
+    "message": "Download"
+  },
+  "OV_COL_UPSPD": {
+    "message": "Upload"
+  },
+  "OV_COL_ETA": {
+    "message": "ETA"
+  },
+  "OV_COL_UPPED": {
+    "message": "Geüpload"
+  },
+  "OV_COL_DOWNLOADED": {
+    "message": "Gedownload"
+  },
+  "OV_COL_SHARED": {
+    "message": "Ratio"
+  },
+  "OV_COL_LABEL": {
+    "message": "Label"
+  },
+  "OV_COL_DATE_ADDED": {
+    "message": "Toegevoegd"
+  },
+  "OV_COL_DATE_COMPLETED": {
+    "message": "Voltooid op"
+  },
+  "Actions": {
+    "message": "Acties"
+  },
+  "FI_COL_NAME": {
+    "message": "Naam"
+  },
+  "FI_COL_SIZE": {
+    "message": "Grootte"
+  },
+  "FI_COL_PRIO": {
+    "message": "Prioriteit"
+  },
+  "OV_FL_SEEDING": {
+    "message": "Seeding"
+  },
+  "OV_CAT_ACTIVE": {
+    "message": "Actief"
+  },
+  "OV_CAT_ALL": {
+    "message": "Alles"
+  },
+  "OV_CAT_COMPL": {
+    "message": "Voltooid"
+  },
+  "OV_CAT_DL": {
+    "message": "Downloaden"
+  },
+  "OV_CAT_INACTIVE": {
+    "message": "Inactief"
+  },
+  "OV_FL_CHECKED": {
+    "message": "Gecontroleerd"
+  },
+  "OV_FL_DOWNLOADING": {
+    "message": "Downloaden"
+  },
+  "OV_FL_ERROR": {
+    "message": "Fout"
+  },
+  "OV_FL_FINISHED": {
+    "message": "Voltooid"
+  },
+  "OV_FL_PAUSED": {
+    "message": "Gepauzeerd"
+  },
+  "OV_FL_QUEUED": {
+    "message": "In wachtrij"
+  },
+  "OV_FL_QUEUED_SEED": {
+    "message": "Seed in wachtrij"
+  },
+  "OV_FL_STOPPED": {
+    "message": "Gestopt"
+  },
+  "OV_FL_STALLED": {
+    "message": "Vastgelopen"
+  },
+  "MF_DONT": {
+    "message": "Niet downloaden"
+  },
+  "MF_HIGH": {
+    "message": "Hoog"
+  },
+  "MF_LOW": {
+    "message": "Laag"
+  },
+  "MF_NORMAL": {
+    "message": "Normaal"
+  },
+  "ML_START": {
+    "message": "Starten"
+  },
+  "ML_STOP": {
+    "message": "Stoppen"
+  },
+  "ML_FORCE_RECHECK": {
+    "message": "Opnieuw controleren"
+  },
+  "ML_REMOVE": {
+    "message": "Verwijderen"
+  },
+  "ML_REMOVE_AND": {
+    "message": "Verwijderen en"
+  },
+  "ML_DELETE_TORRENT": {
+    "message": ".torrent verwijderen"
+  },
+  "ML_DELETE_DATATORRENT": {
+    "message": ".torrent + data verwijderen"
+  },
+  "MENU_UNLIMITED": {
+    "message": "Onbeperkt"
+  },
+  "Open_file": {
+    "message": "Torrentbestand toevoegen..."
+  },
+  "ST_CAPT_WEBUI": {
+    "message": "Web UI"
+  },
+  "MM_FILE_ADD_URL": {
+    "message": "Torrent van URL toevoegen..."
+  },
+  "STM_TORRENTS_RESUMEALL": {
+    "message": "Alle torrents hervatten"
+  },
+  "STM_TORRENTS_PAUSEALL": {
+    "message": "Alle torrents pauzeren"
+  },
+  "DLG_BTN_CLOSE": {
+    "message": "Sluiten"
+  },
+  "DLG_BTN_CANCEL": {
+    "message": "Annuleren"
+  },
+  "DLG_BTN_APPLY": {
+    "message": "Toepassen"
+  },
+  "DLG_SETTINGS_4_CONN_16": {
+    "message": "Gebruikersnaam"
+  },
+  "DLG_SETTINGS_4_CONN_18": {
+    "message": "Wachtwoord"
+  },
+  "PRS_COL_IP": {
+    "message": "IP/Host"
+  },
+  "PRS_COL_CLIENT": {
+    "message": "Client"
+  },
+  "PRS_COL_PORT": {
+    "message": "Poort"
+  },
+  "defaultPath": {
+    "message": "Standaardmap"
+  },
+  "add": {
+    "message": "Toevoegen"
+  },
+  "up": {
+    "message": "Omhoog"
+  },
+  "down": {
+    "message": "Omlaag"
+  },
+  "update": {
+    "message": "Bijwerken"
+  },
+  "torrentAdded": {
+    "message": "Torrent toegevoegd!"
+  },
+  "unexpectedError": {
+    "message": "Onverwachte fout!"
+  },
+  "fileSizeError": {
+    "message": "Bestand is te groot"
+  },
+  "privateRedirect": {
+    "message": "De link leidt naar een adres in een privénetwerk en is daarom niet gevolgd."
+  },
+  "backupTooBig": {
+    "message": "Deze back-up is te groot voor de online opslag van de browser. De bestaande is bewaard."
+  },
+  "addInTorrentClient": {
+    "message": "Toevoegen aan qBittorrent"
+  },
+  "currentDirectory": {
+    "message": "Huidige map"
+  },
+  "openInTab": {
+    "message": "Openen in tabblad"
+  },
+  "optCtx": {
+    "message": "Contextmenu"
+  },
+  "backup": {
+    "message": "Back-up"
+  },
+  "restore": {
+    "message": "Herstellen"
+  },
+  "restoreHint": {
+    "message": "Importeer instellingen van een eerdere back-up of uit de cloud"
+  },
+  "loadCurrentConfig": {
+    "message": "Huidige configuratie laden"
+  },
+  "configData": {
+    "message": "Configuratiegegevens"
+  },
+  "clickLoadConfig": {
+    "message": "Klik op \"Huidige configuratie laden\" om uw instellingen te bekijken"
+  },
+  "useSSL": {
+    "message": "SSL gebruiken"
+  },
+  "path": {
+    "message": "Pad"
+  },
+  "hideSeedStatusItem": {
+    "message": "Torrents met status \"Seeding\" verbergen"
+  },
+  "hideFinishStatusItem": {
+    "message": "Torrents met status \"Voltooid\" verbergen"
+  },
+  "showSpeedGraph": {
+    "message": "Snelheidsgrafiek tonen"
+  },
+  "popupUpdateInterval": {
+    "message": "Update-interval torrentlijst"
+  },
+  "showNotificationOnDownloadComplete": {
+    "message": "Melding tonen bij voltooiing download"
+  },
+  "displayActiveTorrentCountIcon": {
+    "message": "Aantal downloads tonen op extensie-icoon"
+  },
+  "backgroundUpdateInterval": {
+    "message": "Achtergrond update-interval"
+  },
+  "selectDownloadCategoryOnAddItemFromContextMenu": {
+    "message": "\"Downloaden\" categorie openen bij toevoegen torrent"
+  },
+  "treeViewContextMenu": {
+    "message": "Mappen als boom groeperen"
+  },
+  "showDefaultFolderContextMenuItem": {
+    "message": "\"Standaardpad\" optie tonen"
+  },
+  "dirList": {
+    "message": "Downloadmappen"
+  },
+  "dirListHint": {
+    "message": "Rechtsklik op een torrentlink om bestemming te kiezen"
+  },
+  "options": {
+    "message": "Opties"
+  },
+  "optSaveInCloud": {
+    "message": "Opslaan in cloud"
+  },
+  "toRestore": {
+    "message": "Herstellen"
+  },
+  "optGetFromCloud": {
+    "message": "Ophalen uit cloud"
+  },
+  "optClearCloudStorage": {
+    "message": "Cloud-opslag wissen"
+  },
+  "confirmRestore": {
+    "message": "Weet u zeker dat u deze configuratie wilt herstellen? Alle huidige instellingen worden overschreven."
+  },
+  "confirmClearCloud": {
+    "message": "Weet u zeker dat u de cloud back-up wilt wissen?"
+  },
+  "showFileList": {
+    "message": "Bestandslijst"
+  },
+  "selectAll": {
+    "message": "Alles selecteren"
+  },
+  "refresh": {
+    "message": "Vernieuwen"
+  },
+  "checkSettings": {
+    "message": "Instellingen controleren"
+  },
+  "showFreeSpace": {
+    "message": "Beschikbare schijfruimte tonen"
+  },
+  "freeSpace": {
+    "message": "Vrije ruimte"
+  },
+  "startNow": {
+    "message": "Nu starten"
+  },
+  "rename": {
+    "message": "Hernoemen"
+  },
+  "renameText": {
+    "message": "Voer bestandsnaam in"
+  },
+  "move": {
+    "message": "Verplaatsen"
+  },
+  "moveNewPath": {
+    "message": "Voer nieuw pad in"
+  },
+  "guiPath": {
+    "message": "WebUI-pad"
+  },
+  "altSpeedEnable": {
+    "message": "Tijdelijke snelheidslimieten"
+  },
+  "torrentFileIsExists": {
+    "message": "Torrent is eerder toegevoegd"
+  },
+  "reannounce": {
+    "message": "Meer peers vragen"
+  },
+  "extra": {
+    "message": "Extra"
+  },
+  "queueTop": {
+    "message": "Bovenaan"
+  },
+  "queueBottom": {
+    "message": "Onderaan"
+  },
+  "requireAuthentication": {
+    "message": "Authenticatie vereist"
+  },
+  "badgeColor": {
+    "message": "Badge-kleur icoon"
+  },
+  "magnetUri": {
+    "message": "Magnetlink"
+  },
+  "copy": {
+    "message": "Kopiëren"
+  },
+  "shortName": {
+    "message": "Korte naam"
+  },
+  "search": {
+    "message": "Zoeken"
+  },
+  "theme": {
+    "message": "Thema"
+  },
+  "themeSystem": {
+    "message": "Systeem"
+  },
+  "themeLight": {
+    "message": "Licht"
+  },
+  "themeDark": {
+    "message": "Donker"
+  },
+  "openOptions": {
+    "message": "Instellingen openen"
+  },
+  "properties": {
+    "message": "Eigenschappen"
+  },
+  "copyName": {
+    "message": "Naam kopiëren"
+  },
+  "copyHash": {
+    "message": "Hash kopiëren"
+  },
+  "sessionTotals": {
+    "message": "Sessietotalen"
+  },
+  "responseEmpty": {
+    "message": "Antwoord is leeg"
+  },
+  "clearSearch": {
+    "message": "Zoekopdracht wissen"
+  },
+  "errorRetry": {
+    "message": "Opnieuw proberen"
+  },
+  "errorDetails": {
+    "message": "Details"
+  },
+  "speedGraph": {
+    "message": "Snelheidsgrafiek"
+  },
+  "optServer": {
+    "message": "Server"
+  },
+  "blocklist": {
+    "message": "Blokkeerlijst"
+  },
+  "blocklistEnable": {
+    "message": "Blokkeerlijst inschakelen"
+  },
+  "blocklistUrl": {
+    "message": "Blokkeerlijst-URL"
+  },
+  "blocklistRules": {
+    "message": "Regels"
+  },
+  "peerFlags": {
+    "message": "Vlaggen"
+  },
+  "peerSettings": {
+    "message": "Peers"
+  },
+  "peerLimitGlobal": {
+    "message": "Max. peers totaal"
+  },
+  "peerLimitPerTorrent": {
+    "message": "Max. peers per torrent"
+  },
+  "seedRatioLimited": {
+    "message": "Stoppen met seeden bij ratio"
+  },
+  "seedRatioLimit": {
+    "message": "Seedratiolimiet"
+  },
+  "idleSeedingLimitEnabled": {
+    "message": "Stoppen met seeden indien inactief gedurende"
+  },
+  "idleSeedingLimit": {
+    "message": "Inactiviteitslimiet"
+  },
+  "networkSettings": {
+    "message": "Netwerk"
+  },
+  "peerPort": {
+    "message": "Luisterpoort"
+  },
+  "portForwardingEnabled": {
+    "message": "UPnP / NAT-PMP inschakelen"
+  },
+  "encryption": {
+    "message": "Versleuteling"
+  },
+  "encryptionRequired": {
+    "message": "Vereist"
+  },
+  "encryptionPreferred": {
+    "message": "Voorkeur"
+  },
+  "encryptionTolerated": {
+    "message": "Toegestaan"
+  },
+  "dhtEnabled": {
+    "message": "DHT inschakelen"
+  },
+  "pexEnabled": {
+    "message": "PEX inschakelen"
+  },
+  "lpdEnabled": {
+    "message": "LPD inschakelen"
+  },
+  "utpEnabled": {
+    "message": "uTP inschakelen"
+  },
+  "minutes": {
+    "message": "min"
+  },
+  "OV_CAT_NO_LABEL": {
+    "message": "Geen label"
+  },
+  "startAddedTorrents": {
+    "message": "Toegevoegde torrents starten"
+  },
+  "trashOriginalTorrentFiles": {
+    "message": "Originele .torrent-bestanden verwijderen"
+  },
+  "incompleteDirSettings": {
+    "message": "Onvolledige downloads"
+  },
+  "incompleteDirEnabled": {
+    "message": "Map voor onvolledige downloads gebruiken"
+  },
+  "incompleteDir": {
+    "message": "Map voor onvolledige downloads"
+  },
+  "renamePartialFiles": {
+    "message": "Onvolledige bestanden hernoemen met extensie .part"
+  },
+  "queueSettings": {
+    "message": "Wachtrij"
+  },
+  "downloadQueueEnabled": {
+    "message": "Downloadwachtrij beperken"
+  },
+  "downloadQueueSize": {
+    "message": "Max. gelijktijdige downloads"
+  },
+  "seedQueueEnabled": {
+    "message": "Seedwachtrij beperken"
+  },
+  "seedQueueSize": {
+    "message": "Max. gelijktijdige seeds"
+  },
+  "queueStalledEnabled": {
+    "message": "Als inactief beschouwen na"
+  },
+  "queueStalledMinutes": {
+    "message": "Time-out bij vastlopen"
+  },
+  "altSpeedSchedule": {
+    "message": "Schema voor snelheidslimiet"
+  },
+  "altSpeedTimeEnabled": {
+    "message": "Schema voor snelheidslimiet inschakelen"
+  },
+  "altSpeedTimeBegin": {
+    "message": "Begintijd"
+  },
+  "altSpeedTimeEnd": {
+    "message": "Eindtijd"
+  },
+  "altSpeedTimeDays": {
+    "message": "Actieve dagen"
+  },
+  "daySunday": {
+    "message": "zo"
+  },
+  "dayMonday": {
+    "message": "ma"
+  },
+  "dayTuesday": {
+    "message": "di"
+  },
+  "dayWednesday": {
+    "message": "wo"
+  },
+  "dayThursday": {
+    "message": "do"
+  },
+  "dayFriday": {
+    "message": "vr"
+  },
+  "daySaturday": {
+    "message": "za"
+  },
+  "scriptSettings": {
+    "message": "Script"
+  },
+  "scriptTorrentDoneEnabled": {
+    "message": "Script uitvoeren wanneer download voltooid is"
+  },
+  "scriptTorrentDoneFilename": {
+    "message": "Scriptpad"
+  },
+  "portTest": {
+    "message": "Poort testen"
+  },
+  "portOpen": {
+    "message": "Poort is open"
+  },
+  "portClosed": {
+    "message": "Poort is gesloten"
+  },
+  "portTesting": {
+    "message": "Testen..."
+  },
+  "DT_TAB_INFO": {
+    "message": "Info"
+  },
+  "DT_TAB_TRACKERS": {
+    "message": "Trackers"
+  },
+  "DT_COMMENT": {
+    "message": "Opmerking"
+  },
+  "DT_CREATOR": {
+    "message": "Gemaakt door"
+  },
+  "DT_DATE_CREATED": {
+    "message": "Aanmaakdatum"
+  },
+  "DT_PIECES": {
+    "message": "Delen"
+  },
+  "DT_CORRUPT": {
+    "message": "Beschadigd"
+  },
+  "DT_TIME_DOWNLOADING": {
+    "message": "Downloadtijd"
+  },
+  "DT_TIME_SEEDING": {
+    "message": "Seedtijd"
+  },
+  "DT_WEBSEEDS": {
+    "message": "Webseeds"
+  },
+  "DT_TRACKER_TIER": {
+    "message": "Tier"
+  },
+  "DT_TRACKER_LIST": {
+    "message": "Trackerlijst"
+  },
+  "DT_TRACKER_LIST_HELP": {
+    "message": "Eén URL per regel, lege regel tussen tiers"
+  },
+  "DT_USE_GLOBAL": {
+    "message": "Algemene instellingen gebruiken"
+  },
+  "DT_CUSTOM": {
+    "message": "Aangepast"
+  },
+  "DT_UNLIMITED": {
+    "message": "Onbeperkt"
+  },
+  "OV_COL_ACTIVITY": {
+    "message": "Laatst actief"
+  },
+  "OV_COL_STARTED": {
+    "message": "Gestart"
+  },
+  "OV_COL_EDITED": {
+    "message": "Bewerkt"
+  },
+  "OV_COL_SIZE_WHEN_DONE": {
+    "message": "Eff. grootte"
+  },
+  "DT_METADATA": {
+    "message": "Metadata"
+  },
+  "DT_PRIVATE": {
+    "message": "Privé"
+  },
+  "DT_PEERS_FROM": {
+    "message": "Peer-bronnen"
+  },
+  "DT_PEERS_FROM_TRACKER": {
+    "message": "Tracker"
+  },
+  "DT_PEERS_FROM_DHT": {
+    "message": "DHT"
+  },
+  "DT_PEERS_FROM_PEX": {
+    "message": "PEX"
+  },
+  "DT_PEERS_FROM_LPD": {
+    "message": "LPD"
+  },
+  "DT_PEERS_FROM_LTEP": {
+    "message": "LTEP"
+  },
+  "DT_PEERS_FROM_INCOMING": {
+    "message": "Inkomend"
+  },
+  "DT_PEERS_FROM_CACHE": {
+    "message": "Cache"
+  },
+  "DT_DOWNLOAD_LIMIT": {
+    "message": "Downloadlimiet"
+  },
+  "DT_UPLOAD_LIMIT": {
+    "message": "Uploadlimiet"
+  },
+  "DT_ETA_IDLE": {
+    "message": "Inactiviteits-time-out"
+  },
+  "sessionStats": {
+    "message": "$active$ actief, $paused$ gepauzeerd",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "paused": {
+        "content": "$2"
+      }
     }
+  },
+  "scriptTorrentAddedEnabled": {
+    "message": "Script uitvoeren wanneer torrent wordt toegevoegd"
+  },
+  "scriptTorrentAddedFilename": {
+    "message": "Scriptpad (toegevoegd)"
+  },
+  "scriptTorrentDoneSeedingEnabled": {
+    "message": "Script uitvoeren wanneer seeden voltooid is"
+  },
+  "scriptTorrentDoneSeedingFilename": {
+    "message": "Scriptpad (seeden voltooid)"
+  },
+  "sequentialDownload": {
+    "message": "Sequentieel downloaden"
+  },
+  "fileCount": {
+    "message": "Aantal bestanden"
+  },
+  "primaryMimeType": {
+    "message": "Inhoudstype"
+  },
+  "warningBasicAuthNoSsl": {
+    "message": "Waarschuwing: zonder SSL worden uw gebruikersnaam en wachtwoord onversleuteld over het netwerk verzonden."
+  },
+  "backupIncludesCredentials": {
+    "message": "De back-up bevat uw gebruikersnaam en wachtwoord voor de server."
+  },
+  "restoreConnectionChanged": {
+    "message": "Deze back-up wijzigt de serververbinding: $changes$. Doorgaan?",
+    "placeholders": {
+      "changes": {
+        "content": "$1"
+      }
+    }
+  },
+  "folderAlreadyExists": {
+    "message": "Deze map staat al in de lijst"
+  },
+  "restoreSkippedKeys": {
+    "message": "Ongeldige waarden genegeerd"
+  },
+  "notATorrentFile": {
+    "message": "Deze link is geen torrentbestand (de server gaf een webpagina terug)"
+  },
+  "noTorrentCaptured": {
+    "message": "Dit element heeft geen torrentbestand opgeleverd"
+  },
+  "bandwidthGroup": {
+    "message": "Bandbreedtegroep"
+  },
+  "noBandwidthGroup": {
+    "message": "Geen groep"
+  },
+  "loading": {
+    "message": "Laden…"
+  },
+  "bandwidthGroups": {
+    "message": "Bandbreedtegroepen"
+  },
+  "honorsSessionLimits": {
+    "message": "Sessielimieten aanhouden"
+  },
+  "noGroupsYet": {
+    "message": "Nog geen bandbreedtegroepen"
+  },
+  "downloadFile": {
+    "message": "Downloaden"
+  },
+  "applyToShownFiles": {
+    "message": "Alle getoonde bestanden"
+  },
+  "defaultTrackers": {
+    "message": "Standaardtrackers"
+  },
+  "DT_PEER_LIMIT": {
+    "message": "Maximum aantal peers"
+  },
+  "optDiagnostic": {
+    "message": "Diagnostiek"
+  },
+  "diagnosticIntro": {
+    "message": "Recente waarschuwingen en fouten, bewaard zodat je een probleem kunt melden. Het serveradres en de inloggegevens worden verwijderd, maar lees het rapport voordat je het deelt."
+  },
+  "diagnosticEmpty": {
+    "message": "Nog niets vastgelegd."
+  },
+  "diagnosticCopied": {
+    "message": "Gekopieerd"
+  },
+  "diagnosticClear": {
+    "message": "Logboek wissen"
+  },
+  "OV_FL_QUEUED_CHECK": {
+    "message": "In wachtrij voor controle"
+  },
+  "addStartMode": {
+    "message": "Bij toevoegen"
+  },
+  "serverDefault": {
+    "message": "Serverstandaard"
+  },
+  "knownDirectories": {
+    "message": "Gebruikt door torrents"
+  },
+  "OV_CAT_PAUSED": {
+    "message": "Gepauzeerd"
+  },
+  "torrentErrorNoData": {
+    "message": "Geen gegevens gevonden. Controleer of de schijf met de bestanden is aangesloten en gebruik daarna \"Opnieuw controleren\". Start de torrent na de controle om opnieuw te downloaden."
+  },
+  "torrentErrorNoDataPaused": {
+    "message": "Gepauzeerd omdat er geen gegevens zijn gevonden. Controleer of de schijf met de bestanden is aangesloten en gebruik daarna opnieuw \"Opnieuw controleren\". Start de torrent om opnieuw te downloaden."
+  },
+  "torrentErrorCorruptPiece": {
+    "message": "Stuk nr. $piece$ is beschadigd: gebruik \"Opnieuw controleren\".",
+    "placeholders": {
+      "piece": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorSave": {
+    "message": "Kan '$path$' niet opslaan: $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      },
+      "code": {
+        "content": "$3"
+      }
+    }
+  },
+  "torrentErrorMove": {
+    "message": "Kan '$from$' niet verplaatsen naar '$to$': $error$ ($code$)",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorMetainfo": {
+    "message": "Kan de metagegevens uit '$path$' niet gebruiken voor '$magnet$': $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "magnet": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorResume": {
+    "message": "Kan het hervattingsbestand niet opslaan: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorPermission": {
+    "message": "Toegang geweigerd"
+  },
+  "torrentErrorNoSuchFile": {
+    "message": "Bestand of map bestaat niet"
+  },
+  "torrentErrorNoSpace": {
+    "message": "Geen ruimte meer op het apparaat"
+  },
+  "torrentErrorReadOnly": {
+    "message": "Alleen-lezen bestandssysteem"
+  },
+  "torrentErrorIo": {
+    "message": "Invoer-/uitvoerfout"
+  },
+  "torrentErrorTooManyFiles": {
+    "message": "Te veel geopende bestanden"
+  },
+  "torrentErrorFileTooLarge": {
+    "message": "Bestand te groot"
+  },
+  "torrentErrorQuota": {
+    "message": "Schijfquotum overschreden"
+  },
+  "torrentErrorTrackerTimeout": {
+    "message": "Tracker reageerde niet"
+  },
+  "torrentErrorTrackerConnect": {
+    "message": "Kan geen verbinding maken met de tracker"
+  },
+  "torrentErrorHttp": {
+    "message": "HTTP-antwoord van de tracker: $status$ ($text$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      },
+      "text": {
+        "content": "$2"
+      }
+    }
+  },
+  "torrentErrorUnregistered": {
+    "message": "Torrent niet geregistreerd bij de tracker: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "optSeeding": {
+    "message": "Seeden"
+  },
+  "seedTimeTitle": {
+    "message": "Seeden stoppen na een tijd, per tracker"
+  },
+  "seedTimeHint": {
+    "message": "Een voltooide torrent wordt gestopt zodra hij zoveel uur heeft geseed. Elke torrent wordt maar één keer gestopt: start hem opnieuw en hij blijft verder met rust. Elke paar minuten gecontroleerd zolang de browser open is. Regels die uit een back-up zijn hersteld, staan eerst uit."
+  },
+  "seedTimeTracker": {
+    "message": "Trackerhost of announce-URL"
+  },
+  "seedTimeHours": {
+    "message": "Uren seeden"
+  },
+  "seedTimeNone": {
+    "message": "Nog geen regels."
+  },
+  "seedTimeInvalidTracker": {
+    "message": "Voer een trackerhost in, zoals tracker.example.org, of de announce-URL ervan."
+  },
+  "seedTimeInvalidHours": {
+    "message": "Voer een geheel aantal uren in, van 1 tot $max$.",
+    "placeholders": {
+      "max": {
+        "content": "$1",
+        "example": "8760"
+      }
+    }
+  },
+  "seedTimeDuplicate": {
+    "message": "Er bestaat al een regel voor deze tracker."
+  },
+  "seedTimeConfirmStop": {
+    "message": "Torrents die al zo lang hebben geseed, worden nu gestopt: $count$. Doorgaan?",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "seedTimeConfirmUnknown": {
+    "message": "De server was niet bereikbaar om ze te tellen, maar torrents die al zo lang hebben geseed, worden gestopt. Doorgaan?"
+  },
+  "seedTimeRuleHours": {
+    "message": "na $hours$ u",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "seedTimeLimitReached": {
+    "message": "Seeden gestopt: tijdslimiet bereikt"
+  },
+  "andMore": {
+    "message": "en nog $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "torrentErrorTrackerProtocol": {
+    "message": "Kan geen verbinding maken met de tracker via $protocol$",
+    "placeholders": {
+      "protocol": {
+        "content": "$1",
+        "example": "IPv4"
+      }
+    }
+  },
+  "torrentErrorUnknown": {
+    "message": "Onbekende fout"
+  },
+  "navExtension": {
+    "message": "Extensie"
+  },
+  "navTools": {
+    "message": "Hulpmiddelen"
+  },
+  "navConnection": {
+    "message": "Verbinding"
+  },
+  "navDisplay": {
+    "message": "Weergave"
+  },
+  "navNotifications": {
+    "message": "Meldingen"
+  },
+  "navDownloads": {
+    "message": "Downloads"
+  },
+  "navSpeed": {
+    "message": "Snelheid"
+  },
+  "settingsSearch": {
+    "message": "Instellingen zoeken"
+  },
+  "settingsNoResult": {
+    "message": "Geen instelling komt overeen met ‘$query$’.",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "theme"
+      }
+    }
+  },
+  "save": {
+    "message": "Opslaan"
+  },
+  "settingsSaved": {
+    "message": "Opgeslagen"
+  },
+  "settingsChangedCount": {
+    "message": "Gewijzigde instellingen: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "settingChanged": {
+    "message": "gewijzigd"
+  },
+  "saveFirst": {
+    "message": "Sla eerst je wijzigingen op"
+  },
+  "numberRange": {
+    "message": "Voer een geheel getal in van $min$ tot $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "numberRangeDecimal": {
+    "message": "Voer een getal in van $min$ tot $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "increase": {
+    "message": "Verhogen"
+  },
+  "decrease": {
+    "message": "Verlagen"
+  },
+  "showPassword": {
+    "message": "Wachtwoord tonen"
+  },
+  "hidePassword": {
+    "message": "Wachtwoord verbergen"
+  },
+  "removeItem": {
+    "message": "$name$ verwijderen",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "/data/films"
+      }
+    }
+  },
+  "seconds": {
+    "message": "s"
+  },
+  "panelAccount": {
+    "message": "Aanmelding"
+  },
+  "panelPaths": {
+    "message": "Paden"
+  },
+  "panelWindow": {
+    "message": "Venster"
+  },
+  "panelTorrentList": {
+    "message": "Torrentlijst"
+  },
+  "panelBackground": {
+    "message": "Op de achtergrond"
+  },
+  "panelIcon": {
+    "message": "Pictogram van de extensie"
+  },
+  "panelAdding": {
+    "message": "Toevoegen"
+  },
+  "panelLimits": {
+    "message": "Limieten"
+  },
+  "panelPort": {
+    "message": "Poort en transport"
+  },
+  "panelDiscovery": {
+    "message": "Peers vinden"
+  },
+  "panelRunProgram": {
+    "message": "Programma uitvoeren"
+  },
+  "panelLog": {
+    "message": "Logboek"
+  },
+  "addressAndPort": {
+    "message": "Adres en poort"
+  },
+  "addressMissing": {
+    "message": "Voer het adres van de server in."
+  },
+  "rpcPath": {
+    "message": "Serverpad"
+  },
+  "scheduleRange": {
+    "message": "Begin en einde"
+  },
+  "folderPath": {
+    "message": "Pad op de server"
+  },
+  "foldersEmpty": {
+    "message": "Nog geen map: het contextmenu voegt toe aan de standaardmap."
+  },
+  "restorePlaceholder": {
+    "message": "Plak hier een back-up."
+  },
+  "groupDuplicate": {
+    "message": "Er bestaat al een groep met deze naam."
+  },
+  "groupSpeedInvalid": {
+    "message": "Voer snelheden in als gehele getallen, of laat het veld leeg voor geen limiet."
+  },
+  "addressHint": {
+    "message": "IP of hostnaam. De standaardpoort is 9091."
+  },
+  "sslHint": {
+    "message": "Versleutelt de communicatie met de server"
+  },
+  "authHint": {
+    "message": "De server vraagt om een gebruikersnaam en wachtwoord"
+  },
+  "rpcPathHint": {
+    "message": "Standaard /transmission/rpc"
+  },
+  "webPathHint": {
+    "message": "Om de webinterface vanuit de extensie te openen"
+  },
+  "themeHint": {
+    "message": "Licht, donker of zoals het systeem"
+  },
+  "speedGraphHint": {
+    "message": "Boven in het venster"
+  },
+  "freeSpaceHint": {
+    "message": "Onder in het venster"
+  },
+  "hideSeedingHint": {
+    "message": "Ze blijven actief, maar staan niet meer in de lijst"
+  },
+  "hideFinishedHint": {
+    "message": "Om alleen te zien wat bezig is"
+  },
+  "uiIntervalHint": {
+    "message": "Korter: een levendigere lijst, maar meer werk voor de server"
+  },
+  "notifyDoneHint": {
+    "message": "Een melding van de browser"
+  },
+  "bgIntervalHint": {
+    "message": "Wanneer het venster van de extensie gesloten is"
+  },
+  "badgeHint": {
+    "message": "Op het pictogram, in de werkbalk van de browser"
+  },
+  "treeViewHint": {
+    "message": "Submenu's in plaats van één lijst"
+  },
+  "defaultFolderHint": {
+    "message": "Voegt de eigen map van de server toe aan de lijst"
+  },
+  "openDownloadsHint": {
+    "message": "Toont deze categorie telkens als er een torrent wordt toegevoegd"
+  },
+  "startAddedHint": {
+    "message": "Anders wachten nieuwe torrents gepauzeerd"
+  },
+  "trashHint": {
+    "message": "Zodra de torrent is toegevoegd"
+  },
+  "incompleteHint": {
+    "message": "De bestanden worden na het downloaden verplaatst"
+  },
+  "partHint": {
+    "message": "Om onvoltooide bestanden te herkennen"
+  },
+  "downloadQueueHint": {
+    "message": "Hoeveel torrents tegelijk downloaden"
+  },
+  "seedQueueHint": {
+    "message": "Hoeveel torrents tegelijk seeden"
+  },
+  "stalledHint": {
+    "message": "Een inactieve torrent geeft zijn plaats in de wachtrij op"
+  },
+  "ratioHint": {
+    "message": "Bij 2 heb je tweemaal de grootte van de torrent geüpload"
+  },
+  "idleHint": {
+    "message": "Wanneer niemand hem nog downloadt"
+  },
+  "peerPortHint": {
+    "message": "Moet op je router worden geopend"
+  },
+  "upnpHint": {
+    "message": "Opent de poort op je router automatisch"
+  },
+  "utpHint": {
+    "message": "Geeft voorrang aan je andere gebruik van de verbinding"
+  },
+  "peerGlobalHint": {
+    "message": "Voor alle torrents samen"
+  },
+  "peerTorrentHint": {
+    "message": "Verbindingen voor één torrent"
+  },
+  "encryptionHint": {
+    "message": "Voor de communicatie met andere peers"
+  },
+  "dhtHint": {
+    "message": "Vindt peers zonder tracker"
+  },
+  "pexHint": {
+    "message": "Peers geven hun contacten aan elkaar door"
+  },
+  "lpdHint": {
+    "message": "Vindt peers op je lokale netwerk"
+  },
+  "blocklistHint": {
+    "message": "Weigert de adressen op de lijst"
+  },
+  "scheduleHint": {
+    "message": "Zet de tijdelijke snelheidslimiet aan op vaste tijden"
+  },
+  "scheduleRangeHint": {
+    "message": "Mag over middernacht heen lopen"
+  },
+  "groupsHint": {
+    "message": "Eén gedeelde limiet voor meerdere torrents"
+  },
+  "scriptHint": {
+    "message": "Pad op de machine van de server"
+  },
+  "language": {
+    "message": "Taal"
+  },
+  "languageBrowser": {
+    "message": "Browsertaal"
+  },
+  "layout": {
+    "message": "Weergave"
+  },
+  "layoutHint": {
+    "message": "Een tabel, of twee regels per torrent met de snelheden"
+  },
+  "layoutClassic": {
+    "message": "Klassiek"
+  },
+  "layoutModern": {
+    "message": "Modern"
+  },
+  "sortBy": {
+    "message": "Sorteren op"
+  },
+  "sortAscending": {
+    "message": "Oplopend"
+  },
+  "sortDescending": {
+    "message": "Aflopend"
+  },
+  "sortProgress": {
+    "message": "Voortgang"
+  },
+  "selectedCount": {
+    "message": "Geselecteerd: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noMatchingTorrents": {
+    "message": "Geen torrent gevonden"
+  },
+  "startListed": {
+    "message": "Getoonde torrents hervatten: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopListed": {
+    "message": "Getoonde torrents pauzeren: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sequentialDownloadHint": {
+    "message": "Nieuwe torrents worden op volgorde gedownload, zodat een video al eerder kan afspelen"
+  },
+  "optionYes": {
+    "message": "Ja"
+  },
+  "optionNo": {
+    "message": "Nee"
+  },
+  "portNotTested": {
+    "message": "Kon niet worden getest"
+  },
+  "preferredTransports": {
+    "message": "Transportprotocol"
+  },
+  "preferredTransportsHint": {
+    "message": "uTP geeft voorrang aan je andere gebruik van de verbinding, TCP niet"
+  },
+  "transportUtpFirst": {
+    "message": "Eerst uTP"
+  },
+  "transportTcpFirst": {
+    "message": "Eerst TCP"
+  },
+  "transportUtpOnly": {
+    "message": "Alleen uTP"
+  },
+  "transportTcpOnly": {
+    "message": "Alleen TCP"
+  },
+  "DT_TRACKER_COMPLETED": {
+    "message": "Voltooid"
+  },
+  "DT_TRACKER_LAST": {
+    "message": "Laatste contact"
+  },
+  "DT_TRACKER_NEXT": {
+    "message": "Volgend contact"
+  },
+  "peerPortRandomOnStart": {
+    "message": "Willekeurige poort bij het starten"
+  },
+  "peerPortRandomHint": {
+    "message": "De poort verandert bij elke start van de server en is dus niet handmatig op de router te openen"
+  },
+  "severalTorrents": {
+    "message": "Deze pagina biedt meerdere torrents aan. Open de pagina en kies de juiste"
+  },
+  "torrentLoginNeeded": {
+    "message": "Deze site lijkt om een login te vragen. Log daar in en probeer het opnieuw"
+  },
+  "torrentRefused": {
+    "message": "De site weigerde de torrent te geven (fout $status$). Open de link één keer in een tabblad en probeer het opnieuw",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "403"
+      }
+    }
+  },
+  "reloadPageFirst": {
+    "message": "Laad de pagina opnieuw en probeer het nog eens"
+  },
+  "setSpeedLimit": {
+    "message": "Snelheidslimiet instellen"
+  },
+  "removeSpeedLimit": {
+    "message": "Limiet verwijderen"
+  },
+  "altSpeedDisable": {
+    "message": "Tijdelijke snelheidslimieten uitschakelen"
+  },
+  "sessionShort": {
+    "message": "Sessie"
+  },
+  "diskSpace": {
+    "message": "Schijfruimte"
+  },
+  "diskSpaceHint": {
+    "message": "Het aandeel vrije ruimte waaronder wordt gewaarschuwd (qBittorrent 4.0+)"
+  },
+  "diskSpaceLow": {
+    "message": "Weinig schijfruimte"
+  },
+  "diskSpaceCritical": {
+    "message": "Schijf bijna vol"
+  },
+  "diskLowHint": {
+    "message": "In oranje onder in het venster. 0: nooit"
+  },
+  "diskCriticalHint": {
+    "message": "In rood onder in het venster. 0: nooit"
+  },
+  "diskSpaceNotification": {
+    "message": "Melden wanneer de ruimte opraakt"
+  },
+  "diskSpaceNotificationHint": {
+    "message": "Eén keer per grens"
+  },
+  "torrentAddress": {
+    "message": "Adres van het torrentbestand of magnetlink"
+  },
+  "labelsHint": {
+    "message": "Gescheiden door komma's"
+  },
+  "removeOne": {
+    "message": "Torrent verwijderen?"
+  },
+  "removeMany": {
+    "message": "Torrents verwijderen?"
+  },
+  "removeDataOne": {
+    "message": "Torrent en bestanden verwijderen?"
+  },
+  "removeDataMany": {
+    "message": "Torrents en hun bestanden verwijderen?"
+  },
+  "removeKeepsData": {
+    "message": "De gedownloade bestanden blijven op de server."
+  },
+  "removeErasesData": {
+    "message": "Alle gedownloade gegevens worden van de server gewist."
+  },
+  "folder": {
+    "message": "Map"
+  },
+  "groupTransfer": {
+    "message": "Overdracht"
+  },
+  "groupDates": {
+    "message": "Datums"
+  },
+  "groupContent": {
+    "message": "Inhoud"
+  },
+  "groupSpeed": {
+    "message": "Snelheid en verbindingen"
+  },
+  "partOf": {
+    "message": "$part$ van $whole$",
+    "placeholders": {
+      "part": {
+        "content": "$1"
+      },
+      "whole": {
+        "content": "$2"
+      }
+    }
+  },
+  "toDownload": {
+    "message": "Te downloaden"
+  },
+  "noMatchingFiles": {
+    "message": "Geen bestand gevonden"
+  },
+  "mixedPriority": {
+    "message": "Gemengd"
+  },
+  "setupBackupTitle": {
+    "message": "Uw instellingen herstellen?"
+  },
+  "setupBackupHint": {
+    "message": "Uw browser bewaart een online back-up van deze extensie. U kunt verdergaan waar u gebleven was."
+  },
+  "setupBackupServer": {
+    "message": "Uw server, met gebruikersnaam en wachtwoord"
+  },
+  "setupBackupPrefs": {
+    "message": "Uw voorkeuren"
+  },
+  "setupBackupPrefsHint": {
+    "message": "Weergave, meldingen, contextmenu en mappen"
+  },
+  "setupManual": {
+    "message": "Handmatig instellen"
+  },
+  "setupStepBackup": {
+    "message": "Uw back-up"
+  },
+  "setupStepAddress": {
+    "message": "Adres"
+  },
+  "setupStepReady": {
+    "message": "Klaar"
+  },
+  "setupAddressTitle": {
+    "message": "Waar is uw server?"
+  },
+  "setupAddressIntro": {
+    "message": "qBittorrent moet actief zijn, met toegang op afstand ingeschakeld."
+  },
+  "setupAddressLabel": {
+    "message": "Adres van qBittorrent"
+  },
+  "setupAddressHint": {
+    "message": "Plak het adres dat u in uw browser opent om qBittorrent te zien. De poort en het pad worden vanzelf herkend."
+  },
+  "setupContinue": {
+    "message": "Doorgaan"
+  },
+  "setupBack": {
+    "message": "Terug"
+  },
+  "setupConnecting": {
+    "message": "Verbinden…"
+  },
+  "setupConnect": {
+    "message": "Verbinden"
+  },
+  "setupAccountTitle": {
+    "message": "Uw server is beveiligd"
+  },
+  "setupAccountHint": {
+    "message": "$server$ vraagt om de gebruikersnaam en het wachtwoord van qBittorrent.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupReadyTitle": {
+    "message": "U bent verbonden"
+  },
+  "setupReadyHint": {
+    "message": "$server$ antwoordt. Kies hoe uw torrents worden getoond; u kunt dit later wijzigen.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupKeepBackup": {
+    "message": "Een online back-up bewaren"
+  },
+  "setupKeepBackupHint": {
+    "message": "Uw instellingen, inclusief wachtwoord, worden in uw browseraccount opgeslagen voor uw andere computers."
+  },
+  "setupOpenList": {
+    "message": "Mijn torrents bekijken"
+  },
+  "setupUnreachable": {
+    "message": "Geen antwoord op dit adres"
+  },
+  "setupUnreachableHint": {
+    "message": "Controleer het adres en de poort, en of qBittorrent actief is."
+  },
+  "setupCertificateHint": {
+    "message": "Gebruikt uw server een eigen certificaat, open dit adres dan eerst in een tabblad en accepteer het."
+  },
+  "setupDenied": {
+    "message": "De server weigert deze computer"
+  },
+  "setupDeniedHint": {
+    "message": "Voeg in qBittorrent het IP-adres van deze computer toe aan de whitelist voor toegang op afstand en probeer het opnieuw."
+  },
+  "setupHostRefused": {
+    "message": "De server weigert deze naam"
+  },
+  "setupHostRefusedHint": {
+    "message": "Gebruik het IP-adres, of voeg de naam toe aan de host-whitelist van qBittorrent."
+  },
+  "setupNotTransmission": {
+    "message": "Dit is niet qBittorrent"
+  },
+  "setupNotTransmissionHint": {
+    "message": "Er antwoordt iets op dit adres, maar het is niet qBittorrent. Controleer de poort en het pad."
+  },
+  "setupWrongAccount": {
+    "message": "Onjuiste gebruikersnaam of wachtwoord"
+  },
+  "setupWrongAccountHint": {
+    "message": "Gebruik de gegevens die in qBittorrent voor toegang op afstand zijn gekozen."
+  },
+  "setupBackupFailed": {
+    "message": "De online back-up kon niet worden opgeslagen. U kunt het opnieuw proberen in de instellingen."
+  },
+  "downloadSpeedLimitEnabled": {
+    "message": "Limit the download speed"
+  },
+  "downloadSpeedLimit": {
+    "message": "Download limit"
+  },
+  "uploadSpeedLimitEnabled": {
+    "message": "Limit the upload speed"
+  },
+  "uploadSpeedLimit": {
+    "message": "Upload limit"
+  },
+  "speedLimitHint": {
+    "message": "For all torrents together, while the alternative limits are off"
+  },
+  "globalSpeedLimits": {
+    "message": "Global speed limits"
+  },
+  "globalSpeedLimitsHint": {
+    "message": "qBittorrent keeps its limits in KiB/s"
+  },
+  "altSpeedLimits": {
+    "message": "Alternative speed limits"
+  },
+  "altSpeedLimitsHint": {
+    "message": "A second pair of limits, switched on by hand or by the schedule below"
+  },
+  "altSpeedEnabled": {
+    "message": "Use the alternative limits now"
+  },
+  "altSpeedEnabledHint": {
+    "message": "Also the gauge button of the toolbar"
+  },
+  "altDownloadSpeedLimit": {
+    "message": "Alternative download limit"
+  },
+  "altUploadSpeedLimit": {
+    "message": "Alternative upload limit"
+  },
+  "altSpeedValueHint": {
+    "message": "0 means no limit"
+  },
+  "sizeUnits": {
+    "message": "Units"
+  },
+  "sizeUnitsHint": {
+    "message": "Of sizes and speeds"
+  },
+  "sizeUnitsBinary": {
+    "message": "KiB, MiB, GiB (1024)"
+  },
+  "sizeUnitsDecimal": {
+    "message": "kB, MB, GB (1000)"
+  },
+  "badgeCount": {
+    "message": "Number shown"
+  },
+  "badgeCountDownloading": {
+    "message": "Downloading"
+  },
+  "badgeCountSeeding": {
+    "message": "Seeding"
+  },
+  "badgeCountAll": {
+    "message": "All torrents"
+  },
+  "openSettings": {
+    "message": "Settings"
+  }
 }

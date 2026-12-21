@@ -2,7 +2,7 @@
 // Context Menu - Radix UI styles
 // ===========================================
 
-@use "variables" as *;
+@use 'variables' as *;
 
 .context-menu {
   background: var(--card-bg);
@@ -46,7 +46,9 @@
   text-align: left;
   font-size: $font-size-base;
   outline: none;
-  transition: background-color $transition-base, color $transition-base;
+  transition:
+    background-color $transition-base,
+    color $transition-base;
 
   &:hover,
   &:focus,
@@ -77,7 +79,7 @@
 .context-menu-subtrigger {
   justify-content: space-between;
 
-  &[data-state="open"] {
+  &[data-state='open'] {
     background-color: var(--primary-color);
     color: #fff;
   }

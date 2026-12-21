@@ -237,13 +237,27 @@ class QbittorrentTransport implements RpcTransport {
       this.onConnected();
       return answer.text;
     }
-    if (answer.status === 403) throw httpError(403, 'Forbidden: not signed in');
-    if (answer.status === 401) throw httpError(401, 'Unauthorized');
-    if (answer.status === 404) throw httpError(404, 'Not Found');
-    if (answer.status === 409 || answer.status === 400 || answer.status === 415) {
-      throw refused(answer.text.trim() || `qBittorrent refused the request (${answer.status})`);
+    // Each says which call failed and why, in words: the pages show the
+    // message as it is, and "Error" alone sent nobody anywhere
+    const where = `/api/v2/${path}`;
+    if (answer.status === 403) {
+      throw httpError(403, `Forbidden: not signed in, or the API key is wrong (${where})`);
     }
-    throw httpError(answer.status, answer.text.trim() || 'Error');
+    if (answer.status === 401) {
+      throw httpError(
+        401,
+        `Unauthorized: qBittorrent refused the request, check Host header validation and CSRF protection (${where})`
+      );
+    }
+    if (answer.status === 404) {
+      throw httpError(404, `Not Found: this qBittorrent has no ${where}`);
+    }
+    if (answer.status === 409 || answer.status === 400 || answer.status === 415) {
+      throw refused(
+        `${answer.text.trim() || `qBittorrent refused the request (${answer.status})`} (${where})`
+      );
+    }
+    throw httpError(answer.status, `${answer.text.trim() || 'Error'} (${where})`);
   }
 
   private async json<T>(path: string, request: ApiRequest = {}): Promise<T> {
@@ -797,11 +811,16 @@ class QbittorrentTransport implements RpcTransport {
   // ------------------------------------------------------------- Session
 
   private async sessionGet(): Promise<Args> {
-    const [version, prefs, mode, state] = await Promise.all([
+    const [version, prefs, mode, state, categories] = await Promise.all([
       this.api('app/version').then((text) => text.trim()),
       this.json<Record<string, unknown>>('app/preferences'),
       this.api('transfer/speedLimitsMode').then((text) => text.trim()),
       this.serverStateNow().catch(() => this.serverState),
+      // Categories are where qBittorrent keeps its download folders; a server
+      // without any still answers the rest
+      this.json<Record<string, { name?: string; savePath?: string }>>('torrents/categories').catch(
+        () => ({})
+      ),
     ]);
     await this.ensureWebApiVersion().catch(() => {});
     const freeSpace =
@@ -812,6 +831,7 @@ class QbittorrentTransport implements RpcTransport {
       version: `qBittorrent ${version}`,
       altSpeedEnabled: mode === '1',
       freeSpace,
+      categories,
     });
     // Remember the limits as Transmission sees them: a limit switched off
     // keeps its last value on this side, as it does in Transmission
@@ -895,6 +915,8 @@ class QbittorrentTransport implements RpcTransport {
     // qBittorrent reports the free space of its default save path only
     const state = await this.serverStateNow();
     const free = typeof state.free_space_on_disk === 'number' ? state.free_space_on_disk : -1;
+    // -1 is qBittorrent not knowing: shown as "-1 B", or read as a full disk
+    if (free < 0) throw refused('qBittorrent does not report the free space of its disk');
     return { path: String(args.path ?? ''), 'size-bytes': free };
   }
 }

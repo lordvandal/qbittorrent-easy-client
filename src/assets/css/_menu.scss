@@ -2,8 +2,8 @@
 // Menu - Top toolbar styles
 // ===========================================
 
-@use "variables" as *;
-@use "mixins" as *;
+@use 'variables' as *;
+@use 'mixins' as *;
 
 .menu {
   display: flex;
@@ -77,12 +77,13 @@
   $icons: (
     'refresh': 'refresh',
     'wui': 'wui',
+    'options': 'settings',
     'start_all': 'play',
     'pause_all': 'pause',
     'add_file': 'add',
     'add_magnet': 'magnet',
     'alt_speed': 'alt_speed',
-    'sort': 'sort'
+    'sort': 'sort',
   );
 
   @each $button, $file in $icons {

@@ -18,6 +18,7 @@ import {
 import { FoldersEditor, GroupsEditor, SeedRulesEditor, TrackersEditor } from './listEditors';
 import { BlocklistField, PeerPortField } from './serverActions';
 import { getMessage } from '../../../tools/i18n';
+import { kilobytesPerSecond } from '../../../tools/format';
 
 /**
  * What the settings page holds, as data: the pages, the panels on each and the
@@ -262,6 +263,21 @@ export const SECTIONS: SectionDef[] = [
               />
             ),
           },
+          {
+            label: 'sizeUnits',
+            hint: 'sizeUnitsHint',
+            keys: ['sizeUnits'],
+            grouped: true,
+            control: (
+              <ChoiceField
+                name="sizeUnits"
+                options={[
+                  { value: 'binary', label: 'sizeUnitsBinary' },
+                  { value: 'decimal', label: 'sizeUnitsDecimal' },
+                ]}
+              />
+            ),
+          },
           toggle('showSpeedGraph', 'showSpeedGraph', 'speedGraphHint'),
           toggle('showFreeSpace', 'showFreeSpace', 'freeSpaceHint'),
         ],
@@ -314,6 +330,23 @@ export const SECTIONS: SectionDef[] = [
         icon: 'badge',
         rows: [
           toggle('showActiveCountBadge', 'displayActiveTorrentCountIcon', 'badgeHint'),
+          {
+            label: 'badgeCount',
+            keys: ['badgeCount'],
+            grouped: true,
+            dependent: true,
+            hidden: !draft.value('showActiveCountBadge'),
+            control: (
+              <ChoiceField
+                name="badgeCount"
+                options={[
+                  { value: 'downloading', label: 'badgeCountDownloading' },
+                  { value: 'seeding', label: 'badgeCountSeeding' },
+                  { value: 'all', label: 'badgeCountAll' },
+                ]}
+              />
+            ),
+          },
           {
             label: 'badgeColor',
             keys: ['badgeColor'],
@@ -527,7 +560,27 @@ export const SECTIONS: SectionDef[] = [
     daemon: true,
     panels: (draft) => {
       const off = !draft.value('altSpeedTimeEnabled');
+      const unit = kilobytesPerSecond();
       const panels: PanelDef[] = [
+        {
+          title: 'globalSpeedLimits',
+          hint: 'globalSpeedLimitsHint',
+          icon: 'gauge',
+          rows: [
+            limit(draft, 'downloadSpeedLimitEnabled', 'downloadSpeedLimit', 'speedLimitHint', unit),
+            limit(draft, 'uploadSpeedLimitEnabled', 'uploadSpeedLimit', 'speedLimitHint', unit),
+          ],
+        },
+        {
+          title: 'altSpeedLimits',
+          hint: 'altSpeedLimitsHint',
+          icon: 'gauge',
+          rows: [
+            toggle('altSpeedEnabled', 'altSpeedEnabled', 'altSpeedEnabledHint'),
+            number('altDownloadSpeedLimit', 'altDownloadSpeedLimit', 'altSpeedValueHint', unit),
+            number('altUploadSpeedLimit', 'altUploadSpeedLimit', 'altSpeedValueHint', unit),
+          ],
+        },
         {
           title: 'altSpeedSchedule',
           icon: 'clock',

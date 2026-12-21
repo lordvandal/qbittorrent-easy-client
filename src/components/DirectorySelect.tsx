@@ -14,6 +14,8 @@ interface DirectorySelectProps {
   showCustomOption?: boolean;
   onChange?: (e: ChangeEvent<HTMLSelectElement>) => void;
   label?: string;
+  /** The server's default folder, named in its option */
+  defaultDirectory?: string;
 }
 
 /**
@@ -52,6 +54,7 @@ const DirectorySelect = ({
   showCustomOption = false,
   onChange,
   label,
+  defaultDirectory,
 }: DirectorySelectProps) => {
   // A configured folder already offers its path, under the name the user gave it
   const configured = new Set(folders.map((folder) => normalizeDirectory(folder.path)));
@@ -69,7 +72,11 @@ const DirectorySelect = ({
             pre-selected one in the Move dialog: the user saw a blank line
             with nothing saying it means "type a path below". */}
         {showCustomOption && <option value={CUSTOM_PATH_INDEX}>{getMessage('DT_CUSTOM')}</option>}
-        <option value={DEFAULT_PATH_INDEX}>{getMessage('defaultPath')}</option>
+        <option value={DEFAULT_PATH_INDEX}>
+          {defaultDirectory
+            ? `${getMessage('defaultPath')} (${defaultDirectory})`
+            : getMessage('defaultPath')}
+        </option>
         {folders.map((folder, index) => (
           <option key={`option-${index}`} value={KNOWN_PREFIX + folder.path}>
             {folder.name || folder.path}

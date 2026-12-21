@@ -251,6 +251,15 @@ const Menu = observer(() => {
             className="btn wui"
           />
         </li>
+        <li>
+          <button
+            onClick={() => chrome.runtime.openOptionsPage()}
+            title={getMessage('openSettings')}
+            aria-label={getMessage('openSettings')}
+            className="btn options"
+            type="button"
+          />
+        </li>
         <li className="separate" />
         <li>
           <button

@@ -1,1676 +1,1745 @@
 {
-    "appName": {
-        "message": "qBittorrent Easy Client"
-    },
-    "appDesc": {
-        "message": "Cette extension vous permet d'utiliser qBittorrent directement dans votre navigateur"
-    },
-    "lang": {
-        "message": "fr"
-    },
-    "sizeList": {
-        "message": "[\"o\", \"Ko\", \"Mo\", \"Go\", \"To\", \"Po\", \"Eo\"]"
-    },
-    "sizePsList": {
-        "message": "[\"o/s\", \"Ko/s\", \"Mo/s\", \"Go/s\", \"To/s\", \"Po/s\", \"Eo/s\"]"
-    },
-    "timeOutList": {
-        "message": "[\"w\", \"d\", \"h\", \"m\", \"s\"]"
-    },
-    "OV_COL_NAME": {
-        "message": "Nom"
-    },
-    "OV_COL_ORDER": {
-        "message": "File d'attente",
-        "modifed": 1,
-        "originalKey": "OV_FL_QUEUED"
-    },
-    "OV_COL_ORDER_SHORT": {
-        "message": "#",
-        "originalKey": "OV_COL_ORDER"
-    },
-    "OV_COL_SIZE": {
-        "message": "Taille"
-    },
-    "OV_COL_REMAINING": {
-        "message": "Restant"
-    },
-    "OV_COL_DONE": {
-        "message": "%"
-    },
-    "OV_COL_STATUS": {
-        "message": "Statut"
-    },
-    "OV_COL_SEEDS": {
-        "message": "Sources"
-    },
-    "OV_COL_PEERS": {
-        "message": "Clients"
-    },
-    "OV_COL_SEEDS_PEERS": {
-        "message": "Sources/Clients"
-    },
-    "OV_COL_SEEDS_PEERS_SHORT": {
-        "message": "S/C",
-        "originalKey": "OV_COL_SEEDS_PEERS"
-    },
-    "OV_COL_DOWNSPD": {
-        "message": "Réception"
-    },
-    "OV_COL_UPSPD": {
-        "message": "Émission"
-    },
-    "OV_COL_ETA": {
-        "message": "Estimé"
-    },
-    "OV_COL_UPPED": {
-        "message": "Partagé"
-    },
-    "OV_COL_DOWNLOADED": {
-        "message": "Reçu"
-    },
-    "OV_COL_SHARED": {
-        "message": "Ratio"
-    },
-    "OV_COL_LABEL": {
-        "message": "Étiquette"
-    },
-    "OV_COL_DATE_ADDED": {
-        "message": "Date d'ajout"
-    },
-    "OV_COL_DATE_COMPLETED": {
-        "message": "Terminé le..."
-    },
-    "Actions": {
-        "message": "Actions"
-    },
-    "FI_COL_NAME": {
-        "message": "Nom"
-    },
-    "FI_COL_SIZE": {
-        "message": "Taille"
-    },
-    "FI_COL_PRIO": {
-        "message": "Priorité"
-    },
-    "OV_FL_SEEDING": {
-        "message": "Partage"
-    },
-    "OV_CAT_ACTIVE": {
-        "message": "Actif"
-    },
-    "OV_CAT_ALL": {
-        "message": "Tous"
-    },
-    "OV_CAT_COMPL": {
-        "message": "Terminé"
-    },
-    "OV_CAT_DL": {
-        "message": "En cours"
-    },
-    "OV_CAT_INACTIVE": {
-        "message": "Inactif"
-    },
-    "OV_FL_CHECKED": {
-        "message": "Vérif.",
-        "modifed": 1
-    },
-    "OV_FL_DOWNLOADING": {
-        "message": "Téléchargement"
-    },
-    "OV_FL_ERROR": {
-        "message": "Erreur",
-        "modifed": 1
-    },
-    "OV_FL_FINISHED": {
-        "message": "Terminé"
-    },
-    "OV_FL_PAUSED": {
-        "message": "Arrêté"
-    },
-    "OV_FL_QUEUED": {
-        "message": "En attente"
-    },
-    "OV_FL_QUEUED_SEED": {
-        "message": "Partage en attente"
-    },
-    "OV_FL_STOPPED": {
-        "message": "Arrêté"
-    },
-    "OV_FL_STALLED": {
-        "message": "Bloqué"
-    },
-    "MF_DONT": {
-        "message": "Ne pas télécharger"
-    },
-    "MF_HIGH": {
-        "message": "Haute",
-        "modifed": 1
-    },
-    "MF_LOW": {
-        "message": "Basse",
-        "modifed": 1
-    },
-    "MF_NORMAL": {
-        "message": "Normale",
-        "modifed": 1
-    },
-    "ML_START": {
-        "message": "Démarrer"
-    },
-    "ML_STOP": {
-        "message": "Arrêter"
-    },
-    "ML_FORCE_RECHECK": {
-        "message": "Vérification forcée"
-    },
-    "ML_REMOVE": {
-        "message": "Supprimer"
-    },
-    "ML_REMOVE_AND": {
-        "message": "Supprimer et..."
-    },
-    "ML_DELETE_TORRENT": {
-        "message": "Supprimer .torrent"
-    },
-    "ML_DELETE_DATATORRENT": {
-        "message": "Supprimer .torrent et fichiers"
-    },
-    "MENU_UNLIMITED": {
-        "message": "Illimité"
-    },
-    "Open_file": {
-        "message": "Ajouter un fichier torrent...",
-        "originalKey": "Open file"
-    },
-    "ST_CAPT_WEBUI": {
-        "message": "Plugin WebUI"
-    },
-    "MM_FILE_ADD_URL": {
-        "message": "Ajouter un torrent par URL..."
-    },
-    "STM_TORRENTS_RESUMEALL": {
-        "message": "Démarrer tous les torrents"
-    },
-    "STM_TORRENTS_PAUSEALL": {
-        "message": "Arrêter tous les torrents"
-    },
-    "DLG_BTN_CLOSE": {
-        "message": "Fermer"
-    },
-    "DLG_BTN_CANCEL": {
-        "message": "Annuler"
-    },
-    "DLG_BTN_APPLY": {
-        "message": "Appliquer"
-    },
-    "DLG_SETTINGS_4_CONN_16": {
-        "message": "Identifiant"
-    },
-    "DLG_SETTINGS_4_CONN_18": {
-        "message": "Mot de passe"
-    },
-    "PRS_COL_IP": {
-        "message": "IP/Hôte"
-    },
-    "PRS_COL_CLIENT": {
-        "message": "Client"
-    },
-    "PRS_COL_PORT": {
-        "message": "Port"
-    },
-    "defaultPath": {
-        "message": "Dossier par défaut",
-        "originalKey": "DLG_SETTINGS_3_PATHS_10",
-        "modifed": 1
-    },
-    "add": {
-        "message": "Ajouter"
-    },
-    "up": {
-        "message": "Déplacer vers le haut",
-        "originalKey": "ML_QUEUEUP",
-        "modifed": 1
-    },
-    "down": {
-        "message": "Déplacer vers le bas",
-        "originalKey": "ML_QUEUEDOWN",
-        "modifed": 1
-    },
-    "update": {
-        "message": "Mettre à jour",
-        "originalKey": "DLG_RSSDOWNLOADER_22",
-        "modifed": 1
-    },
-    "torrentAdded": {
-        "message": "Le torrent a été ajouté !"
-    },
-    "unexpectedError": {
-        "message": "Erreur inattendue !"
-    },
-    "fileSizeError": {
-        "message": "Le fichier est trop gros"
-    },
-    "privateRedirect": {
-        "message": "Le lien mène à une adresse de réseau privé : il n'a pas été suivi."
-    },
-    "backupTooBig": {
-        "message": "Cette sauvegarde est trop grande pour l'espace en ligne du navigateur. Celle déjà présente a été gardée."
-    },
-    "addInTorrentClient": {
-        "message": "Ajouter à qBittorrent"
-    },
-    "currentDirectory": {
-        "message": "Répertoire courant"
-    },
-    "openInTab": {
-        "message": "Ouvrez dans l'onglet"
-    },
-    "optCtx": {
-        "message": "Menu contextuel"
-    },
-    "backup": {
-        "message": "Sauvegarde"
-    },
-    "restore": {
-        "message": "Restauration"
-    },
-    "restoreHint": {
-        "message": "Remplace tous les réglages actuels."
-    },
-    "loadCurrentConfig": {
-        "message": "Charger la configuration"
-    },
-    "configData": {
-        "message": "Données de configuration"
-    },
-    "clickLoadConfig": {
-        "message": "Chargez la configuration pour voir vos paramètres."
-    },
-    "useSSL": {
-        "message": "Utiliser SSL"
-    },
-    "path": {
-        "message": "Chemin",
-        "note": "URL path"
-    },
-    "hideSeedStatusItem": {
-        "message": "Cacher les torrents en partage"
-    },
-    "hideFinishStatusItem": {
-        "message": "Cacher les torrents terminés"
-    },
-    "showSpeedGraph": {
-        "message": "Afficher le graphique de vitesse"
-    },
-    "popupUpdateInterval": {
-        "message": "Mise à jour de la liste"
-    },
-    "showNotificationOnDownloadComplete": {
-        "message": "Prévenir quand un téléchargement est terminé"
-    },
-    "displayActiveTorrentCountIcon": {
-        "message": "Afficher le nombre de téléchargements en cours"
-    },
-    "backgroundUpdateInterval": {
-        "message": "Mise à jour en arrière-plan"
-    },
-    "selectDownloadCategoryOnAddItemFromContextMenu": {
-        "message": "Ouvrir « Téléchargement » après un ajout"
-    },
-    "treeViewContextMenu": {
-        "message": "Grouper en arborescence"
-    },
-    "showDefaultFolderContextMenuItem": {
-        "message": "Proposer le dossier par défaut"
-    },
-    "dirList": {
-        "message": "Dossiers de destination"
-    },
-    "dirListHint": {
-        "message": "Proposés au clic droit sur un lien torrent, dans cet ordre"
-    },
-    "options": {
-        "message": "Options"
-    },
-    "optSaveInCloud": {
-        "message": "Enregistrer dans le cloud"
-    },
-    "toRestore": {
-        "message": "Restaurer"
-    },
-    "optGetFromCloud": {
-        "message": "Récupérer du cloud"
-    },
-    "optClearCloudStorage": {
-        "message": "Supprimer du cloud"
-    },
-    "confirmRestore": {
-        "message": "Êtes-vous sûr de vouloir restaurer cette configuration ? Cela écrasera tous les paramètres actuels."
-    },
-    "confirmClearCloud": {
-        "message": "Êtes-vous sûr de vouloir supprimer la sauvegarde cloud ?"
-    },
-    "showFileList": {
-        "message": "Liste des fichiers"
-    },
-    "selectAll": {
-        "message": "Sélectionner tous"
-    },
-    "refresh": {
-        "message": "Rafraîchir"
-    },
-    "checkSettings": {
-        "message": "Vérifier les paramètres"
-    },
-    "showFreeSpace": {
-        "message": "Afficher l'espace disque disponible"
-    },
-    "freeSpace": {
-        "message": "Disponible"
-    },
-    "startNow": {
-        "message": "Démarrer maintenant"
-    },
-    "rename": {
-        "message": "Renommer"
-    },
-    "renameText": {
-        "message": "Tapez un nouveau nom"
-    },
-    "move": {
-        "message": "Déplacer"
-    },
-    "moveNewPath": {
-        "message": "Entrez le nouveau chemin d'accès"
-    },
-    "guiPath": {
-        "message": "Chemin de l'interface web"
-    },
-    "altSpeedEnable": {
-        "message": "Limites de vitesse temporaires"
-    },
-    "torrentFileIsExists": {
-        "message": "Torrent a été ajouté avant"
-    },
-    "reannounce": {
-        "message": "Demander plus de pairs"
-    },
-    "extra": {
-        "message": "Supplémentaire"
-    },
-    "queueTop": {
-        "message": "Premier"
-    },
-    "queueBottom": {
-        "message": "Dernier"
-    },
-    "requireAuthentication": {
-        "message": "Authentification requise"
-    },
-    "badgeColor": {
-        "message": "Couleur de la pastille"
-    },
-    "magnetUri": {
-        "message": "Lien magnet"
-    },
-    "copy": {
-        "message": "Copier"
-    },
-    "shortName": {
-        "message": "Nom court (facultatif)"
-    },
-    "search": {
-        "message": "Rechercher"
-    },
-    "theme": {
-        "message": "Thème"
-    },
-    "themeSystem": {
-        "message": "Système"
-    },
-    "themeLight": {
-        "message": "Clair"
-    },
-    "themeDark": {
-        "message": "Sombre"
-    },
-    "openOptions": {
-        "message": "Ouvrir les paramètres"
-    },
-    "properties": {
-        "message": "Propriétés"
-    },
-    "copyName": {
-        "message": "Copier le nom"
-    },
-    "copyHash": {
-        "message": "Copier le hash"
-    },
-    "sessionTotals": {
-        "message": "Totaux de la session"
-    },
-    "responseEmpty": {
-        "message": "La réponse est vide"
-    },
-    "clearSearch": {
-        "message": "Effacer la recherche"
-    },
-    "errorRetry": {
-        "message": "Réessayer"
-    },
-    "errorDetails": {
-        "message": "Détails"
-    },
-    "speedGraph": {
-        "message": "Graphique de vitesse"
-    },
-    "optServer": {
-        "message": "Serveur"
-    },
-    "blocklist": {
-        "message": "Liste de blocage"
-    },
-    "blocklistEnable": {
-        "message": "Utiliser une liste de blocage"
-    },
-    "blocklistUrl": {
-        "message": "URL de la liste de blocage"
-    },
-    "blocklistRules": {
-        "message": "Règles"
-    },
-    "peerFlags": {
-        "message": "Drapeaux"
-    },
-    "peerSettings": {
-        "message": "Connexions aux pairs"
-    },
-    "peerLimitGlobal": {
-        "message": "Limite globale"
-    },
-    "peerLimitPerTorrent": {
-        "message": "Limite par torrent"
-    },
-    "seedRatioLimited": {
-        "message": "Arrêter au ratio"
-    },
-    "seedRatioLimit": {
-        "message": "Limite de ratio"
-    },
-    "idleSeedingLimitEnabled": {
-        "message": "Arrêter si inactif depuis"
-    },
-    "idleSeedingLimit": {
-        "message": "Limite d'inactivité"
-    },
-    "networkSettings": {
-        "message": "Réseau"
-    },
-    "peerPort": {
-        "message": "Port d'écoute"
-    },
-    "portForwardingEnabled": {
-        "message": "Activer UPnP / NAT-PMP"
-    },
-    "encryption": {
-        "message": "Chiffrement"
-    },
-    "encryptionRequired": {
-        "message": "Obligatoire"
-    },
-    "encryptionPreferred": {
-        "message": "Préféré"
-    },
-    "encryptionTolerated": {
-        "message": "Toléré"
-    },
-    "dhtEnabled": {
-        "message": "Activer DHT"
-    },
-    "pexEnabled": {
-        "message": "Activer PEX"
-    },
-    "lpdEnabled": {
-        "message": "Activer LPD"
-    },
-    "utpEnabled": {
-        "message": "Activer uTP"
-    },
-    "minutes": {
-        "message": "min"
-    },
-    "OV_CAT_NO_LABEL": {
-        "message": "Sans label"
-    },
-    "startAddedTorrents": {
-        "message": "Démarrer automatiquement"
-    },
-    "trashOriginalTorrentFiles": {
-        "message": "Supprimer le fichier .torrent d'origine"
-    },
-    "incompleteDirSettings": {
-        "message": "Fichiers incomplets"
-    },
-    "incompleteDirEnabled": {
-        "message": "Utiliser un dossier séparé"
-    },
-    "incompleteDir": {
-        "message": "Dossier des téléchargements incomplets"
-    },
-    "renamePartialFiles": {
-        "message": "Ajouter l'extension .part"
-    },
-    "queueSettings": {
-        "message": "File d'attente"
-    },
-    "downloadQueueEnabled": {
-        "message": "Limiter les téléchargements"
-    },
-    "downloadQueueSize": {
-        "message": "Téléchargements simultanés max"
-    },
-    "seedQueueEnabled": {
-        "message": "Limiter les partages"
-    },
-    "seedQueueSize": {
-        "message": "Partages simultanés max"
-    },
-    "queueStalledEnabled": {
-        "message": "Considérer inactif après"
-    },
-    "queueStalledMinutes": {
-        "message": "Délai d'inactivité"
-    },
-    "altSpeedSchedule": {
-        "message": "Limite de vitesse planifiée"
-    },
-    "altSpeedTimeEnabled": {
-        "message": "Suivre un horaire"
-    },
-    "altSpeedTimeBegin": {
-        "message": "Heure de début"
-    },
-    "altSpeedTimeEnd": {
-        "message": "Heure de fin"
-    },
-    "altSpeedTimeDays": {
-        "message": "Jours actifs"
-    },
-    "daySunday": {
-        "message": "Dim"
-    },
-    "dayMonday": {
-        "message": "Lun"
-    },
-    "dayTuesday": {
-        "message": "Mar"
-    },
-    "dayWednesday": {
-        "message": "Mer"
-    },
-    "dayThursday": {
-        "message": "Jeu"
-    },
-    "dayFriday": {
-        "message": "Ven"
-    },
-    "daySaturday": {
-        "message": "Sam"
-    },
-    "scriptSettings": {
-        "message": "Scripts"
-    },
-    "scriptTorrentDoneEnabled": {
-        "message": "À la fin du téléchargement"
-    },
-    "scriptTorrentDoneFilename": {
-        "message": "Chemin du script"
-    },
-    "portTest": {
-        "message": "Tester"
-    },
-    "portOpen": {
-        "message": "Le port est ouvert"
-    },
-    "portClosed": {
-        "message": "Le port est fermé"
-    },
-    "portTesting": {
-        "message": "Test en cours..."
-    },
-    "DT_TAB_INFO": {
-        "message": "Info"
-    },
-    "DT_TAB_TRACKERS": {
-        "message": "Trackers"
-    },
-    "DT_COMMENT": {
-        "message": "Commentaire"
-    },
-    "DT_CREATOR": {
-        "message": "Créateur"
-    },
-    "DT_DATE_CREATED": {
-        "message": "Date de création"
-    },
-    "DT_PIECES": {
-        "message": "Pièces"
-    },
-    "DT_CORRUPT": {
-        "message": "Corrompu"
-    },
-    "DT_TIME_DOWNLOADING": {
-        "message": "Temps de téléchargement"
-    },
-    "DT_TIME_SEEDING": {
-        "message": "Temps de seed"
-    },
-    "DT_WEBSEEDS": {
-        "message": "Seeds web"
-    },
-    "DT_TRACKER_TIER": {
-        "message": "Tier"
-    },
-    "DT_TRACKER_LIST": {
-        "message": "Liste des trackers"
-    },
-    "DT_TRACKER_LIST_HELP": {
-        "message": "Une URL par ligne, ligne vide entre les tiers"
-    },
-    "DT_USE_GLOBAL": {
-        "message": "Paramètres globaux"
-    },
-    "DT_CUSTOM": {
-        "message": "Personnalisé"
-    },
-    "DT_UNLIMITED": {
-        "message": "Illimité"
-    },
-    "OV_COL_ACTIVITY": {
-        "message": "Dernière activité"
-    },
-    "OV_COL_STARTED": {
-        "message": "Démarré"
-    },
-    "OV_COL_EDITED": {
-        "message": "Modifié"
-    },
-    "OV_COL_SIZE_WHEN_DONE": {
-        "message": "Taille eff."
-    },
-    "DT_METADATA": {
-        "message": "Métadonnées"
-    },
-    "DT_PRIVATE": {
-        "message": "Privé"
-    },
-    "DT_PEERS_FROM": {
-        "message": "Sources des pairs"
-    },
-    "DT_PEERS_FROM_TRACKER": {
-        "message": "Tracker"
-    },
-    "DT_PEERS_FROM_DHT": {
-        "message": "DHT"
-    },
-    "DT_PEERS_FROM_PEX": {
-        "message": "PEX"
-    },
-    "DT_PEERS_FROM_LPD": {
-        "message": "LPD"
-    },
-    "DT_PEERS_FROM_LTEP": {
-        "message": "LTEP"
-    },
-    "DT_PEERS_FROM_INCOMING": {
-        "message": "Entrant"
-    },
-    "DT_PEERS_FROM_CACHE": {
-        "message": "Cache"
-    },
-    "DT_DOWNLOAD_LIMIT": {
-        "message": "Limite de réception"
-    },
-    "DT_UPLOAD_LIMIT": {
-        "message": "Limite d'émission"
-    },
-    "DT_ETA_IDLE": {
-        "message": "Délai d'inactivité"
-    },
-    "sessionStats": {
-        "message": "$active$ actifs, $paused$ arrêtés",
-        "placeholders": {
-            "active": {
-                "content": "$1"
-            },
-            "paused": {
-                "content": "$2"
-            }
-        }
-    },
-    "scriptTorrentAddedEnabled": {
-        "message": "À l'ajout d'un torrent"
-    },
-    "scriptTorrentAddedFilename": {
-        "message": "Chemin du script (ajout)"
-    },
-    "scriptTorrentDoneSeedingEnabled": {
-        "message": "À la fin du partage"
-    },
-    "scriptTorrentDoneSeedingFilename": {
-        "message": "Chemin du script (fin de partage)"
-    },
-    "sequentialDownload": {
-        "message": "Téléchargement séquentiel"
-    },
-    "fileCount": {
-        "message": "Nombre de fichiers"
-    },
-    "primaryMimeType": {
-        "message": "Type de contenu"
-    },
-    "warningBasicAuthNoSsl": {
-        "message": "Attention : sans SSL, vos identifiants transitent en clair sur le réseau."
-    },
-    "backupIncludesCredentials": {
-        "message": "La sauvegarde inclut l'identifiant et le mot de passe du serveur."
-    },
-    "restoreConnectionChanged": {
-        "message": "Cette sauvegarde modifie la connexion au serveur : $changes$. Continuer ?",
-        "placeholders": {
-            "changes": {
-                "content": "$1"
-            }
-        }
-    },
-    "folderAlreadyExists": {
-        "message": "Ce dossier est déjà dans la liste"
-    },
-    "restoreSkippedKeys": {
-        "message": "Valeurs invalides ignorées"
-    },
-    "notATorrentFile": {
-        "message": "Ce lien n'est pas un fichier torrent (le serveur a renvoyé une page web)"
-    },
-    "noTorrentCaptured": {
-        "message": "Cet élément n'a produit aucun fichier torrent"
-    },
-    "bandwidthGroup": {
-        "message": "Groupe de bande passante"
-    },
-    "noBandwidthGroup": {
-        "message": "Aucun groupe"
-    },
-    "loading": {
-        "message": "Chargement…"
-    },
-    "bandwidthGroups": {
-        "message": "Groupes de bande passante"
-    },
-    "honorsSessionLimits": {
-        "message": "Respecter les limites de session"
-    },
-    "noGroupsYet": {
-        "message": "Aucun groupe de bande passante"
-    },
-    "downloadFile": {
-        "message": "Télécharger"
-    },
-    "applyToShownFiles": {
-        "message": "Tous les fichiers affichés"
-    },
-    "defaultTrackers": {
-        "message": "Trackers par défaut"
-    },
-    "DT_PEER_LIMIT": {
-        "message": "Nombre maximal de pairs"
-    },
-    "optDiagnostic": {
-        "message": "Diagnostic"
-    },
-    "diagnosticIntro": {
-        "message": "Avertissements et erreurs récents, conservés pour vous permettre de signaler un problème. L'adresse du serveur et les identifiants sont retirés, mais relisez le rapport avant de le partager."
-    },
-    "diagnosticEmpty": {
-        "message": "Rien d'enregistré pour l'instant."
-    },
-    "diagnosticCopied": {
-        "message": "Copié"
-    },
-    "diagnosticClear": {
-        "message": "Effacer le journal"
-    },
-    "OV_FL_QUEUED_CHECK": {
-        "message": "En attente de vérification"
-    },
-    "addStartMode": {
-        "message": "À l'ajout"
-    },
-    "serverDefault": {
-        "message": "Réglage du serveur"
-    },
-    "knownDirectories": {
-        "message": "Utilisés par les torrents"
-    },
-    "OV_CAT_PAUSED": {
-        "message": "Arrêté"
-    },
-    "torrentErrorNoData": {
-        "message": "Aucune donnée trouvée. Vérifiez que le disque contenant les fichiers est connecté, puis utilisez « Vérification forcée ». Pour retélécharger, démarrez le torrent après la vérification."
-    },
-    "torrentErrorNoDataPaused": {
-        "message": "Mis en pause faute de données. Vérifiez que le disque contenant les fichiers est connecté, puis relancez « Vérification forcée ». Pour retélécharger, démarrez le torrent."
-    },
-    "torrentErrorCorruptPiece": {
-        "message": "Le morceau n° $piece$ est corrompu : utilisez « Vérification forcée ».",
-        "placeholders": {
-            "piece": {
-                "content": "$1"
-            }
-        }
-    },
-    "torrentErrorSave": {
-        "message": "Impossible d'enregistrer « $path$ » : $error$ ($code$)",
-        "placeholders": {
-            "path": {
-                "content": "$1"
-            },
-            "error": {
-                "content": "$2"
-            },
-            "code": {
-                "content": "$3"
-            }
-        }
-    },
-    "torrentErrorMove": {
-        "message": "Impossible de déplacer « $from$ » vers « $to$ » : $error$ ($code$)",
-        "placeholders": {
-            "from": {
-                "content": "$1"
-            },
-            "to": {
-                "content": "$2"
-            },
-            "error": {
-                "content": "$3"
-            },
-            "code": {
-                "content": "$4"
-            }
-        }
-    },
-    "torrentErrorMetainfo": {
-        "message": "Impossible d'utiliser les métadonnées de « $path$ » pour « $magnet$ » : $error$ ($code$)",
-        "placeholders": {
-            "path": {
-                "content": "$1"
-            },
-            "magnet": {
-                "content": "$2"
-            },
-            "error": {
-                "content": "$3"
-            },
-            "code": {
-                "content": "$4"
-            }
-        }
-    },
-    "torrentErrorResume": {
-        "message": "Impossible d'enregistrer le fichier de reprise : $error$",
-        "placeholders": {
-            "error": {
-                "content": "$1"
-            }
-        }
-    },
-    "torrentErrorPermission": {
-        "message": "Permission refusée"
-    },
-    "torrentErrorNoSuchFile": {
-        "message": "Fichier ou dossier introuvable"
-    },
-    "torrentErrorNoSpace": {
-        "message": "Plus d'espace disponible sur le disque"
-    },
-    "torrentErrorReadOnly": {
-        "message": "Système de fichiers en lecture seule"
-    },
-    "torrentErrorIo": {
-        "message": "Erreur d'entrée/sortie"
-    },
-    "torrentErrorTooManyFiles": {
-        "message": "Trop de fichiers ouverts"
-    },
-    "torrentErrorFileTooLarge": {
-        "message": "Fichier trop volumineux"
-    },
-    "torrentErrorQuota": {
-        "message": "Quota de disque dépassé"
-    },
-    "torrentErrorTrackerTimeout": {
-        "message": "Le tracker n'a pas répondu"
-    },
-    "torrentErrorTrackerConnect": {
-        "message": "Connexion au tracker impossible"
-    },
-    "torrentErrorHttp": {
-        "message": "Réponse HTTP du tracker : $status$ ($text$)",
-        "placeholders": {
-            "status": {
-                "content": "$1"
-            },
-            "text": {
-                "content": "$2"
-            }
-        }
-    },
-    "torrentErrorUnregistered": {
-        "message": "Torrent non enregistré auprès du tracker : $message$",
-        "placeholders": {
-            "message": {
-                "content": "$1"
-            }
-        }
-    },
-    "optSeeding": {
-        "message": "Partage"
-    },
-    "seedTimeTitle": {
-        "message": "Arrêter le partage après une durée, par tracker"
-    },
-    "seedTimeHint": {
-        "message": "Un torrent terminé est arrêté dès qu'il a été partagé ce nombre d'heures. Chaque torrent n'est arrêté qu'une fois : relancez-le et il n'est plus touché. Vérifié toutes les quelques minutes tant que le navigateur est ouvert. Les règles restaurées depuis une sauvegarde reviennent désactivées."
-    },
-    "seedTimeTracker": {
-        "message": "Hôte du tracker ou URL d'annonce"
-    },
-    "seedTimeHours": {
-        "message": "Heures de partage"
-    },
-    "seedTimeNone": {
-        "message": "Aucune règle pour l'instant."
-    },
-    "seedTimeInvalidTracker": {
-        "message": "Saisissez l'hôte d'un tracker, par exemple tracker.example.org, ou son URL d'annonce."
-    },
-    "seedTimeInvalidHours": {
-        "message": "Saisissez un nombre entier d'heures, de 1 à $max$.",
-        "placeholders": {
-            "max": {
-                "content": "$1",
-                "example": "8760"
-            }
-        }
-    },
-    "seedTimeDuplicate": {
-        "message": "Une règle existe déjà pour ce tracker."
-    },
-    "seedTimeConfirmStop": {
-        "message": "Les torrents déjà partagés aussi longtemps seront arrêtés maintenant : $count$. Continuer ?",
-        "placeholders": {
-            "count": {
-                "content": "$1",
-                "example": "3"
-            }
-        }
-    },
-    "seedTimeConfirmUnknown": {
-        "message": "Le serveur n'a pas pu être joint pour les compter, mais les torrents déjà partagés aussi longtemps seront arrêtés. Continuer ?"
-    },
-    "seedTimeRuleHours": {
-        "message": "après $hours$ h",
-        "placeholders": {
-            "hours": {
-                "content": "$1",
-                "example": "48"
-            }
-        }
-    },
-    "seedTimeLimitReached": {
-        "message": "Partage arrêté : durée atteinte"
-    },
-    "andMore": {
-        "message": "et $count$ autres",
-        "placeholders": {
-            "count": {
-                "content": "$1",
-                "example": "4"
-            }
-        }
-    },
-    "torrentErrorTrackerProtocol": {
-        "message": "Connexion au tracker impossible en $protocol$",
-        "placeholders": {
-            "protocol": {
-                "content": "$1",
-                "example": "IPv4"
-            }
-        }
-    },
-    "torrentErrorUnknown": {
-        "message": "Erreur inconnue"
-    },
-    "navExtension": {
-        "message": "Extension"
-    },
-    "navTools": {
-        "message": "Outils"
-    },
-    "navConnection": {
-        "message": "Connexion"
-    },
-    "navDisplay": {
-        "message": "Affichage"
-    },
-    "navNotifications": {
-        "message": "Notifications"
-    },
-    "navDownloads": {
-        "message": "Téléchargement"
-    },
-    "navSpeed": {
-        "message": "Vitesse"
-    },
-    "settingsSearch": {
-        "message": "Rechercher un réglage"
-    },
-    "settingsNoResult": {
-        "message": "Aucun réglage ne correspond à « $query$ ».",
-        "placeholders": {
-            "query": {
-                "content": "$1",
-                "example": "theme"
-            }
-        }
-    },
-    "save": {
-        "message": "Enregistrer"
-    },
-    "settingsSaved": {
-        "message": "Enregistré"
-    },
-    "settingsChangedCount": {
-        "message": "Réglages modifiés : $count$",
-        "placeholders": {
-            "count": {
-                "content": "$1",
-                "example": "3"
-            }
-        }
-    },
-    "settingChanged": {
-        "message": "modifié"
-    },
-    "saveFirst": {
-        "message": "Enregistrez d'abord vos modifications"
-    },
-    "numberRange": {
-        "message": "Saisissez un nombre entier de $min$ à $max$.",
-        "placeholders": {
-            "min": {
-                "content": "$1",
-                "example": "1"
-            },
-            "max": {
-                "content": "$2",
-                "example": "9999"
-            }
-        }
-    },
-    "numberRangeDecimal": {
-        "message": "Saisissez un nombre de $min$ à $max$.",
-        "placeholders": {
-            "min": {
-                "content": "$1",
-                "example": "1"
-            },
-            "max": {
-                "content": "$2",
-                "example": "9999"
-            }
-        }
-    },
-    "increase": {
-        "message": "Augmenter"
-    },
-    "decrease": {
-        "message": "Diminuer"
-    },
-    "showPassword": {
-        "message": "Afficher le mot de passe"
-    },
-    "hidePassword": {
-        "message": "Masquer le mot de passe"
-    },
-    "removeItem": {
-        "message": "Supprimer $name$",
-        "placeholders": {
-            "name": {
-                "content": "$1",
-                "example": "/data/films"
-            }
-        }
-    },
-    "seconds": {
-        "message": "s"
-    },
-    "panelAccount": {
-        "message": "Identification"
-    },
-    "panelPaths": {
-        "message": "Chemins"
-    },
-    "panelWindow": {
-        "message": "Fenêtre"
-    },
-    "panelTorrentList": {
-        "message": "Liste des torrents"
-    },
-    "panelBackground": {
-        "message": "En arrière-plan"
-    },
-    "panelIcon": {
-        "message": "Icône de l'extension"
-    },
-    "panelAdding": {
-        "message": "Ajout"
-    },
-    "panelLimits": {
-        "message": "Limites"
-    },
-    "panelPort": {
-        "message": "Port et transport"
-    },
-    "panelDiscovery": {
-        "message": "Découverte des pairs"
-    },
-    "panelRunProgram": {
-        "message": "Lancer un programme"
-    },
-    "panelLog": {
-        "message": "Journal"
-    },
-    "addressAndPort": {
-        "message": "Adresse et port"
-    },
-    "addressMissing": {
-        "message": "Saisissez l'adresse du serveur."
-    },
-    "rpcPath": {
-        "message": "Chemin du serveur"
-    },
-    "scheduleRange": {
-        "message": "Début et fin"
-    },
-    "folderPath": {
-        "message": "Chemin sur le serveur"
-    },
-    "foldersEmpty": {
-        "message": "Aucun dossier : le menu contextuel ajoute dans le dossier par défaut."
-    },
-    "restorePlaceholder": {
-        "message": "Collez une sauvegarde ici."
-    },
-    "groupDuplicate": {
-        "message": "Un groupe porte déjà ce nom."
-    },
-    "groupSpeedInvalid": {
-        "message": "Saisissez les vitesses en nombres entiers, ou laissez vide pour ne pas limiter."
-    },
-    "addressHint": {
-        "message": "IP ou nom d'hôte. Le port est 9091 par défaut."
-    },
-    "sslHint": {
-        "message": "Chiffre les échanges avec le serveur"
-    },
-    "authHint": {
-        "message": "Le serveur demande un identifiant et un mot de passe"
-    },
-    "rpcPathHint": {
-        "message": "/transmission/rpc par défaut"
-    },
-    "webPathHint": {
-        "message": "Pour ouvrir l'interface web depuis l'extension"
-    },
-    "themeHint": {
-        "message": "Clair, sombre, ou comme le système"
-    },
-    "speedGraphHint": {
-        "message": "En haut de la fenêtre"
-    },
-    "freeSpaceHint": {
-        "message": "En bas de la fenêtre"
-    },
-    "hideSeedingHint": {
-        "message": "Ils restent actifs, mais ne sont plus dans la liste"
-    },
-    "hideFinishedHint": {
-        "message": "Pour ne voir que ce qui est en cours"
-    },
-    "uiIntervalHint": {
-        "message": "Plus court : liste plus vivante, serveur plus sollicité"
-    },
-    "notifyDoneHint": {
-        "message": "Une notification du navigateur"
-    },
-    "bgIntervalHint": {
-        "message": "Quand la fenêtre de l'extension est fermée"
-    },
-    "badgeHint": {
-        "message": "Sur l'icône, dans la barre du navigateur"
-    },
-    "treeViewHint": {
-        "message": "Des sous-menus au lieu d'une seule liste"
-    },
-    "defaultFolderHint": {
-        "message": "Ajoute le dossier du serveur à la liste"
-    },
-    "openDownloadsHint": {
-        "message": "Affiche cette catégorie à chaque ajout de torrent"
-    },
-    "startAddedHint": {
-        "message": "Sinon, les nouveaux torrents attendent en pause"
-    },
-    "trashHint": {
-        "message": "Une fois le torrent ajouté"
-    },
-    "incompleteHint": {
-        "message": "Les fichiers sont déplacés à la fin du téléchargement"
-    },
-    "partHint": {
-        "message": "Pour reconnaître les fichiers inachevés"
-    },
-    "downloadQueueHint": {
-        "message": "Nombre de téléchargements en même temps"
-    },
-    "seedQueueHint": {
-        "message": "Nombre de partages en même temps"
-    },
-    "stalledHint": {
-        "message": "Un torrent inactif libère sa place dans la file"
-    },
-    "ratioHint": {
-        "message": "À 2, vous avez envoyé deux fois la taille du torrent"
-    },
-    "idleHint": {
-        "message": "Quand plus personne ne le télécharge"
-    },
-    "peerPortHint": {
-        "message": "À ouvrir sur votre routeur"
-    },
-    "upnpHint": {
-        "message": "Ouvre le port du routeur automatiquement"
-    },
-    "utpHint": {
-        "message": "Laisse la priorité à vos autres usages de la connexion"
-    },
-    "peerGlobalHint": {
-        "message": "Pour tous les torrents réunis"
-    },
-    "peerTorrentHint": {
-        "message": "Connexions pour un même torrent"
-    },
-    "encryptionHint": {
-        "message": "Pour les échanges avec les autres pairs"
-    },
-    "dhtHint": {
-        "message": "Trouve des pairs sans tracker"
-    },
-    "pexHint": {
-        "message": "Les pairs se transmettent leurs contacts"
-    },
-    "lpdHint": {
-        "message": "Trouve des pairs sur votre réseau local"
-    },
-    "blocklistHint": {
-        "message": "Refuse les adresses de la liste"
-    },
-    "scheduleHint": {
-        "message": "Active la limite de vitesse temporaire à heures fixes"
-    },
-    "scheduleRangeHint": {
-        "message": "Peut passer minuit"
-    },
-    "groupsHint": {
-        "message": "Une limite commune à plusieurs torrents"
-    },
-    "scriptHint": {
-        "message": "Chemin sur la machine du serveur"
-    },
-    "language": {
-        "message": "Langue"
-    },
-    "languageBrowser": {
-        "message": "Langue du navigateur"
-    },
-    "layout": {
-        "message": "Présentation"
-    },
-    "layoutHint": {
-        "message": "Un tableau, ou deux lignes par torrent avec ses vitesses"
-    },
-    "layoutClassic": {
-        "message": "Classique"
-    },
-    "layoutModern": {
-        "message": "Moderne"
-    },
-    "sortBy": {
-        "message": "Trier par"
-    },
-    "sortAscending": {
-        "message": "Croissant"
-    },
-    "sortDescending": {
-        "message": "Décroissant"
-    },
-    "sortProgress": {
-        "message": "Progression"
-    },
-    "selectedCount": {
-        "message": "Sélection : $count$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "noMatchingTorrents": {
-        "message": "Aucun torrent ne correspond"
-    },
-    "startListed": {
-        "message": "Démarrer les torrents affichés : $count$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "stopListed": {
-        "message": "Arrêter les torrents affichés : $count$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "sequentialDownloadHint": {
-        "message": "Les nouveaux torrents arrivent dans l'ordre, pour lire une vidéo avant la fin"
-    },
-    "optionYes": {
-        "message": "Oui"
-    },
-    "optionNo": {
-        "message": "Non"
-    },
-    "portNotTested": {
-        "message": "Test impossible"
-    },
-    "preferredTransports": {
-        "message": "Protocole de transport"
-    },
-    "preferredTransportsHint": {
-        "message": "uTP laisse la priorité à vos autres usages de la connexion, pas TCP"
-    },
-    "transportUtpFirst": {
-        "message": "uTP d'abord"
-    },
-    "transportTcpFirst": {
-        "message": "TCP d'abord"
-    },
-    "transportUtpOnly": {
-        "message": "uTP seul"
-    },
-    "transportTcpOnly": {
-        "message": "TCP seul"
-    },
-    "DT_TRACKER_COMPLETED": {
-        "message": "Terminés"
-    },
-    "DT_TRACKER_LAST": {
-        "message": "Dernier contact"
-    },
-    "DT_TRACKER_NEXT": {
-        "message": "Prochain contact"
-    },
-    "peerPortRandomOnStart": {
-        "message": "Port aléatoire au démarrage"
-    },
-    "peerPortRandomHint": {
-        "message": "Le port change à chaque démarrage du serveur : impossible de l'ouvrir à la main sur le routeur"
-    },
-    "severalTorrents": {
-        "message": "Cette page propose plusieurs torrents. Ouvrez-la et choisissez le bon"
-    },
-    "torrentLoginNeeded": {
-        "message": "Ce site semble demander une connexion. Connectez-vous, puis réessayez"
-    },
-    "torrentRefused": {
-        "message": "Le site a refusé de donner le torrent (erreur $status$). Ouvrez le lien une fois dans un onglet, puis réessayez",
-        "placeholders": {
-            "status": {
-                "content": "$1",
-                "example": "403"
-            }
-        }
-    },
-    "reloadPageFirst": {
-        "message": "Rechargez la page, puis réessayez"
-    },
-    "setSpeedLimit": {
-        "message": "Régler la limite de vitesse"
-    },
-    "removeSpeedLimit": {
-        "message": "Enlever la limite"
-    },
-    "altSpeedDisable": {
-        "message": "Désactiver les limites de vitesse temporaires"
-    },
-    "sessionShort": {
-        "message": "Session"
-    },
-    "diskSpace": {
-        "message": "Espace disque"
-    },
-    "diskSpaceHint": {
-        "message": "La part de place libre sous laquelle prévenir (qBittorrent 4.0+)"
-    },
-    "diskSpaceLow": {
-        "message": "Espace disque faible"
-    },
-    "diskSpaceCritical": {
-        "message": "Disque presque plein"
-    },
-    "diskLowHint": {
-        "message": "En orange en bas de la fenêtre. 0 : jamais"
-    },
-    "diskCriticalHint": {
-        "message": "En rouge en bas de la fenêtre. 0 : jamais"
-    },
-    "diskSpaceNotification": {
-        "message": "Prévenir quand la place manque"
-    },
-    "diskSpaceNotificationHint": {
-        "message": "Une notification pour chaque seuil"
-    },
-    "torrentAddress": {
-        "message": "Adresse du fichier torrent ou lien magnet"
-    },
-    "labelsHint": {
-        "message": "Séparées par des virgules"
-    },
-    "removeOne": {
-        "message": "Supprimer le torrent ?"
-    },
-    "removeMany": {
-        "message": "Supprimer les torrents ?"
-    },
-    "removeDataOne": {
-        "message": "Supprimer le torrent et ses fichiers ?"
-    },
-    "removeDataMany": {
-        "message": "Supprimer les torrents et leurs fichiers ?"
-    },
-    "removeKeepsData": {
-        "message": "Les fichiers téléchargés restent sur le serveur."
-    },
-    "removeErasesData": {
-        "message": "Toutes les données téléchargées seront effacées du serveur."
-    },
-    "folder": {
-        "message": "Dossier"
-    },
-    "groupTransfer": {
-        "message": "Échanges"
-    },
-    "groupDates": {
-        "message": "Dates"
-    },
-    "groupContent": {
-        "message": "Contenu"
-    },
-    "groupSpeed": {
-        "message": "Vitesse et connexions"
-    },
-    "partOf": {
-        "message": "$part$ sur $whole$",
-        "placeholders": {
-            "part": {
-                "content": "$1"
-            },
-            "whole": {
-                "content": "$2"
-            }
-        }
-    },
-    "toDownload": {
-        "message": "À télécharger"
-    },
-    "noMatchingFiles": {
-        "message": "Aucun fichier ne correspond"
-    },
-    "mixedPriority": {
-        "message": "Mixte"
-    },
-    "setupBackupTitle": {
-        "message": "Restaurer vos réglages ?"
-    },
-    "setupBackupHint": {
-        "message": "Votre navigateur garde une sauvegarde en ligne de l'extension. Vous pouvez repartir exactement d'où vous étiez."
-    },
-    "setupBackupServer": {
-        "message": "Votre serveur, avec son identifiant et son mot de passe"
-    },
-    "setupBackupPrefs": {
-        "message": "Vos préférences"
-    },
-    "setupBackupPrefsHint": {
-        "message": "Affichage, notifications, menu contextuel et dossiers"
-    },
-    "setupManual": {
-        "message": "Configurer à la main"
-    },
-    "setupStepBackup": {
-        "message": "Votre sauvegarde"
-    },
-    "setupStepAddress": {
-        "message": "Adresse"
-    },
-    "setupStepReady": {
-        "message": "C'est prêt"
-    },
-    "setupAddressTitle": {
-        "message": "Où est votre serveur ?"
-    },
-    "setupAddressIntro": {
-        "message": "qBittorrent doit être allumé, avec son accès à distance activé."
-    },
-    "setupAddressLabel": {
-        "message": "Adresse de qBittorrent"
-    },
-    "setupAddressHint": {
-        "message": "Collez simplement l'adresse que vous ouvrez dans votre navigateur pour voir qBittorrent. Le port et le chemin sont reconnus tout seuls."
-    },
-    "setupContinue": {
-        "message": "Continuer"
-    },
-    "setupBack": {
-        "message": "Retour"
-    },
-    "setupConnecting": {
-        "message": "Connexion…"
-    },
-    "setupConnect": {
-        "message": "Se connecter"
-    },
-    "setupAccountTitle": {
-        "message": "Votre serveur est protégé"
-    },
-    "setupAccountHint": {
-        "message": "$server$ demande l'identifiant et le mot de passe de qBittorrent.",
-        "placeholders": {
-            "server": {
-                "content": "$1"
-            }
-        }
-    },
-    "setupReadyTitle": {
-        "message": "Vous êtes connecté"
-    },
-    "setupReadyHint": {
-        "message": "$server$ répond. Choisissez comment afficher vos torrents, vous pourrez changer plus tard.",
-        "placeholders": {
-            "server": {
-                "content": "$1"
-            }
-        }
-    },
-    "setupKeepBackup": {
-        "message": "Garder une sauvegarde en ligne"
-    },
-    "setupKeepBackupHint": {
-        "message": "Vos réglages, mot de passe compris, seront enregistrés dans le compte de votre navigateur pour vos autres ordinateurs."
-    },
-    "setupOpenList": {
-        "message": "Voir mes torrents"
-    },
-    "setupUnreachable": {
-        "message": "Aucune réponse à cette adresse"
-    },
-    "setupUnreachableHint": {
-        "message": "Vérifiez l'adresse et le port, et que qBittorrent est bien allumé."
-    },
-    "setupCertificateHint": {
-        "message": "Si votre serveur a son propre certificat, ouvrez d'abord cette adresse dans un onglet et acceptez-le."
-    },
-    "setupDenied": {
-        "message": "Le serveur refuse cet ordinateur"
-    },
-    "setupDeniedHint": {
-        "message": "Dans qBittorrent, ajoutez l'adresse IP de cet ordinateur à la liste blanche de l'accès à distance, puis réessayez."
-    },
-    "setupHostRefused": {
-        "message": "Le serveur refuse ce nom"
-    },
-    "setupHostRefusedHint": {
-        "message": "Utilisez plutôt son adresse IP, ou ajoutez ce nom à la liste blanche des hôtes de qBittorrent."
-    },
-    "setupNotTransmission": {
-        "message": "Ce n'est pas qBittorrent"
-    },
-    "setupNotTransmissionHint": {
-        "message": "Quelque chose répond à cette adresse, mais ce n'est pas qBittorrent. Vérifiez le port et le chemin."
-    },
-    "setupWrongAccount": {
-        "message": "Identifiant ou mot de passe refusé"
-    },
-    "setupWrongAccountHint": {
-        "message": "Utilisez ceux choisis dans qBittorrent pour l'accès à distance."
-    },
-    "setupBackupFailed": {
-        "message": "La sauvegarde en ligne n'a pas pu être enregistrée. Vous pourrez réessayer dans les paramètres."
+  "appName": {
+    "message": "qBittorrent Easy Client"
+  },
+  "appDesc": {
+    "message": "Cette extension vous permet d'utiliser qBittorrent directement dans votre navigateur"
+  },
+  "lang": {
+    "message": "fr"
+  },
+  "sizeList": {
+    "message": "[\"o\", \"Ko\", \"Mo\", \"Go\", \"To\", \"Po\", \"Eo\"]"
+  },
+  "sizePsList": {
+    "message": "[\"o/s\", \"Ko/s\", \"Mo/s\", \"Go/s\", \"To/s\", \"Po/s\", \"Eo/s\"]"
+  },
+  "timeOutList": {
+    "message": "[\"w\", \"d\", \"h\", \"m\", \"s\"]"
+  },
+  "OV_COL_NAME": {
+    "message": "Nom"
+  },
+  "OV_COL_ORDER": {
+    "message": "File d'attente",
+    "modifed": 1,
+    "originalKey": "OV_FL_QUEUED"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#",
+    "originalKey": "OV_COL_ORDER"
+  },
+  "OV_COL_SIZE": {
+    "message": "Taille"
+  },
+  "OV_COL_REMAINING": {
+    "message": "Restant"
+  },
+  "OV_COL_DONE": {
+    "message": "%"
+  },
+  "OV_COL_STATUS": {
+    "message": "Statut"
+  },
+  "OV_COL_SEEDS": {
+    "message": "Sources"
+  },
+  "OV_COL_PEERS": {
+    "message": "Clients"
+  },
+  "OV_COL_SEEDS_PEERS": {
+    "message": "Sources/Clients"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/C",
+    "originalKey": "OV_COL_SEEDS_PEERS"
+  },
+  "OV_COL_DOWNSPD": {
+    "message": "Réception"
+  },
+  "OV_COL_UPSPD": {
+    "message": "Émission"
+  },
+  "OV_COL_ETA": {
+    "message": "Estimé"
+  },
+  "OV_COL_UPPED": {
+    "message": "Partagé"
+  },
+  "OV_COL_DOWNLOADED": {
+    "message": "Reçu"
+  },
+  "OV_COL_SHARED": {
+    "message": "Ratio"
+  },
+  "OV_COL_LABEL": {
+    "message": "Étiquette"
+  },
+  "OV_COL_DATE_ADDED": {
+    "message": "Date d'ajout"
+  },
+  "OV_COL_DATE_COMPLETED": {
+    "message": "Terminé le..."
+  },
+  "Actions": {
+    "message": "Actions"
+  },
+  "FI_COL_NAME": {
+    "message": "Nom"
+  },
+  "FI_COL_SIZE": {
+    "message": "Taille"
+  },
+  "FI_COL_PRIO": {
+    "message": "Priorité"
+  },
+  "OV_FL_SEEDING": {
+    "message": "Partage"
+  },
+  "OV_CAT_ACTIVE": {
+    "message": "Actif"
+  },
+  "OV_CAT_ALL": {
+    "message": "Tous"
+  },
+  "OV_CAT_COMPL": {
+    "message": "Terminé"
+  },
+  "OV_CAT_DL": {
+    "message": "En cours"
+  },
+  "OV_CAT_INACTIVE": {
+    "message": "Inactif"
+  },
+  "OV_FL_CHECKED": {
+    "message": "Vérif.",
+    "modifed": 1
+  },
+  "OV_FL_DOWNLOADING": {
+    "message": "Téléchargement"
+  },
+  "OV_FL_ERROR": {
+    "message": "Erreur",
+    "modifed": 1
+  },
+  "OV_FL_FINISHED": {
+    "message": "Terminé"
+  },
+  "OV_FL_PAUSED": {
+    "message": "Arrêté"
+  },
+  "OV_FL_QUEUED": {
+    "message": "En attente"
+  },
+  "OV_FL_QUEUED_SEED": {
+    "message": "Partage en attente"
+  },
+  "OV_FL_STOPPED": {
+    "message": "Arrêté"
+  },
+  "OV_FL_STALLED": {
+    "message": "Bloqué"
+  },
+  "MF_DONT": {
+    "message": "Ne pas télécharger"
+  },
+  "MF_HIGH": {
+    "message": "Haute",
+    "modifed": 1
+  },
+  "MF_LOW": {
+    "message": "Basse",
+    "modifed": 1
+  },
+  "MF_NORMAL": {
+    "message": "Normale",
+    "modifed": 1
+  },
+  "ML_START": {
+    "message": "Démarrer"
+  },
+  "ML_STOP": {
+    "message": "Arrêter"
+  },
+  "ML_FORCE_RECHECK": {
+    "message": "Vérification forcée"
+  },
+  "ML_REMOVE": {
+    "message": "Supprimer"
+  },
+  "ML_REMOVE_AND": {
+    "message": "Supprimer et..."
+  },
+  "ML_DELETE_TORRENT": {
+    "message": "Supprimer .torrent"
+  },
+  "ML_DELETE_DATATORRENT": {
+    "message": "Supprimer .torrent et fichiers"
+  },
+  "MENU_UNLIMITED": {
+    "message": "Illimité"
+  },
+  "Open_file": {
+    "message": "Ajouter un fichier torrent...",
+    "originalKey": "Open file"
+  },
+  "ST_CAPT_WEBUI": {
+    "message": "Plugin WebUI"
+  },
+  "MM_FILE_ADD_URL": {
+    "message": "Ajouter un torrent par URL..."
+  },
+  "STM_TORRENTS_RESUMEALL": {
+    "message": "Démarrer tous les torrents"
+  },
+  "STM_TORRENTS_PAUSEALL": {
+    "message": "Arrêter tous les torrents"
+  },
+  "DLG_BTN_CLOSE": {
+    "message": "Fermer"
+  },
+  "DLG_BTN_CANCEL": {
+    "message": "Annuler"
+  },
+  "DLG_BTN_APPLY": {
+    "message": "Appliquer"
+  },
+  "DLG_SETTINGS_4_CONN_16": {
+    "message": "Identifiant"
+  },
+  "DLG_SETTINGS_4_CONN_18": {
+    "message": "Mot de passe"
+  },
+  "PRS_COL_IP": {
+    "message": "IP/Hôte"
+  },
+  "PRS_COL_CLIENT": {
+    "message": "Client"
+  },
+  "PRS_COL_PORT": {
+    "message": "Port"
+  },
+  "defaultPath": {
+    "message": "Dossier par défaut",
+    "originalKey": "DLG_SETTINGS_3_PATHS_10",
+    "modifed": 1
+  },
+  "add": {
+    "message": "Ajouter"
+  },
+  "up": {
+    "message": "Déplacer vers le haut",
+    "originalKey": "ML_QUEUEUP",
+    "modifed": 1
+  },
+  "down": {
+    "message": "Déplacer vers le bas",
+    "originalKey": "ML_QUEUEDOWN",
+    "modifed": 1
+  },
+  "update": {
+    "message": "Mettre à jour",
+    "originalKey": "DLG_RSSDOWNLOADER_22",
+    "modifed": 1
+  },
+  "torrentAdded": {
+    "message": "Le torrent a été ajouté !"
+  },
+  "unexpectedError": {
+    "message": "Erreur inattendue !"
+  },
+  "fileSizeError": {
+    "message": "Le fichier est trop gros"
+  },
+  "privateRedirect": {
+    "message": "Le lien mène à une adresse de réseau privé : il n'a pas été suivi."
+  },
+  "backupTooBig": {
+    "message": "Cette sauvegarde est trop grande pour l'espace en ligne du navigateur. Celle déjà présente a été gardée."
+  },
+  "addInTorrentClient": {
+    "message": "Ajouter à qBittorrent"
+  },
+  "currentDirectory": {
+    "message": "Répertoire courant"
+  },
+  "openInTab": {
+    "message": "Ouvrez dans l'onglet"
+  },
+  "optCtx": {
+    "message": "Menu contextuel"
+  },
+  "backup": {
+    "message": "Sauvegarde"
+  },
+  "restore": {
+    "message": "Restauration"
+  },
+  "restoreHint": {
+    "message": "Remplace tous les réglages actuels."
+  },
+  "loadCurrentConfig": {
+    "message": "Charger la configuration"
+  },
+  "configData": {
+    "message": "Données de configuration"
+  },
+  "clickLoadConfig": {
+    "message": "Chargez la configuration pour voir vos paramètres."
+  },
+  "useSSL": {
+    "message": "Utiliser SSL"
+  },
+  "path": {
+    "message": "Chemin",
+    "note": "URL path"
+  },
+  "hideSeedStatusItem": {
+    "message": "Cacher les torrents en partage"
+  },
+  "hideFinishStatusItem": {
+    "message": "Cacher les torrents terminés"
+  },
+  "showSpeedGraph": {
+    "message": "Afficher le graphique de vitesse"
+  },
+  "popupUpdateInterval": {
+    "message": "Mise à jour de la liste"
+  },
+  "showNotificationOnDownloadComplete": {
+    "message": "Prévenir quand un téléchargement est terminé"
+  },
+  "displayActiveTorrentCountIcon": {
+    "message": "Afficher le nombre de téléchargements en cours"
+  },
+  "backgroundUpdateInterval": {
+    "message": "Mise à jour en arrière-plan"
+  },
+  "selectDownloadCategoryOnAddItemFromContextMenu": {
+    "message": "Ouvrir « Téléchargement » après un ajout"
+  },
+  "treeViewContextMenu": {
+    "message": "Grouper en arborescence"
+  },
+  "showDefaultFolderContextMenuItem": {
+    "message": "Proposer le dossier par défaut"
+  },
+  "dirList": {
+    "message": "Dossiers de destination"
+  },
+  "dirListHint": {
+    "message": "Proposés au clic droit sur un lien torrent, dans cet ordre"
+  },
+  "options": {
+    "message": "Options"
+  },
+  "optSaveInCloud": {
+    "message": "Enregistrer dans le cloud"
+  },
+  "toRestore": {
+    "message": "Restaurer"
+  },
+  "optGetFromCloud": {
+    "message": "Récupérer du cloud"
+  },
+  "optClearCloudStorage": {
+    "message": "Supprimer du cloud"
+  },
+  "confirmRestore": {
+    "message": "Êtes-vous sûr de vouloir restaurer cette configuration ? Cela écrasera tous les paramètres actuels."
+  },
+  "confirmClearCloud": {
+    "message": "Êtes-vous sûr de vouloir supprimer la sauvegarde cloud ?"
+  },
+  "showFileList": {
+    "message": "Liste des fichiers"
+  },
+  "selectAll": {
+    "message": "Sélectionner tous"
+  },
+  "refresh": {
+    "message": "Rafraîchir"
+  },
+  "checkSettings": {
+    "message": "Vérifier les paramètres"
+  },
+  "showFreeSpace": {
+    "message": "Afficher l'espace disque disponible"
+  },
+  "freeSpace": {
+    "message": "Disponible"
+  },
+  "startNow": {
+    "message": "Démarrer maintenant"
+  },
+  "rename": {
+    "message": "Renommer"
+  },
+  "renameText": {
+    "message": "Tapez un nouveau nom"
+  },
+  "move": {
+    "message": "Déplacer"
+  },
+  "moveNewPath": {
+    "message": "Entrez le nouveau chemin d'accès"
+  },
+  "guiPath": {
+    "message": "Chemin de l'interface web"
+  },
+  "altSpeedEnable": {
+    "message": "Limites de vitesse temporaires"
+  },
+  "torrentFileIsExists": {
+    "message": "Torrent a été ajouté avant"
+  },
+  "reannounce": {
+    "message": "Demander plus de pairs"
+  },
+  "extra": {
+    "message": "Supplémentaire"
+  },
+  "queueTop": {
+    "message": "Premier"
+  },
+  "queueBottom": {
+    "message": "Dernier"
+  },
+  "requireAuthentication": {
+    "message": "Authentification requise"
+  },
+  "badgeColor": {
+    "message": "Couleur de la pastille"
+  },
+  "magnetUri": {
+    "message": "Lien magnet"
+  },
+  "copy": {
+    "message": "Copier"
+  },
+  "shortName": {
+    "message": "Nom court (facultatif)"
+  },
+  "search": {
+    "message": "Rechercher"
+  },
+  "theme": {
+    "message": "Thème"
+  },
+  "themeSystem": {
+    "message": "Système"
+  },
+  "themeLight": {
+    "message": "Clair"
+  },
+  "themeDark": {
+    "message": "Sombre"
+  },
+  "openOptions": {
+    "message": "Ouvrir les paramètres"
+  },
+  "properties": {
+    "message": "Propriétés"
+  },
+  "copyName": {
+    "message": "Copier le nom"
+  },
+  "copyHash": {
+    "message": "Copier le hash"
+  },
+  "sessionTotals": {
+    "message": "Totaux de la session"
+  },
+  "responseEmpty": {
+    "message": "La réponse est vide"
+  },
+  "clearSearch": {
+    "message": "Effacer la recherche"
+  },
+  "errorRetry": {
+    "message": "Réessayer"
+  },
+  "errorDetails": {
+    "message": "Détails"
+  },
+  "speedGraph": {
+    "message": "Graphique de vitesse"
+  },
+  "optServer": {
+    "message": "Serveur"
+  },
+  "blocklist": {
+    "message": "Liste de blocage"
+  },
+  "blocklistEnable": {
+    "message": "Utiliser une liste de blocage"
+  },
+  "blocklistUrl": {
+    "message": "URL de la liste de blocage"
+  },
+  "blocklistRules": {
+    "message": "Règles"
+  },
+  "peerFlags": {
+    "message": "Drapeaux"
+  },
+  "peerSettings": {
+    "message": "Connexions aux pairs"
+  },
+  "peerLimitGlobal": {
+    "message": "Limite globale"
+  },
+  "peerLimitPerTorrent": {
+    "message": "Limite par torrent"
+  },
+  "seedRatioLimited": {
+    "message": "Arrêter au ratio"
+  },
+  "seedRatioLimit": {
+    "message": "Limite de ratio"
+  },
+  "idleSeedingLimitEnabled": {
+    "message": "Arrêter si inactif depuis"
+  },
+  "idleSeedingLimit": {
+    "message": "Limite d'inactivité"
+  },
+  "networkSettings": {
+    "message": "Réseau"
+  },
+  "peerPort": {
+    "message": "Port d'écoute"
+  },
+  "portForwardingEnabled": {
+    "message": "Activer UPnP / NAT-PMP"
+  },
+  "encryption": {
+    "message": "Chiffrement"
+  },
+  "encryptionRequired": {
+    "message": "Obligatoire"
+  },
+  "encryptionPreferred": {
+    "message": "Préféré"
+  },
+  "encryptionTolerated": {
+    "message": "Toléré"
+  },
+  "dhtEnabled": {
+    "message": "Activer DHT"
+  },
+  "pexEnabled": {
+    "message": "Activer PEX"
+  },
+  "lpdEnabled": {
+    "message": "Activer LPD"
+  },
+  "utpEnabled": {
+    "message": "Activer uTP"
+  },
+  "minutes": {
+    "message": "min"
+  },
+  "OV_CAT_NO_LABEL": {
+    "message": "Sans label"
+  },
+  "startAddedTorrents": {
+    "message": "Démarrer automatiquement"
+  },
+  "trashOriginalTorrentFiles": {
+    "message": "Supprimer le fichier .torrent d'origine"
+  },
+  "incompleteDirSettings": {
+    "message": "Fichiers incomplets"
+  },
+  "incompleteDirEnabled": {
+    "message": "Utiliser un dossier séparé"
+  },
+  "incompleteDir": {
+    "message": "Dossier des téléchargements incomplets"
+  },
+  "renamePartialFiles": {
+    "message": "Ajouter l'extension .part"
+  },
+  "queueSettings": {
+    "message": "File d'attente"
+  },
+  "downloadQueueEnabled": {
+    "message": "Limiter les téléchargements"
+  },
+  "downloadQueueSize": {
+    "message": "Téléchargements simultanés max"
+  },
+  "seedQueueEnabled": {
+    "message": "Limiter les partages"
+  },
+  "seedQueueSize": {
+    "message": "Partages simultanés max"
+  },
+  "queueStalledEnabled": {
+    "message": "Considérer inactif après"
+  },
+  "queueStalledMinutes": {
+    "message": "Délai d'inactivité"
+  },
+  "altSpeedSchedule": {
+    "message": "Limite de vitesse planifiée"
+  },
+  "altSpeedTimeEnabled": {
+    "message": "Suivre un horaire"
+  },
+  "altSpeedTimeBegin": {
+    "message": "Heure de début"
+  },
+  "altSpeedTimeEnd": {
+    "message": "Heure de fin"
+  },
+  "altSpeedTimeDays": {
+    "message": "Jours actifs"
+  },
+  "daySunday": {
+    "message": "Dim"
+  },
+  "dayMonday": {
+    "message": "Lun"
+  },
+  "dayTuesday": {
+    "message": "Mar"
+  },
+  "dayWednesday": {
+    "message": "Mer"
+  },
+  "dayThursday": {
+    "message": "Jeu"
+  },
+  "dayFriday": {
+    "message": "Ven"
+  },
+  "daySaturday": {
+    "message": "Sam"
+  },
+  "scriptSettings": {
+    "message": "Scripts"
+  },
+  "scriptTorrentDoneEnabled": {
+    "message": "À la fin du téléchargement"
+  },
+  "scriptTorrentDoneFilename": {
+    "message": "Chemin du script"
+  },
+  "portTest": {
+    "message": "Tester"
+  },
+  "portOpen": {
+    "message": "Le port est ouvert"
+  },
+  "portClosed": {
+    "message": "Le port est fermé"
+  },
+  "portTesting": {
+    "message": "Test en cours..."
+  },
+  "DT_TAB_INFO": {
+    "message": "Info"
+  },
+  "DT_TAB_TRACKERS": {
+    "message": "Trackers"
+  },
+  "DT_COMMENT": {
+    "message": "Commentaire"
+  },
+  "DT_CREATOR": {
+    "message": "Créateur"
+  },
+  "DT_DATE_CREATED": {
+    "message": "Date de création"
+  },
+  "DT_PIECES": {
+    "message": "Pièces"
+  },
+  "DT_CORRUPT": {
+    "message": "Corrompu"
+  },
+  "DT_TIME_DOWNLOADING": {
+    "message": "Temps de téléchargement"
+  },
+  "DT_TIME_SEEDING": {
+    "message": "Temps de seed"
+  },
+  "DT_WEBSEEDS": {
+    "message": "Seeds web"
+  },
+  "DT_TRACKER_TIER": {
+    "message": "Tier"
+  },
+  "DT_TRACKER_LIST": {
+    "message": "Liste des trackers"
+  },
+  "DT_TRACKER_LIST_HELP": {
+    "message": "Une URL par ligne, ligne vide entre les tiers"
+  },
+  "DT_USE_GLOBAL": {
+    "message": "Paramètres globaux"
+  },
+  "DT_CUSTOM": {
+    "message": "Personnalisé"
+  },
+  "DT_UNLIMITED": {
+    "message": "Illimité"
+  },
+  "OV_COL_ACTIVITY": {
+    "message": "Dernière activité"
+  },
+  "OV_COL_STARTED": {
+    "message": "Démarré"
+  },
+  "OV_COL_EDITED": {
+    "message": "Modifié"
+  },
+  "OV_COL_SIZE_WHEN_DONE": {
+    "message": "Taille eff."
+  },
+  "DT_METADATA": {
+    "message": "Métadonnées"
+  },
+  "DT_PRIVATE": {
+    "message": "Privé"
+  },
+  "DT_PEERS_FROM": {
+    "message": "Sources des pairs"
+  },
+  "DT_PEERS_FROM_TRACKER": {
+    "message": "Tracker"
+  },
+  "DT_PEERS_FROM_DHT": {
+    "message": "DHT"
+  },
+  "DT_PEERS_FROM_PEX": {
+    "message": "PEX"
+  },
+  "DT_PEERS_FROM_LPD": {
+    "message": "LPD"
+  },
+  "DT_PEERS_FROM_LTEP": {
+    "message": "LTEP"
+  },
+  "DT_PEERS_FROM_INCOMING": {
+    "message": "Entrant"
+  },
+  "DT_PEERS_FROM_CACHE": {
+    "message": "Cache"
+  },
+  "DT_DOWNLOAD_LIMIT": {
+    "message": "Limite de réception"
+  },
+  "DT_UPLOAD_LIMIT": {
+    "message": "Limite d'émission"
+  },
+  "DT_ETA_IDLE": {
+    "message": "Délai d'inactivité"
+  },
+  "sessionStats": {
+    "message": "$active$ actifs, $paused$ arrêtés",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "paused": {
+        "content": "$2"
+      }
     }
+  },
+  "scriptTorrentAddedEnabled": {
+    "message": "À l'ajout d'un torrent"
+  },
+  "scriptTorrentAddedFilename": {
+    "message": "Chemin du script (ajout)"
+  },
+  "scriptTorrentDoneSeedingEnabled": {
+    "message": "À la fin du partage"
+  },
+  "scriptTorrentDoneSeedingFilename": {
+    "message": "Chemin du script (fin de partage)"
+  },
+  "sequentialDownload": {
+    "message": "Téléchargement séquentiel"
+  },
+  "fileCount": {
+    "message": "Nombre de fichiers"
+  },
+  "primaryMimeType": {
+    "message": "Type de contenu"
+  },
+  "warningBasicAuthNoSsl": {
+    "message": "Attention : sans SSL, vos identifiants transitent en clair sur le réseau."
+  },
+  "backupIncludesCredentials": {
+    "message": "La sauvegarde inclut l'identifiant et le mot de passe du serveur."
+  },
+  "restoreConnectionChanged": {
+    "message": "Cette sauvegarde modifie la connexion au serveur : $changes$. Continuer ?",
+    "placeholders": {
+      "changes": {
+        "content": "$1"
+      }
+    }
+  },
+  "folderAlreadyExists": {
+    "message": "Ce dossier est déjà dans la liste"
+  },
+  "restoreSkippedKeys": {
+    "message": "Valeurs invalides ignorées"
+  },
+  "notATorrentFile": {
+    "message": "Ce lien n'est pas un fichier torrent (le serveur a renvoyé une page web)"
+  },
+  "noTorrentCaptured": {
+    "message": "Cet élément n'a produit aucun fichier torrent"
+  },
+  "bandwidthGroup": {
+    "message": "Groupe de bande passante"
+  },
+  "noBandwidthGroup": {
+    "message": "Aucun groupe"
+  },
+  "loading": {
+    "message": "Chargement…"
+  },
+  "bandwidthGroups": {
+    "message": "Groupes de bande passante"
+  },
+  "honorsSessionLimits": {
+    "message": "Respecter les limites de session"
+  },
+  "noGroupsYet": {
+    "message": "Aucun groupe de bande passante"
+  },
+  "downloadFile": {
+    "message": "Télécharger"
+  },
+  "applyToShownFiles": {
+    "message": "Tous les fichiers affichés"
+  },
+  "defaultTrackers": {
+    "message": "Trackers par défaut"
+  },
+  "DT_PEER_LIMIT": {
+    "message": "Nombre maximal de pairs"
+  },
+  "optDiagnostic": {
+    "message": "Diagnostic"
+  },
+  "diagnosticIntro": {
+    "message": "Avertissements et erreurs récents, conservés pour vous permettre de signaler un problème. L'adresse du serveur et les identifiants sont retirés, mais relisez le rapport avant de le partager."
+  },
+  "diagnosticEmpty": {
+    "message": "Rien d'enregistré pour l'instant."
+  },
+  "diagnosticCopied": {
+    "message": "Copié"
+  },
+  "diagnosticClear": {
+    "message": "Effacer le journal"
+  },
+  "OV_FL_QUEUED_CHECK": {
+    "message": "En attente de vérification"
+  },
+  "addStartMode": {
+    "message": "À l'ajout"
+  },
+  "serverDefault": {
+    "message": "Réglage du serveur"
+  },
+  "knownDirectories": {
+    "message": "Utilisés par les torrents"
+  },
+  "OV_CAT_PAUSED": {
+    "message": "Arrêté"
+  },
+  "torrentErrorNoData": {
+    "message": "Aucune donnée trouvée. Vérifiez que le disque contenant les fichiers est connecté, puis utilisez « Vérification forcée ». Pour retélécharger, démarrez le torrent après la vérification."
+  },
+  "torrentErrorNoDataPaused": {
+    "message": "Mis en pause faute de données. Vérifiez que le disque contenant les fichiers est connecté, puis relancez « Vérification forcée ». Pour retélécharger, démarrez le torrent."
+  },
+  "torrentErrorCorruptPiece": {
+    "message": "Le morceau n° $piece$ est corrompu : utilisez « Vérification forcée ».",
+    "placeholders": {
+      "piece": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorSave": {
+    "message": "Impossible d'enregistrer « $path$ » : $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      },
+      "code": {
+        "content": "$3"
+      }
+    }
+  },
+  "torrentErrorMove": {
+    "message": "Impossible de déplacer « $from$ » vers « $to$ » : $error$ ($code$)",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorMetainfo": {
+    "message": "Impossible d'utiliser les métadonnées de « $path$ » pour « $magnet$ » : $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "magnet": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorResume": {
+    "message": "Impossible d'enregistrer le fichier de reprise : $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorPermission": {
+    "message": "Permission refusée"
+  },
+  "torrentErrorNoSuchFile": {
+    "message": "Fichier ou dossier introuvable"
+  },
+  "torrentErrorNoSpace": {
+    "message": "Plus d'espace disponible sur le disque"
+  },
+  "torrentErrorReadOnly": {
+    "message": "Système de fichiers en lecture seule"
+  },
+  "torrentErrorIo": {
+    "message": "Erreur d'entrée/sortie"
+  },
+  "torrentErrorTooManyFiles": {
+    "message": "Trop de fichiers ouverts"
+  },
+  "torrentErrorFileTooLarge": {
+    "message": "Fichier trop volumineux"
+  },
+  "torrentErrorQuota": {
+    "message": "Quota de disque dépassé"
+  },
+  "torrentErrorTrackerTimeout": {
+    "message": "Le tracker n'a pas répondu"
+  },
+  "torrentErrorTrackerConnect": {
+    "message": "Connexion au tracker impossible"
+  },
+  "torrentErrorHttp": {
+    "message": "Réponse HTTP du tracker : $status$ ($text$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      },
+      "text": {
+        "content": "$2"
+      }
+    }
+  },
+  "torrentErrorUnregistered": {
+    "message": "Torrent non enregistré auprès du tracker : $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "optSeeding": {
+    "message": "Partage"
+  },
+  "seedTimeTitle": {
+    "message": "Arrêter le partage après une durée, par tracker"
+  },
+  "seedTimeHint": {
+    "message": "Un torrent terminé est arrêté dès qu'il a été partagé ce nombre d'heures. Chaque torrent n'est arrêté qu'une fois : relancez-le et il n'est plus touché. Vérifié toutes les quelques minutes tant que le navigateur est ouvert. Les règles restaurées depuis une sauvegarde reviennent désactivées."
+  },
+  "seedTimeTracker": {
+    "message": "Hôte du tracker ou URL d'annonce"
+  },
+  "seedTimeHours": {
+    "message": "Heures de partage"
+  },
+  "seedTimeNone": {
+    "message": "Aucune règle pour l'instant."
+  },
+  "seedTimeInvalidTracker": {
+    "message": "Saisissez l'hôte d'un tracker, par exemple tracker.example.org, ou son URL d'annonce."
+  },
+  "seedTimeInvalidHours": {
+    "message": "Saisissez un nombre entier d'heures, de 1 à $max$.",
+    "placeholders": {
+      "max": {
+        "content": "$1",
+        "example": "8760"
+      }
+    }
+  },
+  "seedTimeDuplicate": {
+    "message": "Une règle existe déjà pour ce tracker."
+  },
+  "seedTimeConfirmStop": {
+    "message": "Les torrents déjà partagés aussi longtemps seront arrêtés maintenant : $count$. Continuer ?",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "seedTimeConfirmUnknown": {
+    "message": "Le serveur n'a pas pu être joint pour les compter, mais les torrents déjà partagés aussi longtemps seront arrêtés. Continuer ?"
+  },
+  "seedTimeRuleHours": {
+    "message": "après $hours$ h",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "seedTimeLimitReached": {
+    "message": "Partage arrêté : durée atteinte"
+  },
+  "andMore": {
+    "message": "et $count$ autres",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "torrentErrorTrackerProtocol": {
+    "message": "Connexion au tracker impossible en $protocol$",
+    "placeholders": {
+      "protocol": {
+        "content": "$1",
+        "example": "IPv4"
+      }
+    }
+  },
+  "torrentErrorUnknown": {
+    "message": "Erreur inconnue"
+  },
+  "navExtension": {
+    "message": "Extension"
+  },
+  "navTools": {
+    "message": "Outils"
+  },
+  "navConnection": {
+    "message": "Connexion"
+  },
+  "navDisplay": {
+    "message": "Affichage"
+  },
+  "navNotifications": {
+    "message": "Notifications"
+  },
+  "navDownloads": {
+    "message": "Téléchargement"
+  },
+  "navSpeed": {
+    "message": "Vitesse"
+  },
+  "settingsSearch": {
+    "message": "Rechercher un réglage"
+  },
+  "settingsNoResult": {
+    "message": "Aucun réglage ne correspond à « $query$ ».",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "theme"
+      }
+    }
+  },
+  "save": {
+    "message": "Enregistrer"
+  },
+  "settingsSaved": {
+    "message": "Enregistré"
+  },
+  "settingsChangedCount": {
+    "message": "Réglages modifiés : $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "settingChanged": {
+    "message": "modifié"
+  },
+  "saveFirst": {
+    "message": "Enregistrez d'abord vos modifications"
+  },
+  "numberRange": {
+    "message": "Saisissez un nombre entier de $min$ à $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "numberRangeDecimal": {
+    "message": "Saisissez un nombre de $min$ à $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "increase": {
+    "message": "Augmenter"
+  },
+  "decrease": {
+    "message": "Diminuer"
+  },
+  "showPassword": {
+    "message": "Afficher le mot de passe"
+  },
+  "hidePassword": {
+    "message": "Masquer le mot de passe"
+  },
+  "removeItem": {
+    "message": "Supprimer $name$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "/data/films"
+      }
+    }
+  },
+  "seconds": {
+    "message": "s"
+  },
+  "panelAccount": {
+    "message": "Identification"
+  },
+  "panelPaths": {
+    "message": "Chemins"
+  },
+  "panelWindow": {
+    "message": "Fenêtre"
+  },
+  "panelTorrentList": {
+    "message": "Liste des torrents"
+  },
+  "panelBackground": {
+    "message": "En arrière-plan"
+  },
+  "panelIcon": {
+    "message": "Icône de l'extension"
+  },
+  "panelAdding": {
+    "message": "Ajout"
+  },
+  "panelLimits": {
+    "message": "Limites"
+  },
+  "panelPort": {
+    "message": "Port et transport"
+  },
+  "panelDiscovery": {
+    "message": "Découverte des pairs"
+  },
+  "panelRunProgram": {
+    "message": "Lancer un programme"
+  },
+  "panelLog": {
+    "message": "Journal"
+  },
+  "addressAndPort": {
+    "message": "Adresse et port"
+  },
+  "addressMissing": {
+    "message": "Saisissez l'adresse du serveur."
+  },
+  "rpcPath": {
+    "message": "Chemin du serveur"
+  },
+  "scheduleRange": {
+    "message": "Début et fin"
+  },
+  "folderPath": {
+    "message": "Chemin sur le serveur"
+  },
+  "foldersEmpty": {
+    "message": "Aucun dossier : le menu contextuel ajoute dans le dossier par défaut."
+  },
+  "restorePlaceholder": {
+    "message": "Collez une sauvegarde ici."
+  },
+  "groupDuplicate": {
+    "message": "Un groupe porte déjà ce nom."
+  },
+  "groupSpeedInvalid": {
+    "message": "Saisissez les vitesses en nombres entiers, ou laissez vide pour ne pas limiter."
+  },
+  "addressHint": {
+    "message": "IP ou nom d'hôte. Le port est 9091 par défaut."
+  },
+  "sslHint": {
+    "message": "Chiffre les échanges avec le serveur"
+  },
+  "authHint": {
+    "message": "Le serveur demande un identifiant et un mot de passe"
+  },
+  "rpcPathHint": {
+    "message": "/transmission/rpc par défaut"
+  },
+  "webPathHint": {
+    "message": "Pour ouvrir l'interface web depuis l'extension"
+  },
+  "themeHint": {
+    "message": "Clair, sombre, ou comme le système"
+  },
+  "speedGraphHint": {
+    "message": "En haut de la fenêtre"
+  },
+  "freeSpaceHint": {
+    "message": "En bas de la fenêtre"
+  },
+  "hideSeedingHint": {
+    "message": "Ils restent actifs, mais ne sont plus dans la liste"
+  },
+  "hideFinishedHint": {
+    "message": "Pour ne voir que ce qui est en cours"
+  },
+  "uiIntervalHint": {
+    "message": "Plus court : liste plus vivante, serveur plus sollicité"
+  },
+  "notifyDoneHint": {
+    "message": "Une notification du navigateur"
+  },
+  "bgIntervalHint": {
+    "message": "Quand la fenêtre de l'extension est fermée"
+  },
+  "badgeHint": {
+    "message": "Sur l'icône, dans la barre du navigateur"
+  },
+  "treeViewHint": {
+    "message": "Des sous-menus au lieu d'une seule liste"
+  },
+  "defaultFolderHint": {
+    "message": "Ajoute le dossier du serveur à la liste"
+  },
+  "openDownloadsHint": {
+    "message": "Affiche cette catégorie à chaque ajout de torrent"
+  },
+  "startAddedHint": {
+    "message": "Sinon, les nouveaux torrents attendent en pause"
+  },
+  "trashHint": {
+    "message": "Une fois le torrent ajouté"
+  },
+  "incompleteHint": {
+    "message": "Les fichiers sont déplacés à la fin du téléchargement"
+  },
+  "partHint": {
+    "message": "Pour reconnaître les fichiers inachevés"
+  },
+  "downloadQueueHint": {
+    "message": "Nombre de téléchargements en même temps"
+  },
+  "seedQueueHint": {
+    "message": "Nombre de partages en même temps"
+  },
+  "stalledHint": {
+    "message": "Un torrent inactif libère sa place dans la file"
+  },
+  "ratioHint": {
+    "message": "À 2, vous avez envoyé deux fois la taille du torrent"
+  },
+  "idleHint": {
+    "message": "Quand plus personne ne le télécharge"
+  },
+  "peerPortHint": {
+    "message": "À ouvrir sur votre routeur"
+  },
+  "upnpHint": {
+    "message": "Ouvre le port du routeur automatiquement"
+  },
+  "utpHint": {
+    "message": "Laisse la priorité à vos autres usages de la connexion"
+  },
+  "peerGlobalHint": {
+    "message": "Pour tous les torrents réunis"
+  },
+  "peerTorrentHint": {
+    "message": "Connexions pour un même torrent"
+  },
+  "encryptionHint": {
+    "message": "Pour les échanges avec les autres pairs"
+  },
+  "dhtHint": {
+    "message": "Trouve des pairs sans tracker"
+  },
+  "pexHint": {
+    "message": "Les pairs se transmettent leurs contacts"
+  },
+  "lpdHint": {
+    "message": "Trouve des pairs sur votre réseau local"
+  },
+  "blocklistHint": {
+    "message": "Refuse les adresses de la liste"
+  },
+  "scheduleHint": {
+    "message": "Active la limite de vitesse temporaire à heures fixes"
+  },
+  "scheduleRangeHint": {
+    "message": "Peut passer minuit"
+  },
+  "groupsHint": {
+    "message": "Une limite commune à plusieurs torrents"
+  },
+  "scriptHint": {
+    "message": "Chemin sur la machine du serveur"
+  },
+  "language": {
+    "message": "Langue"
+  },
+  "languageBrowser": {
+    "message": "Langue du navigateur"
+  },
+  "layout": {
+    "message": "Présentation"
+  },
+  "layoutHint": {
+    "message": "Un tableau, ou deux lignes par torrent avec ses vitesses"
+  },
+  "layoutClassic": {
+    "message": "Classique"
+  },
+  "layoutModern": {
+    "message": "Moderne"
+  },
+  "sortBy": {
+    "message": "Trier par"
+  },
+  "sortAscending": {
+    "message": "Croissant"
+  },
+  "sortDescending": {
+    "message": "Décroissant"
+  },
+  "sortProgress": {
+    "message": "Progression"
+  },
+  "selectedCount": {
+    "message": "Sélection : $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noMatchingTorrents": {
+    "message": "Aucun torrent ne correspond"
+  },
+  "startListed": {
+    "message": "Démarrer les torrents affichés : $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopListed": {
+    "message": "Arrêter les torrents affichés : $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sequentialDownloadHint": {
+    "message": "Les nouveaux torrents arrivent dans l'ordre, pour lire une vidéo avant la fin"
+  },
+  "optionYes": {
+    "message": "Oui"
+  },
+  "optionNo": {
+    "message": "Non"
+  },
+  "portNotTested": {
+    "message": "Test impossible"
+  },
+  "preferredTransports": {
+    "message": "Protocole de transport"
+  },
+  "preferredTransportsHint": {
+    "message": "uTP laisse la priorité à vos autres usages de la connexion, pas TCP"
+  },
+  "transportUtpFirst": {
+    "message": "uTP d'abord"
+  },
+  "transportTcpFirst": {
+    "message": "TCP d'abord"
+  },
+  "transportUtpOnly": {
+    "message": "uTP seul"
+  },
+  "transportTcpOnly": {
+    "message": "TCP seul"
+  },
+  "DT_TRACKER_COMPLETED": {
+    "message": "Terminés"
+  },
+  "DT_TRACKER_LAST": {
+    "message": "Dernier contact"
+  },
+  "DT_TRACKER_NEXT": {
+    "message": "Prochain contact"
+  },
+  "peerPortRandomOnStart": {
+    "message": "Port aléatoire au démarrage"
+  },
+  "peerPortRandomHint": {
+    "message": "Le port change à chaque démarrage du serveur : impossible de l'ouvrir à la main sur le routeur"
+  },
+  "severalTorrents": {
+    "message": "Cette page propose plusieurs torrents. Ouvrez-la et choisissez le bon"
+  },
+  "torrentLoginNeeded": {
+    "message": "Ce site semble demander une connexion. Connectez-vous, puis réessayez"
+  },
+  "torrentRefused": {
+    "message": "Le site a refusé de donner le torrent (erreur $status$). Ouvrez le lien une fois dans un onglet, puis réessayez",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "403"
+      }
+    }
+  },
+  "reloadPageFirst": {
+    "message": "Rechargez la page, puis réessayez"
+  },
+  "setSpeedLimit": {
+    "message": "Régler la limite de vitesse"
+  },
+  "removeSpeedLimit": {
+    "message": "Enlever la limite"
+  },
+  "altSpeedDisable": {
+    "message": "Désactiver les limites de vitesse temporaires"
+  },
+  "sessionShort": {
+    "message": "Session"
+  },
+  "diskSpace": {
+    "message": "Espace disque"
+  },
+  "diskSpaceHint": {
+    "message": "La part de place libre sous laquelle prévenir (qBittorrent 4.0+)"
+  },
+  "diskSpaceLow": {
+    "message": "Espace disque faible"
+  },
+  "diskSpaceCritical": {
+    "message": "Disque presque plein"
+  },
+  "diskLowHint": {
+    "message": "En orange en bas de la fenêtre. 0 : jamais"
+  },
+  "diskCriticalHint": {
+    "message": "En rouge en bas de la fenêtre. 0 : jamais"
+  },
+  "diskSpaceNotification": {
+    "message": "Prévenir quand la place manque"
+  },
+  "diskSpaceNotificationHint": {
+    "message": "Une notification pour chaque seuil"
+  },
+  "torrentAddress": {
+    "message": "Adresse du fichier torrent ou lien magnet"
+  },
+  "labelsHint": {
+    "message": "Séparées par des virgules"
+  },
+  "removeOne": {
+    "message": "Supprimer le torrent ?"
+  },
+  "removeMany": {
+    "message": "Supprimer les torrents ?"
+  },
+  "removeDataOne": {
+    "message": "Supprimer le torrent et ses fichiers ?"
+  },
+  "removeDataMany": {
+    "message": "Supprimer les torrents et leurs fichiers ?"
+  },
+  "removeKeepsData": {
+    "message": "Les fichiers téléchargés restent sur le serveur."
+  },
+  "removeErasesData": {
+    "message": "Toutes les données téléchargées seront effacées du serveur."
+  },
+  "folder": {
+    "message": "Dossier"
+  },
+  "groupTransfer": {
+    "message": "Échanges"
+  },
+  "groupDates": {
+    "message": "Dates"
+  },
+  "groupContent": {
+    "message": "Contenu"
+  },
+  "groupSpeed": {
+    "message": "Vitesse et connexions"
+  },
+  "partOf": {
+    "message": "$part$ sur $whole$",
+    "placeholders": {
+      "part": {
+        "content": "$1"
+      },
+      "whole": {
+        "content": "$2"
+      }
+    }
+  },
+  "toDownload": {
+    "message": "À télécharger"
+  },
+  "noMatchingFiles": {
+    "message": "Aucun fichier ne correspond"
+  },
+  "mixedPriority": {
+    "message": "Mixte"
+  },
+  "setupBackupTitle": {
+    "message": "Restaurer vos réglages ?"
+  },
+  "setupBackupHint": {
+    "message": "Votre navigateur garde une sauvegarde en ligne de l'extension. Vous pouvez repartir exactement d'où vous étiez."
+  },
+  "setupBackupServer": {
+    "message": "Votre serveur, avec son identifiant et son mot de passe"
+  },
+  "setupBackupPrefs": {
+    "message": "Vos préférences"
+  },
+  "setupBackupPrefsHint": {
+    "message": "Affichage, notifications, menu contextuel et dossiers"
+  },
+  "setupManual": {
+    "message": "Configurer à la main"
+  },
+  "setupStepBackup": {
+    "message": "Votre sauvegarde"
+  },
+  "setupStepAddress": {
+    "message": "Adresse"
+  },
+  "setupStepReady": {
+    "message": "C'est prêt"
+  },
+  "setupAddressTitle": {
+    "message": "Où est votre serveur ?"
+  },
+  "setupAddressIntro": {
+    "message": "qBittorrent doit être allumé, avec son accès à distance activé."
+  },
+  "setupAddressLabel": {
+    "message": "Adresse de qBittorrent"
+  },
+  "setupAddressHint": {
+    "message": "Collez simplement l'adresse que vous ouvrez dans votre navigateur pour voir qBittorrent. Le port et le chemin sont reconnus tout seuls."
+  },
+  "setupContinue": {
+    "message": "Continuer"
+  },
+  "setupBack": {
+    "message": "Retour"
+  },
+  "setupConnecting": {
+    "message": "Connexion…"
+  },
+  "setupConnect": {
+    "message": "Se connecter"
+  },
+  "setupAccountTitle": {
+    "message": "Votre serveur est protégé"
+  },
+  "setupAccountHint": {
+    "message": "$server$ demande l'identifiant et le mot de passe de qBittorrent.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupReadyTitle": {
+    "message": "Vous êtes connecté"
+  },
+  "setupReadyHint": {
+    "message": "$server$ répond. Choisissez comment afficher vos torrents, vous pourrez changer plus tard.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupKeepBackup": {
+    "message": "Garder une sauvegarde en ligne"
+  },
+  "setupKeepBackupHint": {
+    "message": "Vos réglages, mot de passe compris, seront enregistrés dans le compte de votre navigateur pour vos autres ordinateurs."
+  },
+  "setupOpenList": {
+    "message": "Voir mes torrents"
+  },
+  "setupUnreachable": {
+    "message": "Aucune réponse à cette adresse"
+  },
+  "setupUnreachableHint": {
+    "message": "Vérifiez l'adresse et le port, et que qBittorrent est bien allumé."
+  },
+  "setupCertificateHint": {
+    "message": "Si votre serveur a son propre certificat, ouvrez d'abord cette adresse dans un onglet et acceptez-le."
+  },
+  "setupDenied": {
+    "message": "Le serveur refuse cet ordinateur"
+  },
+  "setupDeniedHint": {
+    "message": "Dans qBittorrent, ajoutez l'adresse IP de cet ordinateur à la liste blanche de l'accès à distance, puis réessayez."
+  },
+  "setupHostRefused": {
+    "message": "Le serveur refuse ce nom"
+  },
+  "setupHostRefusedHint": {
+    "message": "Utilisez plutôt son adresse IP, ou ajoutez ce nom à la liste blanche des hôtes de qBittorrent."
+  },
+  "setupNotTransmission": {
+    "message": "Ce n'est pas qBittorrent"
+  },
+  "setupNotTransmissionHint": {
+    "message": "Quelque chose répond à cette adresse, mais ce n'est pas qBittorrent. Vérifiez le port et le chemin."
+  },
+  "setupWrongAccount": {
+    "message": "Identifiant ou mot de passe refusé"
+  },
+  "setupWrongAccountHint": {
+    "message": "Utilisez ceux choisis dans qBittorrent pour l'accès à distance."
+  },
+  "setupBackupFailed": {
+    "message": "La sauvegarde en ligne n'a pas pu être enregistrée. Vous pourrez réessayer dans les paramètres."
+  },
+  "downloadSpeedLimitEnabled": {
+    "message": "Limit the download speed"
+  },
+  "downloadSpeedLimit": {
+    "message": "Download limit"
+  },
+  "uploadSpeedLimitEnabled": {
+    "message": "Limit the upload speed"
+  },
+  "uploadSpeedLimit": {
+    "message": "Upload limit"
+  },
+  "speedLimitHint": {
+    "message": "For all torrents together, while the alternative limits are off"
+  },
+  "globalSpeedLimits": {
+    "message": "Global speed limits"
+  },
+  "globalSpeedLimitsHint": {
+    "message": "qBittorrent keeps its limits in KiB/s"
+  },
+  "altSpeedLimits": {
+    "message": "Alternative speed limits"
+  },
+  "altSpeedLimitsHint": {
+    "message": "A second pair of limits, switched on by hand or by the schedule below"
+  },
+  "altSpeedEnabled": {
+    "message": "Use the alternative limits now"
+  },
+  "altSpeedEnabledHint": {
+    "message": "Also the gauge button of the toolbar"
+  },
+  "altDownloadSpeedLimit": {
+    "message": "Alternative download limit"
+  },
+  "altUploadSpeedLimit": {
+    "message": "Alternative upload limit"
+  },
+  "altSpeedValueHint": {
+    "message": "0 means no limit"
+  },
+  "sizeUnits": {
+    "message": "Units"
+  },
+  "sizeUnitsHint": {
+    "message": "Of sizes and speeds"
+  },
+  "sizeUnitsBinary": {
+    "message": "KiB, MiB, GiB (1024)"
+  },
+  "sizeUnitsDecimal": {
+    "message": "kB, MB, GB (1000)"
+  },
+  "badgeCount": {
+    "message": "Number shown"
+  },
+  "badgeCountDownloading": {
+    "message": "Downloading"
+  },
+  "badgeCountSeeding": {
+    "message": "Seeding"
+  },
+  "badgeCountAll": {
+    "message": "All torrents"
+  },
+  "openSettings": {
+    "message": "Settings"
+  }
 }

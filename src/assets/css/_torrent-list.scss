@@ -2,16 +2,17 @@
 // Torrent List - Main torrent table styles
 // ===========================================
 
-@use "variables" as *;
-@use "mixins" as *;
+@use 'variables' as *;
+@use 'mixins' as *;
 
 // Column widths via CSS custom properties (set on container via JS).
 // Must list EVERY column ConfigStore can show: a missing entry means no
 // width rule is generated, so the configured width is ignored and dragging
 // the column's resize handle does nothing visible.
-$torrent-columns: checkbox, name, order, size, sizeWhenDone, remaining, done, status, seeds,
-  peers, seeds_peers, downspd, upspd, eta, upped, downloaded, shared, added, completed, label,
-  priority, activity, started, edited, actions;
+$torrent-columns:
+  checkbox, name, order, size, sizeWhenDone, remaining, done, status, seeds, peers, seeds_peers,
+  downspd, upspd, eta, upped, downloaded, shared, added, completed, label, priority, activity,
+  started, edited, actions;
 
 .torrent-list-layer {
   position: relative;
@@ -81,14 +82,16 @@ body:not(.popup) .torrent-list-layer table {
   min-width: 100%;
 
   // Keep checkbox fixed at 28px
-  th.checkbox, td.checkbox {
+  th.checkbox,
+  td.checkbox {
     width: 28px !important;
     min-width: 28px !important;
     max-width: 28px !important;
   }
 
   // Keep actions fixed at 52px
-  th.actions, td.actions {
+  th.actions,
+  td.actions {
     width: 52px !important;
     min-width: 52px !important;
     max-width: 52px !important;

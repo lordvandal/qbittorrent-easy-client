@@ -2,27 +2,52 @@ import { filesize } from 'filesize';
 import { getMessageList } from './i18n';
 
 const UNITS = ['B', 'kB', 'MB', 'GB', 'TB', 'PB', 'EB'];
-const sizeList = () => getMessageList('sizeList', UNITS);
-const sizePsList = () =>
-  getMessageList(
-    'sizePsList',
-    UNITS.map((unit) => `${unit}/s`)
-  );
+/** The IEC names are the same in every language */
+const BINARY_UNITS = ['B', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB', 'EiB'];
 
 /**
- * The unit the daemon's own speed limits are expressed in. Taken from the
- * localised unit list rather than hard-coded, so a field labelled with it
- * matches the speeds displayed everywhere else.
+ * KiB/MiB/GiB (powers of 1024, as qBittorrent shows them) or kB/MB/GB (powers
+ * of 1000). Set from the configuration of the page or the background
+ * (ConfigStore), so every formatter follows the same choice.
  */
-export const kilobytesPerSecond = (): string => sizePsList()[1];
-export const megabytesPerSecond = (): string => sizePsList()[2];
+let binary = !(globalThis as { __decimalUnits?: boolean }).__decimalUnits;
+export const setBinaryUnits = (value: boolean): void => {
+  // The test suite pins kB/MB/GB (see src/test/setup.ts); a store created in
+  // a test must not switch it back
+  if ((globalThis as { __decimalUnits?: boolean }).__decimalUnits) return;
+  binary = value;
+};
+
+const sizeList = () => (binary ? BINARY_UNITS : getMessageList('sizeList', UNITS));
+const sizePsList = () =>
+  binary
+    ? BINARY_UNITS.map((unit) => `${unit}/s`)
+    : getMessageList(
+        'sizePsList',
+        UNITS.map((unit) => `${unit}/s`)
+      );
+
+/**
+ * The unit of speed limits. qBittorrent keeps its limits in KiB/s, whichever
+ * way the rest is shown, so a field labelled with it says what is stored.
+ */
+export const kilobytesPerSecond = (): string => 'KiB/s';
+export const megabytesPerSecond = (): string => 'MiB/s';
 
 export const formatBytes = (bytes: number): string => {
-  return filesize(bytes, { fullform: true, fullforms: sizeList() }) as string;
+  return filesize(bytes, {
+    base: binary ? 2 : 10,
+    fullform: true,
+    fullforms: sizeList(),
+  }) as string;
 };
 
 export const formatSpeed = (bytes: number): string => {
-  return filesize(bytes, { fullform: true, fullforms: sizePsList() }) as string;
+  return filesize(bytes, {
+    base: binary ? 2 : 10,
+    fullform: true,
+    fullforms: sizePsList(),
+  }) as string;
 };
 
 export function speedToStr(speed: number): string {

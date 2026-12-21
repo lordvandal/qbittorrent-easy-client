@@ -2,9 +2,9 @@
 // Select - RC Select dropdown styles (v14)
 // ===========================================
 
-@use "sass:color";
-@use "variables" as *;
-@use "mixins" as *;
+@use 'sass:color';
+@use 'variables' as *;
+@use 'mixins' as *;
 
 .rc-select {
   color: var(--text-color);
@@ -20,7 +20,10 @@
     height: 28px;
     line-height: 26px;
     background-color: var(--input-bg) !important;
-    transition: border-color $transition-base, box-shadow $transition-base, background-color $transition-base;
+    transition:
+      border-color $transition-base,
+      box-shadow $transition-base,
+      background-color $transition-base;
     padding: 0 !important;
 
     &:hover {
@@ -189,31 +192,31 @@
       background-position: center;
     }
 
-    &[data-image="ALL"] {
+    &[data-image='ALL'] {
       background-image: url('../img/c_all.svg');
     }
 
-    &[data-image="DL"] {
+    &[data-image='DL'] {
       background-image: url('../img/c_down.svg');
     }
 
-    &[data-image="SEEDING"] {
+    &[data-image='SEEDING'] {
       background-image: url('../img/c_uplo.svg');
     }
 
-    &[data-image="COMPL"] {
+    &[data-image='COMPL'] {
       background-image: url('../img/c_comp.svg');
     }
 
-    &[data-image="ACTIVE"] {
+    &[data-image='ACTIVE'] {
       background-image: url('../img/c_active.svg');
     }
 
-    &[data-image="INACTIVE"] {
+    &[data-image='INACTIVE'] {
       background-image: url('../img/c_iact.svg');
     }
 
-    &[data-image="PAUSED"] {
+    &[data-image='PAUSED'] {
       background-image: url('../img/pause.svg');
     }
   }

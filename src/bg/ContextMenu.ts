@@ -8,6 +8,7 @@ import type { PageRequest } from '../tools/pageRequest';
 import resolveTorrent, { describeTorrentError, type TorrentSource } from '../tools/resolveTorrent';
 import type { IBgForContextMenu, Folder } from '../types';
 import { getMessage } from '../tools/i18n';
+import allFolders from '../tools/allFolders';
 
 const promiseLimit = require('promise-limit');
 
@@ -296,7 +297,7 @@ class ContextMenu {
         case 'folder': {
           await this.bg.whenReady();
           if (!tab?.id || itemInfo.index === undefined) return;
-          const folder = this.bgStore.requireConfig().folders[itemInfo.index];
+          const folder = this.folders()[itemInfo.index];
           if (!folder) {
             // The folder list changed after this menu was built: sending the
             // torrent to the daemon's default directory would be silent and
@@ -326,8 +327,16 @@ class ContextMenu {
     });
   }
 
+  /** Folders of the settings, then qBittorrent's categories (see allFolders) */
+  private folders(): Folder[] {
+    return allFolders(
+      this.bgStore.requireConfig().folders,
+      this.bgStore.client?.settings?.serverFolders
+    );
+  }
+
   async createFolderMenu(parentId: string): Promise<void> {
-    const folders = this.bgStore.requireConfig().folders;
+    const folders = this.folders();
     if (this.bgStore.requireConfig().treeViewContextMenu) {
       await Promise.all(
         transformFoldersToTree(folders).map((menuItem) => {
@@ -361,7 +370,7 @@ class ContextMenu {
         await contextMenusCreate({
           id: JSON.stringify({ type: 'action', name: 'default', source: 'folder' }),
           parentId: parentId,
-          title: getMessage('defaultPath'),
+          title: defaultPathTitle(this.bgStore.client?.settings?.downloadDir),
           contexts: MENU_CONTEXTS,
         });
       }
@@ -535,3 +544,9 @@ const contextMenusCreate = async (details: chrome.contextMenus.CreateProperties)
 };
 
 export default ContextMenu;
+
+/** "Default folder (/mnt/download)": which folder that is, once the server said */
+export function defaultPathTitle(downloadDir: string | undefined): string {
+  const label = getMessage('defaultPath');
+  return downloadDir ? `${label} (${downloadDir})` : label;
+}

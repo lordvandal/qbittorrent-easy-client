@@ -40,7 +40,8 @@ describe('getRpcFeatures', () => {
 
   it('enables 4.0 features at rpc 17 but not 4.1 features', () => {
     const features = getRpcFeatures(RPC_VERSION_4);
-    expect(features.groups).toBe(true);
+    // qBittorrent has no bandwidth groups
+    expect(features.groups).toBe(false);
     expect(features.defaultTrackers).toBe(true);
     expect(features.trackerList).toBe(true);
     expect(features.scriptTorrentAdded).toBe(true);
@@ -57,9 +58,10 @@ describe('getRpcFeatures', () => {
     expect(getRpcFeatures(RPC_VERSION_4).addLabels).toBe(true);
   });
 
-  it('enables everything at rpc 18', () => {
-    const features = getRpcFeatures(RPC_VERSION_4_1);
-    expect(Object.values(features).every((v) => v === true)).toBe(true);
+  it('enables everything at rpc 18, but the groups qBittorrent does not have', () => {
+    const { groups, ...rest } = getRpcFeatures(RPC_VERSION_4_1);
+    expect(groups).toBe(false);
+    expect(Object.values(rest).every((v) => v === true)).toBe(true);
   });
 });
 

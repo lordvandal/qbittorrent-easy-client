@@ -621,3 +621,34 @@ describe('infoHash', () => {
     expect(await torrentInfoHash(new TextEncoder().encode('<html>'))).toBeNull();
   });
 });
+
+describe('toServerFolders', () => {
+  it('lists the categories as folders, under the default path when they have none', async () => {
+    const { toServerFolders } = await import('../mapping');
+    expect(
+      toServerFolders('/mnt/download/', {
+        movies: { name: 'movies', savePath: '/mnt/movies' },
+        tv: { name: 'tv', savePath: '' },
+        same: { name: 'same', savePath: '/mnt/download' },
+      })
+    ).toEqual([
+      { name: 'movies', path: '/mnt/movies' },
+      { name: 'tv', path: '/mnt/download/tv' },
+    ]);
+  });
+});
+
+describe('QbittorrentTransport — folders and free space', () => {
+  it('sends the categories with the session', async () => {
+    const original = fetchMock.getMockImplementation();
+    fetchMock.mockImplementation(async (url: string, init: RequestInit) => {
+      if (url.includes('torrents/categories')) {
+        return new Response(JSON.stringify({ films: { name: 'films', savePath: '/data/films' } }));
+      }
+      return original!(url, init);
+    });
+    const response = await make().sendAction({ method: 'session-get' });
+    fetchMock.mockImplementation(original!);
+    expect(response.arguments['qbt-folders']).toEqual([{ name: 'films', path: '/data/films' }]);
+  });
+});

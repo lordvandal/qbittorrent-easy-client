@@ -62,6 +62,10 @@ export interface IBgForContextMenu {
       selectDownloadCategoryAfterPutTorrentFromContextMenu: boolean;
       setSelectedLabel(label: string, custom: boolean): void;
     };
+    /** Optional: the menu is built before the server has answered */
+    client?: {
+      settings?: { downloadDir: string; serverFolders: Folder[] } | null;
+    };
   };
   client: {
     putTorrent(data: { blob?: Blob; url?: string }, directory?: string): Promise<unknown>;

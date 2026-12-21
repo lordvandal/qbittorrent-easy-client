@@ -1,4 +1,5 @@
 import type { FormEvent } from 'react';
+import allFolders from '../../tools/allFolders';
 import React, { useCallback, useMemo } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
@@ -62,7 +63,12 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
   const canAddLabels = Boolean(client?.settings?.features.addLabels);
   const canDownloadInOrder = Boolean(client?.settings?.features.sequentialDownload);
   // Memoised: a fresh [] per render would rebuild the handlers below each time
-  const folders = useMemo(() => (config?.folders as Folder[] | undefined) ?? [], [config?.folders]);
+  const serverFolders = rootStore?.client?.settings?.serverFolders;
+  const folders = useMemo(
+    () =>
+      allFolders(config?.folders as Folder[] | undefined, serverFolders as Folder[] | undefined),
+    [config?.folders, serverFolders]
+  );
 
   const handleSubmit = useCallback(
     (e: FormEvent<HTMLFormElement>) => {
@@ -113,7 +119,11 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
             <span>{getMessage('torrentAddress')}</span>
             <input type="text" name="url" required />
           </label>
-          <DirectorySelect folders={folders} knownDirectories={client?.knownDirectories} />
+          <DirectorySelect
+            folders={folders}
+            knownDirectories={client?.knownDirectories}
+            defaultDirectory={client?.settings?.downloadDir}
+          />
           {/* Folded, so the dialog stays as small as a field and two buttons */}
           <details className="add-options">
             <summary>{getMessage('options')}</summary>

@@ -2,8 +2,8 @@
 // Dialogs - Notification & modal styles
 // ===========================================
 
-@use "variables" as *;
-@use "mixins" as *;
+@use 'variables' as *;
+@use 'mixins' as *;
 
 // Shown when the initial background sync failed and startup could not finish
 .startup-error {

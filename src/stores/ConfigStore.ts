@@ -1,5 +1,14 @@
 import type { Instance } from 'mobx-state-tree';
-import { getPropertyMembers, getSnapshot, resolveIdentifier, types, cast } from 'mobx-state-tree';
+import {
+  addDisposer,
+  getPropertyMembers,
+  getSnapshot,
+  resolveIdentifier,
+  types,
+  cast,
+} from 'mobx-state-tree';
+import { autorun } from 'mobx';
+import { setBinaryUnits } from '../tools/format';
 import { storageSet } from '../tools/chromeStorage';
 import getLogger from '../tools/getLogger';
 import { buildServerUrl } from '../tools/serverUrl';
@@ -144,6 +153,10 @@ const ConfigStore = types
     password: types.optional(types.string, ''),
 
     showActiveCountBadge: types.optional(types.boolean, true),
+    /** What the number on the toolbar icon counts */
+    badgeCount: types.optional(types.enumeration(['downloading', 'seeding', 'all']), 'downloading'),
+    /** Sizes and speeds in KiB/MiB/GiB (1024) or in kB/MB/GB (1000) */
+    sizeUnits: types.optional(types.enumeration(['binary', 'decimal']), 'binary'),
     showDownloadCompleteNotifications: types.optional(types.boolean, true),
     backgroundUpdateInterval: types.optional(types.number, BG_UPDATE_INTERVAL),
     uiUpdateInterval: types.optional(types.number, UI_UPDATE_INTERVAL),
@@ -156,7 +169,9 @@ const ConfigStore = types
     treeViewContextMenu: types.optional(types.boolean, true),
     putDefaultPathInContextMenu: types.optional(types.boolean, true),
 
-    badgeColor: types.optional(types.string, '0,0,0,0.40'),
+    // Solid: the grey at 40% the original used was barely readable on a
+    // toolbar icon
+    badgeColor: types.optional(types.string, '217,48,37,1'),
 
     showFreeSpace: types.optional(types.boolean, true),
     /** In percent of the disk; 0 turns a level off */
@@ -386,6 +401,11 @@ const ConfigStore = types
     return {
       afterCreate() {
         chrome.storage.onChanged.addListener(storageChangeListener);
+        // Every size and speed on the page follows this one setting
+        addDisposer(
+          self,
+          autorun(() => setBinaryUnits(self.sizeUnits !== 'decimal'))
+        );
       },
       beforeDestroy() {
         chrome.storage.onChanged.removeListener(storageChangeListener);

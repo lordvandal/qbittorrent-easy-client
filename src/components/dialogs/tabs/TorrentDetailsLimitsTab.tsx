@@ -35,9 +35,19 @@ const CUSTOM_MODE = 1;
 interface TorrentDetailsLimitsTabProps {
   values: TorrentLimits;
   onChange: (patch: Partial<TorrentLimits>) => void;
+  /**
+   * Whether the server has a per-torrent peer limit and a way to leave a
+   * torrent out of the global limits. qBittorrent has neither: the dialog
+   * passes false, so the tab shows no setting that would do nothing.
+   */
+  sessionAndPeerLimits?: boolean;
 }
 
-const TorrentDetailsLimitsTab = ({ values, onChange }: TorrentDetailsLimitsTabProps) => {
+const TorrentDetailsLimitsTab = ({
+  values,
+  onChange,
+  sessionAndPeerLimits = true,
+}: TorrentDetailsLimitsTabProps) => {
   const speedRow = (
     label: string,
     flag: 'downloadLimited' | 'uploadLimited',
@@ -102,27 +112,31 @@ const TorrentDetailsLimitsTab = ({ values, onChange }: TorrentDetailsLimitsTabPr
         <h3>{getMessage('groupSpeed')}</h3>
         {speedRow(getMessage('DT_DOWNLOAD_LIMIT'), 'downloadLimited', 'downloadLimit')}
         {speedRow(getMessage('DT_UPLOAD_LIMIT'), 'uploadLimited', 'uploadLimit')}
-        <div className="limit-row">
-          <label>
-            <input
-              type="checkbox"
-              checked={values.honorsSessionLimits}
-              onChange={(e) => onChange({ honorsSessionLimits: e.target.checked })}
-            />
-            {getMessage('honorsSessionLimits')}
-          </label>
-        </div>
-        <div className="limit-row">
-          <span className="name">{getMessage('DT_PEER_LIMIT')}</span>
-          <NumberField
-            min="1"
-            step="1"
-            label={getMessage('DT_PEER_LIMIT')}
-            value={values.peerLimit}
-            onChange={(peerLimit) => onChange({ peerLimit })}
-          />
-          <span className="unit" />
-        </div>
+        {sessionAndPeerLimits && (
+          <>
+            <div className="limit-row">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={values.honorsSessionLimits}
+                  onChange={(e) => onChange({ honorsSessionLimits: e.target.checked })}
+                />
+                {getMessage('honorsSessionLimits')}
+              </label>
+            </div>
+            <div className="limit-row">
+              <span className="name">{getMessage('DT_PEER_LIMIT')}</span>
+              <NumberField
+                min="1"
+                step="1"
+                label={getMessage('DT_PEER_LIMIT')}
+                value={values.peerLimit}
+                onChange={(peerLimit) => onChange({ peerLimit })}
+              />
+              <span className="unit" />
+            </div>
+          </>
+        )}
       </section>
       <section>
         <h3>{getMessage('optSeeding')}</h3>

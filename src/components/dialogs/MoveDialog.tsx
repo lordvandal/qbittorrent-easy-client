@@ -1,4 +1,5 @@
 import type { FormEvent, ChangeEvent } from 'react';
+import allFolders from '../../tools/allFolders';
 import React, { useCallback, useState, useMemo } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
@@ -29,7 +30,12 @@ const MoveDialog = observer(({ dialogStore }: MoveDialogProps) => {
   const config = rootStore?.config;
   const targetIds = useCapturedTorrentIds(dialogStore.torrentIds);
   // Memoised: a fresh [] per render would rebuild the handlers below each time
-  const folders = useMemo(() => (config?.folders as Folder[] | undefined) ?? [], [config?.folders]);
+  const serverFolders = rootStore?.client?.settings?.serverFolders;
+  const folders = useMemo(
+    () =>
+      allFolders(config?.folders as Folder[] | undefined, serverFolders as Folder[] | undefined),
+    [config?.folders, serverFolders]
+  );
 
   const handleSubmit = useCallback(
     (e: FormEvent<HTMLFormElement>) => {
@@ -96,6 +102,7 @@ const MoveDialog = observer(({ dialogStore }: MoveDialogProps) => {
           <DirectorySelect
             folders={folders}
             knownDirectories={client?.knownDirectories}
+            defaultDirectory={client?.settings?.downloadDir}
             showCustomOption={true}
             defaultValue={-2}
             onChange={handleChange}

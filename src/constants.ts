@@ -17,7 +17,7 @@ export const DEFAULT_PATH_INDEX = -1;
 
 // Update intervals (ms)
 export const BG_UPDATE_INTERVAL = 120000; // 2 minutes
-export const UI_UPDATE_INTERVAL = 1000; // 1 second
+export const UI_UPDATE_INTERVAL = 6000; // 6 seconds: each refresh asks qBittorrent for the whole list
 // Floor applied wherever an interval is READ, so a bad value persisted by an
 // older build can't drive the polling loops at millisecond rates
 export const MIN_UI_UPDATE_INTERVAL = 100;

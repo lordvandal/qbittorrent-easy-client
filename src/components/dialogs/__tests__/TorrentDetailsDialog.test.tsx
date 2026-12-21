@@ -127,9 +127,10 @@ describe('TorrentDetailsDialog — the limits', () => {
   it('seeds the fields from the torrent, not from defaults', async () => {
     await openTab('panelLimits');
 
-    expect(numberFields().map((input) => input.value)).toEqual(['750', '90', '45', '2', '30']);
+    // No peer limit and no "honour session limits": qBittorrent has neither
+    expect(numberFields().map((input) => input.value)).toEqual(['750', '90', '2', '30']);
     const checks = screen.getAllByRole<HTMLInputElement>('checkbox').map((box) => box.checked);
-    expect(checks).toEqual([true, false, false]);
+    expect(checks).toEqual([true, false]);
   });
 
   it('has nothing to apply until something has changed', async () => {
@@ -144,9 +145,9 @@ describe('TorrentDetailsDialog — the limits', () => {
     expect(applyButton()).toBeDisabled();
   });
 
-  it('sends the six speed limits together, and leaves seeding alone', async () => {
+  it('sends the speed limits together, and leaves seeding alone', async () => {
     const client = await openTab('panelLimits');
-    type(2, '60');
+    type(1, '60');
     await apply();
 
     expect(client.setTorrentLimits).toHaveBeenCalledTimes(1);
@@ -155,8 +156,8 @@ describe('TorrentDetailsDialog — the limits', () => {
       downloadLimited: true,
       downloadLimit: 750,
       uploadLimited: false,
-      uploadLimit: 90,
-      peerLimit: 60,
+      uploadLimit: 60,
+      peerLimit: 45,
     });
     expect(client.setSeedLimits).not.toHaveBeenCalled();
     // Sent: there is nothing more to apply
@@ -175,7 +176,7 @@ describe('TorrentDetailsDialog — the limits', () => {
   it('offers again only what was refused', async () => {
     const client = await openTab('panelLimits');
     client.setSeedLimits.mockRejectedValueOnce(new Error('refused'));
-    type(2, '60');
+    type(1, '60');
     fireEvent.change(document.querySelectorAll('select')[0], { target: { value: '2' } });
     await apply();
     expect(applyButton()).toBeEnabled();

@@ -50,6 +50,10 @@ const mutation = (transport: { sendAction: ReturnType<typeof vi.fn> }): Payload 
 type Case = { method: string; args: unknown[]; expected: Record<string, unknown> };
 
 const SIMPLE: Case[] = [
+  // qBittorrent: an alternative limit is a value of its own, and editing it
+  // does not switch the server to the alternative limits
+  { method: 'setAltDownloadSpeedLimit', args: [100], expected: { 'alt-speed-down': 100 } },
+  { method: 'setAltUploadSpeedLimit', args: [50], expected: { 'alt-speed-up': 50 } },
   {
     method: 'setDownloadSpeedLimitEnabled',
     args: [true],
@@ -131,16 +135,6 @@ const AUTO_ENABLE: Case[] = [
     method: 'setUploadSpeedLimit',
     args: [256],
     expected: { 'speed-limit-up-enabled': true, 'speed-limit-up': 256 },
-  },
-  {
-    method: 'setAltDownloadSpeedLimit',
-    args: [100],
-    expected: { 'alt-speed-enabled': true, 'alt-speed-down': 100 },
-  },
-  {
-    method: 'setAltUploadSpeedLimit',
-    args: [50],
-    expected: { 'alt-speed-enabled': true, 'alt-speed-up': 50 },
   },
   {
     method: 'setSeedRatioLimit',

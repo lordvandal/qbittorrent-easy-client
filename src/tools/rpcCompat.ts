@@ -37,7 +37,9 @@ export function getRpcFeatures(rpcVersion: number): RpcFeatures {
   return {
     labels: rpcVersion >= RPC_VERSION_3,
     addLabels: rpcVersion >= RPC_VERSION_4,
-    groups: rpcVersion >= RPC_VERSION_4,
+    // qBittorrent has no bandwidth groups: its global and alternative limits
+    // are on the Speed page instead
+    groups: false,
     defaultTrackers: rpcVersion >= RPC_VERSION_4,
     trackerList: rpcVersion >= RPC_VERSION_4,
     scriptTorrentAdded: rpcVersion >= RPC_VERSION_4,

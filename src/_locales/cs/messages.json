@@ -1,1657 +1,1726 @@
 {
-    "appName": {
-        "message": "qBittorrent Easy Client"
-    },
-    "appDesc": {
-        "message": "Rozšíření přidává webové rozhraní qBittorrent do vašeho prohlížeče"
-    },
-    "lang": {
-        "message": "cs"
-    },
-    "sizeList": {
-        "message": "[\"B\", \"kB\", \"MB\", \"GB\", \"TB\", \"PB\", \"EB\"]"
-    },
-    "sizePsList": {
-        "message": "[\"B/s\", \"kB/s\", \"MB/s\", \"GB/s\", \"TB/s\", \"PB/s\", \"EB/s\"]"
-    },
-    "timeOutList": {
-        "message": "[\"t\", \"d\", \"h\", \"m\", \"s\"]"
-    },
-    "OV_COL_NAME": {
-        "message": "Název"
-    },
-    "OV_COL_ORDER": {
-        "message": "Fronta"
-    },
-    "OV_COL_ORDER_SHORT": {
-        "message": "#"
-    },
-    "OV_COL_SIZE": {
-        "message": "Velikost"
-    },
-    "OV_COL_REMAINING": {
-        "message": "Zbývá"
-    },
-    "OV_COL_DONE": {
-        "message": "%"
-    },
-    "OV_COL_STATUS": {
-        "message": "Stav"
-    },
-    "OV_COL_SEEDS": {
-        "message": "Seedy"
-    },
-    "OV_COL_PEERS": {
-        "message": "Peers"
-    },
-    "OV_COL_SEEDS_PEERS": {
-        "message": "Seedy/Peers"
-    },
-    "OV_COL_SEEDS_PEERS_SHORT": {
-        "message": "S/P"
-    },
-    "OV_COL_DOWNSPD": {
-        "message": "Stahování"
-    },
-    "OV_COL_UPSPD": {
-        "message": "Odesílání"
-    },
-    "OV_COL_ETA": {
-        "message": "Čas"
-    },
-    "OV_COL_UPPED": {
-        "message": "Odesláno"
-    },
-    "OV_COL_DOWNLOADED": {
-        "message": "Staženo"
-    },
-    "OV_COL_SHARED": {
-        "message": "Poměr"
-    },
-    "OV_COL_LABEL": {
-        "message": "Štítek"
-    },
-    "OV_COL_DATE_ADDED": {
-        "message": "Přidáno"
-    },
-    "OV_COL_DATE_COMPLETED": {
-        "message": "Dokončeno"
-    },
-    "Actions": {
-        "message": "Akce"
-    },
-    "FI_COL_NAME": {
-        "message": "Název"
-    },
-    "FI_COL_SIZE": {
-        "message": "Velikost"
-    },
-    "FI_COL_PRIO": {
-        "message": "Priorita"
-    },
-    "OV_FL_SEEDING": {
-        "message": "Sdílení"
-    },
-    "OV_CAT_ACTIVE": {
-        "message": "Aktivní"
-    },
-    "OV_CAT_ALL": {
-        "message": "Vše"
-    },
-    "OV_CAT_COMPL": {
-        "message": "Dokončené"
-    },
-    "OV_CAT_DL": {
-        "message": "Stahování"
-    },
-    "OV_CAT_INACTIVE": {
-        "message": "Neaktivní"
-    },
-    "OV_FL_CHECKED": {
-        "message": "Zkontrolováno"
-    },
-    "OV_FL_DOWNLOADING": {
-        "message": "Stahuje se"
-    },
-    "OV_FL_ERROR": {
-        "message": "Chyba"
-    },
-    "OV_FL_FINISHED": {
-        "message": "Dokončeno"
-    },
-    "OV_FL_PAUSED": {
-        "message": "Pozastaveno"
-    },
-    "OV_FL_QUEUED": {
-        "message": "Ve frontě"
-    },
-    "OV_FL_QUEUED_SEED": {
-        "message": "Fronta sdílení"
-    },
-    "OV_FL_STOPPED": {
-        "message": "Zastaveno"
-    },
-    "OV_FL_STALLED": {
-        "message": "Zaseknuto"
-    },
-    "MF_DONT": {
-        "message": "Nestahovat"
-    },
-    "MF_HIGH": {
-        "message": "Vysoká"
-    },
-    "MF_LOW": {
-        "message": "Nízká"
-    },
-    "MF_NORMAL": {
-        "message": "Normální"
-    },
-    "ML_START": {
-        "message": "Spustit"
-    },
-    "ML_STOP": {
-        "message": "Zastavit"
-    },
-    "ML_FORCE_RECHECK": {
-        "message": "Vynutit kontrolu"
-    },
-    "ML_REMOVE": {
-        "message": "Odebrat"
-    },
-    "ML_REMOVE_AND": {
-        "message": "Odebrat a"
-    },
-    "ML_DELETE_TORRENT": {
-        "message": "Smazat .torrent"
-    },
-    "ML_DELETE_DATATORRENT": {
-        "message": "Smazat .torrent + data"
-    },
-    "MENU_UNLIMITED": {
-        "message": "Neomezeno"
-    },
-    "Open_file": {
-        "message": "Přidat torrent soubor..."
-    },
-    "ST_CAPT_WEBUI": {
-        "message": "Webové rozhraní"
-    },
-    "MM_FILE_ADD_URL": {
-        "message": "Přidat torrent z URL..."
-    },
-    "STM_TORRENTS_RESUMEALL": {
-        "message": "Obnovit všechny torrenty"
-    },
-    "STM_TORRENTS_PAUSEALL": {
-        "message": "Pozastavit všechny torrenty"
-    },
-    "DLG_BTN_CLOSE": {
-        "message": "Zavřít"
-    },
-    "DLG_BTN_CANCEL": {
-        "message": "Zrušit"
-    },
-    "DLG_BTN_APPLY": {
-        "message": "Použít"
-    },
-    "DLG_SETTINGS_4_CONN_16": {
-        "message": "Uživatelské jméno"
-    },
-    "DLG_SETTINGS_4_CONN_18": {
-        "message": "Heslo"
-    },
-    "PRS_COL_IP": {
-        "message": "IP/Host"
-    },
-    "PRS_COL_CLIENT": {
-        "message": "Klient"
-    },
-    "PRS_COL_PORT": {
-        "message": "Port"
-    },
-    "defaultPath": {
-        "message": "Výchozí složka"
-    },
-    "add": {
-        "message": "Přidat"
-    },
-    "up": {
-        "message": "Nahoru"
-    },
-    "down": {
-        "message": "Dolů"
-    },
-    "update": {
-        "message": "Aktualizovat"
-    },
-    "torrentAdded": {
-        "message": "Torrent byl přidán!"
-    },
-    "unexpectedError": {
-        "message": "Neočekávaná chyba!"
-    },
-    "fileSizeError": {
-        "message": "Soubor je příliš velký"
-    },
-    "privateRedirect": {
-        "message": "Odkaz vede na adresu v soukromé síti, proto nebyl otevřen."
-    },
-    "backupTooBig": {
-        "message": "Tato záloha je pro online úložiště prohlížeče příliš velká. Stávající zůstala zachována."
-    },
-    "addInTorrentClient": {
-        "message": "Přidat do qBittorrent"
-    },
-    "currentDirectory": {
-        "message": "Aktuální složka"
-    },
-    "openInTab": {
-        "message": "Otevřít v kartě"
-    },
-    "optCtx": {
-        "message": "Kontextová nabídka"
-    },
-    "backup": {
-        "message": "Záloha"
-    },
-    "restore": {
-        "message": "Obnovit"
-    },
-    "restoreHint": {
-        "message": "Importujte nastavení z předchozí zálohy nebo z cloudu"
-    },
-    "loadCurrentConfig": {
-        "message": "Načíst aktuální konfiguraci"
-    },
-    "configData": {
-        "message": "Konfigurační data"
-    },
-    "clickLoadConfig": {
-        "message": "Klikněte na \"Načíst aktuální konfiguraci\" pro zobrazení nastavení"
-    },
-    "useSSL": {
-        "message": "Použít SSL"
-    },
-    "path": {
-        "message": "Cesta"
-    },
-    "hideSeedStatusItem": {
-        "message": "Skrýt torrenty se stavem \"Sdílení\""
-    },
-    "hideFinishStatusItem": {
-        "message": "Skrýt torrenty se stavem \"Dokončeno\""
-    },
-    "showSpeedGraph": {
-        "message": "Zobrazit graf rychlosti"
-    },
-    "popupUpdateInterval": {
-        "message": "Interval aktualizace seznamu torrentů"
-    },
-    "showNotificationOnDownloadComplete": {
-        "message": "Zobrazit oznámení po dokončení stahování"
-    },
-    "displayActiveTorrentCountIcon": {
-        "message": "Zobrazit počet stahovaných torrentů na ikoně rozšíření"
-    },
-    "backgroundUpdateInterval": {
-        "message": "Interval aktualizace na pozadí"
-    },
-    "selectDownloadCategoryOnAddItemFromContextMenu": {
-        "message": "Otevřít kategorii \"Stahování\" při přidání torrentu"
-    },
-    "treeViewContextMenu": {
-        "message": "Seskupit složky jako strom"
-    },
-    "showDefaultFolderContextMenuItem": {
-        "message": "Zobrazit možnost \"Výchozí cesta\""
-    },
-    "dirList": {
-        "message": "Složky pro stahování"
-    },
-    "dirListHint": {
-        "message": "Klikněte pravým tlačítkem na odkaz torrentu pro výběr cíle"
-    },
-    "options": {
-        "message": "Možnosti"
-    },
-    "optSaveInCloud": {
-        "message": "Uložit do cloudu"
-    },
-    "toRestore": {
-        "message": "Obnovit"
-    },
-    "optGetFromCloud": {
-        "message": "Získat nastavení z cloudu"
-    },
-    "optClearCloudStorage": {
-        "message": "Vymazat cloudové úložiště"
-    },
-    "confirmRestore": {
-        "message": "Opravdu chcete obnovit tuto konfiguraci? Přepíše všechna aktuální nastavení."
-    },
-    "confirmClearCloud": {
-        "message": "Opravdu chcete vymazat cloudovou zálohu?"
-    },
-    "showFileList": {
-        "message": "Seznam souborů"
-    },
-    "selectAll": {
-        "message": "Vybrat vše"
-    },
-    "refresh": {
-        "message": "Obnovit"
-    },
-    "checkSettings": {
-        "message": "Zkontrolovat nastavení"
-    },
-    "showFreeSpace": {
-        "message": "Zobrazit volné místo na disku"
-    },
-    "freeSpace": {
-        "message": "Volné místo"
-    },
-    "startNow": {
-        "message": "Spustit nyní"
-    },
-    "rename": {
-        "message": "Přejmenovat"
-    },
-    "renameText": {
-        "message": "Zadejte název souboru"
-    },
-    "move": {
-        "message": "Přesunout"
-    },
-    "moveNewPath": {
-        "message": "Zadejte novou cestu"
-    },
-    "guiPath": {
-        "message": "Cesta WebUI"
-    },
-    "altSpeedEnable": {
-        "message": "Dočasné omezení rychlosti"
-    },
-    "torrentFileIsExists": {
-        "message": "Torrent byl přidán dříve"
-    },
-    "reannounce": {
-        "message": "Požádat o více peers"
-    },
-    "extra": {
-        "message": "Extra"
-    },
-    "queueTop": {
-        "message": "Na začátek"
-    },
-    "queueBottom": {
-        "message": "Na konec"
-    },
-    "requireAuthentication": {
-        "message": "Vyžadována autentizace"
-    },
-    "badgeColor": {
-        "message": "Barva odznaku ikony"
-    },
-    "magnetUri": {
-        "message": "Magnet odkaz"
-    },
-    "copy": {
-        "message": "Kopírovat"
-    },
-    "shortName": {
-        "message": "Krátký název"
-    },
-    "search": {
-        "message": "Hledat"
-    },
-    "theme": {
-        "message": "Motiv"
-    },
-    "themeSystem": {
-        "message": "Systémový"
-    },
-    "themeLight": {
-        "message": "Světlý"
-    },
-    "themeDark": {
-        "message": "Tmavý"
-    },
-    "openOptions": {
-        "message": "Otevřít nastavení"
-    },
-    "properties": {
-        "message": "Vlastnosti"
-    },
-    "copyName": {
-        "message": "Kopírovat název"
-    },
-    "copyHash": {
-        "message": "Kopírovat hash"
-    },
-    "sessionTotals": {
-        "message": "Souhrn relace"
-    },
-    "responseEmpty": {
-        "message": "Odpověď je prázdná"
-    },
-    "clearSearch": {
-        "message": "Vymazat hledání"
-    },
-    "errorRetry": {
-        "message": "Zkusit znovu"
-    },
-    "errorDetails": {
-        "message": "Podrobnosti"
-    },
-    "speedGraph": {
-        "message": "Graf rychlosti"
-    },
-    "optServer": {
-        "message": "Server"
-    },
-    "blocklist": {
-        "message": "Seznam blokovaných"
-    },
-    "blocklistEnable": {
-        "message": "Povolit seznam blokovaných"
-    },
-    "blocklistUrl": {
-        "message": "URL seznamu blokovaných"
-    },
-    "blocklistRules": {
-        "message": "Pravidla"
-    },
-    "peerFlags": {
-        "message": "Příznaky"
-    },
-    "peerSettings": {
-        "message": "Peers"
-    },
-    "peerLimitGlobal": {
-        "message": "Max. peers celkem"
-    },
-    "peerLimitPerTorrent": {
-        "message": "Max. peers na torrent"
-    },
-    "seedRatioLimited": {
-        "message": "Ukončit sdílení při poměru"
-    },
-    "seedRatioLimit": {
-        "message": "Limit poměru sdílení"
-    },
-    "idleSeedingLimitEnabled": {
-        "message": "Ukončit sdílení při nečinnosti po"
-    },
-    "idleSeedingLimit": {
-        "message": "Limit nečinnosti"
-    },
-    "networkSettings": {
-        "message": "Síť"
-    },
-    "peerPort": {
-        "message": "Port pro naslouchání"
-    },
-    "portForwardingEnabled": {
-        "message": "Povolit UPnP / NAT-PMP"
-    },
-    "encryption": {
-        "message": "Šifrování"
-    },
-    "encryptionRequired": {
-        "message": "Vyžadováno"
-    },
-    "encryptionPreferred": {
-        "message": "Upřednostňováno"
-    },
-    "encryptionTolerated": {
-        "message": "Tolerováno"
-    },
-    "dhtEnabled": {
-        "message": "Povolit DHT"
-    },
-    "pexEnabled": {
-        "message": "Povolit PEX"
-    },
-    "lpdEnabled": {
-        "message": "Povolit LPD"
-    },
-    "utpEnabled": {
-        "message": "Povolit uTP"
-    },
-    "minutes": {
-        "message": "min"
-    },
-    "OV_CAT_NO_LABEL": {
-        "message": "Bez štítku"
-    },
-    "startAddedTorrents": {
-        "message": "Spustit přidané torrenty"
-    },
-    "trashOriginalTorrentFiles": {
-        "message": "Přesunout původní soubory .torrent do koše"
-    },
-    "incompleteDirSettings": {
-        "message": "Nedokončená stahování"
-    },
-    "incompleteDirEnabled": {
-        "message": "Používat složku pro nedokončená stahování"
-    },
-    "incompleteDir": {
-        "message": "Složka pro nedokončené"
-    },
-    "renamePartialFiles": {
-        "message": "Přejmenovat neúplné soubory příponou .part"
-    },
-    "queueSettings": {
-        "message": "Fronta"
-    },
-    "downloadQueueEnabled": {
-        "message": "Omezit frontu stahování"
-    },
-    "downloadQueueSize": {
-        "message": "Max. současných stahování"
-    },
-    "seedQueueEnabled": {
-        "message": "Omezit frontu sdílení"
-    },
-    "seedQueueSize": {
-        "message": "Max. současně sdílených"
-    },
-    "queueStalledEnabled": {
-        "message": "Považovat za nečinné po"
-    },
-    "queueStalledMinutes": {
-        "message": "Časový limit zaseknutí"
-    },
-    "altSpeedSchedule": {
-        "message": "Plán omezení rychlosti"
-    },
-    "altSpeedTimeEnabled": {
-        "message": "Povolit plán omezení rychlosti"
-    },
-    "altSpeedTimeBegin": {
-        "message": "Čas zahájení"
-    },
-    "altSpeedTimeEnd": {
-        "message": "Čas ukončení"
-    },
-    "altSpeedTimeDays": {
-        "message": "Aktivní dny"
-    },
-    "daySunday": {
-        "message": "Ne"
-    },
-    "dayMonday": {
-        "message": "Po"
-    },
-    "dayTuesday": {
-        "message": "Út"
-    },
-    "dayWednesday": {
-        "message": "St"
-    },
-    "dayThursday": {
-        "message": "Čt"
-    },
-    "dayFriday": {
-        "message": "Pá"
-    },
-    "daySaturday": {
-        "message": "So"
-    },
-    "scriptSettings": {
-        "message": "Skript"
-    },
-    "scriptTorrentDoneEnabled": {
-        "message": "Spustit skript po dokončení stahování"
-    },
-    "scriptTorrentDoneFilename": {
-        "message": "Cesta ke skriptu"
-    },
-    "portTest": {
-        "message": "Otestovat port"
-    },
-    "portOpen": {
-        "message": "Port je otevřený"
-    },
-    "portClosed": {
-        "message": "Port je zavřený"
-    },
-    "portTesting": {
-        "message": "Testování..."
-    },
-    "DT_TAB_INFO": {
-        "message": "Informace"
-    },
-    "DT_TAB_TRACKERS": {
-        "message": "Trackery"
-    },
-    "DT_COMMENT": {
-        "message": "Komentář"
-    },
-    "DT_CREATOR": {
-        "message": "Vytvořil"
-    },
-    "DT_DATE_CREATED": {
-        "message": "Datum vytvoření"
-    },
-    "DT_PIECES": {
-        "message": "Části"
-    },
-    "DT_CORRUPT": {
-        "message": "Poškozeno"
-    },
-    "DT_TIME_DOWNLOADING": {
-        "message": "Doba stahování"
-    },
-    "DT_TIME_SEEDING": {
-        "message": "Doba sdílení"
-    },
-    "DT_WEBSEEDS": {
-        "message": "Webové seedy"
-    },
-    "DT_TRACKER_TIER": {
-        "message": "Úroveň"
-    },
-    "DT_TRACKER_LIST": {
-        "message": "Seznam trackerů"
-    },
-    "DT_TRACKER_LIST_HELP": {
-        "message": "Jedna URL na řádek, prázdný řádek mezi úrovněmi"
-    },
-    "DT_USE_GLOBAL": {
-        "message": "Použít globální nastavení"
-    },
-    "DT_CUSTOM": {
-        "message": "Vlastní"
-    },
-    "DT_UNLIMITED": {
-        "message": "Bez omezení"
-    },
-    "OV_COL_ACTIVITY": {
-        "message": "Naposledy aktivní"
-    },
-    "OV_COL_STARTED": {
-        "message": "Spuštěno"
-    },
-    "OV_COL_EDITED": {
-        "message": "Upraveno"
-    },
-    "OV_COL_SIZE_WHEN_DONE": {
-        "message": "Efekt. velikost"
-    },
-    "DT_METADATA": {
-        "message": "Metadata"
-    },
-    "DT_PRIVATE": {
-        "message": "Soukromý"
-    },
-    "DT_PEERS_FROM": {
-        "message": "Zdroje peers"
-    },
-    "DT_PEERS_FROM_TRACKER": {
-        "message": "Tracker"
-    },
-    "DT_PEERS_FROM_DHT": {
-        "message": "DHT"
-    },
-    "DT_PEERS_FROM_PEX": {
-        "message": "PEX"
-    },
-    "DT_PEERS_FROM_LPD": {
-        "message": "LPD"
-    },
-    "DT_PEERS_FROM_LTEP": {
-        "message": "LTEP"
-    },
-    "DT_PEERS_FROM_INCOMING": {
-        "message": "Příchozí"
-    },
-    "DT_PEERS_FROM_CACHE": {
-        "message": "Mezipaměť"
-    },
-    "DT_DOWNLOAD_LIMIT": {
-        "message": "Limit stahování"
-    },
-    "DT_UPLOAD_LIMIT": {
-        "message": "Limit odesílání"
-    },
-    "DT_ETA_IDLE": {
-        "message": "Časový limit nečinnosti"
-    },
-    "sessionStats": {
-        "message": "$active$ aktivních, $paused$ pozastavených",
-        "placeholders": {
-            "active": {
-                "content": "$1"
-            },
-            "paused": {
-                "content": "$2"
-            }
-        }
-    },
-    "scriptTorrentAddedEnabled": {
-        "message": "Spustit skript při přidání torrentu"
-    },
-    "scriptTorrentAddedFilename": {
-        "message": "Cesta ke skriptu (přidání)"
-    },
-    "scriptTorrentDoneSeedingEnabled": {
-        "message": "Spustit skript po dokončení sdílení"
-    },
-    "scriptTorrentDoneSeedingFilename": {
-        "message": "Cesta ke skriptu (dokončení sdílení)"
-    },
-    "sequentialDownload": {
-        "message": "Sekvenční stahování"
-    },
-    "fileCount": {
-        "message": "Počet souborů"
-    },
-    "primaryMimeType": {
-        "message": "Typ obsahu"
-    },
-    "warningBasicAuthNoSsl": {
-        "message": "Upozornění: bez SSL se vaše přihlašovací jméno a heslo odesílají po síti nešifrovaně."
-    },
-    "backupIncludesCredentials": {
-        "message": "Záloha obsahuje vaše přihlašovací jméno a heslo k serveru."
-    },
-    "restoreConnectionChanged": {
-        "message": "Tato záloha mění připojení k serveru: $changes$. Pokračovat?",
-        "placeholders": {
-            "changes": {
-                "content": "$1"
-            }
-        }
-    },
-    "folderAlreadyExists": {
-        "message": "Tato složka už je v seznamu"
-    },
-    "restoreSkippedKeys": {
-        "message": "Neplatné hodnoty byly ignorovány"
-    },
-    "notATorrentFile": {
-        "message": "Tento odkaz není souborem torrent (server vrátil webovou stránku)"
-    },
-    "noTorrentCaptured": {
-        "message": "Tento prvek nevytvořil žádný soubor torrent"
-    },
-    "bandwidthGroup": {
-        "message": "Skupina šířky pásma"
-    },
-    "noBandwidthGroup": {
-        "message": "Žádná skupina"
-    },
-    "loading": {
-        "message": "Načítání…"
-    },
-    "bandwidthGroups": {
-        "message": "Skupiny šířky pásma"
-    },
-    "honorsSessionLimits": {
-        "message": "Respektovat limity relace"
-    },
-    "noGroupsYet": {
-        "message": "Zatím žádné skupiny šířky pásma"
-    },
-    "downloadFile": {
-        "message": "Stáhnout"
-    },
-    "applyToShownFiles": {
-        "message": "Všechny zobrazené soubory"
-    },
-    "defaultTrackers": {
-        "message": "Výchozí trackery"
-    },
-    "DT_PEER_LIMIT": {
-        "message": "Maximální počet protějšků"
-    },
-    "optDiagnostic": {
-        "message": "Diagnostika"
-    },
-    "diagnosticIntro": {
-        "message": "Nedávná varování a chyby, uchovaná pro nahlášení problému. Adresa serveru a přihlašovací údaje jsou odstraněny, ale před sdílením si zprávu přečtěte."
-    },
-    "diagnosticEmpty": {
-        "message": "Zatím nic nezaznamenáno."
-    },
-    "diagnosticCopied": {
-        "message": "Zkopírováno"
-    },
-    "diagnosticClear": {
-        "message": "Vymazat záznam"
-    },
-    "OV_FL_QUEUED_CHECK": {
-        "message": "Ve frontě ke kontrole"
-    },
-    "addStartMode": {
-        "message": "Po přidání"
-    },
-    "serverDefault": {
-        "message": "Výchozí nastavení serveru"
-    },
-    "knownDirectories": {
-        "message": "Používané torrenty"
-    },
-    "OV_CAT_PAUSED": {
-        "message": "Pozastaveno"
-    },
-    "torrentErrorNoData": {
-        "message": "Nenalezena žádná data. Ověřte, že je disk se soubory připojen, a pak použijte „Vynutit kontrolu“. Pro nové stažení torrent po kontrole spusťte."
-    },
-    "torrentErrorNoDataPaused": {
-        "message": "Pozastaveno, protože nebyla nalezena žádná data. Ověřte, že je disk se soubory připojen, a pak znovu použijte „Vynutit kontrolu“. Pro nové stažení torrent spusťte."
-    },
-    "torrentErrorCorruptPiece": {
-        "message": "Část č. $piece$ je poškozená: použijte „Vynutit kontrolu“.",
-        "placeholders": {
-            "piece": {
-                "content": "$1"
-            }
-        }
-    },
-    "torrentErrorSave": {
-        "message": "Nelze uložit „$path$“: $error$ ($code$)",
-        "placeholders": {
-            "path": {
-                "content": "$1"
-            },
-            "error": {
-                "content": "$2"
-            },
-            "code": {
-                "content": "$3"
-            }
-        }
-    },
-    "torrentErrorMove": {
-        "message": "Nelze přesunout „$from$“ do „$to$“: $error$ ($code$)",
-        "placeholders": {
-            "from": {
-                "content": "$1"
-            },
-            "to": {
-                "content": "$2"
-            },
-            "error": {
-                "content": "$3"
-            },
-            "code": {
-                "content": "$4"
-            }
-        }
-    },
-    "torrentErrorMetainfo": {
-        "message": "Nelze použít metadata z „$path$“ pro „$magnet$“: $error$ ($code$)",
-        "placeholders": {
-            "path": {
-                "content": "$1"
-            },
-            "magnet": {
-                "content": "$2"
-            },
-            "error": {
-                "content": "$3"
-            },
-            "code": {
-                "content": "$4"
-            }
-        }
-    },
-    "torrentErrorResume": {
-        "message": "Nelze uložit soubor pro obnovení: $error$",
-        "placeholders": {
-            "error": {
-                "content": "$1"
-            }
-        }
-    },
-    "torrentErrorPermission": {
-        "message": "Přístup odepřen"
-    },
-    "torrentErrorNoSuchFile": {
-        "message": "Soubor nebo adresář neexistuje"
-    },
-    "torrentErrorNoSpace": {
-        "message": "Na zařízení nezbývá místo"
-    },
-    "torrentErrorReadOnly": {
-        "message": "Systém souborů jen pro čtení"
-    },
-    "torrentErrorIo": {
-        "message": "Chyba vstupu/výstupu"
-    },
-    "torrentErrorTooManyFiles": {
-        "message": "Příliš mnoho otevřených souborů"
-    },
-    "torrentErrorFileTooLarge": {
-        "message": "Soubor je příliš velký"
-    },
-    "torrentErrorQuota": {
-        "message": "Překročena disková kvóta"
-    },
-    "torrentErrorTrackerTimeout": {
-        "message": "Tracker neodpověděl"
-    },
-    "torrentErrorTrackerConnect": {
-        "message": "Nelze se připojit k trackeru"
-    },
-    "torrentErrorHttp": {
-        "message": "HTTP odpověď trackeru: $status$ ($text$)",
-        "placeholders": {
-            "status": {
-                "content": "$1"
-            },
-            "text": {
-                "content": "$2"
-            }
-        }
-    },
-    "torrentErrorUnregistered": {
-        "message": "Torrent není u trackeru registrován: $message$",
-        "placeholders": {
-            "message": {
-                "content": "$1"
-            }
-        }
-    },
-    "optSeeding": {
-        "message": "Sdílení"
-    },
-    "seedTimeTitle": {
-        "message": "Zastavit sdílení po určité době, podle trackeru"
-    },
-    "seedTimeHint": {
-        "message": "Dokončený torrent se zastaví, jakmile sdílí tolik hodin. Každý torrent se zastaví jen jednou: spusťte jej znovu a zůstane být. Kontroluje se každých pár minut, dokud je prohlížeč otevřený. Pravidla obnovená ze zálohy začínají vypnutá."
-    },
-    "seedTimeTracker": {
-        "message": "Hostitel trackeru nebo URL oznámení"
-    },
-    "seedTimeHours": {
-        "message": "Hodiny sdílení"
-    },
-    "seedTimeNone": {
-        "message": "Zatím žádné pravidlo."
-    },
-    "seedTimeInvalidTracker": {
-        "message": "Zadejte hostitele trackeru, například tracker.example.org, nebo jeho URL oznámení."
-    },
-    "seedTimeInvalidHours": {
-        "message": "Zadejte celý počet hodin, od 1 do $max$.",
-        "placeholders": {
-            "max": {
-                "content": "$1",
-                "example": "8760"
-            }
-        }
-    },
-    "seedTimeDuplicate": {
-        "message": "Pro tento tracker už pravidlo existuje."
-    },
-    "seedTimeConfirmStop": {
-        "message": "Torrenty, které už sdílely tak dlouho, budou nyní zastaveny: $count$. Pokračovat?",
-        "placeholders": {
-            "count": {
-                "content": "$1",
-                "example": "3"
-            }
-        }
-    },
-    "seedTimeConfirmUnknown": {
-        "message": "Server se nepodařilo kontaktovat, aby je spočítal, ale torrenty, které už sdílely tak dlouho, budou zastaveny. Pokračovat?"
-    },
-    "seedTimeRuleHours": {
-        "message": "po $hours$ h",
-        "placeholders": {
-            "hours": {
-                "content": "$1",
-                "example": "48"
-            }
-        }
-    },
-    "seedTimeLimitReached": {
-        "message": "Sdílení zastaveno: dosažen časový limit"
-    },
-    "andMore": {
-        "message": "a další: $count$",
-        "placeholders": {
-            "count": {
-                "content": "$1",
-                "example": "4"
-            }
-        }
-    },
-    "torrentErrorTrackerProtocol": {
-        "message": "Nelze se připojit k trackeru přes $protocol$",
-        "placeholders": {
-            "protocol": {
-                "content": "$1",
-                "example": "IPv4"
-            }
-        }
-    },
-    "torrentErrorUnknown": {
-        "message": "Neznámá chyba"
-    },
-    "navExtension": {
-        "message": "Rozšíření"
-    },
-    "navTools": {
-        "message": "Nástroje"
-    },
-    "navConnection": {
-        "message": "Připojení"
-    },
-    "navDisplay": {
-        "message": "Zobrazení"
-    },
-    "navNotifications": {
-        "message": "Oznámení"
-    },
-    "navDownloads": {
-        "message": "Stahování"
-    },
-    "navSpeed": {
-        "message": "Rychlost"
-    },
-    "settingsSearch": {
-        "message": "Hledat v nastavení"
-    },
-    "settingsNoResult": {
-        "message": "Dotazu „$query$“ neodpovídá žádné nastavení.",
-        "placeholders": {
-            "query": {
-                "content": "$1",
-                "example": "theme"
-            }
-        }
-    },
-    "save": {
-        "message": "Uložit"
-    },
-    "settingsSaved": {
-        "message": "Uloženo"
-    },
-    "settingsChangedCount": {
-        "message": "Změněná nastavení: $count$",
-        "placeholders": {
-            "count": {
-                "content": "$1",
-                "example": "3"
-            }
-        }
-    },
-    "settingChanged": {
-        "message": "změněno"
-    },
-    "saveFirst": {
-        "message": "Nejprve uložte změny"
-    },
-    "numberRange": {
-        "message": "Zadejte celé číslo od $min$ do $max$.",
-        "placeholders": {
-            "min": {
-                "content": "$1",
-                "example": "1"
-            },
-            "max": {
-                "content": "$2",
-                "example": "9999"
-            }
-        }
-    },
-    "numberRangeDecimal": {
-        "message": "Zadejte číslo od $min$ do $max$.",
-        "placeholders": {
-            "min": {
-                "content": "$1",
-                "example": "1"
-            },
-            "max": {
-                "content": "$2",
-                "example": "9999"
-            }
-        }
-    },
-    "increase": {
-        "message": "Zvýšit"
-    },
-    "decrease": {
-        "message": "Snížit"
-    },
-    "showPassword": {
-        "message": "Zobrazit heslo"
-    },
-    "hidePassword": {
-        "message": "Skrýt heslo"
-    },
-    "removeItem": {
-        "message": "Odebrat $name$",
-        "placeholders": {
-            "name": {
-                "content": "$1",
-                "example": "/data/films"
-            }
-        }
-    },
-    "seconds": {
-        "message": "s"
-    },
-    "panelAccount": {
-        "message": "Přihlášení"
-    },
-    "panelPaths": {
-        "message": "Cesty"
-    },
-    "panelWindow": {
-        "message": "Okno"
-    },
-    "panelTorrentList": {
-        "message": "Seznam torrentů"
-    },
-    "panelBackground": {
-        "message": "Na pozadí"
-    },
-    "panelIcon": {
-        "message": "Ikona rozšíření"
-    },
-    "panelAdding": {
-        "message": "Přidávání"
-    },
-    "panelLimits": {
-        "message": "Limity"
-    },
-    "panelPort": {
-        "message": "Port a přenos"
-    },
-    "panelDiscovery": {
-        "message": "Hledání peerů"
-    },
-    "panelRunProgram": {
-        "message": "Spustit program"
-    },
-    "panelLog": {
-        "message": "Protokol"
-    },
-    "addressAndPort": {
-        "message": "Adresa a port"
-    },
-    "addressMissing": {
-        "message": "Zadejte adresu serveru."
-    },
-    "rpcPath": {
-        "message": "Cesta k serveru"
-    },
-    "scheduleRange": {
-        "message": "Začátek a konec"
-    },
-    "folderPath": {
-        "message": "Cesta na serveru"
-    },
-    "foldersEmpty": {
-        "message": "Zatím žádná složka: kontextová nabídka přidává do výchozí složky."
-    },
-    "restorePlaceholder": {
-        "message": "Sem vložte zálohu."
-    },
-    "groupDuplicate": {
-        "message": "Skupina s tímto názvem už existuje."
-    },
-    "groupSpeedInvalid": {
-        "message": "Zadejte rychlosti jako celá čísla, nebo nechte pole prázdné bez limitu."
-    },
-    "addressHint": {
-        "message": "IP adresa nebo název hostitele. Výchozí port je 9091."
-    },
-    "sslHint": {
-        "message": "Šifruje komunikaci se serverem"
-    },
-    "authHint": {
-        "message": "Server vyžaduje uživatelské jméno a heslo"
-    },
-    "rpcPathHint": {
-        "message": "Výchozí je /transmission/rpc"
-    },
-    "webPathHint": {
-        "message": "Pro otevření webového rozhraní z rozšíření"
-    },
-    "themeHint": {
-        "message": "Světlý, tmavý nebo podle systému"
-    },
-    "speedGraphHint": {
-        "message": "V horní části okna"
-    },
-    "freeSpaceHint": {
-        "message": "Ve spodní části okna"
-    },
-    "hideSeedingHint": {
-        "message": "Zůstanou aktivní, ale v seznamu už nebudou"
-    },
-    "hideFinishedHint": {
-        "message": "Uvidíte jen to, co právě probíhá"
-    },
-    "uiIntervalHint": {
-        "message": "Kratší: živější seznam, ale více práce pro server"
-    },
-    "notifyDoneHint": {
-        "message": "Oznámení prohlížeče"
-    },
-    "bgIntervalHint": {
-        "message": "Když je okno rozšíření zavřené"
-    },
-    "badgeHint": {
-        "message": "Na ikoně v liště prohlížeče"
-    },
-    "treeViewHint": {
-        "message": "Podnabídky místo jediného seznamu"
-    },
-    "defaultFolderHint": {
-        "message": "Přidá do seznamu složku nastavenou na serveru"
-    },
-    "openDownloadsHint": {
-        "message": "Zobrazí tuto kategorii po každém přidání torrentu"
-    },
-    "startAddedHint": {
-        "message": "Jinak nové torrenty čekají pozastavené"
-    },
-    "trashHint": {
-        "message": "Po přidání torrentu"
-    },
-    "incompleteHint": {
-        "message": "Po dokončení stahování se soubory přesunou"
-    },
-    "partHint": {
-        "message": "Pro rozpoznání nedokončených souborů"
-    },
-    "downloadQueueHint": {
-        "message": "Kolik torrentů se stahuje současně"
-    },
-    "seedQueueHint": {
-        "message": "Kolik torrentů se sdílí současně"
-    },
-    "stalledHint": {
-        "message": "Neaktivní torrent uvolní své místo ve frontě"
-    },
-    "ratioHint": {
-        "message": "Při hodnotě 2 jste odeslali dvojnásobek velikosti torrentu"
-    },
-    "idleHint": {
-        "message": "Když už ho nikdo nestahuje"
-    },
-    "peerPortHint": {
-        "message": "Je třeba ho otevřít na routeru"
-    },
-    "upnpHint": {
-        "message": "Automaticky otevře port na routeru"
-    },
-    "utpHint": {
-        "message": "Dává přednost ostatnímu využití připojení"
-    },
-    "peerGlobalHint": {
-        "message": "Pro všechny torrenty dohromady"
-    },
-    "peerTorrentHint": {
-        "message": "Připojení pro jeden torrent"
-    },
-    "encryptionHint": {
-        "message": "Pro komunikaci s ostatními peery"
-    },
-    "dhtHint": {
-        "message": "Najde peery bez trackeru"
-    },
-    "pexHint": {
-        "message": "Peeři si navzájem předávají kontakty"
-    },
-    "lpdHint": {
-        "message": "Najde peery v místní síti"
-    },
-    "blocklistHint": {
-        "message": "Odmítá adresy ze seznamu"
-    },
-    "scheduleHint": {
-        "message": "Ve stanovených časech zapne dočasné omezení rychlosti"
-    },
-    "scheduleRangeHint": {
-        "message": "Může přesahovat půlnoc"
-    },
-    "groupsHint": {
-        "message": "Jeden limit společný pro více torrentů"
-    },
-    "scriptHint": {
-        "message": "Cesta na počítači se serverem"
-    },
-    "language": {
-        "message": "Jazyk"
-    },
-    "languageBrowser": {
-        "message": "Jazyk prohlížeče"
-    },
-    "layout": {
-        "message": "Rozvržení"
-    },
-    "layoutHint": {
-        "message": "Tabulka, nebo dva řádky na torrent s rychlostmi"
-    },
-    "layoutClassic": {
-        "message": "Klasické"
-    },
-    "layoutModern": {
-        "message": "Moderní"
-    },
-    "sortBy": {
-        "message": "Řadit podle"
-    },
-    "sortAscending": {
-        "message": "Vzestupně"
-    },
-    "sortDescending": {
-        "message": "Sestupně"
-    },
-    "sortProgress": {
-        "message": "Průběh"
-    },
-    "selectedCount": {
-        "message": "Vybráno: $count$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "noMatchingTorrents": {
-        "message": "Žádný torrent neodpovídá"
-    },
-    "startListed": {
-        "message": "Obnovit zobrazené torrenty: $count$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "stopListed": {
-        "message": "Pozastavit zobrazené torrenty: $count$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "sequentialDownloadHint": {
-        "message": "Nové torrenty se stahují popořadě, aby šlo video přehrát ještě před dokončením"
-    },
-    "optionYes": {
-        "message": "Ano"
-    },
-    "optionNo": {
-        "message": "Ne"
-    },
-    "portNotTested": {
-        "message": "Nelze otestovat"
-    },
-    "preferredTransports": {
-        "message": "Přenosový protokol"
-    },
-    "preferredTransportsHint": {
-        "message": "uTP dává přednost ostatnímu využití připojení, TCP ne"
-    },
-    "transportUtpFirst": {
-        "message": "Nejdřív uTP"
-    },
-    "transportTcpFirst": {
-        "message": "Nejdřív TCP"
-    },
-    "transportUtpOnly": {
-        "message": "Jen uTP"
-    },
-    "transportTcpOnly": {
-        "message": "Jen TCP"
-    },
-    "DT_TRACKER_COMPLETED": {
-        "message": "Dokončeno"
-    },
-    "DT_TRACKER_LAST": {
-        "message": "Poslední kontakt"
-    },
-    "DT_TRACKER_NEXT": {
-        "message": "Další kontakt"
-    },
-    "peerPortRandomOnStart": {
-        "message": "Náhodný port při spuštění"
-    },
-    "peerPortRandomHint": {
-        "message": "Port se změní při každém startu serveru, proto se neotevírá na routeru ručně"
-    },
-    "severalTorrents": {
-        "message": "Tato stránka nabízí několik torrentů. Otevřete ji a vyberte ten správný"
-    },
-    "torrentLoginNeeded": {
-        "message": "Web zřejmě vyžaduje přihlášení. Přihlaste se na něm a zkuste to znovu"
-    },
-    "torrentRefused": {
-        "message": "Web odmítl torrent vydat (chyba $status$). Otevřete odkaz jednou v panelu a zkuste to znovu",
-        "placeholders": {
-            "status": {
-                "content": "$1",
-                "example": "403"
-            }
-        }
-    },
-    "reloadPageFirst": {
-        "message": "Načtěte stránku znovu a zkuste to ještě jednou"
-    },
-    "setSpeedLimit": {
-        "message": "Nastavit omezení rychlosti"
-    },
-    "removeSpeedLimit": {
-        "message": "Zrušit omezení"
-    },
-    "altSpeedDisable": {
-        "message": "Vypnout dočasné omezení rychlosti"
-    },
-    "sessionShort": {
-        "message": "Relace"
-    },
-    "diskSpace": {
-        "message": "Místo na disku"
-    },
-    "diskSpaceHint": {
-        "message": "Podíl volného místa, pod kterým přijde upozornění (qBittorrent 4.0+)"
-    },
-    "diskSpaceLow": {
-        "message": "Málo místa na disku"
-    },
-    "diskSpaceCritical": {
-        "message": "Disk je téměř plný"
-    },
-    "diskLowHint": {
-        "message": "Oranžově dole v okně. 0: nikdy"
-    },
-    "diskCriticalHint": {
-        "message": "Červeně dole v okně. 0: nikdy"
-    },
-    "diskSpaceNotification": {
-        "message": "Oznámit, když dochází místo"
-    },
-    "diskSpaceNotificationHint": {
-        "message": "Jednou pro každou hranici"
-    },
-    "torrentAddress": {
-        "message": "Adresa torrent souboru nebo magnet odkaz"
-    },
-    "labelsHint": {
-        "message": "Oddělené čárkami"
-    },
-    "removeOne": {
-        "message": "Odebrat torrent?"
-    },
-    "removeMany": {
-        "message": "Odebrat torrenty?"
-    },
-    "removeDataOne": {
-        "message": "Odebrat torrent i jeho soubory?"
-    },
-    "removeDataMany": {
-        "message": "Odebrat torrenty i jejich soubory?"
-    },
-    "removeKeepsData": {
-        "message": "Stažené soubory zůstanou na serveru."
-    },
-    "removeErasesData": {
-        "message": "Všechna stažená data budou ze serveru smazána."
-    },
-    "folder": {
-        "message": "Složka"
-    },
-    "groupTransfer": {
-        "message": "Přenos"
-    },
-    "groupDates": {
-        "message": "Data a časy"
-    },
-    "groupContent": {
-        "message": "Obsah"
-    },
-    "groupSpeed": {
-        "message": "Rychlost a připojení"
-    },
-    "partOf": {
-        "message": "$part$ z $whole$",
-        "placeholders": {
-            "part": {
-                "content": "$1"
-            },
-            "whole": {
-                "content": "$2"
-            }
-        }
-    },
-    "toDownload": {
-        "message": "Ke stažení"
-    },
-    "noMatchingFiles": {
-        "message": "Žádný soubor neodpovídá"
-    },
-    "mixedPriority": {
-        "message": "Smíšená"
-    },
-    "setupBackupTitle": {
-        "message": "Obnovit vaše nastavení?"
-    },
-    "setupBackupHint": {
-        "message": "Prohlížeč uchovává online zálohu tohoto rozšíření. Můžete pokračovat přesně tam, kde jste skončili."
-    },
-    "setupBackupServer": {
-        "message": "Váš server s uživatelským jménem a heslem"
-    },
-    "setupBackupPrefs": {
-        "message": "Vaše předvolby"
-    },
-    "setupBackupPrefsHint": {
-        "message": "Zobrazení, oznámení, kontextová nabídka a složky"
-    },
-    "setupManual": {
-        "message": "Nastavit ručně"
-    },
-    "setupStepBackup": {
-        "message": "Vaše záloha"
-    },
-    "setupStepAddress": {
-        "message": "Adresa"
-    },
-    "setupStepReady": {
-        "message": "Hotovo"
-    },
-    "setupAddressTitle": {
-        "message": "Kde je váš server?"
-    },
-    "setupAddressIntro": {
-        "message": "qBittorrent musí běžet a mít zapnutý vzdálený přístup."
-    },
-    "setupAddressLabel": {
-        "message": "Adresa qBittorrent"
-    },
-    "setupAddressHint": {
-        "message": "Vložte adresu, na které v prohlížeči otevíráte qBittorrent. Port a cesta se rozpoznají samy."
-    },
-    "setupContinue": {
-        "message": "Pokračovat"
-    },
-    "setupBack": {
-        "message": "Zpět"
-    },
-    "setupConnecting": {
-        "message": "Připojování…"
-    },
-    "setupConnect": {
-        "message": "Připojit"
-    },
-    "setupAccountTitle": {
-        "message": "Váš server je chráněný"
-    },
-    "setupAccountHint": {
-        "message": "$server$ žádá uživatelské jméno a heslo qBittorrent.",
-        "placeholders": {
-            "server": {
-                "content": "$1"
-            }
-        }
-    },
-    "setupReadyTitle": {
-        "message": "Jste připojeni"
-    },
-    "setupReadyHint": {
-        "message": "$server$ odpovídá. Vyberte, jak zobrazit torrenty. Později to můžete změnit.",
-        "placeholders": {
-            "server": {
-                "content": "$1"
-            }
-        }
-    },
-    "setupKeepBackup": {
-        "message": "Uchovat online zálohu"
-    },
-    "setupKeepBackupHint": {
-        "message": "Vaše nastavení včetně hesla se uloží do účtu prohlížeče pro vaše další počítače."
-    },
-    "setupOpenList": {
-        "message": "Zobrazit moje torrenty"
-    },
-    "setupUnreachable": {
-        "message": "Na této adrese nic neodpovídá"
-    },
-    "setupUnreachableHint": {
-        "message": "Zkontrolujte adresu a port a zda qBittorrent běží."
-    },
-    "setupCertificateHint": {
-        "message": "Pokud server používá vlastní certifikát, otevřete nejprve tuto adresu na kartě a přijměte ho."
-    },
-    "setupDenied": {
-        "message": "Server odmítá tento počítač"
-    },
-    "setupDeniedHint": {
-        "message": "V qBittorrent přidejte IP adresu tohoto počítače na seznam povolených pro vzdálený přístup a zkuste to znovu."
-    },
-    "setupHostRefused": {
-        "message": "Server odmítá tento název"
-    },
-    "setupHostRefusedHint": {
-        "message": "Použijte raději jeho IP adresu, nebo název přidejte na seznam povolených hostitelů v qBittorrent."
-    },
-    "setupNotTransmission": {
-        "message": "Toto není qBittorrent"
-    },
-    "setupNotTransmissionHint": {
-        "message": "Na této adrese něco odpovídá, ale není to qBittorrent. Zkontrolujte port a cestu."
-    },
-    "setupWrongAccount": {
-        "message": "Chybné uživatelské jméno nebo heslo"
-    },
-    "setupWrongAccountHint": {
-        "message": "Použijte ty, které jsou v qBittorrent zvoleny pro vzdálený přístup."
-    },
-    "setupBackupFailed": {
-        "message": "Online zálohu se nepodařilo uložit. Můžete to zkusit znovu v nastavení."
+  "appName": {
+    "message": "qBittorrent Easy Client"
+  },
+  "appDesc": {
+    "message": "Rozšíření přidává webové rozhraní qBittorrent do vašeho prohlížeče"
+  },
+  "lang": {
+    "message": "cs"
+  },
+  "sizeList": {
+    "message": "[\"B\", \"kB\", \"MB\", \"GB\", \"TB\", \"PB\", \"EB\"]"
+  },
+  "sizePsList": {
+    "message": "[\"B/s\", \"kB/s\", \"MB/s\", \"GB/s\", \"TB/s\", \"PB/s\", \"EB/s\"]"
+  },
+  "timeOutList": {
+    "message": "[\"t\", \"d\", \"h\", \"m\", \"s\"]"
+  },
+  "OV_COL_NAME": {
+    "message": "Název"
+  },
+  "OV_COL_ORDER": {
+    "message": "Fronta"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SIZE": {
+    "message": "Velikost"
+  },
+  "OV_COL_REMAINING": {
+    "message": "Zbývá"
+  },
+  "OV_COL_DONE": {
+    "message": "%"
+  },
+  "OV_COL_STATUS": {
+    "message": "Stav"
+  },
+  "OV_COL_SEEDS": {
+    "message": "Seedy"
+  },
+  "OV_COL_PEERS": {
+    "message": "Peers"
+  },
+  "OV_COL_SEEDS_PEERS": {
+    "message": "Seedy/Peers"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/P"
+  },
+  "OV_COL_DOWNSPD": {
+    "message": "Stahování"
+  },
+  "OV_COL_UPSPD": {
+    "message": "Odesílání"
+  },
+  "OV_COL_ETA": {
+    "message": "Čas"
+  },
+  "OV_COL_UPPED": {
+    "message": "Odesláno"
+  },
+  "OV_COL_DOWNLOADED": {
+    "message": "Staženo"
+  },
+  "OV_COL_SHARED": {
+    "message": "Poměr"
+  },
+  "OV_COL_LABEL": {
+    "message": "Štítek"
+  },
+  "OV_COL_DATE_ADDED": {
+    "message": "Přidáno"
+  },
+  "OV_COL_DATE_COMPLETED": {
+    "message": "Dokončeno"
+  },
+  "Actions": {
+    "message": "Akce"
+  },
+  "FI_COL_NAME": {
+    "message": "Název"
+  },
+  "FI_COL_SIZE": {
+    "message": "Velikost"
+  },
+  "FI_COL_PRIO": {
+    "message": "Priorita"
+  },
+  "OV_FL_SEEDING": {
+    "message": "Sdílení"
+  },
+  "OV_CAT_ACTIVE": {
+    "message": "Aktivní"
+  },
+  "OV_CAT_ALL": {
+    "message": "Vše"
+  },
+  "OV_CAT_COMPL": {
+    "message": "Dokončené"
+  },
+  "OV_CAT_DL": {
+    "message": "Stahování"
+  },
+  "OV_CAT_INACTIVE": {
+    "message": "Neaktivní"
+  },
+  "OV_FL_CHECKED": {
+    "message": "Zkontrolováno"
+  },
+  "OV_FL_DOWNLOADING": {
+    "message": "Stahuje se"
+  },
+  "OV_FL_ERROR": {
+    "message": "Chyba"
+  },
+  "OV_FL_FINISHED": {
+    "message": "Dokončeno"
+  },
+  "OV_FL_PAUSED": {
+    "message": "Pozastaveno"
+  },
+  "OV_FL_QUEUED": {
+    "message": "Ve frontě"
+  },
+  "OV_FL_QUEUED_SEED": {
+    "message": "Fronta sdílení"
+  },
+  "OV_FL_STOPPED": {
+    "message": "Zastaveno"
+  },
+  "OV_FL_STALLED": {
+    "message": "Zaseknuto"
+  },
+  "MF_DONT": {
+    "message": "Nestahovat"
+  },
+  "MF_HIGH": {
+    "message": "Vysoká"
+  },
+  "MF_LOW": {
+    "message": "Nízká"
+  },
+  "MF_NORMAL": {
+    "message": "Normální"
+  },
+  "ML_START": {
+    "message": "Spustit"
+  },
+  "ML_STOP": {
+    "message": "Zastavit"
+  },
+  "ML_FORCE_RECHECK": {
+    "message": "Vynutit kontrolu"
+  },
+  "ML_REMOVE": {
+    "message": "Odebrat"
+  },
+  "ML_REMOVE_AND": {
+    "message": "Odebrat a"
+  },
+  "ML_DELETE_TORRENT": {
+    "message": "Smazat .torrent"
+  },
+  "ML_DELETE_DATATORRENT": {
+    "message": "Smazat .torrent + data"
+  },
+  "MENU_UNLIMITED": {
+    "message": "Neomezeno"
+  },
+  "Open_file": {
+    "message": "Přidat torrent soubor..."
+  },
+  "ST_CAPT_WEBUI": {
+    "message": "Webové rozhraní"
+  },
+  "MM_FILE_ADD_URL": {
+    "message": "Přidat torrent z URL..."
+  },
+  "STM_TORRENTS_RESUMEALL": {
+    "message": "Obnovit všechny torrenty"
+  },
+  "STM_TORRENTS_PAUSEALL": {
+    "message": "Pozastavit všechny torrenty"
+  },
+  "DLG_BTN_CLOSE": {
+    "message": "Zavřít"
+  },
+  "DLG_BTN_CANCEL": {
+    "message": "Zrušit"
+  },
+  "DLG_BTN_APPLY": {
+    "message": "Použít"
+  },
+  "DLG_SETTINGS_4_CONN_16": {
+    "message": "Uživatelské jméno"
+  },
+  "DLG_SETTINGS_4_CONN_18": {
+    "message": "Heslo"
+  },
+  "PRS_COL_IP": {
+    "message": "IP/Host"
+  },
+  "PRS_COL_CLIENT": {
+    "message": "Klient"
+  },
+  "PRS_COL_PORT": {
+    "message": "Port"
+  },
+  "defaultPath": {
+    "message": "Výchozí složka"
+  },
+  "add": {
+    "message": "Přidat"
+  },
+  "up": {
+    "message": "Nahoru"
+  },
+  "down": {
+    "message": "Dolů"
+  },
+  "update": {
+    "message": "Aktualizovat"
+  },
+  "torrentAdded": {
+    "message": "Torrent byl přidán!"
+  },
+  "unexpectedError": {
+    "message": "Neočekávaná chyba!"
+  },
+  "fileSizeError": {
+    "message": "Soubor je příliš velký"
+  },
+  "privateRedirect": {
+    "message": "Odkaz vede na adresu v soukromé síti, proto nebyl otevřen."
+  },
+  "backupTooBig": {
+    "message": "Tato záloha je pro online úložiště prohlížeče příliš velká. Stávající zůstala zachována."
+  },
+  "addInTorrentClient": {
+    "message": "Přidat do qBittorrent"
+  },
+  "currentDirectory": {
+    "message": "Aktuální složka"
+  },
+  "openInTab": {
+    "message": "Otevřít v kartě"
+  },
+  "optCtx": {
+    "message": "Kontextová nabídka"
+  },
+  "backup": {
+    "message": "Záloha"
+  },
+  "restore": {
+    "message": "Obnovit"
+  },
+  "restoreHint": {
+    "message": "Importujte nastavení z předchozí zálohy nebo z cloudu"
+  },
+  "loadCurrentConfig": {
+    "message": "Načíst aktuální konfiguraci"
+  },
+  "configData": {
+    "message": "Konfigurační data"
+  },
+  "clickLoadConfig": {
+    "message": "Klikněte na \"Načíst aktuální konfiguraci\" pro zobrazení nastavení"
+  },
+  "useSSL": {
+    "message": "Použít SSL"
+  },
+  "path": {
+    "message": "Cesta"
+  },
+  "hideSeedStatusItem": {
+    "message": "Skrýt torrenty se stavem \"Sdílení\""
+  },
+  "hideFinishStatusItem": {
+    "message": "Skrýt torrenty se stavem \"Dokončeno\""
+  },
+  "showSpeedGraph": {
+    "message": "Zobrazit graf rychlosti"
+  },
+  "popupUpdateInterval": {
+    "message": "Interval aktualizace seznamu torrentů"
+  },
+  "showNotificationOnDownloadComplete": {
+    "message": "Zobrazit oznámení po dokončení stahování"
+  },
+  "displayActiveTorrentCountIcon": {
+    "message": "Zobrazit počet stahovaných torrentů na ikoně rozšíření"
+  },
+  "backgroundUpdateInterval": {
+    "message": "Interval aktualizace na pozadí"
+  },
+  "selectDownloadCategoryOnAddItemFromContextMenu": {
+    "message": "Otevřít kategorii \"Stahování\" při přidání torrentu"
+  },
+  "treeViewContextMenu": {
+    "message": "Seskupit složky jako strom"
+  },
+  "showDefaultFolderContextMenuItem": {
+    "message": "Zobrazit možnost \"Výchozí cesta\""
+  },
+  "dirList": {
+    "message": "Složky pro stahování"
+  },
+  "dirListHint": {
+    "message": "Klikněte pravým tlačítkem na odkaz torrentu pro výběr cíle"
+  },
+  "options": {
+    "message": "Možnosti"
+  },
+  "optSaveInCloud": {
+    "message": "Uložit do cloudu"
+  },
+  "toRestore": {
+    "message": "Obnovit"
+  },
+  "optGetFromCloud": {
+    "message": "Získat nastavení z cloudu"
+  },
+  "optClearCloudStorage": {
+    "message": "Vymazat cloudové úložiště"
+  },
+  "confirmRestore": {
+    "message": "Opravdu chcete obnovit tuto konfiguraci? Přepíše všechna aktuální nastavení."
+  },
+  "confirmClearCloud": {
+    "message": "Opravdu chcete vymazat cloudovou zálohu?"
+  },
+  "showFileList": {
+    "message": "Seznam souborů"
+  },
+  "selectAll": {
+    "message": "Vybrat vše"
+  },
+  "refresh": {
+    "message": "Obnovit"
+  },
+  "checkSettings": {
+    "message": "Zkontrolovat nastavení"
+  },
+  "showFreeSpace": {
+    "message": "Zobrazit volné místo na disku"
+  },
+  "freeSpace": {
+    "message": "Volné místo"
+  },
+  "startNow": {
+    "message": "Spustit nyní"
+  },
+  "rename": {
+    "message": "Přejmenovat"
+  },
+  "renameText": {
+    "message": "Zadejte název souboru"
+  },
+  "move": {
+    "message": "Přesunout"
+  },
+  "moveNewPath": {
+    "message": "Zadejte novou cestu"
+  },
+  "guiPath": {
+    "message": "Cesta WebUI"
+  },
+  "altSpeedEnable": {
+    "message": "Dočasné omezení rychlosti"
+  },
+  "torrentFileIsExists": {
+    "message": "Torrent byl přidán dříve"
+  },
+  "reannounce": {
+    "message": "Požádat o více peers"
+  },
+  "extra": {
+    "message": "Extra"
+  },
+  "queueTop": {
+    "message": "Na začátek"
+  },
+  "queueBottom": {
+    "message": "Na konec"
+  },
+  "requireAuthentication": {
+    "message": "Vyžadována autentizace"
+  },
+  "badgeColor": {
+    "message": "Barva odznaku ikony"
+  },
+  "magnetUri": {
+    "message": "Magnet odkaz"
+  },
+  "copy": {
+    "message": "Kopírovat"
+  },
+  "shortName": {
+    "message": "Krátký název"
+  },
+  "search": {
+    "message": "Hledat"
+  },
+  "theme": {
+    "message": "Motiv"
+  },
+  "themeSystem": {
+    "message": "Systémový"
+  },
+  "themeLight": {
+    "message": "Světlý"
+  },
+  "themeDark": {
+    "message": "Tmavý"
+  },
+  "openOptions": {
+    "message": "Otevřít nastavení"
+  },
+  "properties": {
+    "message": "Vlastnosti"
+  },
+  "copyName": {
+    "message": "Kopírovat název"
+  },
+  "copyHash": {
+    "message": "Kopírovat hash"
+  },
+  "sessionTotals": {
+    "message": "Souhrn relace"
+  },
+  "responseEmpty": {
+    "message": "Odpověď je prázdná"
+  },
+  "clearSearch": {
+    "message": "Vymazat hledání"
+  },
+  "errorRetry": {
+    "message": "Zkusit znovu"
+  },
+  "errorDetails": {
+    "message": "Podrobnosti"
+  },
+  "speedGraph": {
+    "message": "Graf rychlosti"
+  },
+  "optServer": {
+    "message": "Server"
+  },
+  "blocklist": {
+    "message": "Seznam blokovaných"
+  },
+  "blocklistEnable": {
+    "message": "Povolit seznam blokovaných"
+  },
+  "blocklistUrl": {
+    "message": "URL seznamu blokovaných"
+  },
+  "blocklistRules": {
+    "message": "Pravidla"
+  },
+  "peerFlags": {
+    "message": "Příznaky"
+  },
+  "peerSettings": {
+    "message": "Peers"
+  },
+  "peerLimitGlobal": {
+    "message": "Max. peers celkem"
+  },
+  "peerLimitPerTorrent": {
+    "message": "Max. peers na torrent"
+  },
+  "seedRatioLimited": {
+    "message": "Ukončit sdílení při poměru"
+  },
+  "seedRatioLimit": {
+    "message": "Limit poměru sdílení"
+  },
+  "idleSeedingLimitEnabled": {
+    "message": "Ukončit sdílení při nečinnosti po"
+  },
+  "idleSeedingLimit": {
+    "message": "Limit nečinnosti"
+  },
+  "networkSettings": {
+    "message": "Síť"
+  },
+  "peerPort": {
+    "message": "Port pro naslouchání"
+  },
+  "portForwardingEnabled": {
+    "message": "Povolit UPnP / NAT-PMP"
+  },
+  "encryption": {
+    "message": "Šifrování"
+  },
+  "encryptionRequired": {
+    "message": "Vyžadováno"
+  },
+  "encryptionPreferred": {
+    "message": "Upřednostňováno"
+  },
+  "encryptionTolerated": {
+    "message": "Tolerováno"
+  },
+  "dhtEnabled": {
+    "message": "Povolit DHT"
+  },
+  "pexEnabled": {
+    "message": "Povolit PEX"
+  },
+  "lpdEnabled": {
+    "message": "Povolit LPD"
+  },
+  "utpEnabled": {
+    "message": "Povolit uTP"
+  },
+  "minutes": {
+    "message": "min"
+  },
+  "OV_CAT_NO_LABEL": {
+    "message": "Bez štítku"
+  },
+  "startAddedTorrents": {
+    "message": "Spustit přidané torrenty"
+  },
+  "trashOriginalTorrentFiles": {
+    "message": "Přesunout původní soubory .torrent do koše"
+  },
+  "incompleteDirSettings": {
+    "message": "Nedokončená stahování"
+  },
+  "incompleteDirEnabled": {
+    "message": "Používat složku pro nedokončená stahování"
+  },
+  "incompleteDir": {
+    "message": "Složka pro nedokončené"
+  },
+  "renamePartialFiles": {
+    "message": "Přejmenovat neúplné soubory příponou .part"
+  },
+  "queueSettings": {
+    "message": "Fronta"
+  },
+  "downloadQueueEnabled": {
+    "message": "Omezit frontu stahování"
+  },
+  "downloadQueueSize": {
+    "message": "Max. současných stahování"
+  },
+  "seedQueueEnabled": {
+    "message": "Omezit frontu sdílení"
+  },
+  "seedQueueSize": {
+    "message": "Max. současně sdílených"
+  },
+  "queueStalledEnabled": {
+    "message": "Považovat za nečinné po"
+  },
+  "queueStalledMinutes": {
+    "message": "Časový limit zaseknutí"
+  },
+  "altSpeedSchedule": {
+    "message": "Plán omezení rychlosti"
+  },
+  "altSpeedTimeEnabled": {
+    "message": "Povolit plán omezení rychlosti"
+  },
+  "altSpeedTimeBegin": {
+    "message": "Čas zahájení"
+  },
+  "altSpeedTimeEnd": {
+    "message": "Čas ukončení"
+  },
+  "altSpeedTimeDays": {
+    "message": "Aktivní dny"
+  },
+  "daySunday": {
+    "message": "Ne"
+  },
+  "dayMonday": {
+    "message": "Po"
+  },
+  "dayTuesday": {
+    "message": "Út"
+  },
+  "dayWednesday": {
+    "message": "St"
+  },
+  "dayThursday": {
+    "message": "Čt"
+  },
+  "dayFriday": {
+    "message": "Pá"
+  },
+  "daySaturday": {
+    "message": "So"
+  },
+  "scriptSettings": {
+    "message": "Skript"
+  },
+  "scriptTorrentDoneEnabled": {
+    "message": "Spustit skript po dokončení stahování"
+  },
+  "scriptTorrentDoneFilename": {
+    "message": "Cesta ke skriptu"
+  },
+  "portTest": {
+    "message": "Otestovat port"
+  },
+  "portOpen": {
+    "message": "Port je otevřený"
+  },
+  "portClosed": {
+    "message": "Port je zavřený"
+  },
+  "portTesting": {
+    "message": "Testování..."
+  },
+  "DT_TAB_INFO": {
+    "message": "Informace"
+  },
+  "DT_TAB_TRACKERS": {
+    "message": "Trackery"
+  },
+  "DT_COMMENT": {
+    "message": "Komentář"
+  },
+  "DT_CREATOR": {
+    "message": "Vytvořil"
+  },
+  "DT_DATE_CREATED": {
+    "message": "Datum vytvoření"
+  },
+  "DT_PIECES": {
+    "message": "Části"
+  },
+  "DT_CORRUPT": {
+    "message": "Poškozeno"
+  },
+  "DT_TIME_DOWNLOADING": {
+    "message": "Doba stahování"
+  },
+  "DT_TIME_SEEDING": {
+    "message": "Doba sdílení"
+  },
+  "DT_WEBSEEDS": {
+    "message": "Webové seedy"
+  },
+  "DT_TRACKER_TIER": {
+    "message": "Úroveň"
+  },
+  "DT_TRACKER_LIST": {
+    "message": "Seznam trackerů"
+  },
+  "DT_TRACKER_LIST_HELP": {
+    "message": "Jedna URL na řádek, prázdný řádek mezi úrovněmi"
+  },
+  "DT_USE_GLOBAL": {
+    "message": "Použít globální nastavení"
+  },
+  "DT_CUSTOM": {
+    "message": "Vlastní"
+  },
+  "DT_UNLIMITED": {
+    "message": "Bez omezení"
+  },
+  "OV_COL_ACTIVITY": {
+    "message": "Naposledy aktivní"
+  },
+  "OV_COL_STARTED": {
+    "message": "Spuštěno"
+  },
+  "OV_COL_EDITED": {
+    "message": "Upraveno"
+  },
+  "OV_COL_SIZE_WHEN_DONE": {
+    "message": "Efekt. velikost"
+  },
+  "DT_METADATA": {
+    "message": "Metadata"
+  },
+  "DT_PRIVATE": {
+    "message": "Soukromý"
+  },
+  "DT_PEERS_FROM": {
+    "message": "Zdroje peers"
+  },
+  "DT_PEERS_FROM_TRACKER": {
+    "message": "Tracker"
+  },
+  "DT_PEERS_FROM_DHT": {
+    "message": "DHT"
+  },
+  "DT_PEERS_FROM_PEX": {
+    "message": "PEX"
+  },
+  "DT_PEERS_FROM_LPD": {
+    "message": "LPD"
+  },
+  "DT_PEERS_FROM_LTEP": {
+    "message": "LTEP"
+  },
+  "DT_PEERS_FROM_INCOMING": {
+    "message": "Příchozí"
+  },
+  "DT_PEERS_FROM_CACHE": {
+    "message": "Mezipaměť"
+  },
+  "DT_DOWNLOAD_LIMIT": {
+    "message": "Limit stahování"
+  },
+  "DT_UPLOAD_LIMIT": {
+    "message": "Limit odesílání"
+  },
+  "DT_ETA_IDLE": {
+    "message": "Časový limit nečinnosti"
+  },
+  "sessionStats": {
+    "message": "$active$ aktivních, $paused$ pozastavených",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "paused": {
+        "content": "$2"
+      }
     }
+  },
+  "scriptTorrentAddedEnabled": {
+    "message": "Spustit skript při přidání torrentu"
+  },
+  "scriptTorrentAddedFilename": {
+    "message": "Cesta ke skriptu (přidání)"
+  },
+  "scriptTorrentDoneSeedingEnabled": {
+    "message": "Spustit skript po dokončení sdílení"
+  },
+  "scriptTorrentDoneSeedingFilename": {
+    "message": "Cesta ke skriptu (dokončení sdílení)"
+  },
+  "sequentialDownload": {
+    "message": "Sekvenční stahování"
+  },
+  "fileCount": {
+    "message": "Počet souborů"
+  },
+  "primaryMimeType": {
+    "message": "Typ obsahu"
+  },
+  "warningBasicAuthNoSsl": {
+    "message": "Upozornění: bez SSL se vaše přihlašovací jméno a heslo odesílají po síti nešifrovaně."
+  },
+  "backupIncludesCredentials": {
+    "message": "Záloha obsahuje vaše přihlašovací jméno a heslo k serveru."
+  },
+  "restoreConnectionChanged": {
+    "message": "Tato záloha mění připojení k serveru: $changes$. Pokračovat?",
+    "placeholders": {
+      "changes": {
+        "content": "$1"
+      }
+    }
+  },
+  "folderAlreadyExists": {
+    "message": "Tato složka už je v seznamu"
+  },
+  "restoreSkippedKeys": {
+    "message": "Neplatné hodnoty byly ignorovány"
+  },
+  "notATorrentFile": {
+    "message": "Tento odkaz není souborem torrent (server vrátil webovou stránku)"
+  },
+  "noTorrentCaptured": {
+    "message": "Tento prvek nevytvořil žádný soubor torrent"
+  },
+  "bandwidthGroup": {
+    "message": "Skupina šířky pásma"
+  },
+  "noBandwidthGroup": {
+    "message": "Žádná skupina"
+  },
+  "loading": {
+    "message": "Načítání…"
+  },
+  "bandwidthGroups": {
+    "message": "Skupiny šířky pásma"
+  },
+  "honorsSessionLimits": {
+    "message": "Respektovat limity relace"
+  },
+  "noGroupsYet": {
+    "message": "Zatím žádné skupiny šířky pásma"
+  },
+  "downloadFile": {
+    "message": "Stáhnout"
+  },
+  "applyToShownFiles": {
+    "message": "Všechny zobrazené soubory"
+  },
+  "defaultTrackers": {
+    "message": "Výchozí trackery"
+  },
+  "DT_PEER_LIMIT": {
+    "message": "Maximální počet protějšků"
+  },
+  "optDiagnostic": {
+    "message": "Diagnostika"
+  },
+  "diagnosticIntro": {
+    "message": "Nedávná varování a chyby, uchovaná pro nahlášení problému. Adresa serveru a přihlašovací údaje jsou odstraněny, ale před sdílením si zprávu přečtěte."
+  },
+  "diagnosticEmpty": {
+    "message": "Zatím nic nezaznamenáno."
+  },
+  "diagnosticCopied": {
+    "message": "Zkopírováno"
+  },
+  "diagnosticClear": {
+    "message": "Vymazat záznam"
+  },
+  "OV_FL_QUEUED_CHECK": {
+    "message": "Ve frontě ke kontrole"
+  },
+  "addStartMode": {
+    "message": "Po přidání"
+  },
+  "serverDefault": {
+    "message": "Výchozí nastavení serveru"
+  },
+  "knownDirectories": {
+    "message": "Používané torrenty"
+  },
+  "OV_CAT_PAUSED": {
+    "message": "Pozastaveno"
+  },
+  "torrentErrorNoData": {
+    "message": "Nenalezena žádná data. Ověřte, že je disk se soubory připojen, a pak použijte „Vynutit kontrolu“. Pro nové stažení torrent po kontrole spusťte."
+  },
+  "torrentErrorNoDataPaused": {
+    "message": "Pozastaveno, protože nebyla nalezena žádná data. Ověřte, že je disk se soubory připojen, a pak znovu použijte „Vynutit kontrolu“. Pro nové stažení torrent spusťte."
+  },
+  "torrentErrorCorruptPiece": {
+    "message": "Část č. $piece$ je poškozená: použijte „Vynutit kontrolu“.",
+    "placeholders": {
+      "piece": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorSave": {
+    "message": "Nelze uložit „$path$“: $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      },
+      "code": {
+        "content": "$3"
+      }
+    }
+  },
+  "torrentErrorMove": {
+    "message": "Nelze přesunout „$from$“ do „$to$“: $error$ ($code$)",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorMetainfo": {
+    "message": "Nelze použít metadata z „$path$“ pro „$magnet$“: $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "magnet": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorResume": {
+    "message": "Nelze uložit soubor pro obnovení: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorPermission": {
+    "message": "Přístup odepřen"
+  },
+  "torrentErrorNoSuchFile": {
+    "message": "Soubor nebo adresář neexistuje"
+  },
+  "torrentErrorNoSpace": {
+    "message": "Na zařízení nezbývá místo"
+  },
+  "torrentErrorReadOnly": {
+    "message": "Systém souborů jen pro čtení"
+  },
+  "torrentErrorIo": {
+    "message": "Chyba vstupu/výstupu"
+  },
+  "torrentErrorTooManyFiles": {
+    "message": "Příliš mnoho otevřených souborů"
+  },
+  "torrentErrorFileTooLarge": {
+    "message": "Soubor je příliš velký"
+  },
+  "torrentErrorQuota": {
+    "message": "Překročena disková kvóta"
+  },
+  "torrentErrorTrackerTimeout": {
+    "message": "Tracker neodpověděl"
+  },
+  "torrentErrorTrackerConnect": {
+    "message": "Nelze se připojit k trackeru"
+  },
+  "torrentErrorHttp": {
+    "message": "HTTP odpověď trackeru: $status$ ($text$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      },
+      "text": {
+        "content": "$2"
+      }
+    }
+  },
+  "torrentErrorUnregistered": {
+    "message": "Torrent není u trackeru registrován: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "optSeeding": {
+    "message": "Sdílení"
+  },
+  "seedTimeTitle": {
+    "message": "Zastavit sdílení po určité době, podle trackeru"
+  },
+  "seedTimeHint": {
+    "message": "Dokončený torrent se zastaví, jakmile sdílí tolik hodin. Každý torrent se zastaví jen jednou: spusťte jej znovu a zůstane být. Kontroluje se každých pár minut, dokud je prohlížeč otevřený. Pravidla obnovená ze zálohy začínají vypnutá."
+  },
+  "seedTimeTracker": {
+    "message": "Hostitel trackeru nebo URL oznámení"
+  },
+  "seedTimeHours": {
+    "message": "Hodiny sdílení"
+  },
+  "seedTimeNone": {
+    "message": "Zatím žádné pravidlo."
+  },
+  "seedTimeInvalidTracker": {
+    "message": "Zadejte hostitele trackeru, například tracker.example.org, nebo jeho URL oznámení."
+  },
+  "seedTimeInvalidHours": {
+    "message": "Zadejte celý počet hodin, od 1 do $max$.",
+    "placeholders": {
+      "max": {
+        "content": "$1",
+        "example": "8760"
+      }
+    }
+  },
+  "seedTimeDuplicate": {
+    "message": "Pro tento tracker už pravidlo existuje."
+  },
+  "seedTimeConfirmStop": {
+    "message": "Torrenty, které už sdílely tak dlouho, budou nyní zastaveny: $count$. Pokračovat?",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "seedTimeConfirmUnknown": {
+    "message": "Server se nepodařilo kontaktovat, aby je spočítal, ale torrenty, které už sdílely tak dlouho, budou zastaveny. Pokračovat?"
+  },
+  "seedTimeRuleHours": {
+    "message": "po $hours$ h",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "seedTimeLimitReached": {
+    "message": "Sdílení zastaveno: dosažen časový limit"
+  },
+  "andMore": {
+    "message": "a další: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "torrentErrorTrackerProtocol": {
+    "message": "Nelze se připojit k trackeru přes $protocol$",
+    "placeholders": {
+      "protocol": {
+        "content": "$1",
+        "example": "IPv4"
+      }
+    }
+  },
+  "torrentErrorUnknown": {
+    "message": "Neznámá chyba"
+  },
+  "navExtension": {
+    "message": "Rozšíření"
+  },
+  "navTools": {
+    "message": "Nástroje"
+  },
+  "navConnection": {
+    "message": "Připojení"
+  },
+  "navDisplay": {
+    "message": "Zobrazení"
+  },
+  "navNotifications": {
+    "message": "Oznámení"
+  },
+  "navDownloads": {
+    "message": "Stahování"
+  },
+  "navSpeed": {
+    "message": "Rychlost"
+  },
+  "settingsSearch": {
+    "message": "Hledat v nastavení"
+  },
+  "settingsNoResult": {
+    "message": "Dotazu „$query$“ neodpovídá žádné nastavení.",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "theme"
+      }
+    }
+  },
+  "save": {
+    "message": "Uložit"
+  },
+  "settingsSaved": {
+    "message": "Uloženo"
+  },
+  "settingsChangedCount": {
+    "message": "Změněná nastavení: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "settingChanged": {
+    "message": "změněno"
+  },
+  "saveFirst": {
+    "message": "Nejprve uložte změny"
+  },
+  "numberRange": {
+    "message": "Zadejte celé číslo od $min$ do $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "numberRangeDecimal": {
+    "message": "Zadejte číslo od $min$ do $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "increase": {
+    "message": "Zvýšit"
+  },
+  "decrease": {
+    "message": "Snížit"
+  },
+  "showPassword": {
+    "message": "Zobrazit heslo"
+  },
+  "hidePassword": {
+    "message": "Skrýt heslo"
+  },
+  "removeItem": {
+    "message": "Odebrat $name$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "/data/films"
+      }
+    }
+  },
+  "seconds": {
+    "message": "s"
+  },
+  "panelAccount": {
+    "message": "Přihlášení"
+  },
+  "panelPaths": {
+    "message": "Cesty"
+  },
+  "panelWindow": {
+    "message": "Okno"
+  },
+  "panelTorrentList": {
+    "message": "Seznam torrentů"
+  },
+  "panelBackground": {
+    "message": "Na pozadí"
+  },
+  "panelIcon": {
+    "message": "Ikona rozšíření"
+  },
+  "panelAdding": {
+    "message": "Přidávání"
+  },
+  "panelLimits": {
+    "message": "Limity"
+  },
+  "panelPort": {
+    "message": "Port a přenos"
+  },
+  "panelDiscovery": {
+    "message": "Hledání peerů"
+  },
+  "panelRunProgram": {
+    "message": "Spustit program"
+  },
+  "panelLog": {
+    "message": "Protokol"
+  },
+  "addressAndPort": {
+    "message": "Adresa a port"
+  },
+  "addressMissing": {
+    "message": "Zadejte adresu serveru."
+  },
+  "rpcPath": {
+    "message": "Cesta k serveru"
+  },
+  "scheduleRange": {
+    "message": "Začátek a konec"
+  },
+  "folderPath": {
+    "message": "Cesta na serveru"
+  },
+  "foldersEmpty": {
+    "message": "Zatím žádná složka: kontextová nabídka přidává do výchozí složky."
+  },
+  "restorePlaceholder": {
+    "message": "Sem vložte zálohu."
+  },
+  "groupDuplicate": {
+    "message": "Skupina s tímto názvem už existuje."
+  },
+  "groupSpeedInvalid": {
+    "message": "Zadejte rychlosti jako celá čísla, nebo nechte pole prázdné bez limitu."
+  },
+  "addressHint": {
+    "message": "IP adresa nebo název hostitele. Výchozí port je 9091."
+  },
+  "sslHint": {
+    "message": "Šifruje komunikaci se serverem"
+  },
+  "authHint": {
+    "message": "Server vyžaduje uživatelské jméno a heslo"
+  },
+  "rpcPathHint": {
+    "message": "Výchozí je /transmission/rpc"
+  },
+  "webPathHint": {
+    "message": "Pro otevření webového rozhraní z rozšíření"
+  },
+  "themeHint": {
+    "message": "Světlý, tmavý nebo podle systému"
+  },
+  "speedGraphHint": {
+    "message": "V horní části okna"
+  },
+  "freeSpaceHint": {
+    "message": "Ve spodní části okna"
+  },
+  "hideSeedingHint": {
+    "message": "Zůstanou aktivní, ale v seznamu už nebudou"
+  },
+  "hideFinishedHint": {
+    "message": "Uvidíte jen to, co právě probíhá"
+  },
+  "uiIntervalHint": {
+    "message": "Kratší: živější seznam, ale více práce pro server"
+  },
+  "notifyDoneHint": {
+    "message": "Oznámení prohlížeče"
+  },
+  "bgIntervalHint": {
+    "message": "Když je okno rozšíření zavřené"
+  },
+  "badgeHint": {
+    "message": "Na ikoně v liště prohlížeče"
+  },
+  "treeViewHint": {
+    "message": "Podnabídky místo jediného seznamu"
+  },
+  "defaultFolderHint": {
+    "message": "Přidá do seznamu složku nastavenou na serveru"
+  },
+  "openDownloadsHint": {
+    "message": "Zobrazí tuto kategorii po každém přidání torrentu"
+  },
+  "startAddedHint": {
+    "message": "Jinak nové torrenty čekají pozastavené"
+  },
+  "trashHint": {
+    "message": "Po přidání torrentu"
+  },
+  "incompleteHint": {
+    "message": "Po dokončení stahování se soubory přesunou"
+  },
+  "partHint": {
+    "message": "Pro rozpoznání nedokončených souborů"
+  },
+  "downloadQueueHint": {
+    "message": "Kolik torrentů se stahuje současně"
+  },
+  "seedQueueHint": {
+    "message": "Kolik torrentů se sdílí současně"
+  },
+  "stalledHint": {
+    "message": "Neaktivní torrent uvolní své místo ve frontě"
+  },
+  "ratioHint": {
+    "message": "Při hodnotě 2 jste odeslali dvojnásobek velikosti torrentu"
+  },
+  "idleHint": {
+    "message": "Když už ho nikdo nestahuje"
+  },
+  "peerPortHint": {
+    "message": "Je třeba ho otevřít na routeru"
+  },
+  "upnpHint": {
+    "message": "Automaticky otevře port na routeru"
+  },
+  "utpHint": {
+    "message": "Dává přednost ostatnímu využití připojení"
+  },
+  "peerGlobalHint": {
+    "message": "Pro všechny torrenty dohromady"
+  },
+  "peerTorrentHint": {
+    "message": "Připojení pro jeden torrent"
+  },
+  "encryptionHint": {
+    "message": "Pro komunikaci s ostatními peery"
+  },
+  "dhtHint": {
+    "message": "Najde peery bez trackeru"
+  },
+  "pexHint": {
+    "message": "Peeři si navzájem předávají kontakty"
+  },
+  "lpdHint": {
+    "message": "Najde peery v místní síti"
+  },
+  "blocklistHint": {
+    "message": "Odmítá adresy ze seznamu"
+  },
+  "scheduleHint": {
+    "message": "Ve stanovených časech zapne dočasné omezení rychlosti"
+  },
+  "scheduleRangeHint": {
+    "message": "Může přesahovat půlnoc"
+  },
+  "groupsHint": {
+    "message": "Jeden limit společný pro více torrentů"
+  },
+  "scriptHint": {
+    "message": "Cesta na počítači se serverem"
+  },
+  "language": {
+    "message": "Jazyk"
+  },
+  "languageBrowser": {
+    "message": "Jazyk prohlížeče"
+  },
+  "layout": {
+    "message": "Rozvržení"
+  },
+  "layoutHint": {
+    "message": "Tabulka, nebo dva řádky na torrent s rychlostmi"
+  },
+  "layoutClassic": {
+    "message": "Klasické"
+  },
+  "layoutModern": {
+    "message": "Moderní"
+  },
+  "sortBy": {
+    "message": "Řadit podle"
+  },
+  "sortAscending": {
+    "message": "Vzestupně"
+  },
+  "sortDescending": {
+    "message": "Sestupně"
+  },
+  "sortProgress": {
+    "message": "Průběh"
+  },
+  "selectedCount": {
+    "message": "Vybráno: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noMatchingTorrents": {
+    "message": "Žádný torrent neodpovídá"
+  },
+  "startListed": {
+    "message": "Obnovit zobrazené torrenty: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopListed": {
+    "message": "Pozastavit zobrazené torrenty: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sequentialDownloadHint": {
+    "message": "Nové torrenty se stahují popořadě, aby šlo video přehrát ještě před dokončením"
+  },
+  "optionYes": {
+    "message": "Ano"
+  },
+  "optionNo": {
+    "message": "Ne"
+  },
+  "portNotTested": {
+    "message": "Nelze otestovat"
+  },
+  "preferredTransports": {
+    "message": "Přenosový protokol"
+  },
+  "preferredTransportsHint": {
+    "message": "uTP dává přednost ostatnímu využití připojení, TCP ne"
+  },
+  "transportUtpFirst": {
+    "message": "Nejdřív uTP"
+  },
+  "transportTcpFirst": {
+    "message": "Nejdřív TCP"
+  },
+  "transportUtpOnly": {
+    "message": "Jen uTP"
+  },
+  "transportTcpOnly": {
+    "message": "Jen TCP"
+  },
+  "DT_TRACKER_COMPLETED": {
+    "message": "Dokončeno"
+  },
+  "DT_TRACKER_LAST": {
+    "message": "Poslední kontakt"
+  },
+  "DT_TRACKER_NEXT": {
+    "message": "Další kontakt"
+  },
+  "peerPortRandomOnStart": {
+    "message": "Náhodný port při spuštění"
+  },
+  "peerPortRandomHint": {
+    "message": "Port se změní při každém startu serveru, proto se neotevírá na routeru ručně"
+  },
+  "severalTorrents": {
+    "message": "Tato stránka nabízí několik torrentů. Otevřete ji a vyberte ten správný"
+  },
+  "torrentLoginNeeded": {
+    "message": "Web zřejmě vyžaduje přihlášení. Přihlaste se na něm a zkuste to znovu"
+  },
+  "torrentRefused": {
+    "message": "Web odmítl torrent vydat (chyba $status$). Otevřete odkaz jednou v panelu a zkuste to znovu",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "403"
+      }
+    }
+  },
+  "reloadPageFirst": {
+    "message": "Načtěte stránku znovu a zkuste to ještě jednou"
+  },
+  "setSpeedLimit": {
+    "message": "Nastavit omezení rychlosti"
+  },
+  "removeSpeedLimit": {
+    "message": "Zrušit omezení"
+  },
+  "altSpeedDisable": {
+    "message": "Vypnout dočasné omezení rychlosti"
+  },
+  "sessionShort": {
+    "message": "Relace"
+  },
+  "diskSpace": {
+    "message": "Místo na disku"
+  },
+  "diskSpaceHint": {
+    "message": "Podíl volného místa, pod kterým přijde upozornění (qBittorrent 4.0+)"
+  },
+  "diskSpaceLow": {
+    "message": "Málo místa na disku"
+  },
+  "diskSpaceCritical": {
+    "message": "Disk je téměř plný"
+  },
+  "diskLowHint": {
+    "message": "Oranžově dole v okně. 0: nikdy"
+  },
+  "diskCriticalHint": {
+    "message": "Červeně dole v okně. 0: nikdy"
+  },
+  "diskSpaceNotification": {
+    "message": "Oznámit, když dochází místo"
+  },
+  "diskSpaceNotificationHint": {
+    "message": "Jednou pro každou hranici"
+  },
+  "torrentAddress": {
+    "message": "Adresa torrent souboru nebo magnet odkaz"
+  },
+  "labelsHint": {
+    "message": "Oddělené čárkami"
+  },
+  "removeOne": {
+    "message": "Odebrat torrent?"
+  },
+  "removeMany": {
+    "message": "Odebrat torrenty?"
+  },
+  "removeDataOne": {
+    "message": "Odebrat torrent i jeho soubory?"
+  },
+  "removeDataMany": {
+    "message": "Odebrat torrenty i jejich soubory?"
+  },
+  "removeKeepsData": {
+    "message": "Stažené soubory zůstanou na serveru."
+  },
+  "removeErasesData": {
+    "message": "Všechna stažená data budou ze serveru smazána."
+  },
+  "folder": {
+    "message": "Složka"
+  },
+  "groupTransfer": {
+    "message": "Přenos"
+  },
+  "groupDates": {
+    "message": "Data a časy"
+  },
+  "groupContent": {
+    "message": "Obsah"
+  },
+  "groupSpeed": {
+    "message": "Rychlost a připojení"
+  },
+  "partOf": {
+    "message": "$part$ z $whole$",
+    "placeholders": {
+      "part": {
+        "content": "$1"
+      },
+      "whole": {
+        "content": "$2"
+      }
+    }
+  },
+  "toDownload": {
+    "message": "Ke stažení"
+  },
+  "noMatchingFiles": {
+    "message": "Žádný soubor neodpovídá"
+  },
+  "mixedPriority": {
+    "message": "Smíšená"
+  },
+  "setupBackupTitle": {
+    "message": "Obnovit vaše nastavení?"
+  },
+  "setupBackupHint": {
+    "message": "Prohlížeč uchovává online zálohu tohoto rozšíření. Můžete pokračovat přesně tam, kde jste skončili."
+  },
+  "setupBackupServer": {
+    "message": "Váš server s uživatelským jménem a heslem"
+  },
+  "setupBackupPrefs": {
+    "message": "Vaše předvolby"
+  },
+  "setupBackupPrefsHint": {
+    "message": "Zobrazení, oznámení, kontextová nabídka a složky"
+  },
+  "setupManual": {
+    "message": "Nastavit ručně"
+  },
+  "setupStepBackup": {
+    "message": "Vaše záloha"
+  },
+  "setupStepAddress": {
+    "message": "Adresa"
+  },
+  "setupStepReady": {
+    "message": "Hotovo"
+  },
+  "setupAddressTitle": {
+    "message": "Kde je váš server?"
+  },
+  "setupAddressIntro": {
+    "message": "qBittorrent musí běžet a mít zapnutý vzdálený přístup."
+  },
+  "setupAddressLabel": {
+    "message": "Adresa qBittorrent"
+  },
+  "setupAddressHint": {
+    "message": "Vložte adresu, na které v prohlížeči otevíráte qBittorrent. Port a cesta se rozpoznají samy."
+  },
+  "setupContinue": {
+    "message": "Pokračovat"
+  },
+  "setupBack": {
+    "message": "Zpět"
+  },
+  "setupConnecting": {
+    "message": "Připojování…"
+  },
+  "setupConnect": {
+    "message": "Připojit"
+  },
+  "setupAccountTitle": {
+    "message": "Váš server je chráněný"
+  },
+  "setupAccountHint": {
+    "message": "$server$ žádá uživatelské jméno a heslo qBittorrent.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupReadyTitle": {
+    "message": "Jste připojeni"
+  },
+  "setupReadyHint": {
+    "message": "$server$ odpovídá. Vyberte, jak zobrazit torrenty. Později to můžete změnit.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupKeepBackup": {
+    "message": "Uchovat online zálohu"
+  },
+  "setupKeepBackupHint": {
+    "message": "Vaše nastavení včetně hesla se uloží do účtu prohlížeče pro vaše další počítače."
+  },
+  "setupOpenList": {
+    "message": "Zobrazit moje torrenty"
+  },
+  "setupUnreachable": {
+    "message": "Na této adrese nic neodpovídá"
+  },
+  "setupUnreachableHint": {
+    "message": "Zkontrolujte adresu a port a zda qBittorrent běží."
+  },
+  "setupCertificateHint": {
+    "message": "Pokud server používá vlastní certifikát, otevřete nejprve tuto adresu na kartě a přijměte ho."
+  },
+  "setupDenied": {
+    "message": "Server odmítá tento počítač"
+  },
+  "setupDeniedHint": {
+    "message": "V qBittorrent přidejte IP adresu tohoto počítače na seznam povolených pro vzdálený přístup a zkuste to znovu."
+  },
+  "setupHostRefused": {
+    "message": "Server odmítá tento název"
+  },
+  "setupHostRefusedHint": {
+    "message": "Použijte raději jeho IP adresu, nebo název přidejte na seznam povolených hostitelů v qBittorrent."
+  },
+  "setupNotTransmission": {
+    "message": "Toto není qBittorrent"
+  },
+  "setupNotTransmissionHint": {
+    "message": "Na této adrese něco odpovídá, ale není to qBittorrent. Zkontrolujte port a cestu."
+  },
+  "setupWrongAccount": {
+    "message": "Chybné uživatelské jméno nebo heslo"
+  },
+  "setupWrongAccountHint": {
+    "message": "Použijte ty, které jsou v qBittorrent zvoleny pro vzdálený přístup."
+  },
+  "setupBackupFailed": {
+    "message": "Online zálohu se nepodařilo uložit. Můžete to zkusit znovu v nastavení."
+  },
+  "downloadSpeedLimitEnabled": {
+    "message": "Limit the download speed"
+  },
+  "downloadSpeedLimit": {
+    "message": "Download limit"
+  },
+  "uploadSpeedLimitEnabled": {
+    "message": "Limit the upload speed"
+  },
+  "uploadSpeedLimit": {
+    "message": "Upload limit"
+  },
+  "speedLimitHint": {
+    "message": "For all torrents together, while the alternative limits are off"
+  },
+  "globalSpeedLimits": {
+    "message": "Global speed limits"
+  },
+  "globalSpeedLimitsHint": {
+    "message": "qBittorrent keeps its limits in KiB/s"
+  },
+  "altSpeedLimits": {
+    "message": "Alternative speed limits"
+  },
+  "altSpeedLimitsHint": {
+    "message": "A second pair of limits, switched on by hand or by the schedule below"
+  },
+  "altSpeedEnabled": {
+    "message": "Use the alternative limits now"
+  },
+  "altSpeedEnabledHint": {
+    "message": "Also the gauge button of the toolbar"
+  },
+  "altDownloadSpeedLimit": {
+    "message": "Alternative download limit"
+  },
+  "altUploadSpeedLimit": {
+    "message": "Alternative upload limit"
+  },
+  "altSpeedValueHint": {
+    "message": "0 means no limit"
+  },
+  "sizeUnits": {
+    "message": "Units"
+  },
+  "sizeUnitsHint": {
+    "message": "Of sizes and speeds"
+  },
+  "sizeUnitsBinary": {
+    "message": "KiB, MiB, GiB (1024)"
+  },
+  "sizeUnitsDecimal": {
+    "message": "kB, MB, GB (1000)"
+  },
+  "badgeCount": {
+    "message": "Number shown"
+  },
+  "badgeCountDownloading": {
+    "message": "Downloading"
+  },
+  "badgeCountSeeding": {
+    "message": "Seeding"
+  },
+  "badgeCountAll": {
+    "message": "All torrents"
+  },
+  "openSettings": {
+    "message": "Settings"
+  }
 }

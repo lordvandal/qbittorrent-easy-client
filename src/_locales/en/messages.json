@@ -310,7 +310,7 @@
         "message": "Notify when a download completes"
     },
     "displayActiveTorrentCountIcon": {
-        "message": "Show the number of downloading torrents"
+        "message": "Show a number on the icon"
     },
     "backgroundUpdateInterval": {
         "message": "Background refresh interval"
@@ -1729,5 +1729,74 @@
     },
     "setupBackupFailed": {
         "message": "The online backup could not be saved. You can try again in the settings."
+    },
+    "downloadSpeedLimitEnabled": {
+        "message": "Limit the download speed"
+    },
+    "downloadSpeedLimit": {
+        "message": "Download limit"
+    },
+    "uploadSpeedLimitEnabled": {
+        "message": "Limit the upload speed"
+    },
+    "uploadSpeedLimit": {
+        "message": "Upload limit"
+    },
+    "speedLimitHint": {
+        "message": "For all torrents together, while the alternative limits are off"
+    },
+    "globalSpeedLimits": {
+        "message": "Global speed limits"
+    },
+    "globalSpeedLimitsHint": {
+        "message": "qBittorrent keeps its limits in KiB/s"
+    },
+    "altSpeedLimits": {
+        "message": "Alternative speed limits"
+    },
+    "altSpeedLimitsHint": {
+        "message": "A second pair of limits, switched on by hand or by the schedule below"
+    },
+    "altSpeedEnabled": {
+        "message": "Use the alternative limits now"
+    },
+    "altSpeedEnabledHint": {
+        "message": "Also the gauge button of the toolbar"
+    },
+    "altDownloadSpeedLimit": {
+        "message": "Alternative download limit"
+    },
+    "altUploadSpeedLimit": {
+        "message": "Alternative upload limit"
+    },
+    "altSpeedValueHint": {
+        "message": "0 means no limit"
+    },
+    "sizeUnits": {
+        "message": "Units"
+    },
+    "sizeUnitsHint": {
+        "message": "Of sizes and speeds"
+    },
+    "sizeUnitsBinary": {
+        "message": "KiB, MiB, GiB (1024)"
+    },
+    "sizeUnitsDecimal": {
+        "message": "kB, MB, GB (1000)"
+    },
+    "badgeCount": {
+        "message": "Number shown"
+    },
+    "badgeCountDownloading": {
+        "message": "Downloading"
+    },
+    "badgeCountSeeding": {
+        "message": "Seeding"
+    },
+    "badgeCountAll": {
+        "message": "All"
+    },
+    "openSettings": {
+        "message": "Settings"
     }
 }

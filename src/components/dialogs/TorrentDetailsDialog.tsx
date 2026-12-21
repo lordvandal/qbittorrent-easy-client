@@ -76,7 +76,9 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
   const [peersLoading, setPeersLoading] = useState(false);
   const [details, setDetails] = useState<TorrentDetailData | null>(null);
   const [detailsLoading, setDetailsLoading] = useState(false);
-  const [detailsError, setDetailsError] = useState(false);
+  // The reason, shown with the error: "Error" alone told nothing
+  const [detailsError, setDetailsError] = useState<string | null>(null);
+  const [peersError, setPeersError] = useState<string | null>(null);
 
   // What the server holds, and what is being edited: the two tabs that can be
   // applied compare them, so that there is nothing to apply until a change
@@ -134,9 +136,13 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
     rootStore.client?.getPeers(torrentId).then(
       (data) => {
         setPeers(data);
+        setPeersError(null);
         setPeersLoading(false);
       },
-      () => setPeersLoading(false)
+      (err: Error) => {
+        setPeersError(err?.message || getMessage('unexpectedError'));
+        setPeersLoading(false);
+      }
     );
   }, [torrentId, rootStore.client]);
 
@@ -159,13 +165,13 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
             setSavedLimits(current);
             setLimits(current);
           }
-          setDetailsError(false);
+          setDetailsError(null);
           setDetailsLoading(false);
         },
-        () => {
+        (err: Error) => {
           // Without an error state the Trackers and Limits tabs rendered
           // permanently blank with no explanation and no way to retry
-          setDetailsError(true);
+          setDetailsError(err?.message || getMessage('unexpectedError'));
           setDetailsLoading(false);
         }
       );
@@ -309,7 +315,9 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
             permanently blank with no explanation */}
         {detailsError && !detailsLoading && (
           <div className="dialog-error-inline" role="alert">
-            <span>{getMessage('OV_FL_ERROR')}</span>{' '}
+            <span>
+              {getMessage('OV_FL_ERROR')}: {detailsError}
+            </span>{' '}
             <button type="button" onClick={() => fetchDetails(true)}>
               {getMessage('errorRetry')}
             </button>
@@ -317,6 +325,14 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
         )}
 
         {activeTab === 'info' && <TorrentDetailsInfoTab torrent={torrent} details={details} />}
+
+        {activeTab === 'peers' && peersError && !peersLoading && (
+          <div className="dialog-error-inline" role="alert">
+            <span>
+              {getMessage('OV_FL_ERROR')}: {peersError}
+            </span>
+          </div>
+        )}
 
         {activeTab === 'peers' && (
           <TorrentDetailsPeersTab
@@ -338,7 +354,11 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
         )}
 
         {activeTab === 'limits' && limits && (
-          <TorrentDetailsLimitsTab values={limits} onChange={handleLimitsChange} />
+          <TorrentDetailsLimitsTab
+            values={limits}
+            onChange={handleLimitsChange}
+            sessionAndPeerLimits={false}
+          />
         )}
 
         {detailsLoading && !details && activeTab !== 'peers' && (

@@ -134,7 +134,8 @@ describe('SpeedMenu — the speeds offered', () => {
   it('goes up to megabytes even from a low limit', () => {
     open('download');
     expect(ladder()).toHaveLength(10);
-    expect(ladder()[9]).toMatch(/^50 MB/);
+    // 51200 KiB/s, shown in kB/MB by the suite (50 MiB/s in the add-on's default)
+    expect(ladder()[9]).toMatch(/^52\.43 MB/);
   });
 
   it('puts a limit that is not one of them in its place', () => {
@@ -144,7 +145,7 @@ describe('SpeedMenu — the speeds offered', () => {
       ladder()
         .map((text) => text.replace('●', '').split(' ')[0])
         .slice(2, 5)
-    ).toEqual(['250', '300', '500']);
+    ).toEqual(['262.14', '307.2', '524.29']);
   });
 
   it('opens the window for any other speed, for the limit being shown', () => {

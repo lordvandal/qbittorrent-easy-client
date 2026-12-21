@@ -2,7 +2,7 @@
 // Progress - Progress bar styles
 // ===========================================
 
-@use "variables" as *;
+@use 'variables' as *;
 
 table {
   th.done,
@@ -47,7 +47,9 @@ table {
         border-radius: 2px;
         z-index: 2;
         overflow: hidden;
-        transition: width 0.3s ease, background-color 0.3s ease;
+        transition:
+          width 0.3s ease,
+          background-color 0.3s ease;
 
         // Text overlay on top of the filled bar, in the colour of the text around it:
         // the fills are chosen for that in each theme.

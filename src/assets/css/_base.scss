@@ -2,8 +2,8 @@
 // Base - Reset & Global Styles
 // ===========================================
 
-@use "variables" as *;
-@use "mixins" as *;
+@use 'variables' as *;
+@use 'mixins' as *;
 
 * {
   box-sizing: border-box;
@@ -23,7 +23,9 @@ body {
   color: var(--text-color);
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
-  transition: background-color $transition-base, color $transition-base;
+  transition:
+    background-color $transition-base,
+    color $transition-base;
 }
 
 // Set by the popup from the chosen layout

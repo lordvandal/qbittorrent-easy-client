@@ -337,9 +337,38 @@ const ENCRYPTION = ['preferred', 'required', 'tolerated'];
 const SCHEDULER_DAY_MASKS = [127, 62, 65, 2, 4, 8, 16, 32, 64, 1];
 
 /** session-get, from /app/preferences and the server state */
+/**
+ * The download folders qBittorrent knows: one per category. A category with
+ * no save path of its own downloads into a folder of its name under the
+ * default save path, as qBittorrent does in automatic mode.
+ */
+export function toServerFolders(
+  defaultPath: string,
+  categories: Record<string, { name?: string; savePath?: string }>
+): { name: string; path: string }[] {
+  const base = defaultPath.replace(/[\\/]+$/, '');
+  const separator = defaultPath.includes('\\') && !defaultPath.includes('/') ? '\\' : '/';
+  const seen = new Set<string>();
+  const folders: { name: string; path: string }[] = [];
+  for (const [key, category] of Object.entries(categories)) {
+    const name = category.name || key;
+    const path = category.savePath?.trim() || (base ? `${base}${separator}${name}` : '');
+    const normalized = path.replace(/[\\/]+$/, '');
+    if (!path || normalized === base || seen.has(normalized)) continue;
+    seen.add(normalized);
+    folders.push({ name, path });
+  }
+  return folders.sort((a, b) => a.name.localeCompare(b.name));
+}
+
 export function toSessionSettings(
   prefs: Record<string, unknown>,
-  extra: { version: string; altSpeedEnabled: boolean; freeSpace?: number }
+  extra: {
+    version: string;
+    altSpeedEnabled: boolean;
+    freeSpace?: number;
+    categories?: Record<string, { name?: string; savePath?: string }>;
+  }
 ): Record<string, unknown> {
   const num = (key: string, fallback = 0) =>
     typeof prefs[key] === 'number' ? (prefs[key] as number) : fallback;
@@ -355,6 +384,8 @@ export function toSessionSettings(
     'rpc-version-semver': '6.0.0',
     version: extra.version,
     'download-dir': str('save_path'),
+    // Not Transmission's: read by SettingsService as serverFolders
+    'qbt-folders': toServerFolders(str('save_path'), extra.categories ?? {}),
     'download-dir-free-space': extra.freeSpace,
     'speed-limit-down': dl > 0 ? Math.round(dl / SPEED_UNIT) : 0,
     'speed-limit-down-enabled': dl > 0,

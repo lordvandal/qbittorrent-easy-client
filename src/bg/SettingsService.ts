@@ -19,6 +19,8 @@ export interface NormalizedSettings {
   altDownloadSpeedLimit: number;
   altUploadSpeedLimit: number;
   downloadDir: string;
+  /** qBittorrent's categories as download folders: the server's own list */
+  serverFolders: { name: string; path: string }[];
   // undefined when the daemon omits the deprecated field (RPC 17+) or reports
   // the -1 'unknown' sentinel — lets the free-space RPC fallback engage
   downloadDirFreeSpace: number | undefined;
@@ -353,6 +355,9 @@ class SettingsService {
       altDownloadSpeedLimit: readKey<number>(settings, 'alt-speed-down', 0),
       altUploadSpeedLimit: readKey<number>(settings, 'alt-speed-up', 0),
       downloadDir: readKey<string>(settings, 'download-dir', ''),
+      serverFolders: Array.isArray(settings['qbt-folders'])
+        ? (settings['qbt-folders'] as { name: string; path: string }[])
+        : [],
       downloadDirFreeSpace: normalizeFreeSpace(
         readKey<number | undefined>(settings, 'download-dir-free-space', undefined)
       ),

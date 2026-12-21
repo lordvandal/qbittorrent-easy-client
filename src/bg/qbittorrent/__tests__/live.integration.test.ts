@@ -82,12 +82,24 @@ describe.skipIf(!url || !files.length)(
 
     it('starts, rechecks and stops them', async () => {
       const ids = added.map((entry) => entry.id);
+      // A start or stop sent while a check runs is undone by it: qBittorrent
+      // puts the torrent back as it was before the check. So wait it out.
+      const settled = async () => {
+        for (let i = 0; i < 30; i++) {
+          const ours = (await list()).filter((t) =>
+            added.some((entry) => entry.hashString === t.hashString)
+          );
+          const checking = [TR_STATUS.CHECK, TR_STATUS.CHECK_WAIT] as number[];
+          if (!ours.some((t) => checking.includes(t.status as number))) return;
+          await wait(500);
+        }
+      };
       await send('torrent-verify', { ids });
-      // A start sent while the check runs is undone by it: qBittorrent puts the
-      // torrent back as it was before the check
-      await wait(3000);
+      await wait(500);
+      await settled();
       await send('torrent-start', { ids });
       await wait(2000);
+      await settled();
       let torrents = await list();
       for (const entry of added) {
         const torrent = torrents.find((t) => t.hashString === entry.hashString);
@@ -96,6 +108,7 @@ describe.skipIf(!url || !files.length)(
       }
       await send('torrent-stop', { ids });
       await wait(1000);
+      await settled();
       torrents = await list();
       for (const entry of added) {
         expect(torrents.find((t) => t.hashString === entry.hashString)?.status).toBe(

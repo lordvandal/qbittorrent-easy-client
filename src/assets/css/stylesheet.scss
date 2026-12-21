@@ -3,22 +3,22 @@
 // ===========================================
 
 // Core
-@use "variables" as *;
-@use "mixins" as *;
-@use "fira-sans";
-@use "base";
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'fira-sans';
+@use 'base';
 
 // Components
-@use "tables";
-@use "menu";
-@use "progress";
-@use "torrent-list";
-@use "torrent-cards";
-@use "sort-menu";
-@use "status-panel";
-@use "file-list";
-@use "dialogs";
-@use "context-menu";
-@use "select";
-@use "first-run";
-@use "utilities";
+@use 'tables';
+@use 'menu';
+@use 'progress';
+@use 'torrent-list';
+@use 'torrent-cards';
+@use 'sort-menu';
+@use 'status-panel';
+@use 'file-list';
+@use 'dialogs';
+@use 'context-menu';
+@use 'select';
+@use 'first-run';
+@use 'utilities';

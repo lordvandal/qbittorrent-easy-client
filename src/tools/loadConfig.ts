@@ -88,6 +88,9 @@ function normalizeLegacyValues<T extends Config>(config: T): T {
   if (config.selectedLabel && typeof config.selectedLabel.custom === 'number') {
     config.selectedLabel.custom = !!config.selectedLabel.custom;
   }
+  // The faint default of the original (black at 40%), stored by its settings
+  // page as if chosen: moved to the solid default, a colour picked by hand stays
+  if (config.badgeColor === '0,0,0,0.40') delete config.badgeColor;
   (['showSpeedGraph', 'treeViewContextMenu', 'showFreeSpace'] as const).forEach((key) => {
     if (typeof config[key] === 'number') {
       (config as Record<string, unknown>)[key] = !!config[key];

@@ -104,23 +104,24 @@ describe('ClientStore — settings', () => {
     expect(r.client.settings?.hasDownloadDirFreeSpace).toBe(true);
   });
 
-  it('shows every speed limit in K = 1000 bytes, the daemon unit', () => {
+  it('shows every speed limit in KiB/s, the unit qBittorrent keeps them in', () => {
     const r = createRoot([], { settings: SETTINGS });
     const s = r.client.settings!;
-    expect(s.downloadSpeedLimitStr).toMatch(/^512 /);
-    expect(s.uploadSpeedLimitStr).toMatch(/^100 /);
-    expect(s.altDownloadSpeedLimitStr).toMatch(/^50 /);
-    expect(s.altUploadSpeedLimitStr).toMatch(/^10 /);
+    // Shown in kB by the suite (src/test/setup.ts): 512 KiB is 524288 bytes
+    expect(s.downloadSpeedLimitStr).toMatch(/^524\.29 /);
+    expect(s.uploadSpeedLimitStr).toMatch(/^102\.4 /);
+    expect(s.altDownloadSpeedLimitStr).toMatch(/^51\.2 /);
+    expect(s.altUploadSpeedLimitStr).toMatch(/^10\.24 /);
   });
 
-  it('daemonVersionStr names the version, with the RPC version when known', () => {
+  it('daemonVersionStr is the version the server gives', () => {
     const r = createRoot([], { settings: { ...SETTINGS, version: '4.0.6', rpcVersion: 17 } });
-    expect(r.client.settings?.daemonVersionStr).toBe('Transmission 4.0.6 (RPC 17)');
+    expect(r.client.settings?.daemonVersionStr).toBe('4.0.6');
   });
 
   it('daemonVersionStr omits an unknown RPC version and is empty without a version', () => {
     const withVersion = createRoot([], { settings: { ...SETTINGS, version: '2.94' } });
-    expect(withVersion.client.settings?.daemonVersionStr).toBe('Transmission 2.94');
+    expect(withVersion.client.settings?.daemonVersionStr).toBe('2.94');
     destroy(withVersion);
     root = null;
     const without = createRoot([], { settings: SETTINGS });
@@ -133,7 +134,8 @@ describe('ClientStore — settings', () => {
     destroy(old);
     root = null;
     const recent = createRoot([], { settings: { ...SETTINGS, rpcVersion: 17 } });
-    expect(recent.client.settings?.features.groups).toBe(true);
+    // qBittorrent has no bandwidth groups, at any level
+    expect(recent.client.settings?.features.groups).toBe(false);
   });
 });
 

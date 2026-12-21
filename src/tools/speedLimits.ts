@@ -16,8 +16,8 @@ type Setters = Record<
   Setter
 >;
 
-/** kB/s, as every limit of the daemon */
-export const SPEED_PRESETS = [50, 100, 250, 500, 1000, 2000, 5000, 10000, 20000, 50000];
+// In KiB/s, qBittorrent's unit: round numbers once shown as KiB and MiB
+export const SPEED_PRESETS = [50, 100, 256, 512, 1024, 2048, 5120, 10240, 20480, 51200];
 
 export function getSpeedLimit(settings: Values, type: SpeedType, isAlt: boolean): number {
   if (type === 'download') {

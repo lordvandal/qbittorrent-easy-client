@@ -17,8 +17,8 @@ import { getMessage } from '../tools/i18n';
 
 const logger = getLogger('ClientStore');
 
-/** Transmission expresses speed limits in K = 1000 bytes/s (tr_speed_K) */
-export const SPEED_LIMIT_UNIT = 1000;
+/** qBittorrent keeps its speed limits in KiB/s (see qbittorrent/mapping.ts) */
+export const SPEED_LIMIT_UNIT = 1024;
 
 interface TorrentSnapshot {
   id: number;
@@ -43,6 +43,10 @@ const SettingsStore = types
     altDownloadSpeedLimit: types.number,
     altUploadSpeedLimit: types.number,
     downloadDir: types.string,
+    serverFolders: types.optional(
+      types.array(types.model('ServerFolder', { name: types.string, path: types.string })),
+      []
+    ),
     downloadDirFreeSpace: types.maybe(types.number),
     sessionDownloaded: types.maybe(types.number),
     sessionUploaded: types.maybe(types.number),
@@ -97,13 +101,11 @@ const SettingsStore = types
         return getRpcFeatures(self.rpcVersion);
       },
       get daemonVersionStr(): string {
-        if (!self.version) return '';
-        const rpc = self.rpcVersion > 0 ? ` (RPC ${self.rpcVersion})` : '';
-        return `Transmission ${self.version}${rpc}`;
+        // The transport reports "qBittorrent v5.1.2": the RPC level it
+        // answers at is its own and says nothing about the server
+        return self.version ?? '';
       },
-      // Transmission's speed unit is K = 1000 bytes (tr_speed_K), and the
-      // formatter is base-10 too — multiplying by 1024 showed every limit
-      // ~2.4% too high, so a 512 KB/s limit read as '524.29 kB/s'
+      // qBittorrent keeps its limits in KiB/s: 512 is 524288 bytes/s
       get downloadSpeedLimitStr(): string {
         return speedToStr(self.downloadSpeedLimit * SPEED_LIMIT_UNIT);
       },
@@ -227,6 +229,14 @@ const ClientStore = types
           .slice(0, MAX_KNOWN_DIRECTORIES)
           .map(([directory]) => directory)
           .sort((a, b) => a.localeCompare(b));
+      },
+      /** Seeding, or waiting in the queue to seed (Transmission status 5 and 6) */
+      get seedingCount(): number {
+        let count = 0;
+        for (const torrent of self.torrents.values()) {
+          if (torrent.statusCode === 5 || torrent.statusCode === 6) count += 1;
+        }
+        return count;
       },
       get pausedCount(): number {
         let count = 0;

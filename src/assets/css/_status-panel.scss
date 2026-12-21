@@ -2,8 +2,8 @@
 // Status Panel - Footer status bar
 // ===========================================
 
-@use "variables" as *;
-@use "mixins" as *;
+@use 'variables' as *;
+@use 'mixins' as *;
 
 .status-panel {
   border-top: 1px solid var(--border-color);

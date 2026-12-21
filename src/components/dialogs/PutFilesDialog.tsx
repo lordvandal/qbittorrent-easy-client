@@ -1,4 +1,5 @@
 import type { FormEvent } from 'react';
+import allFolders from '../../tools/allFolders';
 import React, { useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
@@ -28,7 +29,12 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
   const config = rootStore?.config;
   const client = rootStore?.client;
   // Memoised: a fresh [] per render would rebuild the handlers below each time
-  const folders = useMemo(() => (config?.folders as Folder[] | undefined) ?? [], [config?.folders]);
+  const serverFolders = rootStore?.client?.settings?.serverFolders;
+  const folders = useMemo(
+    () =>
+      allFolders(config?.folders as Folder[] | undefined, serverFolders as Folder[] | undefined),
+    [config?.folders, serverFolders]
+  );
   // Only configured folders decide whether to ask: a drop with none sends at
   // once, and the destinations torrents use are offered when the dialog shows
   const hasDirectorySelect = folders.length > 0;
@@ -130,7 +136,11 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
       : getMessage('selectedCount', [String(files.length)]);
 
   const directorySelect = hasDirectorySelect ? (
-    <DirectorySelect folders={folders} knownDirectories={client?.knownDirectories} />
+    <DirectorySelect
+      folders={folders}
+      knownDirectories={client?.knownDirectories}
+      defaultDirectory={client?.settings?.downloadDir}
+    />
   ) : null;
 
   return (

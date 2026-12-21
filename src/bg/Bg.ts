@@ -177,7 +177,13 @@ class Bg {
           // The option is labelled "number of DOWNLOADING torrents": not
           // "running" (would never clear while seeding) and not merely
           // "unfinished" (would never clear while a paused torrent sits at 40%)
-          const count = this.bgStore.client.downloadingCount;
+          const client = this.bgStore.client;
+          const count =
+            config.badgeCount === 'seeding'
+              ? client.seedingCount
+              : config.badgeCount === 'all'
+                ? client.torrents.size
+                : client.downloadingCount;
           if (count > 0) {
             setBadgeText('' + count);
           } else {
@@ -206,8 +212,12 @@ class Bg {
         const config = this.bgStore.config;
         if (!config) return;
 
+        const settings = this.bgStore.client.settings;
         const dep = [
           config.folders.length,
+          // qBittorrent's categories and default folder are in the menu too
+          settings?.downloadDir,
+          settings?.serverFolders.map((folder) => folder.path).join('\n'),
           config.treeViewContextMenu,
           config.putDefaultPathInContextMenu,
           getLanguage(),
@@ -623,6 +633,8 @@ function setBadgeBackgroundColor(color: string): void {
   if (color === lastBadgeColor) return;
   lastBadgeColor = color;
   chrome.action.setBadgeBackgroundColor({ color: badgeColorOf(color) });
+  // White on the colour, whatever the browser would pick from it
+  chrome.action.setBadgeTextColor?.({ color: '#ffffff' });
 }
 
 declare const self: Window & { bg: Bg };

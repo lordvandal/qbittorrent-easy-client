@@ -36,6 +36,8 @@ export interface ConfigValues {
   diskCriticalPercent: number;
   backgroundUpdateInterval: number;
   showActiveCountBadge: boolean;
+  badgeCount: string;
+  sizeUnits: string;
   badgeColor: string;
   folders: FolderValue[];
   treeViewContextMenu: boolean;
@@ -46,6 +48,13 @@ export interface ConfigValues {
 
 /** Settings of the Transmission daemon */
 export interface DaemonValues {
+  downloadSpeedLimit: number;
+  downloadSpeedLimitEnabled: boolean;
+  uploadSpeedLimit: number;
+  uploadSpeedLimitEnabled: boolean;
+  altDownloadSpeedLimit: number;
+  altUploadSpeedLimit: number;
+  altSpeedEnabled: boolean;
   startAddedTorrents: boolean;
   sequentialDownloadDefault: boolean;
   trashOriginalTorrentFiles: boolean;
@@ -117,6 +126,13 @@ export const CONNECTION_KEYS: ReadonlySet<SettingKey> = new Set<SettingKey>([
  * switch that puts it to use, so the daemon never runs on the old one.
  */
 export const DAEMON_KEYS: readonly DaemonKey[] = [
+  'downloadSpeedLimit',
+  'downloadSpeedLimitEnabled',
+  'uploadSpeedLimit',
+  'uploadSpeedLimitEnabled',
+  'altDownloadSpeedLimit',
+  'altUploadSpeedLimit',
+  'altSpeedEnabled',
   'startAddedTorrents',
   'sequentialDownloadDefault',
   'trashOriginalTorrentFiles',
@@ -186,7 +202,15 @@ const whole = (max: number, step = 1, gate?: KeysOf<boolean>): NumberSpec => ({
 
 const YEAR_IN_MINUTES = 365 * 24 * 60;
 
+/** In KiB/s, as qBittorrent keeps them: up to 1 TiB/s */
+const SPEED_MAX = 1073741824;
+
 export const NUMBERS = {
+  downloadSpeedLimit: whole(SPEED_MAX, 100, 'downloadSpeedLimitEnabled'),
+  uploadSpeedLimit: whole(SPEED_MAX, 100, 'uploadSpeedLimitEnabled'),
+  // 0 is a real value here: no limit while the alternative limits are on
+  altDownloadSpeedLimit: { min: 0, max: SPEED_MAX, step: 100, integer: true, scale: 1 },
+  altUploadSpeedLimit: { min: 0, max: SPEED_MAX, step: 100, integer: true, scale: 1 },
   port: whole(65535),
   peerPort: whole(65535),
   peerLimitGlobal: whole(65535, 10),

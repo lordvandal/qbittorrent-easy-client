@@ -27,7 +27,7 @@ interface is that project's; what changed is the part that talks to the server.
   peers, trackers (edit the list), its own speed limits and seeding limits
 - **Add torrents**: right-click a link, a magnet or a download button; paste links; drop `.torrent` files on the
   popup. With options: folder, labels, start stopped, sequential download.
-- **Speed limits** in one click, and the alternative speed limits
+- **Speed limits** in one click, the alternative limits and a switch between them
 - **Notifications** when a download completes, and when free disk space runs low
 - **Server settings**: folders, queue, connections, ports, seeding limits, scheduler
 
@@ -51,10 +51,12 @@ The connection can be changed later in the settings, under **Connection**.
 - **qBittorrent's cross-site request protection** turns away requests that carry an add-on's origin. In
   Firefox, the add-on removes its own `Origin` from the requests it sends to your server's API, and from nothing
   else, so the protection can stay on.
-- **What qBittorrent does not have**: bandwidth groups, a "low" file priority (low counts as normal), a
-  per-torrent peer limit, per-path free space (the free space shown is that of the default save path), and the
-  blocklist update (qBittorrent reloads its IP filter itself). These settings are shown but do nothing.
-- **Speed limits are in KiB/s**, as in qBittorrent: a limit set here shows the same number there.
+- **Download folders** come from qBittorrent's categories, next to any you add in the settings.
+- **What qBittorrent does not have**: a "low" file priority (low counts as normal), per-path free space (the
+  free space shown is that of the default save path), and the blocklist update (qBittorrent reloads its IP
+  filter itself).
+- **Speed limits are in KiB/s**, as in qBittorrent: a limit set here shows the same number there. Sizes and
+  speeds show in KiB/MiB/GiB, or in kB/MB/GB if you choose so in the settings.
 
 ## Build from source
 
