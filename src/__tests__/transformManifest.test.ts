@@ -75,7 +75,7 @@ describe('transformManifest — Firefox', () => {
 
   it('sets a gecko id — a missing one is a hard ADDON_ID_REQUIRED error on AMO', () => {
     const bss = firefox().browser_specific_settings as Gecko;
-    expect(bss.gecko.id).toBe('transmission-easy-client@mthcore.github.io');
+    expect(bss.gecko.id).toBe('qbittorrent-easy-client@lordvandal.github.io');
   });
 
   it('takes the id from FIREFOX_ADDON_ID, which must equal the AMO listing GUID', () => {
@@ -103,7 +103,7 @@ describe('transformManifest — Firefox', () => {
   it('adds clipboardWrite, which Chrome grants implicitly but Firefox does not', () => {
     const out = firefox();
     const source = SOURCE.permissions as string[];
-    expect(out.permissions).toEqual([...source, 'clipboardWrite']);
+    expect(out.permissions).toEqual([...source, 'clipboardWrite', 'webRequestBlocking']);
     // Everything the source declared must survive
     for (const permission of source) expect(out.permissions).toContain(permission);
   });
@@ -135,7 +135,7 @@ describe('transformManifest — purity', () => {
     try {
       const out = transformManifest(SOURCE, 'firefox', {});
       expect((out.browser_specific_settings as Gecko).gecko.id).toBe(
-        'transmission-easy-client@mthcore.github.io'
+        'qbittorrent-easy-client@lordvandal.github.io'
       );
     } finally {
       if (previous === undefined) delete process.env.FIREFOX_ADDON_ID;

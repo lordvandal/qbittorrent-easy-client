@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "התוסף מוסיף את ממשק האינטרנט של Transmission לדפדפן שלך"
+        "message": "התוסף מוסיף את ממשק האינטרנט של qBittorrent לדפדפן שלך"
     },
     "lang": {
         "message": "he"
@@ -240,7 +240,7 @@
         "message": "הגיבוי הזה גדול מדי לאחסון המקוון של הדפדפן. הגיבוי הקיים נשמר."
     },
     "addInTorrentClient": {
-        "message": "הוסף ל-Transmission"
+        "message": "הוסף ל-qBittorrent"
     },
     "currentDirectory": {
         "message": "תיקייה נוכחית"
@@ -1457,7 +1457,7 @@
         "message": "שטח דיסק"
     },
     "diskSpaceHint": {
-        "message": "שיעור המקום הפנוי שמתחתיו תוצג אזהרה (Transmission 4.0+)"
+        "message": "שיעור המקום הפנוי שמתחתיו תוצג אזהרה (qBittorrent 4.0+)"
     },
     "diskSpaceLow": {
         "message": "מעט מקום פנוי בדיסק"
@@ -1567,13 +1567,13 @@
         "message": "איפה השרת שלך?"
     },
     "setupAddressIntro": {
-        "message": "Transmission צריך לפעול, עם גישה מרחוק מופעלת."
+        "message": "qBittorrent צריך לפעול, עם גישה מרחוק מופעלת."
     },
     "setupAddressLabel": {
-        "message": "הכתובת של Transmission"
+        "message": "הכתובת של qBittorrent"
     },
     "setupAddressHint": {
-        "message": "יש להדביק את הכתובת שבה נפתח Transmission בדפדפן. הפורט והנתיב מזוהים לבד."
+        "message": "יש להדביק את הכתובת שבה נפתח qBittorrent בדפדפן. הפורט והנתיב מזוהים לבד."
     },
     "setupContinue": {
         "message": "המשך"
@@ -1591,7 +1591,7 @@
         "message": "השרת שלך מוגן"
     },
     "setupAccountHint": {
-        "message": "$server$ מבקש את שם המשתמש והסיסמה של Transmission.",
+        "message": "$server$ מבקש את שם המשתמש והסיסמה של qBittorrent.",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1622,7 +1622,7 @@
         "message": "אין תשובה בכתובת הזו"
     },
     "setupUnreachableHint": {
-        "message": "יש לבדוק את הכתובת ואת הפורט, ואם Transmission פועל."
+        "message": "יש לבדוק את הכתובת ואת הפורט, ואם qBittorrent פועל."
     },
     "setupCertificateHint": {
         "message": "אם לשרת יש אישור אבטחה משלו, יש לפתוח קודם את הכתובת בלשונית ולאשר אותו."
@@ -1631,25 +1631,25 @@
         "message": "השרת מסרב למחשב הזה"
     },
     "setupDeniedHint": {
-        "message": "ב-Transmission, יש להוסיף את כתובת ה-IP של המחשב לרשימה הלבנה של הגישה מרחוק ולנסות שוב."
+        "message": "ב-qBittorrent, יש להוסיף את כתובת ה-IP של המחשב לרשימה הלבנה של הגישה מרחוק ולנסות שוב."
     },
     "setupHostRefused": {
         "message": "השרת מסרב לשם הזה"
     },
     "setupHostRefusedHint": {
-        "message": "יש להשתמש בכתובת ה-IP שלו, או להוסיף את השם לרשימת המארחים המותרים של Transmission."
+        "message": "יש להשתמש בכתובת ה-IP שלו, או להוסיף את השם לרשימת המארחים המותרים של qBittorrent."
     },
     "setupNotTransmission": {
-        "message": "זה לא Transmission"
+        "message": "זה לא qBittorrent"
     },
     "setupNotTransmissionHint": {
-        "message": "משהו עונה בכתובת הזו, אבל זה לא Transmission. יש לבדוק את הפורט ואת הנתיב."
+        "message": "משהו עונה בכתובת הזו, אבל זה לא qBittorrent. יש לבדוק את הפורט ואת הנתיב."
     },
     "setupWrongAccount": {
         "message": "שם המשתמש או הסיסמה שגויים"
     },
     "setupWrongAccountHint": {
-        "message": "יש להשתמש באלה שנבחרו ב-Transmission עבור הגישה מרחוק."
+        "message": "יש להשתמש באלה שנבחרו ב-qBittorrent עבור הגישה מרחוק."
     },
     "setupBackupFailed": {
         "message": "לא ניתן היה לשמור את הגיבוי המקוון. אפשר לנסות שוב בהגדרות."

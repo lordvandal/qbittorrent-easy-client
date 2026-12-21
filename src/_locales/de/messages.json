@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "Erweiterung fügt Transmission Web-GUI in Ihren Browser hinzu"
+        "message": "Erweiterung fügt qBittorrent Web-GUI in Ihren Browser hinzu"
     },
     "lang": {
         "message": "de"
@@ -240,7 +240,7 @@
         "message": "Diese Sicherung ist zu groß für den Online-Speicher des Browsers. Die vorhandene wurde behalten."
     },
     "addInTorrentClient": {
-        "message": "In Transmission hinzufügen"
+        "message": "In qBittorrent hinzufügen"
     },
     "currentDirectory": {
         "message": "Aktuelles Verzeichnis"
@@ -1457,7 +1457,7 @@
         "message": "Speicherplatz"
     },
     "diskSpaceHint": {
-        "message": "Anteil an freiem Speicher, unter dem gewarnt wird (Transmission 4.0+)"
+        "message": "Anteil an freiem Speicher, unter dem gewarnt wird (qBittorrent 4.0+)"
     },
     "diskSpaceLow": {
         "message": "Wenig Speicherplatz"
@@ -1567,13 +1567,13 @@
         "message": "Wo ist Ihr Server?"
     },
     "setupAddressIntro": {
-        "message": "Transmission muss laufen und der Fernzugriff aktiviert sein."
+        "message": "qBittorrent muss laufen und der Fernzugriff aktiviert sein."
     },
     "setupAddressLabel": {
-        "message": "Adresse von Transmission"
+        "message": "Adresse von qBittorrent"
     },
     "setupAddressHint": {
-        "message": "Fügen Sie die Adresse ein, unter der Sie Transmission im Browser öffnen. Port und Pfad werden automatisch erkannt."
+        "message": "Fügen Sie die Adresse ein, unter der Sie qBittorrent im Browser öffnen. Port und Pfad werden automatisch erkannt."
     },
     "setupContinue": {
         "message": "Weiter"
@@ -1591,7 +1591,7 @@
         "message": "Ihr Server ist geschützt"
     },
     "setupAccountHint": {
-        "message": "$server$ verlangt den Benutzernamen und das Passwort von Transmission.",
+        "message": "$server$ verlangt den Benutzernamen und das Passwort von qBittorrent.",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1622,7 +1622,7 @@
         "message": "Keine Antwort unter dieser Adresse"
     },
     "setupUnreachableHint": {
-        "message": "Prüfen Sie Adresse und Port und ob Transmission läuft."
+        "message": "Prüfen Sie Adresse und Port und ob qBittorrent läuft."
     },
     "setupCertificateHint": {
         "message": "Falls Ihr Server ein eigenes Zertifikat hat, öffnen Sie diese Adresse zuerst in einem Tab und akzeptieren Sie es."
@@ -1631,25 +1631,25 @@
         "message": "Der Server lehnt diesen Computer ab"
     },
     "setupDeniedHint": {
-        "message": "Fügen Sie in Transmission die IP-Adresse dieses Computers zur Whitelist des Fernzugriffs hinzu und versuchen Sie es erneut."
+        "message": "Fügen Sie in qBittorrent die IP-Adresse dieses Computers zur Whitelist des Fernzugriffs hinzu und versuchen Sie es erneut."
     },
     "setupHostRefused": {
         "message": "Der Server lehnt diesen Namen ab"
     },
     "setupHostRefusedHint": {
-        "message": "Verwenden Sie stattdessen seine IP-Adresse oder fügen Sie den Namen zur Host-Whitelist von Transmission hinzu."
+        "message": "Verwenden Sie stattdessen seine IP-Adresse oder fügen Sie den Namen zur Host-Whitelist von qBittorrent hinzu."
     },
     "setupNotTransmission": {
-        "message": "Das ist nicht Transmission"
+        "message": "Das ist nicht qBittorrent"
     },
     "setupNotTransmissionHint": {
-        "message": "Unter dieser Adresse antwortet etwas, aber nicht Transmission. Prüfen Sie Port und Pfad."
+        "message": "Unter dieser Adresse antwortet etwas, aber nicht qBittorrent. Prüfen Sie Port und Pfad."
     },
     "setupWrongAccount": {
         "message": "Benutzername oder Passwort falsch"
     },
     "setupWrongAccountHint": {
-        "message": "Verwenden Sie die in Transmission für den Fernzugriff gewählten Daten."
+        "message": "Verwenden Sie die in qBittorrent für den Fernzugriff gewählten Daten."
     },
     "setupBackupFailed": {
         "message": "Die Online-Sicherung konnte nicht gespeichert werden. Sie können es in den Einstellungen erneut versuchen."

@@ -619,7 +619,7 @@ describe('settings page — where it comes from', () => {
   it('shows the version next to the repository', async () => {
     await draw('/');
     const link = screen.getByRole('link', { name: 'GitHub' });
-    expect(link).toHaveAttribute('href', 'https://github.com/mthcore/Transmission-Easy-Client');
+    expect(link).toHaveAttribute('href', 'https://github.com/lordvandal/qbittorrent-easy-client');
     expect(link.parentElement).toHaveTextContent('v0.0.0-test');
   });
 });

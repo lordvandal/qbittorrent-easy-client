@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "Tarayıcınıza Transmission web arayüzü ekler"
+        "message": "Tarayıcınıza qBittorrent web arayüzü ekler"
     },
     "lang": {
         "message": "tr"
@@ -240,7 +240,7 @@
         "message": "Bu yedek, tarayıcının çevrim içi depolama alanı için çok büyük. Mevcut yedek korundu."
     },
     "addInTorrentClient": {
-        "message": "Transmission'a ekle"
+        "message": "qBittorrent'a ekle"
     },
     "currentDirectory": {
         "message": "Mevcut klasör"
@@ -1457,7 +1457,7 @@
         "message": "Disk alanı"
     },
     "diskSpaceHint": {
-        "message": "Altına düşüldüğünde uyarı verilecek boş alan oranı (Transmission 4.0+)"
+        "message": "Altına düşüldüğünde uyarı verilecek boş alan oranı (qBittorrent 4.0+)"
     },
     "diskSpaceLow": {
         "message": "Disk alanı az"
@@ -1567,13 +1567,13 @@
         "message": "Sunucunuz nerede?"
     },
     "setupAddressIntro": {
-        "message": "Transmission çalışıyor ve uzaktan erişim açık olmalıdır."
+        "message": "qBittorrent çalışıyor ve uzaktan erişim açık olmalıdır."
     },
     "setupAddressLabel": {
-        "message": "Transmission adresi"
+        "message": "qBittorrent adresi"
     },
     "setupAddressHint": {
-        "message": "Transmission'ı görmek için tarayıcınızda açtığınız adresi yapıştırın. Bağlantı noktası ve yol kendiliğinden bulunur."
+        "message": "qBittorrent'ı görmek için tarayıcınızda açtığınız adresi yapıştırın. Bağlantı noktası ve yol kendiliğinden bulunur."
     },
     "setupContinue": {
         "message": "Devam"
@@ -1591,7 +1591,7 @@
         "message": "Sunucunuz korumalı"
     },
     "setupAccountHint": {
-        "message": "$server$, Transmission kullanıcı adını ve parolasını istiyor.",
+        "message": "$server$, qBittorrent kullanıcı adını ve parolasını istiyor.",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1622,7 +1622,7 @@
         "message": "Bu adresten yanıt yok"
     },
     "setupUnreachableHint": {
-        "message": "Adresi, bağlantı noktasını ve Transmission'ın çalıştığını kontrol edin."
+        "message": "Adresi, bağlantı noktasını ve qBittorrent'ın çalıştığını kontrol edin."
     },
     "setupCertificateHint": {
         "message": "Sunucunuz kendi sertifikasını kullanıyorsa önce bu adresi bir sekmede açıp sertifikayı kabul edin."
@@ -1631,25 +1631,25 @@
         "message": "Sunucu bu bilgisayarı reddediyor"
     },
     "setupDeniedHint": {
-        "message": "Transmission'da bu bilgisayarın IP adresini uzaktan erişim izin listesine ekleyin, sonra yeniden deneyin."
+        "message": "qBittorrent'da bu bilgisayarın IP adresini uzaktan erişim izin listesine ekleyin, sonra yeniden deneyin."
     },
     "setupHostRefused": {
         "message": "Sunucu bu adı reddediyor"
     },
     "setupHostRefusedHint": {
-        "message": "Bunun yerine IP adresini kullanın ya da adı Transmission'ın ana bilgisayar izin listesine ekleyin."
+        "message": "Bunun yerine IP adresini kullanın ya da adı qBittorrent'ın ana bilgisayar izin listesine ekleyin."
     },
     "setupNotTransmission": {
-        "message": "Bu, Transmission değil"
+        "message": "Bu, qBittorrent değil"
     },
     "setupNotTransmissionHint": {
-        "message": "Bu adreste bir şey yanıt veriyor ama Transmission değil. Bağlantı noktasını ve yolu kontrol edin."
+        "message": "Bu adreste bir şey yanıt veriyor ama qBittorrent değil. Bağlantı noktasını ve yolu kontrol edin."
     },
     "setupWrongAccount": {
         "message": "Kullanıcı adı veya parola yanlış"
     },
     "setupWrongAccountHint": {
-        "message": "Transmission'da uzaktan erişim için seçilenleri kullanın."
+        "message": "qBittorrent'da uzaktan erişim için seçilenleri kullanın."
     },
     "setupBackupFailed": {
         "message": "Çevrimiçi yedek kaydedilemedi. Ayarlardan yeniden deneyebilirsiniz."

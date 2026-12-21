@@ -115,7 +115,7 @@ const Menu = observer(({ searching, onNavigate }: MenuProps) => {
             with the repository it comes from */}
         <div className="about">
           <a
-            href="https://github.com/mthcore/Transmission-Easy-Client"
+            href="https://github.com/lordvandal/qbittorrent-easy-client"
             target="_blank"
             rel="noopener noreferrer"
           >

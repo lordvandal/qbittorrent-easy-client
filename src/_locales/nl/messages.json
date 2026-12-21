@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "Extensie voegt Transmission web GUI toe aan uw browser"
+        "message": "Extensie voegt qBittorrent web GUI toe aan uw browser"
     },
     "lang": {
         "message": "nl"
@@ -240,7 +240,7 @@
         "message": "Deze back-up is te groot voor de online opslag van de browser. De bestaande is bewaard."
     },
     "addInTorrentClient": {
-        "message": "Toevoegen aan Transmission"
+        "message": "Toevoegen aan qBittorrent"
     },
     "currentDirectory": {
         "message": "Huidige map"
@@ -1457,7 +1457,7 @@
         "message": "Schijfruimte"
     },
     "diskSpaceHint": {
-        "message": "Het aandeel vrije ruimte waaronder wordt gewaarschuwd (Transmission 4.0+)"
+        "message": "Het aandeel vrije ruimte waaronder wordt gewaarschuwd (qBittorrent 4.0+)"
     },
     "diskSpaceLow": {
         "message": "Weinig schijfruimte"
@@ -1567,13 +1567,13 @@
         "message": "Waar is uw server?"
     },
     "setupAddressIntro": {
-        "message": "Transmission moet actief zijn, met toegang op afstand ingeschakeld."
+        "message": "qBittorrent moet actief zijn, met toegang op afstand ingeschakeld."
     },
     "setupAddressLabel": {
-        "message": "Adres van Transmission"
+        "message": "Adres van qBittorrent"
     },
     "setupAddressHint": {
-        "message": "Plak het adres dat u in uw browser opent om Transmission te zien. De poort en het pad worden vanzelf herkend."
+        "message": "Plak het adres dat u in uw browser opent om qBittorrent te zien. De poort en het pad worden vanzelf herkend."
     },
     "setupContinue": {
         "message": "Doorgaan"
@@ -1591,7 +1591,7 @@
         "message": "Uw server is beveiligd"
     },
     "setupAccountHint": {
-        "message": "$server$ vraagt om de gebruikersnaam en het wachtwoord van Transmission.",
+        "message": "$server$ vraagt om de gebruikersnaam en het wachtwoord van qBittorrent.",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1622,7 +1622,7 @@
         "message": "Geen antwoord op dit adres"
     },
     "setupUnreachableHint": {
-        "message": "Controleer het adres en de poort, en of Transmission actief is."
+        "message": "Controleer het adres en de poort, en of qBittorrent actief is."
     },
     "setupCertificateHint": {
         "message": "Gebruikt uw server een eigen certificaat, open dit adres dan eerst in een tabblad en accepteer het."
@@ -1631,25 +1631,25 @@
         "message": "De server weigert deze computer"
     },
     "setupDeniedHint": {
-        "message": "Voeg in Transmission het IP-adres van deze computer toe aan de whitelist voor toegang op afstand en probeer het opnieuw."
+        "message": "Voeg in qBittorrent het IP-adres van deze computer toe aan de whitelist voor toegang op afstand en probeer het opnieuw."
     },
     "setupHostRefused": {
         "message": "De server weigert deze naam"
     },
     "setupHostRefusedHint": {
-        "message": "Gebruik het IP-adres, of voeg de naam toe aan de host-whitelist van Transmission."
+        "message": "Gebruik het IP-adres, of voeg de naam toe aan de host-whitelist van qBittorrent."
     },
     "setupNotTransmission": {
-        "message": "Dit is niet Transmission"
+        "message": "Dit is niet qBittorrent"
     },
     "setupNotTransmissionHint": {
-        "message": "Er antwoordt iets op dit adres, maar het is niet Transmission. Controleer de poort en het pad."
+        "message": "Er antwoordt iets op dit adres, maar het is niet qBittorrent. Controleer de poort en het pad."
     },
     "setupWrongAccount": {
         "message": "Onjuiste gebruikersnaam of wachtwoord"
     },
     "setupWrongAccountHint": {
-        "message": "Gebruik de gegevens die in Transmission voor toegang op afstand zijn gekozen."
+        "message": "Gebruik de gegevens die in qBittorrent voor toegang op afstand zijn gekozen."
     },
     "setupBackupFailed": {
         "message": "De online back-up kon niet worden opgeslagen. U kunt het opnieuw proberen in de instellingen."

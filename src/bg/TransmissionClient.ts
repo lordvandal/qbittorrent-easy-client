@@ -1,4 +1,4 @@
-import TransmissionTransport from './TransmissionTransport';
+import QbittorrentTransport from './qbittorrent/QbittorrentTransport';
 import getLogger from '../tools/getLogger';
 import type { TorrentId } from '../types';
 import type { TransmissionResponse } from './TransmissionTransport';
@@ -72,7 +72,7 @@ interface Bg {
 }
 
 class TransmissionClient {
-  private transport: TransmissionTransport;
+  private transport: QbittorrentTransport;
   private torrentService: TorrentService;
   private fileService: FileService;
   private settingsService: SettingsService;
@@ -82,7 +82,7 @@ class TransmissionClient {
   constructor(bg: Bg) {
     const bgStore = bg.bgStore;
 
-    this.transport = new TransmissionTransport({
+    this.transport = new QbittorrentTransport({
       url: bgStore.requireConfig().url,
       getConfig: () => bgStore.requireConfig(),
       onConnected: () => {
@@ -352,6 +352,7 @@ class TransmissionClient {
   /** Called when another server takes over */
   destroy(): void {
     this.retired = true;
+    this.transport.destroy();
   }
 }
 

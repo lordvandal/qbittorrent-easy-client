@@ -1,4 +1,4 @@
-import type TransmissionTransport from './TransmissionTransport';
+import type { RpcTransport as TransmissionTransport } from './rpcTransport';
 import { readKey, assertRpcVersion, RPC_VERSION_4, RPC_VERSION_4_1 } from '../tools/rpcCompat';
 import { SETTING_DESCRIPTORS, type SettingDescriptor } from '../protocol/settings';
 import ErrorWithCode from '../tools/ErrorWithCode';

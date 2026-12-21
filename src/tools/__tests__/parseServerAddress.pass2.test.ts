@@ -13,21 +13,15 @@ describe('parseServerAddress — pass 2', () => {
     ['HTTPS://NAS.local', { hostname: 'nas.local', ssl: true }],
     [' [fe80::1]:9091 ', { hostname: 'fe80::1', port: 9091 }],
     // A path leads to the RPC behind it, on the scheme's port
+    ['http://[::1]/qbt/', { hostname: '::1', port: 80, ssl: false, pathname: '/qbt' }],
     [
-      'http://[::1]/transmission/web/',
-      { hostname: '::1', port: 80, ssl: false, pathname: '/transmission/rpc' },
+      'http://nas.local:9091/qbt/#/torrents',
+      { hostname: 'nas.local', port: 9091, ssl: false, pathname: '/qbt' },
     ],
+    ['http://nas:9091/qbt/api/v2/', { hostname: 'nas', port: 9091, ssl: false, pathname: '/qbt' }],
     [
-      'http://nas.local:9091/transmission/web/#/torrents',
-      { hostname: 'nas.local', port: 9091, ssl: false, pathname: '/transmission/rpc' },
-    ],
-    [
-      'http://nas:9091/transmission/rpc/',
-      { hostname: 'nas', port: 9091, ssl: false, pathname: '/transmission/rpc' },
-    ],
-    [
-      'https://box.example/transmission/web/index.html?x=1',
-      { hostname: 'box.example', port: 443, ssl: true, pathname: '/transmission/rpc' },
+      'https://box.example/qbt/index.html?x=1',
+      { hostname: 'box.example', port: 443, ssl: true, pathname: '/qbt' },
     ],
     // A query alone is no path
     ['http://nas.local:9091?x', { hostname: 'nas.local', port: 9091, ssl: false }],

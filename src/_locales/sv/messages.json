@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "Tillägget lägger till Transmissions webbgränssnitt i din webbläsare"
+        "message": "Tillägget lägger till qBittorrents webbgränssnitt i din webbläsare"
     },
     "lang": {
         "message": "sv"
@@ -240,7 +240,7 @@
         "message": "Den här säkerhetskopian är för stor för webbläsarens onlinelagring. Den befintliga behölls."
     },
     "addInTorrentClient": {
-        "message": "Lägg till i Transmission"
+        "message": "Lägg till i qBittorrent"
     },
     "currentDirectory": {
         "message": "Aktuell mapp"
@@ -1457,7 +1457,7 @@
         "message": "Diskutrymme"
     },
     "diskSpaceHint": {
-        "message": "Andelen ledigt utrymme som utlöser en varning (Transmission 4.0+)"
+        "message": "Andelen ledigt utrymme som utlöser en varning (qBittorrent 4.0+)"
     },
     "diskSpaceLow": {
         "message": "Ont om diskutrymme"
@@ -1567,13 +1567,13 @@
         "message": "Var finns din server?"
     },
     "setupAddressIntro": {
-        "message": "Transmission måste vara igång, med fjärråtkomst påslagen."
+        "message": "qBittorrent måste vara igång, med fjärråtkomst påslagen."
     },
     "setupAddressLabel": {
-        "message": "Adress till Transmission"
+        "message": "Adress till qBittorrent"
     },
     "setupAddressHint": {
-        "message": "Klistra in adressen du öppnar i webbläsaren för att se Transmission. Port och sökväg hittas automatiskt."
+        "message": "Klistra in adressen du öppnar i webbläsaren för att se qBittorrent. Port och sökväg hittas automatiskt."
     },
     "setupContinue": {
         "message": "Fortsätt"
@@ -1591,7 +1591,7 @@
         "message": "Din server är skyddad"
     },
     "setupAccountHint": {
-        "message": "$server$ ber om användarnamnet och lösenordet till Transmission.",
+        "message": "$server$ ber om användarnamnet och lösenordet till qBittorrent.",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1622,7 +1622,7 @@
         "message": "Inget svar på den här adressen"
     },
     "setupUnreachableHint": {
-        "message": "Kontrollera adressen och porten, och att Transmission är igång."
+        "message": "Kontrollera adressen och porten, och att qBittorrent är igång."
     },
     "setupCertificateHint": {
         "message": "Om servern har ett eget certifikat, öppna först adressen i en flik och godkänn det."
@@ -1631,25 +1631,25 @@
         "message": "Servern nekar den här datorn"
     },
     "setupDeniedHint": {
-        "message": "Lägg till datorns IP-adress i vitlistan för fjärråtkomst i Transmission och försök igen."
+        "message": "Lägg till datorns IP-adress i vitlistan för fjärråtkomst i qBittorrent och försök igen."
     },
     "setupHostRefused": {
         "message": "Servern nekar det här namnet"
     },
     "setupHostRefusedHint": {
-        "message": "Använd dess IP-adress i stället, eller lägg till namnet i vitlistan för värdar i Transmission."
+        "message": "Använd dess IP-adress i stället, eller lägg till namnet i vitlistan för värdar i qBittorrent."
     },
     "setupNotTransmission": {
-        "message": "Det här är inte Transmission"
+        "message": "Det här är inte qBittorrent"
     },
     "setupNotTransmissionHint": {
-        "message": "Något svarar på adressen, men det är inte Transmission. Kontrollera porten och sökvägen."
+        "message": "Något svarar på adressen, men det är inte qBittorrent. Kontrollera porten och sökvägen."
     },
     "setupWrongAccount": {
         "message": "Fel användarnamn eller lösenord"
     },
     "setupWrongAccountHint": {
-        "message": "Använd de som valts i Transmission för fjärråtkomst."
+        "message": "Använd de som valts i qBittorrent för fjärråtkomst."
     },
     "setupBackupFailed": {
         "message": "Säkerhetskopian kunde inte sparas online. Du kan försöka igen i inställningarna."

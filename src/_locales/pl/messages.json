@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "Rozszerzenie dodające interfejs Transmission do przeglądarki"
+        "message": "Rozszerzenie dodające interfejs qBittorrent do przeglądarki"
     },
     "lang": {
         "message": "pl"
@@ -240,7 +240,7 @@
         "message": "Ta kopia jest za duża na pamięć online przeglądarki. Dotychczasowa została zachowana."
     },
     "addInTorrentClient": {
-        "message": "Dodaj do Transmission"
+        "message": "Dodaj do qBittorrent"
     },
     "currentDirectory": {
         "message": "Bieżący katalog"
@@ -1457,7 +1457,7 @@
         "message": "Miejsce na dysku"
     },
     "diskSpaceHint": {
-        "message": "Odsetek wolnego miejsca, poniżej którego pojawia się ostrzeżenie (Transmission 4.0+)"
+        "message": "Odsetek wolnego miejsca, poniżej którego pojawia się ostrzeżenie (qBittorrent 4.0+)"
     },
     "diskSpaceLow": {
         "message": "Mało miejsca na dysku"
@@ -1567,13 +1567,13 @@
         "message": "Gdzie jest Twój serwer?"
     },
     "setupAddressIntro": {
-        "message": "Transmission musi działać i mieć włączony dostęp zdalny."
+        "message": "qBittorrent musi działać i mieć włączony dostęp zdalny."
     },
     "setupAddressLabel": {
-        "message": "Adres Transmission"
+        "message": "Adres qBittorrent"
     },
     "setupAddressHint": {
-        "message": "Wklej adres, pod którym otwierasz Transmission w przeglądarce. Port i ścieżka zostaną rozpoznane same."
+        "message": "Wklej adres, pod którym otwierasz qBittorrent w przeglądarce. Port i ścieżka zostaną rozpoznane same."
     },
     "setupContinue": {
         "message": "Dalej"
@@ -1591,7 +1591,7 @@
         "message": "Twój serwer jest chroniony"
     },
     "setupAccountHint": {
-        "message": "$server$ wymaga nazwy użytkownika i hasła Transmission.",
+        "message": "$server$ wymaga nazwy użytkownika i hasła qBittorrent.",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1622,7 +1622,7 @@
         "message": "Brak odpowiedzi pod tym adresem"
     },
     "setupUnreachableHint": {
-        "message": "Sprawdź adres i port oraz czy Transmission działa."
+        "message": "Sprawdź adres i port oraz czy qBittorrent działa."
     },
     "setupCertificateHint": {
         "message": "Jeśli serwer używa własnego certyfikatu, najpierw otwórz ten adres w karcie i go zaakceptuj."
@@ -1631,25 +1631,25 @@
         "message": "Serwer odrzuca ten komputer"
     },
     "setupDeniedHint": {
-        "message": "W Transmission dodaj adres IP tego komputera do białej listy dostępu zdalnego, a potem spróbuj ponownie."
+        "message": "W qBittorrent dodaj adres IP tego komputera do białej listy dostępu zdalnego, a potem spróbuj ponownie."
     },
     "setupHostRefused": {
         "message": "Serwer odrzuca tę nazwę"
     },
     "setupHostRefusedHint": {
-        "message": "Użyj adresu IP serwera albo dodaj nazwę do białej listy hostów Transmission."
+        "message": "Użyj adresu IP serwera albo dodaj nazwę do białej listy hostów qBittorrent."
     },
     "setupNotTransmission": {
-        "message": "To nie jest Transmission"
+        "message": "To nie jest qBittorrent"
     },
     "setupNotTransmissionHint": {
-        "message": "Coś odpowiada pod tym adresem, ale nie jest to Transmission. Sprawdź port i ścieżkę."
+        "message": "Coś odpowiada pod tym adresem, ale nie jest to qBittorrent. Sprawdź port i ścieżkę."
     },
     "setupWrongAccount": {
         "message": "Błędna nazwa użytkownika lub hasło"
     },
     "setupWrongAccountHint": {
-        "message": "Użyj tych, które wybrano w Transmission dla dostępu zdalnego."
+        "message": "Użyj tych, które wybrano w qBittorrent dla dostępu zdalnego."
     },
     "setupBackupFailed": {
         "message": "Nie udało się zapisać kopii zapasowej online. Możesz spróbować ponownie w ustawieniach."

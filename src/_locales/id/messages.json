@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "Ekstensi menambahkan antarmuka web Transmission ke browser Anda"
+        "message": "Ekstensi menambahkan antarmuka web qBittorrent ke browser Anda"
     },
     "lang": {
         "message": "id"
@@ -240,7 +240,7 @@
         "message": "Cadangan ini terlalu besar untuk penyimpanan online browser. Cadangan yang sudah ada tetap disimpan."
     },
     "addInTorrentClient": {
-        "message": "Tambah di Transmission"
+        "message": "Tambah di qBittorrent"
     },
     "currentDirectory": {
         "message": "Direktori saat ini"
@@ -1457,7 +1457,7 @@
         "message": "Ruang disk"
     },
     "diskSpaceHint": {
-        "message": "Persentase ruang kosong yang memicu peringatan (Transmission 4.0+)"
+        "message": "Persentase ruang kosong yang memicu peringatan (qBittorrent 4.0+)"
     },
     "diskSpaceLow": {
         "message": "Ruang disk menipis"
@@ -1567,13 +1567,13 @@
         "message": "Di mana server Anda?"
     },
     "setupAddressIntro": {
-        "message": "Transmission harus berjalan dengan akses jarak jauh aktif."
+        "message": "qBittorrent harus berjalan dengan akses jarak jauh aktif."
     },
     "setupAddressLabel": {
-        "message": "Alamat Transmission"
+        "message": "Alamat qBittorrent"
     },
     "setupAddressHint": {
-        "message": "Tempel alamat yang Anda buka di browser untuk melihat Transmission. Port dan jalurnya dikenali secara otomatis."
+        "message": "Tempel alamat yang Anda buka di browser untuk melihat qBittorrent. Port dan jalurnya dikenali secara otomatis."
     },
     "setupContinue": {
         "message": "Lanjutkan"
@@ -1591,7 +1591,7 @@
         "message": "Server Anda dilindungi"
     },
     "setupAccountHint": {
-        "message": "$server$ meminta nama pengguna dan kata sandi Transmission.",
+        "message": "$server$ meminta nama pengguna dan kata sandi qBittorrent.",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1622,7 +1622,7 @@
         "message": "Tidak ada respons di alamat ini"
     },
     "setupUnreachableHint": {
-        "message": "Periksa alamat dan port, dan pastikan Transmission berjalan."
+        "message": "Periksa alamat dan port, dan pastikan qBittorrent berjalan."
     },
     "setupCertificateHint": {
         "message": "Jika server memakai sertifikatnya sendiri, buka dulu alamat ini di tab dan terima sertifikatnya."
@@ -1631,25 +1631,25 @@
         "message": "Server menolak komputer ini"
     },
     "setupDeniedHint": {
-        "message": "Di Transmission, tambahkan alamat IP komputer ini ke daftar putih akses jarak jauh, lalu coba lagi."
+        "message": "Di qBittorrent, tambahkan alamat IP komputer ini ke daftar putih akses jarak jauh, lalu coba lagi."
     },
     "setupHostRefused": {
         "message": "Server menolak nama ini"
     },
     "setupHostRefusedHint": {
-        "message": "Gunakan alamat IP-nya, atau tambahkan nama ini ke daftar putih host Transmission."
+        "message": "Gunakan alamat IP-nya, atau tambahkan nama ini ke daftar putih host qBittorrent."
     },
     "setupNotTransmission": {
-        "message": "Ini bukan Transmission"
+        "message": "Ini bukan qBittorrent"
     },
     "setupNotTransmissionHint": {
-        "message": "Ada yang merespons di alamat ini, tetapi bukan Transmission. Periksa port dan jalurnya."
+        "message": "Ada yang merespons di alamat ini, tetapi bukan qBittorrent. Periksa port dan jalurnya."
     },
     "setupWrongAccount": {
         "message": "Nama pengguna atau kata sandi salah"
     },
     "setupWrongAccountHint": {
-        "message": "Gunakan yang dipilih di Transmission untuk akses jarak jauh."
+        "message": "Gunakan yang dipilih di qBittorrent untuk akses jarak jauh."
     },
     "setupBackupFailed": {
         "message": "Cadangan online tidak dapat disimpan. Anda dapat mencoba lagi di pengaturan."

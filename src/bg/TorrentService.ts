@@ -20,7 +20,7 @@ import {
 } from '../tools/rpcCompat';
 import { RECENTLY_ACTIVE_THRESHOLD, TORRENT_ADD_FAILED } from '../constants';
 import ErrorWithCode from '../tools/ErrorWithCode';
-import type TransmissionTransport from './TransmissionTransport';
+import type { RpcTransport as TransmissionTransport } from './rpcTransport';
 import type { TransmissionResponse } from './TransmissionTransport';
 import type { BandwidthPriority } from '../types/transmission';
 import {

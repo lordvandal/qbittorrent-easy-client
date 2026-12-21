@@ -1,0 +1,623 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import QbittorrentTransport from '../QbittorrentTransport';
+import { hashToId, TR_STATUS } from '../mapping';
+import { magnetInfo, torrentInfoHash, findName } from '../infoHash';
+
+/**
+ * A small qBittorrent: enough of the WebUI API to answer what the transport
+ * asks, with every request recorded so the calls themselves can be checked.
+ */
+
+const HASH_A = 'a'.repeat(40);
+const HASH_B = 'b'.repeat(40);
+
+function torrent(hash: string, extra: Record<string, unknown> = {}) {
+  return {
+    hash,
+    name: `torrent-${hash[0]}`,
+    state: 'uploading',
+    size: 1000,
+    total_size: 2000,
+    progress: 1,
+    downloaded: 1000,
+    uploaded: 3000,
+    dlspeed: 0,
+    upspeed: 4800,
+    eta: 8640000,
+    num_seeds: 0,
+    num_leechs: 2,
+    num_complete: 10,
+    num_incomplete: 5,
+    priority: 0,
+    added_on: 1700000000,
+    completion_on: 1700000500,
+    last_activity: 1700001000,
+    save_path: '/downloads/',
+    ratio: 3,
+    ratio_limit: -2,
+    seeding_time: 600,
+    seeding_time_limit: -2,
+    inactive_seeding_time_limit: -2,
+    tags: 'movies, linux',
+    category: '',
+    tracker: 'https://tracker.example/announce',
+    seq_dl: false,
+    force_start: false,
+    private: true,
+    dl_limit: 0,
+    up_limit: 0,
+    ...extra,
+  };
+}
+
+interface Call {
+  path: string;
+  method: string;
+  query: Record<string, string>;
+  form: Record<string, string>;
+  headers: Record<string, string>;
+  credentials?: RequestCredentials;
+  body?: BodyInit | null;
+}
+
+let calls: Call[];
+let torrents: ReturnType<typeof torrent>[];
+let prefs: Record<string, unknown>;
+let speedMode: string;
+let loggedIn: boolean;
+let webApiVersion: string;
+let config: { authenticationRequired: boolean; login: string; password: string };
+let refuseAdd: boolean;
+/** Whether the server asks to sign in (the add-on's own setting is apart) */
+let serverWantsAuth: boolean;
+
+function reply(status: number, body: unknown = ''): Response {
+  if (status === 204) return new Response(null, { status });
+  return new Response(typeof body === 'string' ? body : JSON.stringify(body), { status });
+}
+
+function server(call: Call): Response {
+  const { path, form, query } = call;
+  if (path === 'auth/login') {
+    if (form.username === 'me' && form.password === 'pass') {
+      loggedIn = true;
+      return reply(204);
+    }
+    return reply(200, 'Fails.');
+  }
+  const keyOk = call.headers.Authorization === 'Bearer qbt_key';
+  if (serverWantsAuth && !keyOk && !loggedIn) return reply(403, 'Forbidden');
+
+  const pick = (list: string) =>
+    list === 'all' ? torrents : torrents.filter((t) => list.split('|').includes(t.hash));
+
+  switch (path) {
+    case 'app/version':
+      return reply(200, 'v5.1.2');
+    case 'app/webapiVersion':
+      return reply(200, webApiVersion);
+    case 'app/preferences':
+      return reply(200, prefs);
+    case 'app/setPreferences':
+      Object.assign(prefs, JSON.parse(form.json));
+      return reply(200);
+    case 'transfer/speedLimitsMode':
+      return reply(200, speedMode);
+    case 'transfer/toggleSpeedLimitsMode':
+      speedMode = speedMode === '1' ? '0' : '1';
+      return reply(200);
+    case 'transfer/info':
+      return reply(200, { dl_info_speed: 1, up_info_speed: 2, dl_info_data: 30, up_info_data: 40 });
+    case 'sync/maindata':
+      return reply(200, {
+        rid: Number(query.rid) + 1,
+        full_update: query.rid === '0',
+        server_state: { free_space_on_disk: 1073741824, alltime_dl: 5, alltime_ul: 6 },
+      });
+    case 'torrents/info':
+      return reply(200, query.hashes ? pick(query.hashes) : torrents);
+    case 'torrents/files':
+      return reply(200, [
+        { index: 0, name: 'dir/a.mkv', size: 100, progress: 0.5, priority: 1 },
+        { index: 1, name: 'dir/b.nfo', size: 10, progress: 0, priority: 0 },
+      ]);
+    case 'torrents/trackers':
+      return reply(200, [
+        {
+          url: '** [DHT] **',
+          tier: -1,
+          status: 2,
+          num_seeds: 0,
+          num_leeches: 0,
+          num_downloaded: 0,
+          msg: '',
+        },
+        {
+          url: 'https://t1/announce',
+          tier: 0,
+          status: 2,
+          num_seeds: 9,
+          num_leeches: 3,
+          num_downloaded: 50,
+          msg: '',
+        },
+        {
+          url: 'https://t2/announce',
+          tier: 1,
+          status: 4,
+          num_seeds: 0,
+          num_leeches: 0,
+          num_downloaded: 0,
+          msg: 'timed out',
+        },
+      ]);
+    case 'torrents/properties':
+      return reply(200, {
+        comment: 'hello',
+        created_by: 'mktorrent',
+        creation_date: 1600000000,
+        pieces_num: 40,
+        piece_size: 262144,
+        total_wasted: 0,
+        time_elapsed: 1000,
+        seeding_time: 600,
+      });
+    case 'torrents/webseeds':
+      return reply(200, []);
+    case 'sync/torrentPeers':
+      return reply(200, {
+        peers: {
+          '1.2.3.4:5000': {
+            ip: '1.2.3.4',
+            port: 5000,
+            client: 'qBittorrent 5.1',
+            progress: 0.5,
+            dl_speed: 10,
+            up_speed: 20,
+            flags: 'D E P',
+            connection: 'μTP',
+          },
+        },
+      });
+    case 'torrents/delete':
+      torrents = torrents.filter((t) => !form.hashes.split('|').includes(t.hash));
+      return reply(200);
+    case 'torrents/add': {
+      if (refuseAdd) return reply(200, 'Fails.');
+      const urls = (call.body as FormData).get('urls');
+      const hash = magnetInfo(String(urls ?? '')).hash ?? HASH_B;
+      torrents.push(torrent(hash, { name: 'new one', state: 'metaDL' }));
+      return reply(200, 'Ok.');
+    }
+    case 'torrents/start':
+    case 'torrents/stop':
+    case 'torrents/resume':
+    case 'torrents/pause':
+    case 'torrents/setForceStart':
+    case 'torrents/recheck':
+    case 'torrents/addTags':
+    case 'torrents/removeTags':
+    case 'torrents/filePrio':
+    case 'torrents/setDownloadLimit':
+    case 'torrents/setUploadLimit':
+    case 'torrents/setShareLimits':
+    case 'torrents/toggleSequentialDownload':
+    case 'torrents/addTrackers':
+    case 'torrents/removeTrackers':
+      return webApiVersion < '2.11' && (path === 'torrents/start' || path === 'torrents/stop')
+        ? reply(404)
+        : reply(200);
+    case 'torrents/topPrio':
+      return reply(409, 'Torrent queueing must be enabled');
+    default:
+      return reply(404, 'Not Found');
+  }
+}
+
+const fetchMock = vi.fn(async (url: string, init: RequestInit) => {
+  const parsed = new URL(url);
+  const path = parsed.pathname.replace(/^\/api\/v2\//, '');
+  const form: Record<string, string> = {};
+  if (typeof init.body === 'string') {
+    for (const [key, value] of new URLSearchParams(init.body)) form[key] = value;
+  }
+  const call: Call = {
+    path,
+    method: init.method ?? 'GET',
+    query: Object.fromEntries(parsed.searchParams),
+    form,
+    headers: (init.headers ?? {}) as Record<string, string>,
+    credentials: init.credentials,
+    body: init.body,
+  };
+  calls.push(call);
+  return server(call);
+});
+
+function make() {
+  return new QbittorrentTransport({
+    url: 'https://qbt.example:443/',
+    getConfig: () => config,
+    onConnected: vi.fn(),
+  });
+}
+
+const paths = () => calls.map((call) => call.path);
+const last = () => calls[calls.length - 1];
+
+beforeEach(() => {
+  vi.stubGlobal('fetch', fetchMock);
+  calls = [];
+  torrents = [torrent(HASH_A), torrent(HASH_B, { state: 'stoppedDL', progress: 0.4 })];
+  prefs = { save_path: '/downloads', dl_limit: 0, up_limit: 512000, alt_dl_limit: 10240 };
+  speedMode = '0';
+  loggedIn = false;
+  webApiVersion = '2.11.4';
+  config = { authenticationRequired: true, login: '', password: 'qbt_key' };
+  refuseAdd = false;
+  serverWantsAuth = true;
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe('QbittorrentTransport — authentication', () => {
+  it('sends an API key as a Bearer token, without cookies', async () => {
+    await make().sendAction({ method: 'torrent-get', arguments: { fields: ['id'] } });
+    expect(calls[0].headers.Authorization).toBe('Bearer qbt_key');
+    expect(calls[0].credentials).toBe('omit');
+    expect(calls[0].path).toBe('torrents/info');
+  });
+
+  it('signs in with a username and password when the session is refused', async () => {
+    config = { authenticationRequired: true, login: 'me', password: 'pass' };
+    const response = await make().sendAction({
+      method: 'torrent-get',
+      arguments: { fields: ['id'] },
+    });
+    expect(paths()).toEqual(['torrents/info', 'auth/login', 'torrents/info']);
+    expect(calls[2].credentials).toBe('include');
+    expect((response.arguments.torrents as unknown[]).length).toBe(2);
+  });
+
+  it('reports a wrong password as 401', async () => {
+    config = { authenticationRequired: true, login: 'me', password: 'nope' };
+    await expect(
+      make().sendAction({ method: 'torrent-get', arguments: { fields: ['id'] } })
+    ).rejects.toMatchObject({ code: 'RESPONSE_IS_NOT_OK', status: 401 });
+  });
+
+  it('reports a server that wants a sign-in when none is set', async () => {
+    config = { authenticationRequired: false, login: '', password: '' };
+    await expect(
+      make().sendAction({ method: 'torrent-get', arguments: { fields: ['id'] } })
+    ).rejects.toMatchObject({ status: 403 });
+  });
+});
+
+describe('QbittorrentTransport — the torrent list', () => {
+  it('answers torrent-get in Transmission terms', async () => {
+    const response = await make().sendAction({
+      method: 'torrent-get',
+      arguments: { fields: ['id'] },
+    });
+    expect(response.result).toBe('success');
+    const [a, b] = response.arguments.torrents as Record<string, unknown>[];
+    expect(a).toMatchObject({
+      id: hashToId(HASH_A),
+      hashString: HASH_A,
+      status: TR_STATUS.SEED,
+      totalSize: 2000,
+      sizeWhenDone: 1000,
+      percentDone: 1,
+      rateUpload: 4800,
+      eta: -1,
+      labels: ['movies', 'linux'],
+      isPrivate: true,
+      downloadDir: '/downloads/',
+      trackerStats: [{ seederCount: 10, leecherCount: 5 }],
+    });
+    expect(b).toMatchObject({ status: TR_STATUS.STOPPED, percentDone: 0.4, isFinished: false });
+  });
+
+  it('reports the torrents that left since the last list', async () => {
+    const transport = make();
+    await transport.sendAction({ method: 'torrent-get', arguments: { fields: ['id'] } });
+    torrents = torrents.filter((t) => t.hash !== HASH_B);
+    const response = await transport.sendAction({
+      method: 'torrent-get',
+      arguments: { fields: ['id'], ids: 'recently-active' },
+    });
+    expect(response.arguments.removed).toEqual([hashToId(HASH_B)]);
+  });
+
+  it('reads files, peers, trackers and properties for one torrent', async () => {
+    const transport = make();
+    await transport.sendAction({ method: 'torrent-get', arguments: { fields: ['id'] } });
+    const id = hashToId(HASH_A);
+
+    const files = await transport.sendAction({
+      method: 'torrent-get',
+      arguments: { fields: ['id', 'files', 'fileStats'], ids: [id] },
+    });
+    const [withFiles] = files.arguments.torrents as Record<string, unknown>[];
+    expect(withFiles.files).toEqual([
+      { name: 'dir/a.mkv', length: 100, bytesCompleted: 50 },
+      { name: 'dir/b.nfo', length: 10, bytesCompleted: 0 },
+    ]);
+    expect(withFiles.fileStats).toMatchObject([
+      { wanted: true, priority: 0 },
+      { wanted: false, priority: 0 },
+    ]);
+
+    const peers = await transport.sendAction({
+      method: 'torrent-get',
+      arguments: { fields: ['id', 'peers'], ids: [id] },
+    });
+    const [withPeers] = peers.arguments.torrents as Record<string, unknown>[];
+    expect(withPeers.peers).toEqual([
+      expect.objectContaining({
+        address: '1.2.3.4',
+        clientName: 'qBittorrent 5.1',
+        rateToClient: 10,
+        rateToPeer: 20,
+        isEncrypted: true,
+        isUTP: true,
+      }),
+    ]);
+
+    const details = await transport.sendAction({
+      method: 'torrent-get',
+      arguments: { fields: ['id', 'comment', 'trackerList', 'trackerStats'], ids: [id] },
+    });
+    const [withDetails] = details.arguments.torrents as Record<string, unknown>[];
+    expect(withDetails).toMatchObject({
+      comment: 'hello',
+      creator: 'mktorrent',
+      pieceCount: 40,
+      secondsDownloading: 400,
+      trackerList: 'https://t1/announce\n\nhttps://t2/announce',
+    });
+    // The DHT pseudo-tracker is not a tracker
+    expect((withDetails.trackerStats as unknown[]).length).toBe(2);
+  });
+});
+
+describe('QbittorrentTransport — actions', () => {
+  it('stops with the 5.0 names, and with the old ones before', async () => {
+    await make().sendAction({ method: 'torrent-stop', arguments: { ids: [HASH_A] } });
+    expect(paths()).toContain('torrents/stop');
+    expect(calls.find((call) => call.path === 'torrents/stop')?.form.hashes).toBe(HASH_A);
+
+    calls = [];
+    webApiVersion = '2.9.3';
+    await make().sendAction({ method: 'torrent-start', arguments: { ids: [HASH_A] } });
+    expect(paths()).toContain('torrents/resume');
+  });
+
+  it('finds a numeric id by its hash', async () => {
+    await make().sendAction({ method: 'torrent-verify', arguments: { ids: [hashToId(HASH_B)] } });
+    expect(last()).toMatchObject({ path: 'torrents/recheck', form: { hashes: HASH_B } });
+  });
+
+  it('removes with or without the data', async () => {
+    const transport = make();
+    await transport.sendAction({ method: 'torrent-remove', arguments: { ids: [HASH_A] } });
+    expect(last()?.form).toEqual({ hashes: HASH_A, deleteFiles: 'false' });
+    await transport.sendAction({
+      method: 'torrent-remove',
+      arguments: { ids: [HASH_B], 'delete-local-data': true },
+    });
+    expect(last()?.form).toEqual({ hashes: HASH_B, deleteFiles: 'true' });
+  });
+
+  it('turns labels into tags, removing the ones left out', async () => {
+    const transport = make();
+    await transport.sendAction({ method: 'torrent-get', arguments: { fields: ['id'] } });
+    await transport.sendAction({
+      method: 'torrent-set',
+      arguments: { ids: [HASH_A], labels: ['movies', 'hd'] },
+    });
+    expect(calls.find((c) => c.path === 'torrents/removeTags')?.form).toEqual({
+      hashes: HASH_A,
+      tags: 'linux',
+    });
+    expect(calls.find((c) => c.path === 'torrents/addTags')?.form).toEqual({
+      hashes: HASH_A,
+      tags: 'movies,hd',
+    });
+  });
+
+  it('leaves excluded files alone when a priority is set', async () => {
+    await make().sendAction({
+      method: 'torrent-set',
+      arguments: { ids: [HASH_A], 'priority-high': [0, 1] },
+    });
+    expect(calls.find((c) => c.path === 'torrents/filePrio')?.form).toEqual({
+      hash: HASH_A,
+      id: '0',
+      priority: '6',
+    });
+  });
+
+  it('includes and excludes files', async () => {
+    await make().sendAction({
+      method: 'torrent-set',
+      arguments: { ids: [HASH_A], 'files-unwanted': [0] },
+    });
+    expect(calls.find((c) => c.path === 'torrents/filePrio')?.form).toEqual({
+      hash: HASH_A,
+      id: '0',
+      priority: '0',
+    });
+  });
+
+  it('sets per-torrent speed limits in bytes', async () => {
+    await make().sendAction({
+      method: 'torrent-set',
+      arguments: {
+        ids: [HASH_A],
+        downloadLimited: true,
+        downloadLimit: 500,
+        uploadLimited: false,
+        uploadLimit: 100,
+      },
+    });
+    expect(calls.find((c) => c.path === 'torrents/setDownloadLimit')?.form.limit).toBe('512000');
+    expect(calls.find((c) => c.path === 'torrents/setUploadLimit')?.form.limit).toBe('0');
+  });
+
+  it('edits the tracker list by difference', async () => {
+    await make().sendAction({
+      method: 'torrent-set',
+      arguments: { ids: [HASH_A], trackerList: 'https://t1/announce\n\nhttps://t3/announce' },
+    });
+    expect(calls.find((c) => c.path === 'torrents/removeTrackers')?.form.urls).toBe(
+      'https://t2/announce'
+    );
+    expect(calls.find((c) => c.path === 'torrents/addTrackers')?.form.urls).toBe(
+      'https://t3/announce'
+    );
+  });
+
+  it('says why the queue cannot be ordered', async () => {
+    await expect(
+      make().sendAction({ method: 'queue-move-top', arguments: { ids: [HASH_A] } })
+    ).rejects.toMatchObject({ code: 'TRANSMISSION_ERROR' });
+  });
+});
+
+describe('QbittorrentTransport — adding', () => {
+  const magnet = (hash: string) => `magnet:?xt=urn:btih:${hash}&dn=My%20Name`;
+
+  it('adds a magnet and names the torrent it became', async () => {
+    const hash = 'c'.repeat(40);
+    const response = await make().sendAction({
+      method: 'torrent-add',
+      arguments: { filename: magnet(hash), 'download-dir': '/movies', paused: true, labels: ['x'] },
+    });
+    const add = calls.find((c) => c.path === 'torrents/add');
+    const form = add?.body as FormData;
+    expect(form.get('urls')).toBe(magnet(hash));
+    expect(form.get('savepath')).toBe('/movies');
+    expect(form.get('stopped')).toBe('true');
+    expect(form.get('tags')).toBe('x');
+    expect(response.arguments['torrent-added']).toEqual({
+      id: hashToId(hash),
+      name: 'new one',
+      hashString: hash,
+    });
+  });
+
+  it('reports a torrent that is already there, without adding it', async () => {
+    const response = await make().sendAction({
+      method: 'torrent-add',
+      arguments: { filename: magnet(HASH_A) },
+    });
+    expect(paths()).not.toContain('torrents/add');
+    expect(response.arguments['torrent-duplicate']).toMatchObject({ hashString: HASH_A });
+  });
+
+  it('says so when qBittorrent refuses it', async () => {
+    refuseAdd = true;
+    await expect(
+      make().sendAction({ method: 'torrent-add', arguments: { filename: magnet('d'.repeat(40)) } })
+    ).rejects.toMatchObject({ code: 'TRANSMISSION_ERROR' });
+  });
+});
+
+describe('QbittorrentTransport — the session', () => {
+  it('answers session-get, at feature level 18', async () => {
+    const transport = make();
+    const response = await transport.sendAction({ method: 'session-get' });
+    expect(transport.rpcVersion).toBe(18);
+    expect(response.arguments).toMatchObject({
+      version: 'qBittorrent v5.1.2',
+      'download-dir': '/downloads',
+      'download-dir-free-space': 1073741824,
+      'speed-limit-down-enabled': false,
+      'speed-limit-up-enabled': true,
+      'speed-limit-up': 500,
+      'alt-speed-enabled': false,
+      'alt-speed-down': 10,
+    });
+  });
+
+  it('remembers a limit that is switched off, to switch it back on', async () => {
+    const transport = make();
+    await transport.sendAction({ method: 'session-get' });
+    await transport.sendAction({
+      method: 'session-set',
+      arguments: { 'speed-limit-up-enabled': false },
+    });
+    expect(prefs.up_limit).toBe(0);
+    const off = await transport.sendAction({ method: 'session-get' });
+    expect(off.arguments).toMatchObject({ 'speed-limit-up': 500, 'speed-limit-up-enabled': false });
+    await transport.sendAction({
+      method: 'session-set',
+      arguments: { 'speed-limit-up-enabled': true },
+    });
+    expect(prefs.up_limit).toBe(512000);
+  });
+
+  it('switches the alternative limits with their own toggle', async () => {
+    await make().sendAction({ method: 'session-set', arguments: { 'alt-speed-enabled': true } });
+    expect(speedMode).toBe('1');
+    expect(paths()).not.toContain('app/setPreferences');
+  });
+
+  it('answers session-stats and free-space', async () => {
+    const transport = make();
+    const stats = await transport.sendAction({ method: 'session-stats' });
+    expect(stats.arguments['current-stats']).toMatchObject({
+      downloadedBytes: 30,
+      uploadedBytes: 40,
+    });
+    expect(stats.arguments['cumulative-stats']).toMatchObject({
+      downloadedBytes: 5,
+      uploadedBytes: 6,
+    });
+    const free = await transport.sendAction({ method: 'free-space', arguments: { path: '/x' } });
+    expect(free.arguments['size-bytes']).toBe(1073741824);
+  });
+
+  it('has no bandwidth groups, and says so without failing', async () => {
+    const response = await make().sendAction({ method: 'group-get' });
+    expect(response.arguments).toEqual({ group: [] });
+  });
+});
+
+describe('infoHash', () => {
+  // d8:announce3:url4:infod6:lengthi1e4:name3:abc12:piece lengthi16384e6:pieces0:ee
+  const file = new TextEncoder().encode(
+    'd8:announce3:url4:infod6:lengthi1e4:name3:abc12:piece lengthi16384e6:pieces0:ee'
+  );
+
+  it('hashes the info dictionary of a .torrent', async () => {
+    const info = new TextEncoder().encode(
+      'd6:lengthi1e4:name3:abc12:piece lengthi16384e6:pieces0:e'
+    );
+    const digest = await crypto.subtle.digest('SHA-1', info);
+    const expected = Array.from(new Uint8Array(digest), (b) =>
+      b.toString(16).padStart(2, '0')
+    ).join('');
+    expect(await torrentInfoHash(file)).toBe(expected);
+    expect(findName(file)).toBe('abc');
+  });
+
+  it('reads the hash and name of a magnet, hex or base32', () => {
+    expect(magnetInfo(`magnet:?xt=urn:btih:${'A'.repeat(40)}&dn=Some+Name`)).toEqual({
+      hash: 'a'.repeat(40),
+      name: 'Some Name',
+    });
+    // 32 base32 characters are the same 160 bits
+    expect(magnetInfo('magnet:?xt=urn:btih:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA').hash).toBe(
+      '0'.repeat(40)
+    );
+  });
+
+  it('is not fooled by something that is not a torrent', async () => {
+    expect(await torrentInfoHash(new TextEncoder().encode('<html>'))).toBeNull();
+  });
+});

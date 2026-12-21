@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "Extensia adaugă interfața web Transmission în browserul dvs."
+        "message": "Extensia adaugă interfața web qBittorrent în browserul dvs."
     },
     "lang": {
         "message": "ro"
@@ -240,7 +240,7 @@
         "message": "Această copie de rezervă este prea mare pentru spațiul online al browserului. Cea existentă a fost păstrată."
     },
     "addInTorrentClient": {
-        "message": "Adaugă în Transmission"
+        "message": "Adaugă în qBittorrent"
     },
     "currentDirectory": {
         "message": "Director curent"
@@ -1457,7 +1457,7 @@
         "message": "Spațiu pe disc"
     },
     "diskSpaceHint": {
-        "message": "Procentul de spațiu liber sub care se afișează un avertisment (Transmission 4.0+)"
+        "message": "Procentul de spațiu liber sub care se afișează un avertisment (qBittorrent 4.0+)"
     },
     "diskSpaceLow": {
         "message": "Spațiu redus pe disc"
@@ -1567,13 +1567,13 @@
         "message": "Unde este serverul dvs.?"
     },
     "setupAddressIntro": {
-        "message": "Transmission trebuie să ruleze, cu accesul la distanță activat."
+        "message": "qBittorrent trebuie să ruleze, cu accesul la distanță activat."
     },
     "setupAddressLabel": {
-        "message": "Adresa Transmission"
+        "message": "Adresa qBittorrent"
     },
     "setupAddressHint": {
-        "message": "Lipiți adresa pe care o deschideți în browser pentru a vedea Transmission. Portul și calea sunt recunoscute automat."
+        "message": "Lipiți adresa pe care o deschideți în browser pentru a vedea qBittorrent. Portul și calea sunt recunoscute automat."
     },
     "setupContinue": {
         "message": "Continuă"
@@ -1591,7 +1591,7 @@
         "message": "Serverul dvs. este protejat"
     },
     "setupAccountHint": {
-        "message": "$server$ cere numele de utilizator și parola pentru Transmission.",
+        "message": "$server$ cere numele de utilizator și parola pentru qBittorrent.",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1622,7 +1622,7 @@
         "message": "Niciun răspuns la această adresă"
     },
     "setupUnreachableHint": {
-        "message": "Verificați adresa și portul, și că Transmission rulează."
+        "message": "Verificați adresa și portul, și că qBittorrent rulează."
     },
     "setupCertificateHint": {
         "message": "Dacă serverul folosește un certificat propriu, deschideți mai întâi această adresă într-o filă și acceptați-l."
@@ -1631,25 +1631,25 @@
         "message": "Serverul refuză acest computer"
     },
     "setupDeniedHint": {
-        "message": "În Transmission, adăugați adresa IP a acestui computer la lista albă a accesului la distanță, apoi încercați din nou."
+        "message": "În qBittorrent, adăugați adresa IP a acestui computer la lista albă a accesului la distanță, apoi încercați din nou."
     },
     "setupHostRefused": {
         "message": "Serverul refuză acest nume"
     },
     "setupHostRefusedHint": {
-        "message": "Folosiți adresa lui IP sau adăugați numele la lista albă de gazde din Transmission."
+        "message": "Folosiți adresa lui IP sau adăugați numele la lista albă de gazde din qBittorrent."
     },
     "setupNotTransmission": {
-        "message": "Acesta nu este Transmission"
+        "message": "Acesta nu este qBittorrent"
     },
     "setupNotTransmissionHint": {
-        "message": "Ceva răspunde la această adresă, dar nu este Transmission. Verificați portul și calea."
+        "message": "Ceva răspunde la această adresă, dar nu este qBittorrent. Verificați portul și calea."
     },
     "setupWrongAccount": {
         "message": "Nume de utilizator sau parolă greșite"
     },
     "setupWrongAccountHint": {
-        "message": "Folosiți-le pe cele alese în Transmission pentru accesul la distanță."
+        "message": "Folosiți-le pe cele alese în qBittorrent pentru accesul la distanță."
     },
     "setupBackupFailed": {
         "message": "Backupul online nu a putut fi salvat. Puteți încerca din nou în setări."

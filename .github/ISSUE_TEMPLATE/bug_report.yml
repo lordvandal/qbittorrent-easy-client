@@ -1,5 +1,5 @@
 name: Bug report
-description: Something does not work in Transmission Easy Client
+description: Something does not work in qBittorrent Easy Client
 labels: [bug]
 body:
   - type: markdown
@@ -39,9 +39,9 @@ body:
   - type: input
     id: daemon
     attributes:
-      label: Version of Transmission
+      label: Version of qBittorrent
       description: Under the name of the extension, on the settings page.
-      placeholder: Transmission 4.1.0 (RPC 18)
+      placeholder: qBittorrent 5.1.2
   - type: textarea
     id: what
     attributes:

@@ -6,24 +6,19 @@ const urls = (text: string) => serverCandidates(text).map(buildServerUrl);
 
 describe('serverCandidates — pass 2', () => {
   it('splits a host, its port and a path typed without a scheme', () => {
-    expect(urls('nas.local:9091/transmission/web/')).toEqual([
-      'https://nas.local:9091/transmission/rpc',
-      'http://nas.local:9091/transmission/rpc',
+    expect(urls('nas.local:8080/qbt/')).toEqual([
+      'https://nas.local:8080/qbt',
+      'http://nas.local:8080/qbt',
     ]);
   });
 
   it('brackets an IPv6 literal in every candidate', () => {
-    expect(urls('[::1]:9091')).toEqual([
-      'https://[::1]:9091/transmission/rpc',
-      'http://[::1]:9091/transmission/rpc',
-    ]);
+    expect(urls('[::1]:8080')).toEqual(['https://[::1]:8080', 'http://[::1]:8080']);
   });
 
-  it('tries the path itself after the RPC under it, for a reverse proxy', () => {
+  it('keeps a subfolder as the base path, for a reverse proxy', () => {
     expect(urls('https://box.example/torrents')).toEqual([
-      'https://box.example:443/torrents/rpc',
       'https://box.example:443/torrents',
-      `https://box.example:${DEFAULT_PORT}/torrents/rpc`,
       `https://box.example:${DEFAULT_PORT}/torrents`,
     ]);
   });
@@ -33,9 +28,6 @@ describe('serverCandidates — pass 2', () => {
   });
 
   it('drops the credentials of a URL', () => {
-    expect(urls('http://me:pw@nas:9091/')).toEqual([
-      'http://nas:9091/transmission/rpc',
-      'https://nas:9091/transmission/rpc',
-    ]);
+    expect(urls('http://me:pw@nas:8080/')).toEqual(['http://nas:8080', 'https://nas:8080']);
   });
 });

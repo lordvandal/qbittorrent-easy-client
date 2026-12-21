@@ -2,7 +2,8 @@ import parseServerAddress from './parseServerAddress';
 import type { ServerConnection } from './serverUrl';
 import rpcPaths, { splitPath } from './rpcPaths';
 
-export const DEFAULT_PORT = 9091;
+/** qBittorrent's Web UI port out of the box */
+export const DEFAULT_PORT = 8080;
 export { DEFAULT_RPC_PATH } from './rpcPaths';
 
 /**

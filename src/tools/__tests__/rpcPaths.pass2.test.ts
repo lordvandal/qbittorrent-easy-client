@@ -7,14 +7,17 @@ describe('rpcPaths', () => {
     ['/', [DEFAULT_RPC_PATH]],
     ['//', [DEFAULT_RPC_PATH]],
     ['/index.html', [DEFAULT_RPC_PATH]],
-    ['/transmission/web/', ['/transmission/rpc']],
-    ['/transmission/web', ['/transmission/rpc']],
-    ['/transmission/web/index.html', ['/transmission/rpc']],
-    ['/transmission/web/?a=1#b', ['/transmission/rpc']],
-    ['/transmission/rpc/', ['/transmission/rpc']],
-    ['/transmission/rpc', ['/transmission/rpc']],
-    ['/web/', ['/rpc']],
-    ['/proxy/tr/', ['/proxy/tr/rpc', '/proxy/tr']],
+    // What qBittorrent's Web UI shows in the address bar
+    ['/#/settings/webui', [DEFAULT_RPC_PATH]],
+    ['/?a=1#b', [DEFAULT_RPC_PATH]],
+    // An API address pasted whole
+    ['/api/v2/app/version', [DEFAULT_RPC_PATH]],
+    ['/api/v2', [DEFAULT_RPC_PATH]],
+    // Behind a reverse proxy, in a subfolder
+    ['/qbt/', ['/qbt']],
+    ['/qbt', ['/qbt']],
+    ['/proxy/qbt/index.html', ['/proxy/qbt']],
+    ['/proxy/qbt/api/v2/torrents/info', ['/proxy/qbt']],
   ])('%j leads to %j', (path, expected) => {
     expect(rpcPaths(path)).toEqual(expected);
   });

@@ -244,10 +244,10 @@ describe('BackupPanels — a backup that changes the server', () => {
   it('does not invent a change for a key that was never stored', async () => {
     // The comparison asks storage for the connection keys WITH ConfigStore's
     // defaults. Without them a never-persisted port comes back undefined and
-    // the backup's 9091 reads as a change the user never made.
+    // the backup's 8080 reads as a change the user never made.
     persisted = { hostname: 'nas.local' };
     await draw();
-    await restore({ hostname: 'nas.local', port: 9091 });
+    await restore({ hostname: 'nas.local', port: 8080 });
 
     expect(confirmSpy).toHaveBeenCalledTimes(1);
   });

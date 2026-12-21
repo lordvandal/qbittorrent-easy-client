@@ -11,14 +11,14 @@ import { buildServerUrl } from '../serverUrl';
  * then brackets as if it were an IPv6 literal.
  */
 
-const PASTED = '192.168.1.10:9091/transmission/web/';
+const PASTED = '192.168.1.10:9091/qbt/';
 
 describe('parseServerAddress — host:port/path without a scheme', () => {
   it('is understood by the candidates already', () => {
     expect(serverCandidates(PASTED)[0]).toMatchObject({
       hostname: '192.168.1.10',
       port: 9091,
-      pathname: '/transmission/rpc',
+      pathname: '/qbt',
     });
   });
 
@@ -26,14 +26,14 @@ describe('parseServerAddress — host:port/path without a scheme', () => {
     expect(parseServerAddress(PASTED)).toEqual({
       hostname: '192.168.1.10',
       port: 9091,
-      pathname: '/transmission/rpc',
+      pathname: '/qbt',
     });
   });
 
   it('does not end up as a broken server address', () => {
-    const { hostname, port = 9091, pathname = '/transmission/rpc' } = parseServerAddress(PASTED);
+    const { hostname, port = 9091, pathname = '' } = parseServerAddress(PASTED);
     expect(buildServerUrl({ ssl: false, hostname, port, pathname })).toBe(
-      'http://192.168.1.10:9091/transmission/rpc'
+      'http://192.168.1.10:9091/qbt'
     );
   });
 });

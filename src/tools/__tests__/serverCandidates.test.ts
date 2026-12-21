@@ -6,40 +6,26 @@ const urls = (text: string) => serverCandidates(text).map(buildServerUrl);
 
 describe('serverCandidates', () => {
   it.each([
-    // What the address bar shows for the web interface
-    [
-      'http://nas.local:9091/transmission/web/',
-      ['http://nas.local:9091/transmission/rpc', 'https://nas.local:9091/transmission/rpc'],
-    ],
-    [
-      'https://nas.local:8443/transmission/web/index.html#files',
-      ['https://nas.local:8443/transmission/rpc'],
-    ],
-    // A bare host: the port of Transmission, then those of a web server
+    // What the address bar shows for the Web UI
+    ['http://nas.local:8080/', ['http://nas.local:8080', 'https://nas.local:8080']],
+    ['https://nas.local:8443/#/settings', ['https://nas.local:8443']],
+    // A bare host: the port of qBittorrent, then those of a web server
     [
       'nas.local',
       [
-        'https://nas.local:9091/transmission/rpc',
-        'http://nas.local:9091/transmission/rpc',
-        'https://nas.local:443/transmission/rpc',
-        'http://nas.local:80/transmission/rpc',
+        'https://nas.local:8080',
+        'http://nas.local:8080',
+        'https://nas.local:443',
+        'http://nas.local:80',
       ],
     ],
     // A URL without a port is behind a web server first
-    [
-      'https://box.example/',
-      ['https://box.example:443/transmission/rpc', 'https://box.example:9091/transmission/rpc'],
-    ],
-    [
-      ' 192.168.1.10:8080 ',
-      ['https://192.168.1.10:8080/transmission/rpc', 'http://192.168.1.10:8080/transmission/rpc'],
-    ],
-    // Served from the root of its host
-    ['https://nas:1/web/', ['https://nas:1/rpc']],
-    ['https://[::1]:9091', ['https://[::1]:9091/transmission/rpc']],
-    ['https://nas:1/torrents/rpc/', ['https://nas:1/torrents/rpc']],
-    // Another path may be the endpoint, or what it is under
-    ['https://nas:1/torrents', ['https://nas:1/torrents/rpc', 'https://nas:1/torrents']],
+    ['https://box.example/', ['https://box.example:443', 'https://box.example:8080']],
+    [' 192.168.1.10:8080 ', ['https://192.168.1.10:8080', 'http://192.168.1.10:8080']],
+    ['https://[::1]:8080', ['https://[::1]:8080']],
+    // A subfolder behind a reverse proxy
+    ['https://nas:1/qbt/', ['https://nas:1/qbt']],
+    ['https://nas:1/qbt/api/v2/app/version', ['https://nas:1/qbt']],
   ])('reads %s', (text, expected) => {
     expect(urls(text)).toEqual(expected);
   });
@@ -52,7 +38,7 @@ describe('serverCandidates', () => {
   );
 
   it('never drops the encryption that was typed', () => {
-    for (const text of ['https://nas', 'https://nas:9091', 'HTTPS://nas/transmission']) {
+    for (const text of ['https://nas', 'https://nas:8080', 'HTTPS://nas/qbt']) {
       expect(serverCandidates(text).every(({ ssl }) => ssl)).toBe(true);
     }
   });

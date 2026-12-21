@@ -7,8 +7,8 @@ describe('parseServerAddress', () => {
     ['  nas.local  ', { hostname: 'nas.local' }],
     ['http://nas.local:8080', { hostname: 'nas.local', port: 8080, ssl: false }],
     [
-      'https://nas.local:8443/transmission/',
-      { hostname: 'nas.local', port: 8443, ssl: true, pathname: '/transmission/rpc' },
+      'https://nas.local:8443/qbt/',
+      { hostname: 'nas.local', port: 8443, ssl: true, pathname: '/qbt' },
     ],
     // Written out, the scheme's own port is meant, though URL.port leaves it out
     ['https://nas.local:443', { hostname: 'nas.local', port: 443, ssl: true }],
@@ -20,8 +20,8 @@ describe('parseServerAddress', () => {
       { hostname: 'nas.example.com', port: 443, ssl: true, pathname: '/transmission/rpc' },
     ],
     [
-      'http://nas.local/transmission/web/',
-      { hostname: 'nas.local', port: 80, ssl: false, pathname: '/transmission/rpc' },
+      'http://nas.local/qbt/#/settings',
+      { hostname: 'nas.local', port: 80, ssl: false, pathname: '/qbt' },
     ],
     ['nas.local:8080', { hostname: 'nas.local', port: 8080 }],
     ['[::1]:8080', { hostname: '::1', port: 8080 }],

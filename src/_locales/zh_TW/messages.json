@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "擴充功能將 Transmission 網頁介面加入您的瀏覽器"
+        "message": "擴充功能將 qBittorrent 網頁介面加入您的瀏覽器"
     },
     "lang": {
         "message": "zh_TW"
@@ -240,7 +240,7 @@
         "message": "此備份太大，瀏覽器的線上儲存空間放不下。已保留原有的備份。"
     },
     "addInTorrentClient": {
-        "message": "新增至 Transmission"
+        "message": "新增至 qBittorrent"
     },
     "currentDirectory": {
         "message": "目前目錄"
@@ -1457,7 +1457,7 @@
         "message": "磁碟空間"
     },
     "diskSpaceHint": {
-        "message": "可用空間低於此比例時發出警告 (Transmission 4.0+)"
+        "message": "可用空間低於此比例時發出警告 (qBittorrent 4.0+)"
     },
     "diskSpaceLow": {
         "message": "磁碟空間不足"
@@ -1567,13 +1567,13 @@
         "message": "您的伺服器在哪裡？"
     },
     "setupAddressIntro": {
-        "message": "Transmission 必須正在執行，並已開啟遠端存取。"
+        "message": "qBittorrent 必須正在執行，並已開啟遠端存取。"
     },
     "setupAddressLabel": {
-        "message": "Transmission 位址"
+        "message": "qBittorrent 位址"
     },
     "setupAddressHint": {
-        "message": "貼上您在瀏覽器中開啟 Transmission 時使用的位址。連接埠和路徑會自動辨識。"
+        "message": "貼上您在瀏覽器中開啟 qBittorrent 時使用的位址。連接埠和路徑會自動辨識。"
     },
     "setupContinue": {
         "message": "繼續"
@@ -1591,7 +1591,7 @@
         "message": "您的伺服器受到保護"
     },
     "setupAccountHint": {
-        "message": "$server$ 需要 Transmission 的使用者名稱和密碼。",
+        "message": "$server$ 需要 qBittorrent 的使用者名稱和密碼。",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1622,7 +1622,7 @@
         "message": "此位址沒有回應"
     },
     "setupUnreachableHint": {
-        "message": "請檢查位址和連接埠，並確認 Transmission 正在執行。"
+        "message": "請檢查位址和連接埠，並確認 qBittorrent 正在執行。"
     },
     "setupCertificateHint": {
         "message": "如果伺服器使用自己的憑證，請先在分頁中開啟此位址並接受憑證。"
@@ -1631,25 +1631,25 @@
         "message": "伺服器拒絕了這部電腦"
     },
     "setupDeniedHint": {
-        "message": "請在 Transmission 中將這部電腦的 IP 位址加入遠端存取白名單，然後重試。"
+        "message": "請在 qBittorrent 中將這部電腦的 IP 位址加入遠端存取白名單，然後重試。"
     },
     "setupHostRefused": {
         "message": "伺服器拒絕了此名稱"
     },
     "setupHostRefusedHint": {
-        "message": "請改用它的 IP 位址，或將此名稱加入 Transmission 的主機白名單。"
+        "message": "請改用它的 IP 位址，或將此名稱加入 qBittorrent 的主機白名單。"
     },
     "setupNotTransmission": {
-        "message": "這不是 Transmission"
+        "message": "這不是 qBittorrent"
     },
     "setupNotTransmissionHint": {
-        "message": "此位址有回應，但不是 Transmission。請檢查連接埠和路徑。"
+        "message": "此位址有回應，但不是 qBittorrent。請檢查連接埠和路徑。"
     },
     "setupWrongAccount": {
         "message": "使用者名稱或密碼錯誤"
     },
     "setupWrongAccountHint": {
-        "message": "請使用在 Transmission 中為遠端存取設定的使用者名稱和密碼。"
+        "message": "請使用在 qBittorrent 中為遠端存取設定的使用者名稱和密碼。"
     },
     "setupBackupFailed": {
         "message": "無法儲存線上備份。您可以在設定中重試。"

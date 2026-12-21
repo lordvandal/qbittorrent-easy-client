@@ -16,7 +16,7 @@ type Area = 'local' | 'sync' | 'session';
 let areas: Record<Area, Items>;
 let listeners: ((changes: unknown, area: string) => void)[];
 
-const NAS = { ssl: false, hostname: 'nas', port: 9091, pathname: '/transmission/rpc' };
+const NAS = { ssl: false, hostname: 'nas', port: 9091, pathname: '/qbt' };
 const BACKUP = {
   ...NAS,
   configVersion: 2,
@@ -97,7 +97,7 @@ describe('the first connection, by hand', () => {
 
   it('asks for the address, then the account, and saves once the server agreed', async () => {
     const { config, onDone } = await draw();
-    type('setupAddressLabel', 'http://nas:9091/transmission/web/');
+    type('setupAddressLabel', 'http://nas:9091/qbt/');
     answer({ status: 'auth', server: NAS });
     press('setupContinue');
     await title('setupAccountTitle');
@@ -243,7 +243,7 @@ describe('the online backup', () => {
     answer({ status: 'unreachable' });
     press('toRestore');
     await title('setupAddressTitle');
-    expect(screen.getByLabelText('setupAddressLabel')).toHaveValue('http://nas:9091');
+    expect(screen.getByLabelText('setupAddressLabel')).toHaveValue('http://nas:9091/qbt');
     expect(screen.getByRole('alert')).toHaveTextContent('setupUnreachable');
     expect(onDone).not.toHaveBeenCalled();
     // Closed here, the popup must open on the wizard again

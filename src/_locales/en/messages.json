@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "Extension add Transmission web GUI in your web browser"
+        "message": "Manage the torrents of your qBittorrent server from your browser: list, details, files, peers, trackers and limits"
     },
     "lang": {
         "message": "en"
@@ -208,7 +208,7 @@
         "message": "Username"
     },
     "DLG_SETTINGS_4_CONN_18": {
-        "message": "Password"
+        "message": "Password or API key"
     },
     "PRS_COL_IP": {
         "message": "IP/Host"
@@ -258,7 +258,7 @@
         "message": "This backup is too large for the browser's online storage. The one already there was kept."
     },
     "addInTorrentClient": {
-        "message": "Add in Transmission"
+        "message": "Add in qBittorrent"
     },
     "currentDirectory": {
         "message": "Current directory"
@@ -1240,7 +1240,7 @@
         "message": "Enter the address of the server."
     },
     "rpcPath": {
-        "message": "Server path"
+        "message": "Base path"
     },
     "scheduleRange": {
         "message": "Start and end"
@@ -1261,19 +1261,19 @@
         "message": "Enter speeds as whole numbers, or leave the field empty for no limit."
     },
     "addressHint": {
-        "message": "IP or host name. The port is 9091 by default."
+        "message": "IP or host name. The port is 8080 by default."
     },
     "sslHint": {
         "message": "Encrypts the exchanges with the server"
     },
     "authHint": {
-        "message": "The server asks for a username and a password"
+        "message": "For an API key (qBittorrent 5.2+), leave the username empty and paste the key as the password"
     },
     "rpcPathHint": {
-        "message": "/transmission/rpc by default"
+        "message": "Empty by default. Set it when qBittorrent is behind a reverse proxy, in a subfolder"
     },
     "webPathHint": {
-        "message": "To open the web interface from the extension"
+        "message": "To open the web interface from the extension. Empty opens the base path"
     },
     "themeHint": {
         "message": "Light, dark, or the same as the system"
@@ -1516,7 +1516,7 @@
         "message": "Disk space"
     },
     "diskSpaceHint": {
-        "message": "The share of free space under which to warn (Transmission 4.0+)"
+        "message": "The share of free space under which to warn"
     },
     "diskSpaceLow": {
         "message": "Low disk space"
@@ -1643,13 +1643,13 @@
         "message": "Where is your server?"
     },
     "setupAddressIntro": {
-        "message": "Transmission must be running, with remote access turned on."
+        "message": "qBittorrent must be running, with its Web UI turned on."
     },
     "setupAddressLabel": {
-        "message": "Transmission address"
+        "message": "qBittorrent address"
     },
     "setupAddressHint": {
-        "message": "Paste the address you open in your browser to see Transmission. The port and the path are worked out for you."
+        "message": "Paste the address you open in your browser to see the qBittorrent Web UI. The port and the path are worked out for you."
     },
     "setupContinue": {
         "message": "Continue"
@@ -1667,7 +1667,7 @@
         "message": "Your server is protected"
     },
     "setupAccountHint": {
-        "message": "$server$ asks for the username and password of Transmission.",
+        "message": "$server$ asks for the username and password of the qBittorrent Web UI, or an API key.",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1698,7 +1698,7 @@
         "message": "No answer at this address"
     },
     "setupUnreachableHint": {
-        "message": "Check the address and the port, and that Transmission is running."
+        "message": "Check the address and the port, and that qBittorrent is running."
     },
     "setupCertificateHint": {
         "message": "If your server uses a certificate of its own, open this address in a tab and accept it first."
@@ -1707,25 +1707,25 @@
         "message": "The server refuses this computer"
     },
     "setupDeniedHint": {
-        "message": "In Transmission, add the IP address of this computer to the whitelist of the remote access, then try again."
+        "message": "qBittorrent refuses this computer, maybe after failed logins: wait, or check the ban settings of its Web UI."
     },
     "setupHostRefused": {
         "message": "The server refuses this name"
     },
     "setupHostRefusedHint": {
-        "message": "Use its IP address instead, or add the name to the host whitelist of Transmission."
+        "message": "Turn off Host header validation in the Web UI settings of qBittorrent, or add this name to its server domains."
     },
     "setupNotTransmission": {
-        "message": "This is not Transmission"
+        "message": "This is not qBittorrent"
     },
     "setupNotTransmissionHint": {
-        "message": "Something answers at this address, but it is not Transmission. Check the port and the path."
+        "message": "Something answers at this address, but it is not qBittorrent. Check the port and the path."
     },
     "setupWrongAccount": {
         "message": "Wrong username or password"
     },
     "setupWrongAccountHint": {
-        "message": "Use the ones chosen in Transmission for the remote access."
+        "message": "Use the Web UI username and password set in qBittorrent, or an API key with an empty username."
     },
     "setupBackupFailed": {
         "message": "The online backup could not be saved. You can try again in the settings."

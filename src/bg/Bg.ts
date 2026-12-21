@@ -156,9 +156,13 @@ class Bg {
           port: config.port,
           pathname: config.pathname,
           webPathname: config.webPathname,
-          authenticationRequired: config.authenticationRequired,
-          login: config.login,
-          password: config.password,
+          // qBittorrent's Web UI signs in with its own page and a cookie: a
+          // Basic header would carry nothing it reads, and an API key must
+          // never leave for a page. The rule is installed empty, which also
+          // removes one an earlier version may have left.
+          authenticationRequired: false,
+          login: '',
+          password: '',
         }).catch((err) => {
           autorunLogger.error('webUiAuthRule', 'update error', err);
         });

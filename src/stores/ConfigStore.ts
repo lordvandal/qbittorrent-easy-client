@@ -135,8 +135,8 @@ const ConfigStore = types
   .model('ConfigStore', {
     hostname: types.optional(types.string, ''),
     ssl: types.optional(types.boolean, true),
-    port: types.optional(types.number, 9091),
-    pathname: types.optional(types.string, '/transmission/rpc'),
+    port: types.optional(types.number, 8080),
+    pathname: types.optional(types.string, ''),
     webPathname: types.optional(types.string, ''),
 
     authenticationRequired: types.optional(types.boolean, true),
@@ -337,7 +337,8 @@ const ConfigStore = types
           ssl: self.ssl,
           hostname: self.hostname,
           port: self.port,
-          pathname: self.webPathname,
+          // Empty: the Web UI is at the base path, where the API is
+          pathname: self.webPathname || `${self.pathname}/`,
         });
       },
       get activeTorrentColumns() {

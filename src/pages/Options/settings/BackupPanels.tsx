@@ -166,12 +166,12 @@ const BackupPanels = () => {
       // A restore that repoints the extension at another server deserves its
       // own confirmation: the Basic-auth header follows the hostname. The
       // fallbacks mirror ConfigStore's defaults, or a key that was never
-      // stored would show up as a change (e.g. "port: 0 → 9091").
+      // stored would show up as a change (e.g. "port: 0 → 8080").
       const current = await storageGet({
         hostname: '',
-        port: 9091,
+        port: 8080,
         ssl: true,
-        pathname: '/transmission/rpc',
+        pathname: '',
         webPathname: '',
         login: '',
         authenticationRequired: true,

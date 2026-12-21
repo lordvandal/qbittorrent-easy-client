@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "ส่วนขยายเพิ่มเว็บอินเทอร์เฟซ Transmission ในเบราว์เซอร์ของคุณ"
+        "message": "ส่วนขยายเพิ่มเว็บอินเทอร์เฟซ qBittorrent ในเบราว์เซอร์ของคุณ"
     },
     "lang": {
         "message": "th"
@@ -240,7 +240,7 @@
         "message": "ข้อมูลสำรองนี้ใหญ่เกินไปสำหรับพื้นที่ออนไลน์ของเบราว์เซอร์ ข้อมูลสำรองเดิมยังคงอยู่"
     },
     "addInTorrentClient": {
-        "message": "เพิ่มใน Transmission"
+        "message": "เพิ่มใน qBittorrent"
     },
     "currentDirectory": {
         "message": "ไดเรกทอรีปัจจุบัน"
@@ -1457,7 +1457,7 @@
         "message": "พื้นที่ดิสก์"
     },
     "diskSpaceHint": {
-        "message": "สัดส่วนพื้นที่ว่างที่จะเตือนเมื่อต่ำกว่านี้ (Transmission 4.0+)"
+        "message": "สัดส่วนพื้นที่ว่างที่จะเตือนเมื่อต่ำกว่านี้ (qBittorrent 4.0+)"
     },
     "diskSpaceLow": {
         "message": "พื้นที่ดิสก์เหลือน้อย"
@@ -1567,13 +1567,13 @@
         "message": "เซิร์ฟเวอร์ของคุณอยู่ที่ไหน"
     },
     "setupAddressIntro": {
-        "message": "Transmission ต้องทำงานอยู่ และเปิดการเข้าถึงระยะไกลไว้"
+        "message": "qBittorrent ต้องทำงานอยู่ และเปิดการเข้าถึงระยะไกลไว้"
     },
     "setupAddressLabel": {
-        "message": "ที่อยู่ของ Transmission"
+        "message": "ที่อยู่ของ qBittorrent"
     },
     "setupAddressHint": {
-        "message": "วางที่อยู่ที่คุณเปิดในเบราว์เซอร์เพื่อดู Transmission ระบบจะหาพอร์ตและเส้นทางให้เอง"
+        "message": "วางที่อยู่ที่คุณเปิดในเบราว์เซอร์เพื่อดู qBittorrent ระบบจะหาพอร์ตและเส้นทางให้เอง"
     },
     "setupContinue": {
         "message": "ดำเนินการต่อ"
@@ -1591,7 +1591,7 @@
         "message": "เซิร์ฟเวอร์ของคุณมีการป้องกัน"
     },
     "setupAccountHint": {
-        "message": "$server$ ขอชื่อผู้ใช้และรหัสผ่านของ Transmission",
+        "message": "$server$ ขอชื่อผู้ใช้และรหัสผ่านของ qBittorrent",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1622,7 +1622,7 @@
         "message": "ไม่มีการตอบกลับจากที่อยู่นี้"
     },
     "setupUnreachableHint": {
-        "message": "ตรวจสอบที่อยู่และพอร์ต และตรวจสอบว่า Transmission ทำงานอยู่"
+        "message": "ตรวจสอบที่อยู่และพอร์ต และตรวจสอบว่า qBittorrent ทำงานอยู่"
     },
     "setupCertificateHint": {
         "message": "หากเซิร์ฟเวอร์ใช้ใบรับรองของตัวเอง ให้เปิดที่อยู่นี้ในแท็บและยอมรับใบรับรองก่อน"
@@ -1631,25 +1631,25 @@
         "message": "เซิร์ฟเวอร์ปฏิเสธคอมพิวเตอร์เครื่องนี้"
     },
     "setupDeniedHint": {
-        "message": "ใน Transmission ให้เพิ่มที่อยู่ IP ของคอมพิวเตอร์นี้ในรายการที่อนุญาตสำหรับการเข้าถึงระยะไกล แล้วลองอีกครั้ง"
+        "message": "ใน qBittorrent ให้เพิ่มที่อยู่ IP ของคอมพิวเตอร์นี้ในรายการที่อนุญาตสำหรับการเข้าถึงระยะไกล แล้วลองอีกครั้ง"
     },
     "setupHostRefused": {
         "message": "เซิร์ฟเวอร์ปฏิเสธชื่อนี้"
     },
     "setupHostRefusedHint": {
-        "message": "ใช้ที่อยู่ IP แทน หรือเพิ่มชื่อนี้ในรายการโฮสต์ที่อนุญาตของ Transmission"
+        "message": "ใช้ที่อยู่ IP แทน หรือเพิ่มชื่อนี้ในรายการโฮสต์ที่อนุญาตของ qBittorrent"
     },
     "setupNotTransmission": {
-        "message": "นี่ไม่ใช่ Transmission"
+        "message": "นี่ไม่ใช่ qBittorrent"
     },
     "setupNotTransmissionHint": {
-        "message": "มีบางอย่างตอบกลับจากที่อยู่นี้ แต่ไม่ใช่ Transmission ตรวจสอบพอร์ตและเส้นทาง"
+        "message": "มีบางอย่างตอบกลับจากที่อยู่นี้ แต่ไม่ใช่ qBittorrent ตรวจสอบพอร์ตและเส้นทาง"
     },
     "setupWrongAccount": {
         "message": "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"
     },
     "setupWrongAccountHint": {
-        "message": "ใช้ชื่อผู้ใช้และรหัสผ่านที่กำหนดใน Transmission สำหรับการเข้าถึงระยะไกล"
+        "message": "ใช้ชื่อผู้ใช้และรหัสผ่านที่กำหนดใน qBittorrent สำหรับการเข้าถึงระยะไกล"
     },
     "setupBackupFailed": {
         "message": "บันทึกข้อมูลสำรองออนไลน์ไม่ได้ คุณลองอีกครั้งได้ในการตั้งค่า"

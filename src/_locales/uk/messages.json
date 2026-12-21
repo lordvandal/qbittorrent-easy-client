@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "Розширення додає веб-інтерфейс Transmission до вашого браузера"
+        "message": "Розширення додає веб-інтерфейс qBittorrent до вашого браузера"
     },
     "lang": {
         "message": "uk"
@@ -240,7 +240,7 @@
         "message": "Ця резервна копія завелика для онлайн-сховища браузера. Попередню копію збережено."
     },
     "addInTorrentClient": {
-        "message": "Додати в Transmission"
+        "message": "Додати в qBittorrent"
     },
     "currentDirectory": {
         "message": "Поточна тека"
@@ -1457,7 +1457,7 @@
         "message": "Місце на диску"
     },
     "diskSpaceHint": {
-        "message": "Частка вільного місця, нижче якої з’являється попередження (Transmission 4.0+)"
+        "message": "Частка вільного місця, нижче якої з’являється попередження (qBittorrent 4.0+)"
     },
     "diskSpaceLow": {
         "message": "Мало місця на диску"
@@ -1567,13 +1567,13 @@
         "message": "Де ваш сервер?"
     },
     "setupAddressIntro": {
-        "message": "Transmission має бути запущений, а віддалений доступ увімкнений."
+        "message": "qBittorrent має бути запущений, а віддалений доступ увімкнений."
     },
     "setupAddressLabel": {
-        "message": "Адреса Transmission"
+        "message": "Адреса qBittorrent"
     },
     "setupAddressHint": {
-        "message": "Вставте адресу, за якою ви відкриваєте Transmission у браузері. Порт і шлях визначаться самі."
+        "message": "Вставте адресу, за якою ви відкриваєте qBittorrent у браузері. Порт і шлях визначаться самі."
     },
     "setupContinue": {
         "message": "Продовжити"
@@ -1591,7 +1591,7 @@
         "message": "Ваш сервер захищений"
     },
     "setupAccountHint": {
-        "message": "$server$ запитує ім'я користувача та пароль Transmission.",
+        "message": "$server$ запитує ім'я користувача та пароль qBittorrent.",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1622,7 +1622,7 @@
         "message": "Немає відповіді за цією адресою"
     },
     "setupUnreachableHint": {
-        "message": "Перевірте адресу та порт, а також чи запущений Transmission."
+        "message": "Перевірте адресу та порт, а також чи запущений qBittorrent."
     },
     "setupCertificateHint": {
         "message": "Якщо сервер має власний сертифікат, спершу відкрийте цю адресу у вкладці та прийміть його."
@@ -1631,25 +1631,25 @@
         "message": "Сервер відхиляє цей комп'ютер"
     },
     "setupDeniedHint": {
-        "message": "У Transmission додайте IP-адресу цього комп'ютера до білого списку віддаленого доступу та спробуйте ще раз."
+        "message": "У qBittorrent додайте IP-адресу цього комп'ютера до білого списку віддаленого доступу та спробуйте ще раз."
     },
     "setupHostRefused": {
         "message": "Сервер відхиляє це ім'я"
     },
     "setupHostRefusedHint": {
-        "message": "Використайте IP-адресу сервера або додайте ім'я до білого списку хостів Transmission."
+        "message": "Використайте IP-адресу сервера або додайте ім'я до білого списку хостів qBittorrent."
     },
     "setupNotTransmission": {
-        "message": "Це не Transmission"
+        "message": "Це не qBittorrent"
     },
     "setupNotTransmissionHint": {
-        "message": "За цією адресою щось відповідає, але це не Transmission. Перевірте порт і шлях."
+        "message": "За цією адресою щось відповідає, але це не qBittorrent. Перевірте порт і шлях."
     },
     "setupWrongAccount": {
         "message": "Неправильне ім'я користувача або пароль"
     },
     "setupWrongAccountHint": {
-        "message": "Використайте дані, задані в Transmission для віддаленого доступу."
+        "message": "Використайте дані, задані в qBittorrent для віддаленого доступу."
     },
     "setupBackupFailed": {
         "message": "Не вдалося зберегти онлайн-копію. Ви можете спробувати ще раз у налаштуваннях."

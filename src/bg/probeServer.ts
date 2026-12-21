@@ -1,7 +1,7 @@
 import fetchWithTimeout from '../tools/fetchWithTimeout';
-import { toBasicAuthValue } from '../tools/basicAuth';
 import { buildServerUrl, type ServerConnection } from '../tools/serverUrl';
 import type { ProbeResult, ProbeStatus } from '../types/probe';
+import { installOriginFix, removeOriginFix } from './qbittorrent/originFix';
 
 /** Someone is watching a spinner: less patient than the requests of the list */
 const PROBE_TIMEOUT_MS = 10_000;
@@ -18,53 +18,81 @@ const found = (status: ProbeStatus | undefined) => status === 'ok' || status ===
 /** When none is the one: what says most about why comes first */
 const FAILURES: ProbeStatus[] = ['denied', 'host', 'notTransmission', 'unreachable'];
 
+interface Answer {
+  status: number;
+  text: string;
+}
+
+/**
+ * Asks one address whether a qBittorrent Web UI answers there.
+ *
+ * /api/v2/app/version is the cheapest call of the API and answers a version
+ * string such as "v5.1.2". Without an account, 403 is qBittorrent asking to
+ * sign in, which is how it is recognised. An account with an empty username is
+ * an API key (qBittorrent 5.2+), sent as a Bearer token; otherwise the account
+ * signs in through /api/v2/auth/login first, as the Web UI itself does.
+ */
 async function probeOne(server: ServerConnection, account?: Credentials): Promise<ProbeStatus> {
-  const ask = (token: string) =>
+  const base = buildServerUrl(server).replace(/\/+$/, '');
+  const apiKey = account && account.login.trim() === '' && account.password ? account.password : '';
+  const useCookie = Boolean(account && !apiKey);
+
+  const call = (path: string, init: RequestInit = {}): Promise<Answer> =>
     fetchWithTimeout(
-      buildServerUrl(server),
+      `${base}/api/v2/${path}`,
       {
-        method: 'POST',
+        ...init,
         headers: {
-          'Content-Type': 'application/json',
-          'X-Transmission-Session-Id': token,
-          ...(account && { Authorization: toBasicAuthValue(account.login, account.password) }),
+          ...(init.headers as Record<string, string> | undefined),
+          ...(apiKey && { Authorization: `Bearer ${apiKey}` }),
         },
-        body: JSON.stringify({ method: 'session-get', arguments: { fields: ['version'] } }),
-        // Neither the browser's own sign-ins nor another address may answer for it
-        credentials: 'omit',
+        // The browser's own sign-ins must not answer for the account typed
+        // here, but a login made by this very probe has to be carried on
+        credentials: useCookie ? 'include' : 'omit',
         redirect: 'manual',
       },
       PROBE_TIMEOUT_MS,
-      async (response) => ({
-        status: response.status,
-        token: response.headers.get('X-Transmission-Session-Id'),
-        body: response.ok ? await response.text() : '',
-      })
+      async (response) => ({ status: response.status, text: await response.text() })
     );
 
+  // Without it a login is refused as a cross-site request (see originFix)
+  const slot = `probe:${base}`;
+  installOriginFix(base, slot);
   try {
-    let answer = await ask('');
-    // Its way to hand out the session id, and the surest sign of a Transmission
-    if (answer.status === 409 && answer.token) answer = await ask(answer.token);
-    if (answer.status === 401) return 'auth';
-    if (answer.status === 403) return 'denied';
-    if (answer.status === 421) return 'host';
-    return isSuccess(answer.body) ? 'ok' : 'notTransmission';
+    if (useCookie && account) {
+      const login = await call('auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          username: account.login,
+          password: account.password,
+        }).toString(),
+      });
+      // Too many failed logins: qBittorrent bans the address for a while
+      if (login.status === 403) return 'denied';
+      if (login.status === 401) return 'host';
+      if (login.status === 404) return 'notTransmission';
+      const ok = login.status === 204 || (login.status === 200 && /^ok/i.test(login.text.trim()));
+      if (!ok) return login.status === 200 ? 'auth' : 'notTransmission';
+    }
+
+    const answer = await call('app/version');
+    if (answer.status === 200) {
+      return /^v?\d+\.\d+/.test(answer.text.trim()) ? 'ok' : 'notTransmission';
+    }
+    // Not signed in, or a key it does not know
+    if (answer.status === 403) return 'auth';
+    if (answer.status === 401) return apiKey ? 'auth' : 'host';
+    return 'notTransmission';
   } catch {
     return 'unreachable';
-  }
-}
-
-function isSuccess(body: string): boolean {
-  try {
-    return JSON.parse(body)?.result === 'success';
-  } catch {
-    return false;
+  } finally {
+    removeOriginFix(slot);
   }
 }
 
 /**
- * Finds which of these servers is a Transmission, without saving anything.
+ * Finds which of these servers is a qBittorrent, without saving anything.
  *
  * All are asked at once and the first of the list wins, not the fastest: an
  * encrypted connection must not lose to a plain one by a few milliseconds.

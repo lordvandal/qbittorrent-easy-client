@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "Extensão adicionar Transmission web GUI no seu navegador"
+        "message": "Extensão adicionar qBittorrent web GUI no seu navegador"
     },
     "lang": {
         "message": "pt-BR"
@@ -258,7 +258,7 @@
         "message": "Este backup é grande demais para o armazenamento online do navegador. O que já existia foi mantido."
     },
     "addInTorrentClient": {
-        "message": "Adicionar no Transmission"
+        "message": "Adicionar no qBittorrent"
     },
     "currentDirectory": {
         "message": "Diretório atual"
@@ -1476,7 +1476,7 @@
         "message": "Espaço em disco"
     },
     "diskSpaceHint": {
-        "message": "A parcela de espaço livre abaixo da qual avisar (Transmission 4.0+)"
+        "message": "A parcela de espaço livre abaixo da qual avisar (qBittorrent 4.0+)"
     },
     "diskSpaceLow": {
         "message": "Pouco espaço em disco"
@@ -1586,13 +1586,13 @@
         "message": "Onde está seu servidor?"
     },
     "setupAddressIntro": {
-        "message": "O Transmission precisa estar em execução, com o acesso remoto ativado."
+        "message": "O qBittorrent precisa estar em execução, com o acesso remoto ativado."
     },
     "setupAddressLabel": {
-        "message": "Endereço do Transmission"
+        "message": "Endereço do qBittorrent"
     },
     "setupAddressHint": {
-        "message": "Cole o endereço que você abre no navegador para ver o Transmission. A porta e o caminho são reconhecidos automaticamente."
+        "message": "Cole o endereço que você abre no navegador para ver o qBittorrent. A porta e o caminho são reconhecidos automaticamente."
     },
     "setupContinue": {
         "message": "Continuar"
@@ -1610,7 +1610,7 @@
         "message": "Seu servidor está protegido"
     },
     "setupAccountHint": {
-        "message": "$server$ pede o usuário e a senha do Transmission.",
+        "message": "$server$ pede o usuário e a senha do qBittorrent.",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1641,7 +1641,7 @@
         "message": "Nenhuma resposta neste endereço"
     },
     "setupUnreachableHint": {
-        "message": "Verifique o endereço e a porta, e se o Transmission está em execução."
+        "message": "Verifique o endereço e a porta, e se o qBittorrent está em execução."
     },
     "setupCertificateHint": {
         "message": "Se o servidor usa um certificado próprio, abra antes este endereço em uma aba e aceite-o."
@@ -1650,25 +1650,25 @@
         "message": "O servidor recusa este computador"
     },
     "setupDeniedHint": {
-        "message": "No Transmission, adicione o endereço IP deste computador à lista de permissões do acesso remoto e tente de novo."
+        "message": "No qBittorrent, adicione o endereço IP deste computador à lista de permissões do acesso remoto e tente de novo."
     },
     "setupHostRefused": {
         "message": "O servidor recusa este nome"
     },
     "setupHostRefusedHint": {
-        "message": "Use o endereço IP dele ou adicione o nome à lista de hosts permitidos do Transmission."
+        "message": "Use o endereço IP dele ou adicione o nome à lista de hosts permitidos do qBittorrent."
     },
     "setupNotTransmission": {
-        "message": "Isto não é o Transmission"
+        "message": "Isto não é o qBittorrent"
     },
     "setupNotTransmissionHint": {
-        "message": "Algo responde neste endereço, mas não é o Transmission. Verifique a porta e o caminho."
+        "message": "Algo responde neste endereço, mas não é o qBittorrent. Verifique a porta e o caminho."
     },
     "setupWrongAccount": {
         "message": "Usuário ou senha incorretos"
     },
     "setupWrongAccountHint": {
-        "message": "Use os definidos no Transmission para o acesso remoto."
+        "message": "Use os definidos no qBittorrent para o acesso remoto."
     },
     "setupBackupFailed": {
         "message": "Não foi possível salvar o backup on-line. Você pode tentar de novo nas configurações."

@@ -3,7 +3,7 @@ import type { TorrentId } from '../types';
 import splitByPart from '../tools/splitByPart';
 import { parseTransmissionResponse } from '../tools/safeJsonParse';
 import { FILE_PRIORITY_CHUNK_SIZE } from '../constants';
-import type TransmissionTransport from './TransmissionTransport';
+import type { RpcTransport as TransmissionTransport } from './rpcTransport';
 
 export interface NormalizedFile {
   name: string;

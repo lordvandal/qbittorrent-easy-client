@@ -203,7 +203,7 @@ export const AddressScreen = ({
         id="setup-address"
         type="text"
         dir="ltr"
-        placeholder="192.168.1.10:9091"
+        placeholder="192.168.1.10:8080"
         data-autofocus
         autoComplete="off"
         autoCapitalize="off"

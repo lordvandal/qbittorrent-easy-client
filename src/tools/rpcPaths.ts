@@ -1,12 +1,16 @@
-export const DEFAULT_RPC_PATH = '/transmission/rpc';
+/** qBittorrent serves its Web UI and its API (under /api/v2) from the root */
+export const DEFAULT_RPC_PATH = '';
 
-/** The RPC endpoints behind the path of a page, likeliest first: /transmission/web/ is the web interface */
+/**
+ * The base path behind the path of a page: what is left once the page and any
+ * API path are taken off. Empty unless qBittorrent sits behind a reverse
+ * proxy, in a subfolder.
+ */
 export default function rpcPaths(path: string): string[] {
   let base = path.split(/[?#]/)[0].replace(/\/index\.html$/, '');
+  base = base.replace(/\/api(\/v2)?(\/.*)?$/, '');
   while (base.endsWith('/')) base = base.slice(0, -1);
-  if (base.endsWith('/web')) return [`${base.slice(0, -'/web'.length)}/rpc`];
-  if (!base) return [DEFAULT_RPC_PATH];
-  return base.endsWith('/rpc') ? [base] : [`${base}/rpc`, base];
+  return [base];
 }
 
 /** 'https://nas:9091/web/' -> 'https://nas:9091' and '/web/', scheme or not */

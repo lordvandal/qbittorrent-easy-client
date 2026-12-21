@@ -42,7 +42,7 @@ const spies = vi.hoisted(() => ({
   seedTimeCheck: vi.fn(),
 }));
 
-vi.mock('../TransmissionTransport', () => ({
+vi.mock('../qbittorrent/QbittorrentTransport', () => ({
   default: class {
     rpcVersion = 0;
     constructor(options: TransportOptions) {

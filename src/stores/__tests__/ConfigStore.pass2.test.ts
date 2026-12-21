@@ -58,13 +58,13 @@ describe('ConfigStore — pass 2', () => {
     });
     listener(
       {
-        port: { oldValue: 8080 },
+        port: { oldValue: 9091 },
         theme: { oldValue: 'dark' },
         folders: { oldValue: [] },
       },
       'local'
     );
-    expect(config.port).toBe(9091);
+    expect(config.port).toBe(8080);
     expect(config.theme).toBe('system');
     expect(config.folders).toHaveLength(0);
   });
@@ -80,7 +80,7 @@ describe('ConfigStore — pass 2', () => {
       'local'
     );
     expect(config.theme).toBe('system');
-    expect(config.port).toBe(9091);
+    expect(config.port).toBe(8080);
     expect(config.hostname).toBe('nas');
   });
 

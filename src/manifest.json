@@ -38,7 +38,7 @@
         "page": "options.html",
         "open_in_tab": true
     },
-    "version": "4.0.0",
+    "version": "0.1.0",
     "content_scripts": [
         {
             "matches": [
@@ -50,5 +50,6 @@
             "run_at": "document_start",
             "all_frames": true
         }
-    ]
+    ],
+    "homepage_url": "https://github.com/lordvandal/qbittorrent-easy-client"
 }

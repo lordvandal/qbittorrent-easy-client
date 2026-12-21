@@ -39,7 +39,7 @@ const spyBag = vi.hoisted(() => () => {
   });
 });
 
-vi.mock('../TransmissionTransport', () => ({
+vi.mock('../qbittorrent/QbittorrentTransport', () => ({
   default: class {
     rpcVersion = 0;
     constructor(options: TransportOptions) {

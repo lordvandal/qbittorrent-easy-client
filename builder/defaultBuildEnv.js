@@ -16,7 +16,7 @@ const targets = browser === 'firefox' ? { firefox: '140' } : { chrome: '111' };
 const babelEnvOptions = { targets };
 
 global.BUILD_ENV = {
-  distName: `transmissionEasyClient-${browser}-${version}`,
+  distName: `qbittorrentEasyClient-${browser}-${version}`,
   outputPath: path.join(__dirname, `../dist/${browser}`),
   mode,
   devtool: mode === 'development' ? 'inline-source-map' : false,

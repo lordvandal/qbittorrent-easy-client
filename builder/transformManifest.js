@@ -42,7 +42,7 @@ function transformManifest(manifest, browser, env = process.env) {
   // which the release workflow uploads to: the two must stay equal.
   // There is no gecko_android: that would offer the add-on on Firefox for
   // Android, where it has never been tried.
-  const addonId = env.FIREFOX_ADDON_ID || 'transmission-easy-client@mthcore.github.io';
+  const addonId = env.FIREFOX_ADDON_ID || 'qbittorrent-easy-client@lordvandal.github.io';
   result.browser_specific_settings = {
     gecko: {
       id: addonId,
@@ -68,7 +68,11 @@ function transformManifest(manifest, browser, env = process.env) {
 
   // navigator.clipboard.writeText outside a user gesture needs this on Firefox
   // (Chrome grants it implicitly to extension pages)
-  result.permissions = [...manifest.permissions, 'clipboardWrite'];
+  // webRequestBlocking: qBittorrent turns away a request whose Origin is not
+  // its own (its CSRF guard), and every request of an add-on carries the
+  // add-on's origin. The add-on rewrites the Origin and Referer of its own
+  // requests to the server's API, and of nothing else (src/bg/qbittorrent/originFix.ts)
+  result.permissions = [...manifest.permissions, 'clipboardWrite', 'webRequestBlocking'];
 
   return result;
 }

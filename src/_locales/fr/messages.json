@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "Cette extension vous permet d'utiliser Transmission directement dans votre navigateur"
+        "message": "Cette extension vous permet d'utiliser qBittorrent directement dans votre navigateur"
     },
     "lang": {
         "message": "fr"
@@ -258,7 +258,7 @@
         "message": "Cette sauvegarde est trop grande pour l'espace en ligne du navigateur. Celle déjà présente a été gardée."
     },
     "addInTorrentClient": {
-        "message": "Ajouter à Transmission"
+        "message": "Ajouter à qBittorrent"
     },
     "currentDirectory": {
         "message": "Répertoire courant"
@@ -1476,7 +1476,7 @@
         "message": "Espace disque"
     },
     "diskSpaceHint": {
-        "message": "La part de place libre sous laquelle prévenir (Transmission 4.0+)"
+        "message": "La part de place libre sous laquelle prévenir (qBittorrent 4.0+)"
     },
     "diskSpaceLow": {
         "message": "Espace disque faible"
@@ -1586,13 +1586,13 @@
         "message": "Où est votre serveur ?"
     },
     "setupAddressIntro": {
-        "message": "Transmission doit être allumé, avec son accès à distance activé."
+        "message": "qBittorrent doit être allumé, avec son accès à distance activé."
     },
     "setupAddressLabel": {
-        "message": "Adresse de Transmission"
+        "message": "Adresse de qBittorrent"
     },
     "setupAddressHint": {
-        "message": "Collez simplement l'adresse que vous ouvrez dans votre navigateur pour voir Transmission. Le port et le chemin sont reconnus tout seuls."
+        "message": "Collez simplement l'adresse que vous ouvrez dans votre navigateur pour voir qBittorrent. Le port et le chemin sont reconnus tout seuls."
     },
     "setupContinue": {
         "message": "Continuer"
@@ -1610,7 +1610,7 @@
         "message": "Votre serveur est protégé"
     },
     "setupAccountHint": {
-        "message": "$server$ demande l'identifiant et le mot de passe de Transmission.",
+        "message": "$server$ demande l'identifiant et le mot de passe de qBittorrent.",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1641,7 +1641,7 @@
         "message": "Aucune réponse à cette adresse"
     },
     "setupUnreachableHint": {
-        "message": "Vérifiez l'adresse et le port, et que Transmission est bien allumé."
+        "message": "Vérifiez l'adresse et le port, et que qBittorrent est bien allumé."
     },
     "setupCertificateHint": {
         "message": "Si votre serveur a son propre certificat, ouvrez d'abord cette adresse dans un onglet et acceptez-le."
@@ -1650,25 +1650,25 @@
         "message": "Le serveur refuse cet ordinateur"
     },
     "setupDeniedHint": {
-        "message": "Dans Transmission, ajoutez l'adresse IP de cet ordinateur à la liste blanche de l'accès à distance, puis réessayez."
+        "message": "Dans qBittorrent, ajoutez l'adresse IP de cet ordinateur à la liste blanche de l'accès à distance, puis réessayez."
     },
     "setupHostRefused": {
         "message": "Le serveur refuse ce nom"
     },
     "setupHostRefusedHint": {
-        "message": "Utilisez plutôt son adresse IP, ou ajoutez ce nom à la liste blanche des hôtes de Transmission."
+        "message": "Utilisez plutôt son adresse IP, ou ajoutez ce nom à la liste blanche des hôtes de qBittorrent."
     },
     "setupNotTransmission": {
-        "message": "Ce n'est pas Transmission"
+        "message": "Ce n'est pas qBittorrent"
     },
     "setupNotTransmissionHint": {
-        "message": "Quelque chose répond à cette adresse, mais ce n'est pas Transmission. Vérifiez le port et le chemin."
+        "message": "Quelque chose répond à cette adresse, mais ce n'est pas qBittorrent. Vérifiez le port et le chemin."
     },
     "setupWrongAccount": {
         "message": "Identifiant ou mot de passe refusé"
     },
     "setupWrongAccountHint": {
-        "message": "Utilisez ceux choisis dans Transmission pour l'accès à distance."
+        "message": "Utilisez ceux choisis dans qBittorrent pour l'accès à distance."
     },
     "setupBackupFailed": {
         "message": "La sauvegarde en ligne n'a pas pu être enregistrée. Vous pourrez réessayer dans les paramètres."

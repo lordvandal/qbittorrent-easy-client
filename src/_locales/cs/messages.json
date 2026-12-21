@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "Rozšíření přidává webové rozhraní Transmission do vašeho prohlížeče"
+        "message": "Rozšíření přidává webové rozhraní qBittorrent do vašeho prohlížeče"
     },
     "lang": {
         "message": "cs"
@@ -240,7 +240,7 @@
         "message": "Tato záloha je pro online úložiště prohlížeče příliš velká. Stávající zůstala zachována."
     },
     "addInTorrentClient": {
-        "message": "Přidat do Transmission"
+        "message": "Přidat do qBittorrent"
     },
     "currentDirectory": {
         "message": "Aktuální složka"
@@ -1457,7 +1457,7 @@
         "message": "Místo na disku"
     },
     "diskSpaceHint": {
-        "message": "Podíl volného místa, pod kterým přijde upozornění (Transmission 4.0+)"
+        "message": "Podíl volného místa, pod kterým přijde upozornění (qBittorrent 4.0+)"
     },
     "diskSpaceLow": {
         "message": "Málo místa na disku"
@@ -1567,13 +1567,13 @@
         "message": "Kde je váš server?"
     },
     "setupAddressIntro": {
-        "message": "Transmission musí běžet a mít zapnutý vzdálený přístup."
+        "message": "qBittorrent musí běžet a mít zapnutý vzdálený přístup."
     },
     "setupAddressLabel": {
-        "message": "Adresa Transmission"
+        "message": "Adresa qBittorrent"
     },
     "setupAddressHint": {
-        "message": "Vložte adresu, na které v prohlížeči otevíráte Transmission. Port a cesta se rozpoznají samy."
+        "message": "Vložte adresu, na které v prohlížeči otevíráte qBittorrent. Port a cesta se rozpoznají samy."
     },
     "setupContinue": {
         "message": "Pokračovat"
@@ -1591,7 +1591,7 @@
         "message": "Váš server je chráněný"
     },
     "setupAccountHint": {
-        "message": "$server$ žádá uživatelské jméno a heslo Transmission.",
+        "message": "$server$ žádá uživatelské jméno a heslo qBittorrent.",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1622,7 +1622,7 @@
         "message": "Na této adrese nic neodpovídá"
     },
     "setupUnreachableHint": {
-        "message": "Zkontrolujte adresu a port a zda Transmission běží."
+        "message": "Zkontrolujte adresu a port a zda qBittorrent běží."
     },
     "setupCertificateHint": {
         "message": "Pokud server používá vlastní certifikát, otevřete nejprve tuto adresu na kartě a přijměte ho."
@@ -1631,25 +1631,25 @@
         "message": "Server odmítá tento počítač"
     },
     "setupDeniedHint": {
-        "message": "V Transmission přidejte IP adresu tohoto počítače na seznam povolených pro vzdálený přístup a zkuste to znovu."
+        "message": "V qBittorrent přidejte IP adresu tohoto počítače na seznam povolených pro vzdálený přístup a zkuste to znovu."
     },
     "setupHostRefused": {
         "message": "Server odmítá tento název"
     },
     "setupHostRefusedHint": {
-        "message": "Použijte raději jeho IP adresu, nebo název přidejte na seznam povolených hostitelů v Transmission."
+        "message": "Použijte raději jeho IP adresu, nebo název přidejte na seznam povolených hostitelů v qBittorrent."
     },
     "setupNotTransmission": {
-        "message": "Toto není Transmission"
+        "message": "Toto není qBittorrent"
     },
     "setupNotTransmissionHint": {
-        "message": "Na této adrese něco odpovídá, ale není to Transmission. Zkontrolujte port a cestu."
+        "message": "Na této adrese něco odpovídá, ale není to qBittorrent. Zkontrolujte port a cestu."
     },
     "setupWrongAccount": {
         "message": "Chybné uživatelské jméno nebo heslo"
     },
     "setupWrongAccountHint": {
-        "message": "Použijte ty, které jsou v Transmission zvoleny pro vzdálený přístup."
+        "message": "Použijte ty, které jsou v qBittorrent zvoleny pro vzdálený přístup."
     },
     "setupBackupFailed": {
         "message": "Online zálohu se nepodařilo uložit. Můžete to zkusit znovu v nastavení."

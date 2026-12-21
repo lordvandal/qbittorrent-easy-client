@@ -2,7 +2,7 @@ import getLogger from '../tools/getLogger';
 import { storageGet, storageSet } from '../tools/chromeStorage';
 import { announceHost, isSeedTimeRule, seedTimeLimitFor } from '../tools/seedTimeRules';
 import { SEED_TIME_CHECK_INTERVAL } from '../constants';
-import type TransmissionTransport from './TransmissionTransport';
+import type { RpcTransport as TransmissionTransport } from './rpcTransport';
 import type { SeedTimeRule } from '../types/seedTimeLimit';
 
 const logger = getLogger('SeedTimeLimit');

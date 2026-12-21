@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "A bővítmény hozzáadja a Transmission webes felületét a böngészőhöz"
+        "message": "A bővítmény hozzáadja a qBittorrent webes felületét a böngészőhöz"
     },
     "lang": {
         "message": "hu"
@@ -240,7 +240,7 @@
         "message": "Ez a biztonsági mentés túl nagy a böngésző online tárhelyéhez. A meglévőt megtartottuk."
     },
     "addInTorrentClient": {
-        "message": "Hozzáadás a Transmissionhöz"
+        "message": "Hozzáadás a qBittorrenthöz"
     },
     "currentDirectory": {
         "message": "Jelenlegi mappa"
@@ -1457,7 +1457,7 @@
         "message": "Lemezterület"
     },
     "diskSpaceHint": {
-        "message": "A szabad hely aránya, amely alatt figyelmeztetés jelenik meg (Transmission 4.0+)"
+        "message": "A szabad hely aránya, amely alatt figyelmeztetés jelenik meg (qBittorrent 4.0+)"
     },
     "diskSpaceLow": {
         "message": "Kevés a szabad lemezterület"
@@ -1567,13 +1567,13 @@
         "message": "Hol van a szervered?"
     },
     "setupAddressIntro": {
-        "message": "A Transmissionnek futnia kell, bekapcsolt távoli eléréssel."
+        "message": "A qBittorrentnek futnia kell, bekapcsolt távoli eléréssel."
     },
     "setupAddressLabel": {
-        "message": "A Transmission címe"
+        "message": "A qBittorrent címe"
     },
     "setupAddressHint": {
-        "message": "Illeszd be azt a címet, amelyen a böngészőben megnyitod a Transmissiont. A portot és az útvonalat magától felismeri."
+        "message": "Illeszd be azt a címet, amelyen a böngészőben megnyitod a qBittorrentt. A portot és az útvonalat magától felismeri."
     },
     "setupContinue": {
         "message": "Tovább"
@@ -1591,7 +1591,7 @@
         "message": "A szervered védett"
     },
     "setupAccountHint": {
-        "message": "A(z) $server$ a Transmission felhasználónevét és jelszavát kéri.",
+        "message": "A(z) $server$ a qBittorrent felhasználónevét és jelszavát kéri.",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1622,7 +1622,7 @@
         "message": "Nincs válasz ezen a címen"
     },
     "setupUnreachableHint": {
-        "message": "Ellenőrizd a címet és a portot, és hogy fut-e a Transmission."
+        "message": "Ellenőrizd a címet és a portot, és hogy fut-e a qBittorrent."
     },
     "setupCertificateHint": {
         "message": "Ha a szerver saját tanúsítványt használ, előbb nyisd meg ezt a címet egy lapon, és fogadd el."
@@ -1631,25 +1631,25 @@
         "message": "A szerver elutasítja ezt a számítógépet"
     },
     "setupDeniedHint": {
-        "message": "A Transmissionben add hozzá a számítógép IP-címét a távoli elérés engedélyezési listájához, majd próbáld újra."
+        "message": "A qBittorrentben add hozzá a számítógép IP-címét a távoli elérés engedélyezési listájához, majd próbáld újra."
     },
     "setupHostRefused": {
         "message": "A szerver elutasítja ezt a nevet"
     },
     "setupHostRefusedHint": {
-        "message": "Használd inkább az IP-címét, vagy add hozzá a nevet a Transmission engedélyezett gépneveihez."
+        "message": "Használd inkább az IP-címét, vagy add hozzá a nevet a qBittorrent engedélyezett gépneveihez."
     },
     "setupNotTransmission": {
-        "message": "Ez nem Transmission"
+        "message": "Ez nem qBittorrent"
     },
     "setupNotTransmissionHint": {
-        "message": "Valami válaszol ezen a címen, de nem a Transmission. Ellenőrizd a portot és az útvonalat."
+        "message": "Valami válaszol ezen a címen, de nem a qBittorrent. Ellenőrizd a portot és az útvonalat."
     },
     "setupWrongAccount": {
         "message": "Hibás felhasználónév vagy jelszó"
     },
     "setupWrongAccountHint": {
-        "message": "Azokat használd, amelyeket a Transmissionben a távoli eléréshez választottak."
+        "message": "Azokat használd, amelyeket a qBittorrentben a távoli eléréshez választottak."
     },
     "setupBackupFailed": {
         "message": "Az online mentés nem sikerült. A beállításokban újra megpróbálhatod."

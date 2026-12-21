@@ -2,203 +2,98 @@
   <img src="src/assets/icons/icon_128.png" width="96" alt="">
 </p>
 
-<h1 align="center">Transmission Easy Client</h1>
+<h1 align="center">qBittorrent Easy Client</h1>
 
 <p align="center">
-  Manage the torrents of your <a href="https://transmissionbt.com">Transmission</a> server from your browser.
+  Manage the torrents of your <a href="https://www.qbittorrent.org">qBittorrent</a> server from Firefox.
 </p>
 
 <p align="center">
-  <a href="https://chromewebstore.google.com/detail/transmission-easy-client/maheipipgbbioogeffjkampcllnbgggf"><b>Install for Chrome</b></a>
-  &nbsp;|&nbsp; <a href="RELEASE_NOTES.md">Release notes</a>
-  &nbsp;|&nbsp; <a href="https://github.com/mthcore/Transmission-Easy-Client/issues">Report a problem</a>
+  <a href="CHANGELOG.md">Changes</a>
+  &nbsp;|&nbsp; <a href="https://github.com/lordvandal/qbittorrent-easy-client/issues">Report a problem</a>
 </p>
 
-## Features
+A port of [Transmission Easy Client](https://github.com/mthcore/Transmission-Easy-Client) by mthcore to
+qBittorrent's [WebUI API](https://github.com/qbittorrent/qBittorrent/wiki/WebUI-API-(qBittorrent-5.0)). The whole
+interface is that project's; what changed is the part that talks to the server.
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screenshots/1-classic.png" alt="The list of torrents in the classic layout"></td>
-<td width="50%">
+## What it does
 
-### Follow your downloads
-
-- **Progress, speed, ratio and time left** of each torrent
-- **Search** by name, and **sort** on any column
-- **Filters** by state and by label
-- **Notification** when a download completes
-- **Speeds, totals and free disk space** at the bottom
-
-</td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/screenshots/4-add.png" alt="The window that adds a torrent by URL, with its options"></td>
-<td width="50%">
-
-### Add torrents
-
-- **Right-click** a link, a magnet or a download button, then **Add in Transmission**
-- **Selected text**: a magnet, a link or a hash
-- **Several links** pasted at once
-- **`.torrent` files**, picked or dropped on the popup
-- **Sites you are signed in to**, with your session
-- **Options for a link**: folder, priority, labels, start paused, sequential download
-
-</td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/screenshots/6-files.png" alt="The files of a torrent in their folders"></td>
-<td width="50%">
-
-### Manage a torrent
-
-- **Files in their folders**: choose what to download and give priorities
-- **Start, stop, check, move or remove** one torrent or a whole selection
-- **Trackers and peers**: see their state, edit the trackers
-- **Limits of its own** for speed, peers, ratio and idle time
-- **Rename it**, give it labels, change its place in the queue
-
-</td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/screenshots/3-dark.png" alt="The menu of speed limits, in the dark theme"></td>
-<td width="50%">
-
-### Control speed and disk space
-
-- **Speed limits** in one click, from 50 kB/s to 50 MB/s or your own value
-- **Temporary limits**, by hand or on a schedule
-- **Automatic stop of seeding** at a ratio, or after a time set for each tracker
-- **Low disk space** shown in orange, then red, with a notification if you want one
-
-</td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/screenshots/2-modern.png" alt="The list of torrents in the modern layout"></td>
-<td width="50%">
-
-### Make it yours
-
-- **Two layouts**: classic, in columns, or modern, on two lines
-- **Light and dark themes**, or the one of your system
-- **24 languages**, changed from the menu
-- **[Keyboard shortcuts](#keyboard-shortcuts)** for the common actions
-
-</td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/screenshots/5-settings.png" alt="The settings page"></td>
-<td width="50%">
-
-### Set up the server
-
-- **Guided first connection** in the popup
-- **Server settings**: folders, queue, network, port, blocklist, scripts
-- **Search** through all the settings
-- **Backup** as text or in your browser account
-- **Diagnostics** that list the recent errors
-
-</td>
-</tr>
-</table>
-
-## Install
-
-| Browser | How |
-| --- | --- |
-| Chrome 111 or later | [Chrome Web Store](https://chromewebstore.google.com/detail/transmission-easy-client/maheipipgbbioogeffjkampcllnbgggf) |
-| Firefox 140 or later | [Build it from source](#build-from-source) |
-| Opera | [Build it from source](#build-from-source) |
-
-It works with Transmission 2.x, 3.x and 4.x. What needs a recent server is only shown when yours supports it.
-
-The interface is available in 24 languages: Chinese (Simplified and Traditional), Czech, Danish, Dutch,
-English, French, German, Greek, Hebrew, Hungarian, Indonesian, Italian, Norwegian, Polish, Portuguese (Brazil),
-Romanian, Russian, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese.
+- **The torrent list**: progress, speeds, ratio, time left, state, size, seeds and peers, sorted and filtered
+- **Labels** are qBittorrent's tags
+- **Start, stop, force start, recheck, reannounce, move and rename** one torrent or a selection
+- **Remove** with or without the data. Nothing is ever removed on its own.
+- **Details of a torrent**: general information, files in their folders (include, exclude, priority),
+  peers, trackers (edit the list), its own speed limits and seeding limits
+- **Add torrents**: right-click a link, a magnet or a download button; paste links; drop `.torrent` files on the
+  popup. With options: folder, labels, start stopped, sequential download.
+- **Speed limits** in one click, and the alternative speed limits
+- **Notifications** when a download completes, and when free disk space runs low
+- **Server settings**: folders, queue, connections, ports, seeding limits, scheduler
 
 ## Connect to your server
 
-1. In Transmission, turn on remote access.
-2. Open the popup. The first time, it asks for the address of your server: paste the one you open in your browser,
-   for example `http://192.168.1.10:9091`.
-3. Enter the username and the password if the server asks for them.
+1. In qBittorrent, turn on the Web UI (**Tools → Options → Web UI**).
+2. Open the popup. The first time, it asks for the address: paste the one you open in your browser to see the
+   Web UI, for example `http://192.168.1.10:8080`. Behind a reverse proxy, `https://qbt.example.com` works too,
+   with a subfolder if there is one.
+3. If qBittorrent asks for an account, either:
+   - enter the **username and password** of the Web UI, or
+   - leave the username **empty** and paste an **API key** as the password (qBittorrent 5.2 and later,
+     **Options → Web UI → API key**). The key is sent as a Bearer token and needs no session.
 
-On a new computer, the popup offers to restore your online backup instead, if you made one. The connection can be
-changed later in the settings, under **Connection**.
+The connection can be changed later in the settings, under **Connection**.
 
-If it fails, **Diagnostics** in the settings lists the recent errors, without your address or password, ready to
-paste into a [report](https://github.com/mthcore/Transmission-Easy-Client/issues).
+### Good to know
 
-## Keyboard shortcuts
-
-| Key | Action |
-| --- | --- |
-| `Ctrl+O` | Add torrent files |
-| `Ctrl+U` | Add by URL |
-| `Ctrl+A` | Select or deselect all |
-| `Enter` | Start or stop the selection |
-| `Delete` | Remove the selection |
-| `F2` | Rename |
-| `Ctrl+M` | Move |
-| `Ctrl+I` | Properties |
-| `Ctrl+Shift+R` | Start all |
-| `Ctrl+Shift+S` | Stop all |
-| `R` | Refresh |
-| `Escape` | Close the window on top |
-
-## Versions
-
-| Date | Version | In short |
-| --- | --- | --- |
-| December 2026 | [4.0.0](RELEASE_NOTES.md#400) | Guided first connection, modern layout, new settings page, files in their folders |
-| August 2026 | [3.4.0](RELEASE_NOTES.md#340) | About 150 fixes, and the Firefox version works again |
-| August 2026 | [3.3.0](RELEASE_NOTES.md#330) | Transmission 4 support, 24 complete translations |
-| February 2026 | [3.2.0](RELEASE_NOTES.md#320) | Torrent properties, trackers, seeding limits, labels |
-| January 2026 | [3.0.0](RELEASE_NOTES.md#300) | New start from the original project, on Manifest V3 |
-
-Everything that changed is in the [release notes](RELEASE_NOTES.md).
+- **Plain `http://` servers work.** Firefox upgrades the requests of Manifest V3 add-ons to `https://` unless the
+  add-on opts out; this one does.
+- **qBittorrent's cross-site request protection** turns away requests that carry an add-on's origin. In
+  Firefox, the add-on removes its own `Origin` from the requests it sends to your server's API, and from nothing
+  else, so the protection can stay on.
+- **What qBittorrent does not have**: bandwidth groups, a "low" file priority (low counts as normal), a
+  per-torrent peer limit, per-path free space (the free space shown is that of the default save path), and the
+  blocklist update (qBittorrent reloads its IP filter itself). These settings are shown but do nothing.
+- **Speed limits are in KiB/s**, as in qBittorrent: a limit set here shows the same number there.
 
 ## Build from source
 
 You need Node.js 22.22+, 24.15+ or 26+.
 
 ```bash
-git clone https://github.com/mthcore/Transmission-Easy-Client.git
-cd Transmission-Easy-Client
-npm install
+git clone https://github.com/lordvandal/qbittorrent-easy-client.git
+cd qbittorrent-easy-client
+npm ci
 npm run build:firefox
 ```
 
+The add-on is then in `dist/firefox/src`. To try it: `about:debugging#/runtime/this-firefox`,
+**Load Temporary Add-on**, and pick `dist/firefox/src/manifest.json`.
+
 | Command | Result |
 | --- | --- |
-| `npm run build` | Chrome, in `dist/chrome/src` |
-| `npm run build:firefox` | Firefox, in `dist/firefox/src` |
-| `npm run build:opera` | Opera, in `dist/opera/src` |
-| `npm run release` | All three, packaged |
-| `npm run watch` | Chrome, rebuilt at each change (`watch:firefox` for Firefox) |
+| `npm run build:firefox` | Firefox build, in `dist/firefox/src` |
+| `npm run _releaseFf` | Type check, Firefox build, package and source archive, in `dist/firefox` |
 | `npm test` | Unit tests |
+| `npm run lint` | Lint |
 
-Then load the folder:
+### Against a live qBittorrent
 
-- **Chrome:** `chrome://extensions`, developer mode, **Load unpacked**.
-- **Opera:** `opera://extensions`, developer mode, **Load unpacked**.
-- **Firefox:** `about:debugging#/runtime/this-firefox`, **Load Temporary Add-on**, and pick `manifest.json`.
-  Firefox removes it when it closes.
+`src/bg/qbittorrent/__tests__/live.integration.test.ts` drives a real server through the add-on's transport:
+adds torrents, works them, and removes them again (never their data). It runs only when told where:
+
+```bash
+QBT_URL=http://localhost:8080 QBT_KEY=qbt_yourkey QBT_TORRENTS=/path/a.torrent,/path/b.torrent QBT_SAVE=/path/with/their/data npx vitest run live.integration
+```
 
 ## Privacy
 
-Nothing is collected. The extension talks to your server, and to a site only when you add a torrent from it.
-The details are in the [privacy policy](privacy.md).
-
-## Contribute
-
-Bug reports and pull requests are welcome. Branch from `develop`, and run `npm test` and `npm run lint` before
-you open the pull request.
-
-Forks are welcome too. If you publish one, please give it **its own name, icon and version numbers**, so that
-people can tell which extension they have and where to report a problem.
+Nothing is collected. The add-on talks to your server, and to a site only when you add a torrent from it. The
+details are in the [privacy policy](privacy.md).
 
 ## Credits and license
 
-Based on [Transmission](https://github.com/Feverqwe/Transmission) by [Feverqwe](https://github.com/Feverqwe), and
-maintained by [mthcore](https://github.com/mthcore). Released under the [MIT license](LICENSE).
+MIT, as the original. The interface, its translations and most of the code are
+[Transmission Easy Client](https://github.com/mthcore/Transmission-Easy-Client) by mthcore; the qBittorrent
+transport (`src/bg/qbittorrent/`) is this fork's. qBittorrent is a trademark of its owners; this add-on is not
+made or endorsed by the qBittorrent project.

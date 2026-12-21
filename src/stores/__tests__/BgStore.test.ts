@@ -27,7 +27,7 @@ describe('BgStore.fetchConfig', () => {
     // The catch used to only log "use default config" while leaving config
     // undefined, killing the daemon autorun and every page's init
     expect(store.config).toBeDefined();
-    expect(store.config?.port).toBe(9091);
+    expect(store.config?.port).toBe(8080);
     destroy(store);
   });
 
@@ -97,7 +97,7 @@ describe('BgStore.requireConfig', () => {
     const store = BgStore.create({});
     await store.fetchConfig();
 
-    expect(store.requireConfig().port).toBe(9091);
+    expect(store.requireConfig().port).toBe(8080);
     destroy(store);
   });
 

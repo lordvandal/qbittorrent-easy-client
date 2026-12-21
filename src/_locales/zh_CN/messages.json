@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "扩展添加Transmission的网页图形用户界面在网页浏览器"
+        "message": "扩展添加qBittorrent的网页图形用户界面在网页浏览器"
     },
     "lang": {
         "message": "zh-CN"
@@ -258,7 +258,7 @@
         "message": "此备份太大，浏览器的在线存储放不下。已保留原有的备份。"
     },
     "addInTorrentClient": {
-        "message": "添加到 Transmission"
+        "message": "添加到 qBittorrent"
     },
     "currentDirectory": {
         "message": "当前目录"
@@ -1476,7 +1476,7 @@
         "message": "磁盘空间"
     },
     "diskSpaceHint": {
-        "message": "可用空间低于此比例时发出警告 (Transmission 4.0+)"
+        "message": "可用空间低于此比例时发出警告 (qBittorrent 4.0+)"
     },
     "diskSpaceLow": {
         "message": "磁盘空间不足"
@@ -1586,13 +1586,13 @@
         "message": "您的服务器在哪里？"
     },
     "setupAddressIntro": {
-        "message": "Transmission 必须正在运行，并已开启远程访问。"
+        "message": "qBittorrent 必须正在运行，并已开启远程访问。"
     },
     "setupAddressLabel": {
-        "message": "Transmission 地址"
+        "message": "qBittorrent 地址"
     },
     "setupAddressHint": {
-        "message": "粘贴您在浏览器中打开 Transmission 时使用的地址。端口和路径会自动识别。"
+        "message": "粘贴您在浏览器中打开 qBittorrent 时使用的地址。端口和路径会自动识别。"
     },
     "setupContinue": {
         "message": "继续"
@@ -1610,7 +1610,7 @@
         "message": "您的服务器受保护"
     },
     "setupAccountHint": {
-        "message": "$server$ 需要 Transmission 的用户名和密码。",
+        "message": "$server$ 需要 qBittorrent 的用户名和密码。",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1641,7 +1641,7 @@
         "message": "此地址没有响应"
     },
     "setupUnreachableHint": {
-        "message": "请检查地址和端口，并确认 Transmission 正在运行。"
+        "message": "请检查地址和端口，并确认 qBittorrent 正在运行。"
     },
     "setupCertificateHint": {
         "message": "如果服务器使用自己的证书，请先在标签页中打开此地址并接受证书。"
@@ -1650,25 +1650,25 @@
         "message": "服务器拒绝了这台电脑"
     },
     "setupDeniedHint": {
-        "message": "请在 Transmission 中将这台电脑的 IP 地址加入远程访问白名单，然后重试。"
+        "message": "请在 qBittorrent 中将这台电脑的 IP 地址加入远程访问白名单，然后重试。"
     },
     "setupHostRefused": {
         "message": "服务器拒绝了此名称"
     },
     "setupHostRefusedHint": {
-        "message": "请改用它的 IP 地址，或将此名称加入 Transmission 的主机白名单。"
+        "message": "请改用它的 IP 地址，或将此名称加入 qBittorrent 的主机白名单。"
     },
     "setupNotTransmission": {
-        "message": "这不是 Transmission"
+        "message": "这不是 qBittorrent"
     },
     "setupNotTransmissionHint": {
-        "message": "此地址有响应，但不是 Transmission。请检查端口和路径。"
+        "message": "此地址有响应，但不是 qBittorrent。请检查端口和路径。"
     },
     "setupWrongAccount": {
         "message": "用户名或密码错误"
     },
     "setupWrongAccountHint": {
-        "message": "请使用在 Transmission 中为远程访问设置的用户名和密码。"
+        "message": "请使用在 qBittorrent 中为远程访问设置的用户名和密码。"
     },
     "setupBackupFailed": {
         "message": "无法保存在线备份。您可以在设置中重试。"

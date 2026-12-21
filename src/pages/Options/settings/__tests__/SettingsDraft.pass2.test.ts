@@ -123,12 +123,12 @@ describe('SettingsDraft — text', () => {
 
   it('spreads a pasted IPv6 URL over the fields', () => {
     const { draft } = setup();
-    draft.set('hostname', 'http://[fd00::2]:9092/transmission/web/');
+    draft.set('hostname', 'http://[fd00::2]:9092/qbt/#/settings');
     draft.normalizeAddress();
     expect(draft.value('hostname')).toBe('fd00::2');
     expect(draft.text('port')).toBe('9092');
     expect(draft.value('ssl')).toBe(false);
-    expect(draft.value('pathname')).toBe('/transmission/rpc');
+    expect(draft.value('pathname')).toBe('/qbt');
   });
 
   it('keeps the port when a pasted URL does not name one', () => {

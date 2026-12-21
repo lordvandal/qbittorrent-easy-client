@@ -1,9 +1,9 @@
 {
     "appName": {
-        "message": "Transmission Easy Client"
+        "message": "qBittorrent Easy Client"
     },
     "appDesc": {
-        "message": "Estensione che aggiunge l'interfaccia web di Transmission al browser"
+        "message": "Estensione che aggiunge l'interfaccia web di qBittorrent al browser"
     },
     "lang": {
         "message": "it"
@@ -240,7 +240,7 @@
         "message": "Questo backup è troppo grande per lo spazio online del browser. Quello già presente è stato mantenuto."
     },
     "addInTorrentClient": {
-        "message": "Aggiungi in Transmission"
+        "message": "Aggiungi in qBittorrent"
     },
     "currentDirectory": {
         "message": "Cartella corrente"
@@ -1457,7 +1457,7 @@
         "message": "Spazio su disco"
     },
     "diskSpaceHint": {
-        "message": "La quota di spazio libero sotto la quale avvisare (Transmission 4.0+)"
+        "message": "La quota di spazio libero sotto la quale avvisare (qBittorrent 4.0+)"
     },
     "diskSpaceLow": {
         "message": "Spazio su disco insufficiente"
@@ -1567,13 +1567,13 @@
         "message": "Dov'è il tuo server?"
     },
     "setupAddressIntro": {
-        "message": "Transmission deve essere in esecuzione, con l'accesso remoto attivato."
+        "message": "qBittorrent deve essere in esecuzione, con l'accesso remoto attivato."
     },
     "setupAddressLabel": {
-        "message": "Indirizzo di Transmission"
+        "message": "Indirizzo di qBittorrent"
     },
     "setupAddressHint": {
-        "message": "Incolla l'indirizzo che apri nel browser per vedere Transmission. Porta e percorso vengono riconosciuti da soli."
+        "message": "Incolla l'indirizzo che apri nel browser per vedere qBittorrent. Porta e percorso vengono riconosciuti da soli."
     },
     "setupContinue": {
         "message": "Continua"
@@ -1591,7 +1591,7 @@
         "message": "Il tuo server è protetto"
     },
     "setupAccountHint": {
-        "message": "$server$ chiede il nome utente e la password di Transmission.",
+        "message": "$server$ chiede il nome utente e la password di qBittorrent.",
         "placeholders": {
             "server": {
                 "content": "$1"
@@ -1622,7 +1622,7 @@
         "message": "Nessuna risposta a questo indirizzo"
     },
     "setupUnreachableHint": {
-        "message": "Controlla l'indirizzo e la porta, e che Transmission sia in esecuzione."
+        "message": "Controlla l'indirizzo e la porta, e che qBittorrent sia in esecuzione."
     },
     "setupCertificateHint": {
         "message": "Se il server usa un certificato proprio, apri prima questo indirizzo in una scheda e accettalo."
@@ -1631,25 +1631,25 @@
         "message": "Il server rifiuta questo computer"
     },
     "setupDeniedHint": {
-        "message": "In Transmission, aggiungi l'indirizzo IP di questo computer alla whitelist dell'accesso remoto, poi riprova."
+        "message": "In qBittorrent, aggiungi l'indirizzo IP di questo computer alla whitelist dell'accesso remoto, poi riprova."
     },
     "setupHostRefused": {
         "message": "Il server rifiuta questo nome"
     },
     "setupHostRefusedHint": {
-        "message": "Usa il suo indirizzo IP, oppure aggiungi il nome alla whitelist degli host di Transmission."
+        "message": "Usa il suo indirizzo IP, oppure aggiungi il nome alla whitelist degli host di qBittorrent."
     },
     "setupNotTransmission": {
-        "message": "Questo non è Transmission"
+        "message": "Questo non è qBittorrent"
     },
     "setupNotTransmissionHint": {
-        "message": "Qualcosa risponde a questo indirizzo, ma non è Transmission. Controlla la porta e il percorso."
+        "message": "Qualcosa risponde a questo indirizzo, ma non è qBittorrent. Controlla la porta e il percorso."
     },
     "setupWrongAccount": {
         "message": "Nome utente o password errati"
     },
     "setupWrongAccountHint": {
-        "message": "Usa quelli scelti in Transmission per l'accesso remoto."
+        "message": "Usa quelli scelti in qBittorrent per l'accesso remoto."
     },
     "setupBackupFailed": {
         "message": "Impossibile salvare il backup online. Puoi riprovare nelle impostazioni."
