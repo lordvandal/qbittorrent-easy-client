@@ -26,6 +26,8 @@ const LOCALE = 'en-US';
 const dryRun = process.argv.includes('--dry-run');
 const version = getArgvValue('--version');
 
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 const b64url = (data) => Buffer.from(data).toString('base64url');
 
 /** AMO's JWT: HS256, a unique jti, valid for a minute */
@@ -47,7 +49,7 @@ function token() {
   return `${head}.${body}.${signature}`;
 }
 
-async function api(method, url, body) {
+async function api(method, url, body, attempt = 1) {
   const describe = body instanceof FormData ? `(form: ${[...body.keys()].join(', ')})` : body;
   if (dryRun && method !== 'GET') {
     console.log(`[dry run] ${method} ${url}`, describe ?? '');
@@ -61,6 +63,13 @@ async function api(method, url, body) {
   }
   const response = await fetch(`${API}${url}`, { method, headers, body: payload });
   const text = await response.text();
+  // AMO throttles bursts and says how long to wait: wait, then try again
+  if (response.status === 429 && attempt <= 5) {
+    const seconds = Number(/(\d+) seconds?/.exec(text)?.[1] ?? 60);
+    console.log(`${method} ${url}: throttled, waiting ${seconds + 2} s`);
+    await wait((seconds + 2) * 1000);
+    return api(method, url, body, attempt + 1);
+  }
   if (!response.ok) {
     const error = new Error(`${method} ${url}: ${response.status} ${text.slice(0, 500)}`);
     error.status = response.status;
@@ -91,8 +100,6 @@ function releaseNotes(wanted) {
   );
 }
 
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
 async function main() {
   if (!dryRun && !(process.env.AMO_JWT_ISSUER && process.env.AMO_JWT_SECRET)) {
     throw new Error('AMO_JWT_ISSUER and AMO_JWT_SECRET are needed');
@@ -111,11 +118,24 @@ async function main() {
   iconForm.append('icon', file(listing.icon), listing.icon);
   await api('PATCH', `/addons/addon/${ADDON}/`, iconForm);
 
-  // Screenshots: the new ones first, then the old ones go
+  // Screenshots: the new ones first, then the old ones go. When the listing
+  // already starts with these screenshots (a run cut short after uploading
+  // them), only the ones after them are removed
   const before = dryRun ? { previews: [] } : await api('GET', `/addons/addon/${ADDON}/`);
-  const old = (before.previews ?? []).map((preview) => preview.id);
+  const previews = [...(before.previews ?? [])].sort((a, b) => a.position - b.position);
+  const captionOf = (preview) =>
+    typeof preview.caption === 'string' ? preview.caption : preview.caption?.[LOCALE];
+  const wanted = listing.screenshots.map((shot) => shot.caption);
+  // The newest uploads with the wanted captions, in order, if they are all there
+  const current = wanted.map((caption) =>
+    previews.filter((preview) => captionOf(preview) === caption).pop()
+  );
+  const upToDate = current.every(Boolean);
+  const old = previews
+    .filter((preview) => !upToDate || !current.includes(preview))
+    .map((preview) => preview.id);
   let position = 0;
-  for (const shot of listing.screenshots) {
+  for (const shot of upToDate ? [] : listing.screenshots) {
     const form = new FormData();
     form.append('image', file(shot.file), shot.file);
     form.append('position', String(position));
@@ -126,9 +146,12 @@ async function main() {
       });
     }
     position += 1;
+    await wait(1500);
   }
+  if (upToDate) console.log('the screenshots are already up');
   for (const id of old) {
     await api('DELETE', `/addons/addon/${ADDON}/previews/${id}/`);
+    await wait(1500);
   }
 
   // Release notes of the version just uploaded: it may take a moment to appear
