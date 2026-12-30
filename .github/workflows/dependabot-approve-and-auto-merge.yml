@@ -1,0 +1,60 @@
+name: Dependabot Pull Request Approve and Merge
+
+# Runs with write access and never checks out the pull request's code
+on: pull_request_target
+
+permissions:
+  pull-requests: write
+  contents: write
+  actions: read
+
+jobs:
+  dependabot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Checking the actor will prevent your Action run failing on non-Dependabot
+    # PRs but also ensures that it only does work for Dependabot PRs.
+    if: ${{ github.actor == 'dependabot[bot]' }}
+    env:
+      PR_URL: ${{ github.event.pull_request.html_url }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      # This first step will fail if there's no metadata and so the approval
+      # will not occur.
+      - name: Dependabot metadata
+        id: dependabot-metadata
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        with:
+          github-token: '${{ secrets.GITHUB_TOKEN }}'
+
+      # Here the PR gets approved. Needs "Allow GitHub Actions to create and
+      # approve pull requests" (Settings, Actions, General); the merge below
+      # does not depend on it.
+      - name: Approve a PR
+        continue-on-error: true
+        run: gh pr review --approve "$PR_URL"
+
+      # main has no required checks, and without them `gh pr merge --auto`
+      # merges at once, tests or no tests. So the tests are waited for here.
+      - name: Wait for the CI build to pass
+        if: ${{ steps.dependabot-metadata.outputs.update-type != 'version-update:semver-major' }}
+        env:
+          RUNS: repos/${{ github.repository }}/actions/workflows/ci.yml/runs?event=pull_request&head_sha=${{ github.event.pull_request.head.sha }}
+        run: |
+          for _ in $(seq 1 100); do
+            result=$(gh api "$RUNS" --jq '.workflow_runs[0] | "\(.status) \(.conclusion)"')
+            echo "$result"
+            case "$result" in
+              'completed success') exit 0 ;;
+              completed*) echo '::error::the CI build did not pass'; exit 1 ;;
+            esac
+            sleep 15
+          done
+          echo '::error::the CI build did not finish in time'
+          exit 1
+
+      # Finally, patch and minor updates are merged; a major one waits for a
+      # person. Only the commit that was tested: a later push starts over.
+      - name: Merge patch and minor updates
+        if: ${{ steps.dependabot-metadata.outputs.update-type != 'version-update:semver-major' }}
+        run: gh pr merge --squash --match-head-commit "${{ github.event.pull_request.head.sha }}" "$PR_URL"
