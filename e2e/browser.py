@@ -393,7 +393,9 @@ def rss():
     driver.save_screenshot(str(SHOTS / 'rss-rule.png'))
     text('Enable auto downloading of RSS torrents').click()
     until('the downloader on', lambda: api('app/preferences')['rss_auto_downloading_enabled'])
-    form.find_element(By.CSS_SELECTOR, 'button[type=submit]').click()
+    # Greyed out while the switch is being stored
+    until('Save again', lambda: not driver.find_elements(By.CSS_SELECTOR, '.rss-off') and find('.rss-rule button[type=submit]').is_enabled())
+    find('.rss-rule button[type=submit]').click()
     rules = until('the rule', lambda: api('rss/rules'))
     print('  rules:', rules)
     entry = until('what it matched', lambda: torrent('from-feed'), 60)
