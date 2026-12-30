@@ -10,8 +10,8 @@ New:
 - Choose the files of a torrent before adding it, for magnets (qBittorrent 5.2 and later) and .torrent files.
 - The add window shows the server's defaults, and has a download and an upload limit for the new torrent.
 - Filters combine: a state, a category and a tag at once, each with its count.
-- Trackers: the reason a tracker fails shows in the list and in the details, with a filter for torrents that
-  have a tracker problem.
+- Trackers: a tracker error or warning shows in the list and in the details window, whose Trackers tab gives the
+  reason, with a filter for torrents that have a tracker problem.
 - Categories: created, given a folder and removed from the settings (Downloads).
 - 61 languages instead of 24: every language qBittorrent has. The new ones use the wording of qBittorrent,
   Transmission, Deluge and BiglyBT; what those lack is translated for the everyday screens and still in English
