@@ -327,9 +327,10 @@ def page_torrents():
     driver.switch_to.new_window('tab')
     driver.get(f'{PAGE}/index.html')
     text('first')
-    tab = driver.execute_async_script("""const done = arguments[0], w = window.wrappedJSObject || window;
-      const found = tabs => done(tabs.find(t => /links/.test(t.url)).id);
-      w.chrome.tabs.query(cloneInto({}, w), exportFunction(found, w))""")
+    with driver.context('chrome'):
+        tab = driver.execute_script('''const {tabManager} = WebExtensionPolicy.getByID(arguments[0]).extension;
+          const tabs = [...Services.wm.getEnumerator("navigator:browser")].flatMap(w => [...w.gBrowser.tabs]);
+          return tabManager.getWrapper(tabs.find(t => /links/.test(t.linkedBrowser.currentURI.spec))).id''', ADDON)
     driver.get(f'{PAGE}/index.html?page={tab}')
     text('Torrents on this page', 'h2')
     rows = until('the links', lambda: driver.find_elements(By.CSS_SELECTOR, '.page-links li'))
@@ -428,9 +429,25 @@ def speed_shortcut():
 def sidebar():
     driver.set_window_size(500, 900)
     driver.get(f'{PAGE}/index.html#sidebar')
+    # Only the hash is new: without this the page stays as it was
+    driver.refresh()
     text('first')
+    assert 'sidebar' in find('body').get_attribute('class')
+    assert driver.find_elements(By.CSS_SELECTOR, '.torrent-card') and find('.btn.page_torrents').is_displayed()
     driver.save_screenshot(str(SHOTS / 'sidebar.png'))
     driver.set_window_size(1280, 900)
+    # And Firefox's own sidebar, opened by its shortcut
+    with driver.context('chrome'):
+        driver.execute_script('WebExtensionPolicy.getByID(arguments[0]).extension.shortcuts.onCommand("_execute_sidebar_action")', ADDON)
+        address = until('the sidebar', lambda: driver.execute_script('''
+          const win = Services.wm.getMostRecentWindow("navigator:browser"), doc = win.document.getElementById("sidebar").contentDocument;
+          const inner = doc && doc.querySelector("browser");
+          const uri = inner && inner.currentURI && inner.currentURI.spec;
+          return uri && uri.startsWith("moz-extension") ? uri : null'''))
+        print('  sidebar:', address)
+        assert address.endswith('/index.html#sidebar')
+        time.sleep(2)
+        driver.save_screenshot(str(SHOTS / 'firefox-sidebar.png'))
 
 
 def two_servers():

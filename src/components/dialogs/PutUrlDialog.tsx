@@ -154,7 +154,7 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
             defaultDirectory={client?.settings?.downloadDir}
           />
           {/* Folded, so the dialog stays as small as a field and two buttons */}
-          <AddOptions key={rule?.site} open={Boolean(dialogStore.url)} rule={rule} />
+          <AddOptions key={rule?.site} open={Boolean(dialogStore.url || rule)} rule={rule} />
         </div>
         <div className="dialog-foot">
           <button type="button" onClick={handleClose}>
