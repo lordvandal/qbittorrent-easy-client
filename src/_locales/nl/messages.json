@@ -3,7 +3,7 @@
     "message": "qBittorrent Easy Client"
   },
   "appDesc": {
-    "message": "Extensie voegt qBittorrent web GUI toe aan uw browser"
+    "message": "Beheer de torrents van uw qBittorrent-server vanuit uw browser: lijst, details, bestanden, peers, trackers en limieten"
   },
   "lang": {
     "message": "nl"
@@ -22,9 +22,6 @@
   },
   "OV_COL_ORDER": {
     "message": "Wachtrij"
-  },
-  "OV_COL_ORDER_SHORT": {
-    "message": "#"
   },
   "OV_COL_SIZE": {
     "message": "Grootte"
@@ -47,9 +44,6 @@
   "OV_COL_SEEDS_PEERS": {
     "message": "Seeds/Peers"
   },
-  "OV_COL_SEEDS_PEERS_SHORT": {
-    "message": "S/P"
-  },
   "OV_COL_DOWNSPD": {
     "message": "Download"
   },
@@ -69,7 +63,7 @@
     "message": "Ratio"
   },
   "OV_COL_LABEL": {
-    "message": "Label"
+    "message": "Labels"
   },
   "OV_COL_DATE_ADDED": {
     "message": "Toegevoegd"
@@ -90,7 +84,7 @@
     "message": "Prioriteit"
   },
   "OV_FL_SEEDING": {
-    "message": "Seeding"
+    "message": "Seeden"
   },
   "OV_CAT_ACTIVE": {
     "message": "Actief"
@@ -108,7 +102,7 @@
     "message": "Inactief"
   },
   "OV_FL_CHECKED": {
-    "message": "Gecontroleerd"
+    "message": "Wordt gecontroleerd"
   },
   "OV_FL_DOWNLOADING": {
     "message": "Downloaden"
@@ -120,7 +114,7 @@
     "message": "Voltooid"
   },
   "OV_FL_PAUSED": {
-    "message": "Gepauzeerd"
+    "message": "Gestopt"
   },
   "OV_FL_QUEUED": {
     "message": "In wachtrij"
@@ -153,7 +147,7 @@
     "message": "Stoppen"
   },
   "ML_FORCE_RECHECK": {
-    "message": "Opnieuw controleren"
+    "message": "Opnieuw controleren forceren"
   },
   "ML_REMOVE": {
     "message": "Verwijderen"
@@ -198,7 +192,7 @@
     "message": "Gebruikersnaam"
   },
   "DLG_SETTINGS_4_CONN_18": {
-    "message": "Wachtwoord"
+    "message": "Wachtwoord of API-sleutel"
   },
   "PRS_COL_IP": {
     "message": "IP/Host"
@@ -452,14 +446,8 @@
   "blocklist": {
     "message": "Blokkeerlijst"
   },
-  "blocklistEnable": {
-    "message": "Blokkeerlijst inschakelen"
-  },
   "blocklistUrl": {
     "message": "Blokkeerlijst-URL"
-  },
-  "blocklistRules": {
-    "message": "Regels"
   },
   "peerFlags": {
     "message": "Vlaggen"
@@ -474,13 +462,13 @@
     "message": "Max. peers per torrent"
   },
   "seedRatioLimited": {
-    "message": "Stoppen met seeden bij ratio"
+    "message": "Wanneer de ratio dit bereikt:"
   },
   "seedRatioLimit": {
     "message": "Seedratiolimiet"
   },
   "idleSeedingLimitEnabled": {
-    "message": "Stoppen met seeden indien inactief gedurende"
+    "message": "Wanneer de inactieve seedtijd dit bereikt:"
   },
   "idleSeedingLimit": {
     "message": "Inactiviteitslimiet"
@@ -522,7 +510,7 @@
     "message": "min"
   },
   "OV_CAT_NO_LABEL": {
-    "message": "Geen label"
+    "message": "Zonder label"
   },
   "startAddedTorrents": {
     "message": "Toegevoegde torrents starten"
@@ -540,7 +528,7 @@
     "message": "Map voor onvolledige downloads"
   },
   "renamePartialFiles": {
-    "message": "Onvolledige bestanden hernoemen met extensie .part"
+    "message": "Onvolledige bestanden hernoemen met extensie .!qB"
   },
   "queueSettings": {
     "message": "Wachtrij"
@@ -612,10 +600,10 @@
     "message": "Poort testen"
   },
   "portOpen": {
-    "message": "Poort is open"
+    "message": "Poort is bereikbaar"
   },
   "portClosed": {
-    "message": "Poort is gesloten"
+    "message": "Poort wordt door de firewall geblokkeerd"
   },
   "portTesting": {
     "message": "Testen..."
@@ -720,7 +708,7 @@
     "message": "Inactiviteits-time-out"
   },
   "sessionStats": {
-    "message": "$active$ actief, $paused$ gepauzeerd",
+    "message": "$active$ actief, $paused$ gestopt",
     "placeholders": {
       "active": {
         "content": "$1"
@@ -835,16 +823,16 @@
     "message": "Gebruikt door torrents"
   },
   "OV_CAT_PAUSED": {
-    "message": "Gepauzeerd"
+    "message": "Gestopt"
   },
   "torrentErrorNoData": {
-    "message": "Geen gegevens gevonden. Controleer of de schijf met de bestanden is aangesloten en gebruik daarna \"Opnieuw controleren\". Start de torrent na de controle om opnieuw te downloaden."
+    "message": "Geen gegevens gevonden. Controleer of de schijf met de bestanden is aangesloten en gebruik daarna \"Opnieuw controleren forceren\". Start de torrent na de controle om opnieuw te downloaden."
   },
   "torrentErrorNoDataPaused": {
-    "message": "Gepauzeerd omdat er geen gegevens zijn gevonden. Controleer of de schijf met de bestanden is aangesloten en gebruik daarna opnieuw \"Opnieuw controleren\". Start de torrent om opnieuw te downloaden."
+    "message": "Gepauzeerd omdat er geen gegevens zijn gevonden. Controleer of de schijf met de bestanden is aangesloten en gebruik daarna opnieuw \"Opnieuw controleren forceren\". Start de torrent om opnieuw te downloaden."
   },
   "torrentErrorCorruptPiece": {
-    "message": "Stuk nr. $piece$ is beschadigd: gebruik \"Opnieuw controleren\".",
+    "message": "Stuk nr. $piece$ is beschadigd: gebruik \"Opnieuw controleren forceren\".",
     "placeholders": {
       "piece": {
         "content": "$1"
@@ -1202,16 +1190,16 @@
     "message": "Voer snelheden in als gehele getallen, of laat het veld leeg voor geen limiet."
   },
   "addressHint": {
-    "message": "IP of hostnaam. De standaardpoort is 9091."
+    "message": "IP of hostnaam. De standaardpoort is 8080."
   },
   "sslHint": {
     "message": "Versleutelt de communicatie met de server"
   },
   "authHint": {
-    "message": "De server vraagt om een gebruikersnaam en wachtwoord"
+    "message": "Laat voor een API-sleutel (qBittorrent 5.2+) de gebruikersnaam leeg en plak de sleutel als wachtwoord"
   },
   "rpcPathHint": {
-    "message": "Standaard /transmission/rpc"
+    "message": "Standaard leeg. Vul dit in als qBittorrent achter een reverse proxy staat, in een submap"
   },
   "webPathHint": {
     "message": "Om de webinterface vanuit de extensie te openen"
@@ -1253,7 +1241,7 @@
     "message": "Toont deze categorie telkens als er een torrent wordt toegevoegd"
   },
   "startAddedHint": {
-    "message": "Anders wachten nieuwe torrents gepauzeerd"
+    "message": "Anders wachten nieuwe torrents gestopt"
   },
   "trashHint": {
     "message": "Zodra de torrent is toegevoegd"
@@ -1305,9 +1293,6 @@
   },
   "lpdHint": {
     "message": "Vindt peers op je lokale netwerk"
-  },
-  "blocklistHint": {
-    "message": "Weigert de adressen op de lijst"
   },
   "scheduleHint": {
     "message": "Zet de tijdelijke snelheidslimiet aan op vaste tijden"
@@ -1457,7 +1442,7 @@
     "message": "Schijfruimte"
   },
   "diskSpaceHint": {
-    "message": "Het aandeel vrije ruimte waaronder wordt gewaarschuwd (qBittorrent 4.0+)"
+    "message": "Het aandeel vrije ruimte waaronder wordt gewaarschuwd"
   },
   "diskSpaceLow": {
     "message": "Weinig schijfruimte"
@@ -1567,7 +1552,7 @@
     "message": "Waar is uw server?"
   },
   "setupAddressIntro": {
-    "message": "qBittorrent moet actief zijn, met toegang op afstand ingeschakeld."
+    "message": "qBittorrent moet actief zijn, met de webinterface ingeschakeld."
   },
   "setupAddressLabel": {
     "message": "Adres van qBittorrent"
@@ -1591,7 +1576,7 @@
     "message": "Uw server is beveiligd"
   },
   "setupAccountHint": {
-    "message": "$server$ vraagt om de gebruikersnaam en het wachtwoord van qBittorrent.",
+    "message": "$server$ vraagt om de gebruikersnaam en het wachtwoord van de webinterface van qBittorrent, of om een API-sleutel.",
     "placeholders": {
       "server": {
         "content": "$1"
@@ -1631,13 +1616,13 @@
     "message": "De server weigert deze computer"
   },
   "setupDeniedHint": {
-    "message": "Voeg in qBittorrent het IP-adres van deze computer toe aan de whitelist voor toegang op afstand en probeer het opnieuw."
+    "message": "qBittorrent weigert deze computer, misschien na mislukte aanmeldingen: wacht even, of controleer de blokkeringsinstellingen van de webinterface."
   },
   "setupHostRefused": {
     "message": "De server weigert deze naam"
   },
   "setupHostRefusedHint": {
-    "message": "Gebruik het IP-adres, of voeg de naam toe aan de host-whitelist van qBittorrent."
+    "message": "Schakel de validatie van de Host-header uit in de webinterface-instellingen van qBittorrent, of voeg deze naam toe aan de serverdomeinen."
   },
   "setupNotTransmission": {
     "message": "Dit is niet qBittorrent"
@@ -1649,58 +1634,58 @@
     "message": "Onjuiste gebruikersnaam of wachtwoord"
   },
   "setupWrongAccountHint": {
-    "message": "Gebruik de gegevens die in qBittorrent voor toegang op afstand zijn gekozen."
+    "message": "Gebruik de gebruikersnaam en het wachtwoord van de webinterface die in qBittorrent zijn ingesteld, of een API-sleutel met een lege gebruikersnaam."
   },
   "setupBackupFailed": {
     "message": "De online back-up kon niet worden opgeslagen. U kunt het opnieuw proberen in de instellingen."
   },
   "downloadSpeedLimitEnabled": {
-    "message": "Limit the download speed"
+    "message": "Downloadsnelheid beperken"
   },
   "downloadSpeedLimit": {
-    "message": "Download limit"
+    "message": "Downloadlimiet"
   },
   "uploadSpeedLimitEnabled": {
-    "message": "Limit the upload speed"
+    "message": "Uploadsnelheid beperken"
   },
   "uploadSpeedLimit": {
-    "message": "Upload limit"
+    "message": "Uploadlimiet"
   },
   "speedLimitHint": {
-    "message": "For all torrents together, while the alternative limits are off"
+    "message": "Voor alle torrents samen, zolang de alternatieve limieten uit staan"
   },
   "globalSpeedLimits": {
-    "message": "Global speed limits"
+    "message": "Algemene snelheidslimieten"
   },
   "globalSpeedLimitsHint": {
-    "message": "qBittorrent keeps its limits in KiB/s"
+    "message": "qBittorrent bewaart zijn limieten in KiB/s"
   },
   "altSpeedLimits": {
-    "message": "Alternative speed limits"
+    "message": "Alternatieve snelheidslimieten"
   },
   "altSpeedLimitsHint": {
-    "message": "A second pair of limits, switched on by hand or by the schedule below"
+    "message": "Een tweede paar limieten, met de hand of via het onderstaande schema ingeschakeld"
   },
   "altSpeedEnabled": {
-    "message": "Use the alternative limits now"
+    "message": "Nu de alternatieve limieten gebruiken"
   },
   "altSpeedEnabledHint": {
-    "message": "Also the gauge button of the toolbar"
+    "message": "Ook met de snelheidsmeterknop op de werkbalk"
   },
   "altDownloadSpeedLimit": {
-    "message": "Alternative download limit"
+    "message": "Alternatieve downloadlimiet"
   },
   "altUploadSpeedLimit": {
-    "message": "Alternative upload limit"
+    "message": "Alternatieve uploadlimiet"
   },
   "altSpeedValueHint": {
-    "message": "0 means no limit"
+    "message": "0 betekent geen limiet"
   },
   "sizeUnits": {
-    "message": "Units"
+    "message": "Eenheden"
   },
   "sizeUnitsHint": {
-    "message": "Of sizes and speeds"
+    "message": "Voor groottes en snelheden"
   },
   "sizeUnitsBinary": {
     "message": "KiB, MiB, GiB (1024)"
@@ -1709,168 +1694,230 @@
     "message": "kB, MB, GB (1000)"
   },
   "badgeCount": {
-    "message": "Number shown"
+    "message": "Getoond getal"
   },
   "badgeCountDownloading": {
-    "message": "Downloading"
+    "message": "Downloaden"
   },
   "badgeCountSeeding": {
-    "message": "Seeding"
+    "message": "Seeden"
   },
   "badgeCountAll": {
-    "message": "All torrents"
+    "message": "Alles"
   },
   "openSettings": {
-    "message": "Settings"
+    "message": "Instellingen"
   },
   "OV_CAT_STALLED": {
-    "message": "Stalled"
+    "message": "Vastgelopen"
   },
   "OV_CAT_CHECKING": {
-    "message": "Checking"
+    "message": "Wordt gecontroleerd"
   },
   "OV_CAT_MOVING": {
-    "message": "Moving"
+    "message": "Verplaatsen"
   },
   "OV_CAT_ERRORED": {
-    "message": "Errored"
+    "message": "Met fouten"
   },
   "noCategory": {
-    "message": "Uncategorized"
+    "message": "Zonder categorie"
   },
   "category": {
-    "message": "Category"
+    "message": "Categorie"
   },
   "qbForced": {
-    "message": "forced"
+    "message": "geforceerd"
   },
   "qbMoving": {
-    "message": "Moving"
+    "message": "Verplaatsen"
   },
   "qbAllocating": {
-    "message": "Allocating"
+    "message": "Ruimte reserveren"
   },
   "qbCheckingResumeData": {
-    "message": "Checking resume data"
+    "message": "Hervattingsgegevens controleren"
   },
   "qbMissingFiles": {
-    "message": "Missing files"
+    "message": "Ontbrekende bestanden"
   },
   "forceStart": {
-    "message": "Force start"
+    "message": "Geforceerd starten"
   },
   "firstLastPiecePrio": {
-    "message": "Download first and last pieces first"
+    "message": "Eerste en laatste deel eerst downloaden"
   },
   "superSeeding": {
-    "message": "Super seeding mode"
+    "message": "Superseeding-modus"
   },
   "autoTMM": {
-    "message": "Automatic torrent management"
+    "message": "Automatisch torrentbeheer"
   },
   "contentLayout": {
-    "message": "Content layout"
+    "message": "Indeling van de inhoud"
   },
   "contentLayoutOriginal": {
-    "message": "Original"
+    "message": "Oorspronkelijk"
   },
   "contentLayoutSubfolder": {
-    "message": "Create subfolder"
+    "message": "Submap aanmaken"
   },
   "contentLayoutNoSubfolder": {
-    "message": "Don't create subfolder"
+    "message": "Geen submap aanmaken"
   },
   "skipChecking": {
-    "message": "Skip hash check"
+    "message": "Hashcontrole overslaan"
   },
   "addToTopOfQueue": {
-    "message": "Add to top of queue"
+    "message": "Bovenaan de wachtrij toevoegen"
   },
   "availability": {
-    "message": "Availability"
+    "message": "Beschikbaarheid"
   },
   "timeActive": {
-    "message": "Time active"
+    "message": "Actieve tijd"
   },
   "popularity": {
-    "message": "Popularity"
+    "message": "Populariteit"
   },
   "seedingTimeLimit": {
-    "message": "Seeding time limit"
-  },
-  "minutesUnit": {
-    "message": "min"
-  },
-  "limitGlobal": {
-    "message": "Global limit"
+    "message": "Limiet voor seedtijd"
   },
   "limitNone": {
-    "message": "No limit"
-  },
-  "limitCustom": {
-    "message": "Custom"
-  },
-  "nextAnnounce": {
-    "message": "Next announce"
+    "message": "Geen limiet"
   },
   "contentPath": {
-    "message": "Content path"
+    "message": "Pad van de inhoud"
   },
   "seedingTimeLimitEnabled": {
-    "message": "When seeding time reaches"
+    "message": "Wanneer de totale seedtijd dit bereikt:"
   },
   "seedingTimeHint": {
-    "message": "The total time the torrent has been seeding"
+    "message": "De totale tijd dat de torrent heeft geseed"
   },
   "shareLimitAction": {
-    "message": "Then"
+    "message": "Daarna"
   },
   "shareLimitActionHint": {
-    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+    "message": "Wat qBittorrent doet wanneer een torrent een van de bovenstaande limieten bereikt"
   },
   "shareActionStop": {
-    "message": "Stop torrent"
+    "message": "Torrent stoppen"
   },
   "shareActionRemove": {
-    "message": "Remove torrent"
+    "message": "Torrent verwijderen"
   },
   "shareActionRemoveFiles": {
-    "message": "Remove torrent and its files"
+    "message": "Torrent en bijbehorende bestanden verwijderen"
   },
   "addToTopOfQueueHint": {
-    "message": "New torrents go before the ones already waiting"
+    "message": "Nieuwe torrents komen vóór de torrents die al wachten"
   },
   "autoTmmDefault": {
-    "message": "Automatic torrent management by default"
+    "message": "Torrents standaard automatisch beheren"
   },
   "autoTmmHint": {
-    "message": "Torrents follow their category's folder; changing the category moves the files"
+    "message": "Torrents volgen de map van hun categorie; wijzigt u de categorie, dan worden de bestanden verplaatst"
   },
   "contentLayoutHint": {
-    "message": "How the files of a new torrent are laid out in its folder"
+    "message": "Hoe de bestanden van een nieuwe torrent in zijn map worden geplaatst"
   },
   "queueingEnabled": {
-    "message": "Torrent queueing"
+    "message": "Wachtrij voor torrents"
   },
   "queueingHint": {
-    "message": "Only so many torrents run at once; the others wait"
+    "message": "Slechts zoveel torrents zijn tegelijk actief; de andere wachten"
   },
   "maxActiveTorrents": {
-    "message": "Max active torrents"
+    "message": "Max. actieve torrents"
   },
   "maxActiveTorrentsHint": {
-    "message": "Downloads and seeds together"
+    "message": "Downloads en seeds samen"
   },
   "ipFilter": {
-    "message": "IP filter"
+    "message": "IP-filter"
   },
   "ipFilterEnable": {
-    "message": "Use an IP filter"
+    "message": "Een IP-filter gebruiken"
   },
   "ipFilterHint": {
-    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+    "message": "Een bestand op de qBittorrent-server: .dat, .p2p of .p2b"
   },
   "ipFilterPath": {
-    "message": "Filter file"
+    "message": "Filterbestand"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "Trackerprobleem"
+  },
+  "trackerError": {
+    "message": "Trackerfout"
+  },
+  "trackerWarning": {
+    "message": "Trackerwaarschuwing"
+  },
+  "previewFiles": {
+    "message": "Bestanden kiezen…"
+  },
+  "previewLoading": {
+    "message": "Bestandslijst wordt opgehaald…"
+  },
+  "previewNoPeers": {
+    "message": "Geen enkele peer stuurde de bestandslijst. Probeer het later opnieuw, of voeg de torrent toe zoals hij is"
+  },
+  "previewUnreadable": {
+    "message": "De bestandslijst van deze torrent kan niet worden gelezen"
+  },
+  "categories": {
+    "message": "Categorieën"
+  },
+  "categoriesHint": {
+    "message": "Wijzigingen gelden meteen op de server. Verwijdert u een categorie, dan blijven de torrents behouden, maar automatisch beheerde torrents worden verplaatst als de map van de categorie wijzigt of verdwijnt"
+  },
+  "categoryPath": {
+    "message": "Map (leeg: in de standaardmap)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "Categorie verwijderen"
+  },
+  "categoryDuplicate": {
+    "message": "Er is al een categorie met deze naam"
+  },
+  "noCategoriesYet": {
+    "message": "Nog geen categorieën."
+  },
+  "previewChosen": {
+    "message": "$chosen$ van $total$ bestanden",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "Magnetlinks"
+  },
+  "magnetLinksHint": {
+    "message": "De eerste keer dat u op een magnetlink klikt, vraagt Firefox welke toepassing moet worden gebruikt: kies qBittorrent Easy Client. Later kunt u dit wijzigen in de instellingen van Firefox, onder Toepassingen"
+  },
+  "magnetClick": {
+    "message": "Bij een klik op een magnetlink"
+  },
+  "magnetClickHint": {
+    "message": "Bij direct toevoegen gelden de standaardmap en -opties van de server"
+  },
+  "magnetClickDialog": {
+    "message": "Venster voor toevoegen openen"
+  },
+  "magnetClickAdd": {
+    "message": "Direct toevoegen"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/P"
   }
 }

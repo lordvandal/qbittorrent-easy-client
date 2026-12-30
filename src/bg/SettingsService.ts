@@ -21,6 +21,8 @@ export interface NormalizedSettings {
   downloadDir: string;
   /** qBittorrent's categories as download folders: the server's own list */
   serverFolders: { name: string; path: string }[];
+  /** Every category, with the path it has of its own */
+  categories: { name: string; savePath: string }[];
   // undefined when the daemon omits the deprecated field (RPC 17+) or reports
   // the -1 'unknown' sentinel — lets the free-space RPC fallback engage
   downloadDirFreeSpace: number | undefined;
@@ -365,6 +367,9 @@ class SettingsService {
       downloadDir: readKey<string>(settings, 'download-dir', ''),
       serverFolders: Array.isArray(settings['qbt-folders'])
         ? (settings['qbt-folders'] as { name: string; path: string }[])
+        : [],
+      categories: Array.isArray(settings['qbt-categories'])
+        ? (settings['qbt-categories'] as { name: string; savePath: string }[])
         : [],
       downloadDirFreeSpace: normalizeFreeSpace(
         readKey<number | undefined>(settings, 'download-dir-free-space', undefined)

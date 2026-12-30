@@ -66,6 +66,7 @@ export class Torrent {
   readonly contentPath: string;
   readonly reannounceIn: number;
   readonly seedingTimeLimit: number;
+  readonly trackerIssue: string;
 
   constructor(data: TorrentSnapshot) {
     this.id = data.id;
@@ -117,6 +118,13 @@ export class Torrent {
     this.contentPath = data.contentPath ?? '';
     this.reannounceIn = data.reannounceIn ?? 0;
     this.seedingTimeLimit = data.seedingTimeLimit ?? -2;
+    this.trackerIssue = data.trackerIssue ?? '';
+  }
+
+  /** In words, and only while it runs: a stopped torrent talks to no tracker */
+  get trackerIssueStr(): string {
+    if (this.isStopped || !this.trackerIssue) return '';
+    return getMessage(this.trackerIssue === 'error' ? 'trackerError' : 'trackerWarning');
   }
 
   /** Distributed copies, as qBittorrent's "Availability" column shows them */

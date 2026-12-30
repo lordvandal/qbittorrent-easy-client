@@ -1,6 +1,7 @@
 import QbittorrentTransport from './qbittorrent/QbittorrentTransport';
 import getLogger from '../tools/getLogger';
 import type { TorrentId } from '../types';
+import type { TorrentPreview } from '../types/messages';
 import type { TransmissionResponse } from './TransmissionTransport';
 import TorrentService, {
   type TorrentStore,
@@ -237,6 +238,18 @@ class TransmissionClient {
   }
   setSequentialDownload(ids: TorrentId[], enabled: boolean): Promise<TransmissionResponse> {
     return this.torrentService.setSequentialDownload(ids, enabled);
+  }
+  previewTorrent(url: string): Promise<TorrentPreview> {
+    return this.torrentService.previewTorrent(url);
+  }
+  /** The settings hold the categories: read again, so every page has the change */
+  async changeCategory(
+    change: 'create' | 'edit' | 'remove',
+    name: string,
+    savePath?: string
+  ): Promise<void> {
+    await this.torrentService.changeCategory(change, name, savePath);
+    await this.updateSettings();
   }
   setTorrentOption(
     ids: TorrentId[],

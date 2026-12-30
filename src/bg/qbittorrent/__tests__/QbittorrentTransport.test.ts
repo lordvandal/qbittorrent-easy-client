@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import QbittorrentTransport from '../QbittorrentTransport';
 import { hashToId, TR_STATUS, toPreferences, toSessionSettings } from '../mapping';
-import { magnetInfo, torrentInfoHash, findName } from '../infoHash';
+import { magnetInfo, torrentInfoHash, findName, listTorrentFiles } from '../../../tools/infoHash';
 
 /**
  * A small qBittorrent: enough of the WebUI API to answer what the transport
@@ -72,6 +72,7 @@ let refuseAdd: boolean;
 let serverWantsAuth: boolean;
 let sentAt: Map<number, Map<string, Record<string, unknown>>>;
 let ridCounter: number;
+let metadata: unknown;
 let categories: Record<string, { name: string; savePath: string }>;
 
 function reply(status: number, body: unknown = ''): Response {
@@ -227,7 +228,6 @@ function server(call: Call): Response {
     case 'torrents/filePrio':
     case 'torrents/setDownloadLimit':
     case 'torrents/setUploadLimit':
-    case 'torrents/setShareLimits':
     case 'torrents/toggleSequentialDownload':
     case 'torrents/setCategory':
     case 'torrents/toggleFirstLastPiecePrio':
@@ -238,6 +238,17 @@ function server(call: Call): Response {
       return webApiVersion < '2.11' && (path === 'torrents/start' || path === 'torrents/stop')
         ? reply(404)
         : reply(200);
+    case 'torrents/setShareLimits':
+      // 5.3 refuses the call without the last two
+      return form.shareLimitAction && form.shareLimitsMode
+        ? reply(200)
+        : reply(400, 'Missing required parameters');
+    case 'torrents/createCategory':
+    case 'torrents/editCategory':
+    case 'torrents/removeCategories':
+      return reply(200);
+    case 'torrents/fetchMetadata':
+      return metadata ? reply(200, metadata) : reply(202, { hash: 'x' });
     case 'torrents/topPrio':
       return reply(409, 'Torrent queueing must be enabled');
     default:
@@ -289,6 +300,7 @@ beforeEach(() => {
   serverWantsAuth = true;
   sentAt = new Map();
   ridCounter = 0;
+  metadata = null;
   categories = {};
 });
 
@@ -805,14 +817,22 @@ describe("QbittorrentTransport — qBittorrent's own switches", () => {
       method: 'torrent-set',
       arguments: { ids: [HASH_A], 'qbt-seedingTimeLimit': 600 },
     });
+    const kept = { shareLimitAction: 'Default', shareLimitsMode: 'Default' };
     expect(calls.filter((c) => c.path === 'torrents/setShareLimits').map((c) => c.form)).toEqual([
-      { hashes: HASH_A, ratioLimit: '1.5', seedingTimeLimit: '-2', inactiveSeedingTimeLimit: '-2' },
+      {
+        hashes: HASH_A,
+        ratioLimit: '1.5',
+        seedingTimeLimit: '-2',
+        inactiveSeedingTimeLimit: '-2',
+        ...kept,
+      },
       // The ratio just set is not put back by the second change
       {
         hashes: HASH_A,
         ratioLimit: '1.5',
         seedingTimeLimit: '600',
         inactiveSeedingTimeLimit: '-2',
+        ...kept,
       },
     ]);
   });
@@ -870,10 +890,123 @@ describe("mapping — qBittorrent's own settings", () => {
         'qbt-max-active-torrents': 4,
       }).prefs
     ).toEqual({
-      max_seeding_time: 60,
-      max_seeding_time_enabled: false,
       max_ratio_act: 2,
       max_active_torrents: 4,
     });
+  });
+});
+
+describe('QbittorrentTransport — what 5.2 and later ask for', () => {
+  const setPrefs = () =>
+    calls.filter((c) => c.path === 'app/setPreferences').map((c) => JSON.parse(c.form.json));
+
+  it('sends back the action and the mode a torrent has', async () => {
+    torrents = [torrent(HASH_A, { share_limit_action: 'Remove', share_limits_mode: 'MatchAll' })];
+    const transport = make();
+    await transport.sendAction({ method: 'torrent-get', arguments: {} });
+    await transport.sendAction({
+      method: 'torrent-set',
+      arguments: { ids: [HASH_A], seedRatioMode: 1, seedRatioLimit: 2 },
+    });
+    expect(last().form).toMatchObject({
+      shareLimitAction: 'Remove',
+      shareLimitsMode: 'MatchAll',
+    });
+  });
+
+  it('switches a global share limit on with its value, never alone', async () => {
+    // Off, 5.x gives -1. The switch alone means 0 to 4.x: everything stops
+    prefs = { ...prefs, max_ratio: -1, max_ratio_enabled: false };
+    const transport = make();
+    const session = await transport.sendAction({ method: 'session-get' });
+    expect(session.arguments).toMatchObject({ seedRatioLimit: 2, seedRatioLimited: false });
+    await transport.sendAction({ method: 'session-set', arguments: { seedRatioLimited: true } });
+    await transport.sendAction({ method: 'session-set', arguments: { seedRatioLimited: false } });
+    expect(setPrefs()).toEqual([
+      { max_ratio_enabled: true, max_ratio: 2 },
+      { max_ratio_enabled: false },
+    ]);
+  });
+
+  it('does not switch a limit on by changing the value of one that is off', async () => {
+    const transport = make();
+    await transport.sendAction({ method: 'session-get' });
+    await transport.sendAction({ method: 'session-set', arguments: { seedRatioLimit: 5 } });
+    expect(setPrefs()).toEqual([]);
+  });
+
+  it('asks to skip the check under both names', async () => {
+    await make().sendAction({
+      method: 'torrent-add',
+      arguments: { filename: `magnet:?xt=urn:btih:${'d'.repeat(40)}`, 'qbt-skipChecking': true },
+    });
+    const form = calls.find((c) => c.path === 'torrents/add')?.body as FormData;
+    expect([form.get('skip_checking'), form.get('seedMode')]).toEqual(['true', 'true']);
+  });
+});
+
+describe('QbittorrentTransport — choosing files before adding', () => {
+  const magnet = `magnet:?xt=urn:btih:${'d'.repeat(40)}`;
+
+  it('says a magnet is pending, then lists its files', async () => {
+    const transport = make();
+    const preview = () =>
+      transport.sendAction({ method: 'qbt-preview', arguments: { filename: magnet } });
+    expect((await preview()).arguments).toEqual({ pending: true });
+    metadata = {
+      info: {
+        name: 'x',
+        files: [
+          { path: 'x/a', length: 5 },
+          { path: 'x/b', length: 6, priority: 0 },
+        ],
+      },
+    };
+    expect((await preview()).arguments.files).toEqual([
+      { name: 'x/a', size: 5 },
+      { name: 'x/b', size: 6, excluded: true },
+    ]);
+  });
+
+  it('does not ask a server that cannot', async () => {
+    webApiVersion = '2.9.3';
+    await expect(
+      make().sendAction({ method: 'qbt-preview', arguments: { filename: magnet } })
+    ).rejects.toThrow(/5\.2/);
+  });
+  // webApiVersion in the fake is 2.11.4: raised for the test above it
+  beforeEach(() => {
+    webApiVersion = '2.16.2';
+  });
+
+  it('adds a magnet with a priority for every file, and its limits in bytes', async () => {
+    await make().sendAction({
+      method: 'torrent-add',
+      arguments: { filename: magnet, 'files-unwanted': [1], 'qbt-fileCount': 3, downloadLimit: 2 },
+    });
+    const form = calls.find((c) => c.path === 'torrents/add')?.body as FormData;
+    expect(form.get('filePriorities')).toBe('1,0,1');
+    expect(form.get('dlLimit')).toBe('2048');
+  });
+});
+
+describe('listTorrentFiles', () => {
+  const bytes = (text: string) => new TextEncoder().encode(text);
+
+  it('lists the files as qBittorrent numbers them, without the padding', () => {
+    const torrentFile =
+      'd4:infod5:filesld6:lengthi5e4:pathl3:sub5:a.mkveed4:attr1:p6:lengthi9e4:pathl4:.pad1:9eed6:lengthi7e4:pathl5:b.nfoeee4:name3:diree';
+    expect(listTorrentFiles(bytes(torrentFile))).toEqual({
+      name: 'dir',
+      files: [
+        { name: 'dir/sub/a.mkv', size: 5 },
+        { name: 'dir/b.nfo', size: 7 },
+      ],
+    });
+  });
+
+  it('is not fooled by something else', () => {
+    expect(listTorrentFiles(bytes('<html>'))).toBeNull();
+    expect(listTorrentFiles(bytes('d4:infod4:namel'))).toBeNull();
   });
 });

@@ -5,6 +5,7 @@ import { kilobytesPerSecond } from '../../../tools/format';
 import normalizeFolderPath from '../../../tools/normalizeFolderPath';
 import { MAX_SEED_TIME_HOURS, parseTrackerHost } from '../../../tools/seedTimeRules';
 import type { SeedTimeRule } from '../../../types/seedTimeLimit';
+import useRootStore from '../../../hooks/useRootStore';
 import { useDraft } from './draftContext';
 import { Switch } from './fields';
 import Icon, { type IconName } from './icons';
@@ -465,5 +466,113 @@ export const TrackersEditor = observer(() => {
         />
       </div>
     </div>
+  );
+});
+
+interface CategoryRowProps {
+  name: string;
+  savePath: string;
+  busy: boolean;
+  onSave: (savePath: string) => void;
+  onRemove: () => void;
+}
+
+const CategoryRow = ({ name, savePath, busy, onSave, onRemove }: CategoryRowProps) => {
+  const [path, setPath] = useState(savePath);
+  const [asking, setAsking] = useState(false);
+  return (
+    <li>
+      <form
+        className="row add-form"
+        aria-label={name}
+        onSubmit={(e) => {
+          e.preventDefault();
+          onSave(path.trim());
+        }}
+      >
+        <div className="group-name">{name}</div>
+        <AddField wide label={msg('categoryPath')} value={path} onChange={setPath} />
+        <button type="submit" className="button" disabled={busy || path.trim() === savePath}>
+          {msg('save')}
+        </button>
+        {asking ? (
+          <button type="button" className="button" disabled={busy} onClick={onRemove}>
+            {msg('categoryRemoveConfirm')}
+          </button>
+        ) : (
+          <ToolButton
+            icon="trash"
+            name={`${msg('ML_REMOVE')}: ${name}`}
+            onClick={() => setAsking(true)}
+          />
+        )}
+      </form>
+    </li>
+  );
+};
+
+/**
+ * qBittorrent's categories, changed on the server at once: they are not part
+ * of its preferences, so there is nothing to save with the rest of the page.
+ */
+export const CategoriesEditor = observer(() => {
+  const client = useRootStore().client;
+  const [name, setName] = useState('');
+  const [path, setPath] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const categories = client?.settings?.categories ?? [];
+
+  const change = async (
+    kind: 'create' | 'edit' | 'remove',
+    category: string,
+    savePath?: string
+  ): Promise<boolean> => {
+    if (!client) return false;
+    setBusy(true);
+    setError('');
+    try {
+      await client.changeCategory(kind, category, savePath);
+      return true;
+    } catch (err) {
+      setError((err as Error).message || msg('unexpectedError'));
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const add = async () => {
+    if (!name.trim() || busy) return;
+    if (categories.some((category) => category.name === name.trim())) {
+      setError(msg('categoryDuplicate'));
+      return;
+    }
+    if (await change('create', name.trim(), path.trim())) {
+      setName('');
+      setPath('');
+    }
+  };
+
+  return (
+    <>
+      {categories.length === 0 && <Empty>{msg('noCategoriesYet')}</Empty>}
+      <ul>
+        {categories.map((category) => (
+          <CategoryRow
+            key={`${category.name}\n${category.savePath}`}
+            name={category.name}
+            savePath={category.savePath}
+            busy={busy}
+            onSave={(savePath) => void change('edit', category.name, savePath)}
+            onRemove={() => void change('remove', category.name)}
+          />
+        ))}
+      </ul>
+      <AddForm error={error} onSubmit={() => void add()}>
+        <AddField required label={msg('category')} value={name} onChange={setName} />
+        <AddField wide label={msg('categoryPath')} value={path} onChange={setPath} />
+      </AddForm>
+    </>
   );
 });

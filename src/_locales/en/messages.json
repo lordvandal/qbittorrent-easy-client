@@ -25,10 +25,6 @@
         "modifed": 1,
         "originalKey": "OV_FL_QUEUED"
     },
-    "OV_COL_ORDER_SHORT": {
-        "message": "#",
-        "originalKey": "OV_COL_ORDER"
-    },
     "OV_COL_SIZE": {
         "message": "Size"
     },
@@ -49,10 +45,6 @@
     },
     "OV_COL_SEEDS_PEERS": {
         "message": "Seeds/Peers"
-    },
-    "OV_COL_SEEDS_PEERS_SHORT": {
-        "message": "S/P",
-        "originalKey": "OV_COL_SEEDS_PEERS"
     },
     "OV_COL_DOWNSPD": {
         "message": "Down Speed"
@@ -471,14 +463,8 @@
     "blocklist": {
         "message": "Blocklist"
     },
-    "blocklistEnable": {
-        "message": "Enable blocklist"
-    },
     "blocklistUrl": {
         "message": "Blocklist URL"
-    },
-    "blocklistRules": {
-        "message": "Rules"
     },
     "peerFlags": {
         "message": "Flags"
@@ -559,7 +545,7 @@
         "message": "Incomplete directory"
     },
     "renamePartialFiles": {
-        "message": "Add the .part extension"
+        "message": "Add the .!qB extension"
     },
     "queueSettings": {
         "message": "Queue"
@@ -739,7 +725,7 @@
         "message": "Idle Timeout"
     },
     "sessionStats": {
-        "message": "$active$ active, $paused$ paused",
+        "message": "$active$ active, $paused$ stopped",
         "placeholders": {
             "active": {
                 "content": "$1"
@@ -1311,7 +1297,7 @@
         "message": "Shows this category each time a torrent is added"
     },
     "startAddedHint": {
-        "message": "Otherwise, new torrents wait paused"
+        "message": "Otherwise, new torrents wait stopped"
     },
     "trashHint": {
         "message": "Once the torrent has been added"
@@ -1363,9 +1349,6 @@
     },
     "lpdHint": {
         "message": "Finds peers on your local network"
-    },
-    "blocklistHint": {
-        "message": "Refuses the addresses on the list"
     },
     "scheduleHint": {
         "message": "Turns on the temporary speed limit at set times"
@@ -1873,20 +1856,8 @@
     "seedingTimeLimit": {
         "message": "Seeding time limit"
     },
-    "minutesUnit": {
-        "message": "min"
-    },
-    "limitGlobal": {
-        "message": "Global limit"
-    },
     "limitNone": {
         "message": "No limit"
-    },
-    "limitCustom": {
-        "message": "Custom"
-    },
-    "nextAnnounce": {
-        "message": "Next announce"
     },
     "contentPath": {
         "message": "Content path"
@@ -1947,5 +1918,81 @@
     },
     "ipFilterPath": {
         "message": "Filter file"
+    },
+    "OV_CAT_TRACKER": {
+        "message": "Tracker problem"
+    },
+    "trackerError": {
+        "message": "Tracker error"
+    },
+    "trackerWarning": {
+        "message": "Tracker warning"
+    },
+    "previewFiles": {
+        "message": "Choose files…"
+    },
+    "previewLoading": {
+        "message": "Fetching the file list…"
+    },
+    "previewNoPeers": {
+        "message": "No peer sent the file list. Try again later, or add the torrent as it is"
+    },
+    "previewUnreadable": {
+        "message": "The file list of this torrent cannot be read"
+    },
+    "categories": {
+        "message": "Categories"
+    },
+    "categoriesHint": {
+        "message": "Changed on the server at once. Removing one keeps its torrents, but those on automatic management move when a category's folder changes or goes"
+    },
+    "categoryPath": {
+        "message": "Folder (empty: under the default one)"
+    },
+    "categoryRemoveConfirm": {
+        "message": "Remove category"
+    },
+    "categoryDuplicate": {
+        "message": "There is already a category with this name"
+    },
+    "noCategoriesYet": {
+        "message": "No categories yet."
+    },
+    "previewChosen": {
+        "message": "$chosen$ of $total$ files",
+        "placeholders": {
+            "chosen": {
+                "content": "$1"
+            },
+            "total": {
+                "content": "$2"
+            }
+        }
+    },
+    "magnetLinks": {
+        "message": "Magnet links"
+    },
+    "magnetLinksHint": {
+        "message": "Firefox asks which application to use the first time a magnet is clicked: choose qBittorrent Easy Client. Later it can be changed in Firefox's own settings, under Applications"
+    },
+    "magnetClick": {
+        "message": "When a magnet is clicked"
+    },
+    "magnetClickHint": {
+        "message": "Added at once, it uses the server's default folder and options"
+    },
+    "magnetClickDialog": {
+        "message": "Open the add window"
+    },
+    "magnetClickAdd": {
+        "message": "Add at once"
+    },
+    "OV_COL_ORDER_SHORT": {
+        "message": "#",
+        "originalKey": "OV_COL_ORDER"
+    },
+    "OV_COL_SEEDS_PEERS_SHORT": {
+        "message": "S/P",
+        "originalKey": "OV_COL_SEEDS_PEERS"
     }
 }

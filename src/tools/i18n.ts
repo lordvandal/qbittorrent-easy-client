@@ -6,31 +6,71 @@ const logger = getLogger('i18n');
 
 /** The languages shipped in _locales, each under the name its speakers use */
 export const LANGUAGES: Record<string, string> = {
+  az: 'Azərbaycanca',
   id: 'Bahasa Indonesia',
+  ms: 'Bahasa Melayu',
+  bs: 'Bosanski',
+  ca: 'Català',
   cs: 'Čeština',
   da: 'Dansk',
   de: 'Deutsch',
+  et: 'Eesti',
   en: 'English',
+  en_AU: 'English (Australia)',
+  en_GB: 'English (UK)',
   es: 'Español',
+  eo: 'Esperanto',
+  eu: 'Euskara',
   fr: 'Français',
+  gl: 'Galego',
+  hr: 'Hrvatski',
+  is: 'Íslenska',
   it: 'Italiano',
+  ltg: 'Latgalīšu',
+  lv: 'Latviešu',
+  lt: 'Lietuvių',
   hu: 'Magyar',
   nl: 'Nederlands',
   nb: 'Norsk bokmål',
+  oc: 'Occitan',
+  uz: 'Oʻzbekcha',
   pl: 'Polski',
   pt_BR: 'Português (Brasil)',
+  pt_PT: 'Português (Portugal)',
   ro: 'Română',
+  sq: 'Shqip',
+  sk: 'Slovenčina',
+  sl: 'Slovenščina',
+  sr_Latn: 'Srpski (latinica)',
+  fi: 'Suomi',
   sv: 'Svenska',
   vi: 'Tiếng Việt',
   tr: 'Türkçe',
   el: 'Ελληνικά',
+  be: 'Беларуская',
+  bg: 'Български',
+  mn: 'Монгол',
   ru: 'Русский',
+  sr: 'Српски',
   uk: 'Українська',
+  kk: 'Қазақша',
+  hy: 'Հայերեն',
   he: 'עברית',
+  ar: 'العربية',
+  fa: 'فارسی',
+  ne: 'नेपाली',
+  hi: 'हिन्दी',
   th: 'ไทย',
+  ka: 'ქართული',
+  ja: '日本語',
   zh_CN: '简体中文',
   zh_TW: '繁體中文',
+  zh_HK: '繁體中文 (香港)',
+  ko: '한국어',
 };
+
+/** Written from right to left */
+const RTL = new Set(['ar', 'fa', 'he']);
 
 export const isShipped = (code: string): boolean => Object.keys(LANGUAGES).includes(code);
 
@@ -97,7 +137,7 @@ export function getLanguage(): string {
 }
 
 export function isRtl(): boolean {
-  if (chosen.code) return chosen.code === 'he';
+  if (chosen.code) return RTL.has(chosen.code);
   // eslint-disable-next-line no-restricted-syntax -- this is the wrapper
   return chrome.i18n.getMessage('@@bidi_dir') === 'rtl';
 }

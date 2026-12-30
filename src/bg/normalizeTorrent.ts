@@ -15,6 +15,7 @@ function qbFields(torrent: Record<string, unknown>): QbTorrentFields {
   str('qbState');
   str('category');
   str('contentPath');
+  str('trackerIssue');
   bool('autoTMM');
   bool('firstLastPiecePrio');
   bool('superSeeding');

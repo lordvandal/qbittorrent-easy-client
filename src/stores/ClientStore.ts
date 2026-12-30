@@ -10,7 +10,7 @@ import getLogger from '../tools/getLogger';
 import { getRpcFeatures, type RpcFeatures } from '../tools/rpcCompat';
 import type { PeerData, TorrentDetailData } from '../bg/TorrentService';
 import type { NormalizedBandwidthGroup } from '../bg/SettingsService';
-import type { SendFilesOptions } from '../types/messages';
+import type { SendFilesOptions, TorrentPreview } from '../types/messages';
 import normalizeDirectory from '../tools/normalizeDirectory';
 import { MAX_KNOWN_DIRECTORIES } from '../constants';
 import { getMessage } from '../tools/i18n';
@@ -45,6 +45,11 @@ const SettingsStore = types
     downloadDir: types.string,
     serverFolders: types.optional(
       types.array(types.model('ServerFolder', { name: types.string, path: types.string })),
+      []
+    ),
+    /** Every category of the server; an empty path is the default one's subfolder */
+    categories: types.optional(
+      types.array(types.model('Category', { name: types.string, savePath: types.string })),
       []
     ),
     downloadDirFreeSpace: types.maybe(types.number),
@@ -575,6 +580,18 @@ const ClientStore = types
       },
       setSequentialDownload(ids: number[], enabled: boolean): Promise<unknown> {
         return callApi({ action: 'setSequentialDownload', ids: stableIds(ids), enabled })
+          .then(...exceptionLog())
+          .then(thenSyncClient);
+      },
+      previewTorrent(url: string): Promise<TorrentPreview> {
+        return callApi<TorrentPreview>({ action: 'previewTorrent', url });
+      },
+      changeCategory(
+        change: 'create' | 'edit' | 'remove',
+        name: string,
+        savePath?: string
+      ): Promise<unknown> {
+        return callApi({ action: 'changeCategory', change, name, savePath })
           .then(...exceptionLog())
           .then(thenSyncClient);
       },

@@ -15,7 +15,13 @@ import {
   SwitchField,
   TextField,
 } from './fields';
-import { FoldersEditor, GroupsEditor, SeedRulesEditor, TrackersEditor } from './listEditors';
+import {
+  CategoriesEditor,
+  FoldersEditor,
+  GroupsEditor,
+  SeedRulesEditor,
+  TrackersEditor,
+} from './listEditors';
 import { BlocklistField, PeerPortField } from './serverActions';
 import { getMessage } from '../../../tools/i18n';
 import { kilobytesPerSecond } from '../../../tools/format';
@@ -371,6 +377,28 @@ export const SECTIONS: SectionDef[] = [
         body: <FoldersEditor />,
       },
       {
+        title: 'magnetLinks',
+        hint: 'magnetLinksHint',
+        icon: 'link',
+        rows: [
+          {
+            label: 'magnetClick',
+            hint: 'magnetClickHint',
+            keys: ['magnetClick'],
+            grouped: true,
+            control: (
+              <ChoiceField
+                name="magnetClick"
+                options={[
+                  { value: 'dialog', label: 'magnetClickDialog' },
+                  { value: 'add', label: 'magnetClickAdd' },
+                ]}
+              />
+            ),
+          },
+        ],
+      },
+      {
         title: 'options',
         icon: 'cursor',
         rows: [
@@ -469,6 +497,13 @@ export const SECTIONS: SectionDef[] = [
           ],
         },
       ];
+      panels.push({
+        title: 'categories',
+        hint: 'categoriesHint',
+        icon: 'folder',
+        keys: [],
+        body: <CategoriesEditor />,
+      });
       // default-trackers needs Transmission 4.0+ (rpc 17)
       if (draft.settings?.features.defaultTrackers) {
         panels.push({

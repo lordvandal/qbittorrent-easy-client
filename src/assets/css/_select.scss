@@ -34,7 +34,30 @@
     .rc-select-selection-wrap {
       display: flex;
       align-items: center;
+      width: 100%;
       height: 100%;
+    }
+
+    // One text for all the choices: it takes the whole box, cut short if need be
+    .rc-select-selection-overflow,
+    .rc-select-selection-overflow-item-rest {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .rc-select-selection-item-content {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      min-width: 0;
+      margin: 0;
+
+      > span:last-child {
+        flex: 1;
+        @include text-ellipsis;
+      }
     }
 
     .rc-select-selection-search {
@@ -55,10 +78,17 @@
     .rc-select-selection-placeholder {
       position: relative;
       display: flex;
+      flex: 1;
       align-items: center;
+      min-width: 0;
       height: 26px;
       line-height: 26px;
-      padding: 0 30px 0 10px;
+      margin: 0;
+      padding-block: 0;
+      padding-inline: 10px 26px;
+      color: inherit;
+      background: none;
+      border-radius: 0;
       font-weight: normal;
       @include text-ellipsis;
     }
@@ -75,7 +105,7 @@
 
   .rc-select-arrow {
     position: absolute;
-    right: 0;
+    inset-inline-end: 0;
     top: 0;
     height: 26px;
     width: 26px;
@@ -136,9 +166,26 @@
       flex: 1;
       min-width: 0;
 
-      > span:last-child {
+      > span:not(.image, .count) {
+        flex: 1;
         @include text-ellipsis;
       }
+
+      .count {
+        flex: none;
+        margin-inline-start: 10px;
+        font-size: 12px;
+        opacity: 0.7;
+      }
+    }
+
+    // The heading over each kind of filter
+    &.rc-select-item-group {
+      padding: 8px 12px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: default;
     }
 
     .rc-select-item-option-state {
@@ -233,6 +280,10 @@
     }
 
     &[data-image='ERRORED'] {
+      background-image: url('../img/c_error.svg');
+    }
+
+    &[data-image='TRACKER'] {
       background-image: url('../img/c_error.svg');
     }
 

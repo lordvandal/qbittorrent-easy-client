@@ -14,6 +14,7 @@ import Footer from '../components/Footer';
 import Interval from '../components/Interval';
 import report from '../tools/reportAction';
 import isTextEntry from '../tools/isTextEntry';
+import clickedMagnet from '../tools/clickedMagnet';
 
 /** How often the popup refreshes session settings (totals, alt-speed state) */
 const SETTINGS_REFRESH_INTERVAL = 30_000;
@@ -67,6 +68,32 @@ const Index = observer(() => {
   useEffect(() => {
     if (unconfigured && !rootStore.isPopup) location.href = '/options.html#/#redirect';
   }, [unconfigured, rootStore]);
+
+  // Opened by a click on a magnet link: the add window, with the link in it.
+  // Out of the address first, or a reload would ask again
+  const ready = rootStore.state === 'done' && Boolean(rootStore.client) && !unconfigured;
+  useEffect(() => {
+    const url = ready ? clickedMagnet(location.search) : null;
+    if (!url) return;
+    history.replaceState(null, '', location.pathname + location.hash);
+    const ask = () => rootStore.createDialog({ type: 'putUrl', url });
+    if (rootStore.config?.magnetClick !== 'add' || !rootStore.client) {
+      ask();
+      return;
+    }
+    // Added with the server's defaults, then back to the page it was clicked
+    // on. When it fails the window opens instead, to try again from there
+    rootStore.client.sendFiles([url]).then(
+      () => {
+        if (history.length > 1) history.back();
+        else window.close();
+      },
+      (err) => {
+        logger.error('clicked magnet: not added', err);
+        ask();
+      }
+    );
+  }, [ready, rootStore]);
 
   // Keyboard shortcuts
   useEffect(() => {

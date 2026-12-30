@@ -1,0 +1,1923 @@
+{
+  "appName": {
+    "message": "qBittorrent Easy Client"
+  },
+  "appDesc": {
+    "message": "Kudeatu zure qBittorrent zerbitzariko torrentak nabigatzailetik: zerrenda, xehetasunak, fitxategiak, hartzaileak, aztarnariak eta mugak"
+  },
+  "lang": {
+    "message": "eu"
+  },
+  "sizeList": {
+    "message": "[\"B\", \"kB\", \"MB\", \"GB\", \"TB\", \"PB\", \"EB\"]"
+  },
+  "sizePsList": {
+    "message": "[\"B/s\", \"kB/s\", \"MB/s\", \"GB/s\", \"TB/s\", \"PB/s\", \"EB/s\"]"
+  },
+  "timeOutList": {
+    "message": "[\"w\", \"d\", \"h\", \"m\", \"s\"]"
+  },
+  "OV_COL_NAME": {
+    "message": "Izena"
+  },
+  "OV_COL_ORDER": {
+    "message": "Ilara"
+  },
+  "OV_COL_SIZE": {
+    "message": "Neurria"
+  },
+  "OV_COL_REMAINING": {
+    "message": "Gelditzen da"
+  },
+  "OV_COL_DONE": {
+    "message": "%"
+  },
+  "OV_COL_STATUS": {
+    "message": "Egoera"
+  },
+  "OV_COL_SEEDS": {
+    "message": "Emaritzak"
+  },
+  "OV_COL_PEERS": {
+    "message": "Hartzaileak"
+  },
+  "OV_COL_SEEDS_PEERS": {
+    "message": "Emaleak/Hartzaileak"
+  },
+  "OV_COL_DOWNSPD": {
+    "message": "Jeisketa Abiadura"
+  },
+  "OV_COL_UPSPD": {
+    "message": "Igoera Abiadura"
+  },
+  "OV_COL_ETA": {
+    "message": "UED"
+  },
+  "OV_COL_UPPED": {
+    "message": "Igota"
+  },
+  "OV_COL_DOWNLOADED": {
+    "message": "Jeitsita"
+  },
+  "OV_COL_SHARED": {
+    "message": "Proportzioa"
+  },
+  "OV_COL_LABEL": {
+    "message": "Etiketak"
+  },
+  "OV_COL_DATE_ADDED": {
+    "message": "Gehituta"
+  },
+  "OV_COL_DATE_COMPLETED": {
+    "message": "Osatuta"
+  },
+  "Actions": {
+    "message": "Eragiketak"
+  },
+  "FI_COL_NAME": {
+    "message": "Izena"
+  },
+  "FI_COL_SIZE": {
+    "message": "Neurria"
+  },
+  "FI_COL_PRIO": {
+    "message": "Lehentasuna"
+  },
+  "OV_FL_SEEDING": {
+    "message": "Emaritzan"
+  },
+  "OV_CAT_ACTIVE": {
+    "message": "Aktiboa"
+  },
+  "OV_CAT_ALL": {
+    "message": "Guztiak"
+  },
+  "OV_CAT_COMPL": {
+    "message": "Osatuta"
+  },
+  "OV_CAT_DL": {
+    "message": "Jeisten"
+  },
+  "OV_CAT_INACTIVE": {
+    "message": "Ez-aktiboak"
+  },
+  "OV_FL_CHECKED": {
+    "message": "Egiaztatzen"
+  },
+  "OV_FL_DOWNLOADING": {
+    "message": "Jeisten"
+  },
+  "OV_FL_ERROR": {
+    "message": "Akatsa"
+  },
+  "OV_FL_FINISHED": {
+    "message": "Amaitua"
+  },
+  "OV_FL_PAUSED": {
+    "message": "Geldituta"
+  },
+  "OV_FL_QUEUED": {
+    "message": "Lerrokatuta"
+  },
+  "OV_FL_QUEUED_SEED": {
+    "message": "Igortzeko ilaratuta"
+  },
+  "OV_FL_STOPPED": {
+    "message": "Geldituta"
+  },
+  "OV_FL_STALLED": {
+    "message": "Geldituta"
+  },
+  "MF_DONT": {
+    "message": "Ez jeitsi"
+  },
+  "MF_HIGH": {
+    "message": "Handia"
+  },
+  "MF_LOW": {
+    "message": "Apala"
+  },
+  "MF_NORMAL": {
+    "message": "Arrunta"
+  },
+  "ML_START": {
+    "message": "Hasi"
+  },
+  "ML_STOP": {
+    "message": "Gelditu"
+  },
+  "ML_FORCE_RECHECK": {
+    "message": "Behartu berregiaztapena"
+  },
+  "ML_REMOVE": {
+    "message": "Kendu"
+  },
+  "ML_REMOVE_AND": {
+    "message": "Remove And"
+  },
+  "ML_DELETE_TORRENT": {
+    "message": "Delete .torrent"
+  },
+  "ML_DELETE_DATATORRENT": {
+    "message": "Delete .torrent + Data"
+  },
+  "MENU_UNLIMITED": {
+    "message": "Mugagabea"
+  },
+  "Open_file": {
+    "message": "Gehitu Torrent Agiria..."
+  },
+  "ST_CAPT_WEBUI": {
+    "message": "Web UI"
+  },
+  "MM_FILE_ADD_URL": {
+    "message": "Gehitu Torrent Lotura..."
+  },
+  "STM_TORRENTS_RESUMEALL": {
+    "message": "Berrekin Denak"
+  },
+  "STM_TORRENTS_PAUSEALL": {
+    "message": "Pausatu Guztiak"
+  },
+  "DLG_BTN_CLOSE": {
+    "message": "Itxi"
+  },
+  "DLG_BTN_CANCEL": {
+    "message": "Ezeztatu"
+  },
+  "DLG_BTN_APPLY": {
+    "message": "Ezarri"
+  },
+  "DLG_SETTINGS_4_CONN_16": {
+    "message": "Erabiltzaile-izena"
+  },
+  "DLG_SETTINGS_4_CONN_18": {
+    "message": "Pasahitza edo API gakoa"
+  },
+  "PRS_COL_IP": {
+    "message": "IP/Host"
+  },
+  "PRS_COL_CLIENT": {
+    "message": "Bezeroa"
+  },
+  "PRS_COL_PORT": {
+    "message": "Ataka"
+  },
+  "defaultPath": {
+    "message": "Karpeta lehenetsia"
+  },
+  "add": {
+    "message": "Gehitu"
+  },
+  "up": {
+    "message": "Mugitu gora"
+  },
+  "down": {
+    "message": "Mugitu behera"
+  },
+  "update": {
+    "message": "Eguneratu"
+  },
+  "torrentAdded": {
+    "message": "Torrenta gehitu da!"
+  },
+  "unexpectedError": {
+    "message": "Ustekabeko errorea!"
+  },
+  "fileSizeError": {
+    "message": "File is too large"
+  },
+  "privateRedirect": {
+    "message": "The link leads to an address on a private network, so it was not followed."
+  },
+  "backupTooBig": {
+    "message": "This backup is too large for the browser's online storage. The one already there was kept."
+  },
+  "addInTorrentClient": {
+    "message": "Gehitu qBittorrenten"
+  },
+  "currentDirectory": {
+    "message": "Current directory"
+  },
+  "openInTab": {
+    "message": "Ireki fitxa batean"
+  },
+  "optCtx": {
+    "message": "Laster-menua"
+  },
+  "backup": {
+    "message": "Babeskopia"
+  },
+  "restore": {
+    "message": "Txikiagotu"
+  },
+  "restoreHint": {
+    "message": "Replaces all current settings."
+  },
+  "loadCurrentConfig": {
+    "message": "Load current config"
+  },
+  "configData": {
+    "message": "Configuration data"
+  },
+  "clickLoadConfig": {
+    "message": "Load the current config to see your settings."
+  },
+  "useSSL": {
+    "message": "Erabili SSL"
+  },
+  "path": {
+    "message": "Helburua"
+  },
+  "hideSeedStatusItem": {
+    "message": "Hide seeding torrents"
+  },
+  "hideFinishStatusItem": {
+    "message": "Hide finished torrents"
+  },
+  "showSpeedGraph": {
+    "message": "Show speed graph"
+  },
+  "popupUpdateInterval": {
+    "message": "List refresh interval"
+  },
+  "showNotificationOnDownloadComplete": {
+    "message": "Notify when a download completes"
+  },
+  "displayActiveTorrentCountIcon": {
+    "message": "Show a number on the icon"
+  },
+  "backgroundUpdateInterval": {
+    "message": "Background refresh interval"
+  },
+  "selectDownloadCategoryOnAddItemFromContextMenu": {
+    "message": "Open “Downloading” after adding a torrent"
+  },
+  "treeViewContextMenu": {
+    "message": "Group folders as tree"
+  },
+  "showDefaultFolderContextMenuItem": {
+    "message": "Show \"Default path\" option"
+  },
+  "dirList": {
+    "message": "Download directories"
+  },
+  "dirListHint": {
+    "message": "Right-click a torrent link to choose destination"
+  },
+  "options": {
+    "message": "Aukerak"
+  },
+  "optSaveInCloud": {
+    "message": "Save to cloud"
+  },
+  "toRestore": {
+    "message": "Txikiagotu"
+  },
+  "optGetFromCloud": {
+    "message": "Get from cloud"
+  },
+  "optClearCloudStorage": {
+    "message": "Remove from cloud"
+  },
+  "confirmRestore": {
+    "message": "Are you sure you want to restore this configuration? This will overwrite all current settings."
+  },
+  "confirmClearCloud": {
+    "message": "Are you sure you want to clear the cloud backup?"
+  },
+  "showFileList": {
+    "message": "List of files"
+  },
+  "selectAll": {
+    "message": "Hautatu Denak"
+  },
+  "refresh": {
+    "message": "Berritu"
+  },
+  "checkSettings": {
+    "message": "Check the settings"
+  },
+  "showFreeSpace": {
+    "message": "Show free disk space"
+  },
+  "freeSpace": {
+    "message": "Free space"
+  },
+  "startNow": {
+    "message": "Abiarazi Orain"
+  },
+  "rename": {
+    "message": "Berrizendatu"
+  },
+  "renameText": {
+    "message": "Sartu fitxategiaren izena"
+  },
+  "move": {
+    "message": "Ezarri kokalekua"
+  },
+  "moveNewPath": {
+    "message": "Sartu bide-izen berria"
+  },
+  "guiPath": {
+    "message": "Web interface path"
+  },
+  "altSpeedEnable": {
+    "message": "Aldi baterako abiadura-mugak"
+  },
+  "torrentFileIsExists": {
+    "message": "Torrenta lehendik gehituta zegoen"
+  },
+  "reannounce": {
+    "message": "Galdetu Aztarnariari Pare Gehiagorako"
+  },
+  "extra": {
+    "message": "Extra"
+  },
+  "queueTop": {
+    "message": "Lerroaren Goren"
+  },
+  "queueBottom": {
+    "message": "Lerroaren Beheren"
+  },
+  "requireAuthentication": {
+    "message": "Egiaztapena"
+  },
+  "badgeColor": {
+    "message": "Icon badge color"
+  },
+  "magnetUri": {
+    "message": "Magnet esteka"
+  },
+  "copy": {
+    "message": "Kopiatu"
+  },
+  "shortName": {
+    "message": "Short name (optional)"
+  },
+  "search": {
+    "message": "Bilaketa"
+  },
+  "theme": {
+    "message": "Kolore-eskema"
+  },
+  "themeSystem": {
+    "message": "Sistema"
+  },
+  "themeLight": {
+    "message": "Argia"
+  },
+  "themeDark": {
+    "message": "Iluna"
+  },
+  "openOptions": {
+    "message": "Ireki ezarpenak"
+  },
+  "properties": {
+    "message": "Propietateak"
+  },
+  "copyName": {
+    "message": "Kopiatu: Izena"
+  },
+  "copyHash": {
+    "message": "Kopiatu: hash"
+  },
+  "sessionTotals": {
+    "message": "Uneko saioa"
+  },
+  "responseEmpty": {
+    "message": "Response is empty"
+  },
+  "clearSearch": {
+    "message": "Garbitu bilaketa"
+  },
+  "errorRetry": {
+    "message": "Birsaiatu"
+  },
+  "errorDetails": {
+    "message": "Xehetasunak"
+  },
+  "speedGraph": {
+    "message": "Speed graph"
+  },
+  "optServer": {
+    "message": "Server"
+  },
+  "blocklist": {
+    "message": "Blokeo-zerrenda"
+  },
+  "blocklistUrl": {
+    "message": "Blocklist URL"
+  },
+  "peerFlags": {
+    "message": "Ikurrak"
+  },
+  "peerSettings": {
+    "message": "Hartzaileak"
+  },
+  "peerLimitGlobal": {
+    "message": "Gehienezko elkarketa zenbatekoa orotara"
+  },
+  "peerLimitPerTorrent": {
+    "message": "Gehienezko elkarketa zenbatekoa torrent bakoitzeko"
+  },
+  "seedRatioLimited": {
+    "message": "Maila erdietsitakoan"
+  },
+  "seedRatioLimit": {
+    "message": "Seed ratio limit"
+  },
+  "idleSeedingLimitEnabled": {
+    "message": "Emaritza denbora inaktiboa honetara heltzen denean"
+  },
+  "idleSeedingLimit": {
+    "message": "Idle limit"
+  },
+  "networkSettings": {
+    "message": "Sarea"
+  },
+  "peerPort": {
+    "message": "Aditze Ataka"
+  },
+  "portForwardingEnabled": {
+    "message": "Erabili UPnP / NAT-PMP ataka nire bideratzailetik bidaltzeko"
+  },
+  "encryption": {
+    "message": "Enkriptaketa"
+  },
+  "encryptionRequired": {
+    "message": "Enkriptaketa beharrezkoa"
+  },
+  "encryptionPreferred": {
+    "message": "Hobetsi zifratzea"
+  },
+  "encryptionTolerated": {
+    "message": "Gaitu enkriptaketa"
+  },
+  "dhtEnabled": {
+    "message": "Gaitu DHT (zentralizatugabeko sarea) hartzaile gehiago bilatzeko"
+  },
+  "pexEnabled": {
+    "message": "Gaitu Hartzaile Aldaketa (PeX) hartzaile gehiago bilatzeko"
+  },
+  "lpdEnabled": {
+    "message": "Gaitu Tokiko Hartzaile Aurkikuntza hartzaile gehiago bilatzeko"
+  },
+  "utpEnabled": {
+    "message": "Enable uTP"
+  },
+  "minutes": {
+    "message": "min"
+  },
+  "OV_CAT_NO_LABEL": {
+    "message": "Etiketagabea"
+  },
+  "startAddedTorrents": {
+    "message": "Abiarazi gehitzean"
+  },
+  "trashOriginalTorrentFiles": {
+    "message": "Ezabatu .torrent agiriak edonola"
+  },
+  "incompleteDirSettings": {
+    "message": "Torrent Osatugabeak"
+  },
+  "incompleteDirEnabled": {
+    "message": "Use a separate folder"
+  },
+  "incompleteDir": {
+    "message": "Incomplete directory"
+  },
+  "renamePartialFiles": {
+    "message": "Gehitu .!qB luzapena osatugabeko agiriei"
+  },
+  "queueSettings": {
+    "message": "Ilara"
+  },
+  "downloadQueueEnabled": {
+    "message": "Limit download queue"
+  },
+  "downloadQueueSize": {
+    "message": "Gehienezko jeitsiera eraginda"
+  },
+  "seedQueueEnabled": {
+    "message": "Limit seed queue"
+  },
+  "seedQueueSize": {
+    "message": "Gehienezko igoera eraginda"
+  },
+  "queueStalledEnabled": {
+    "message": "Consider idle after"
+  },
+  "queueStalledMinutes": {
+    "message": "Stalled timeout"
+  },
+  "altSpeedSchedule": {
+    "message": "Egitarautu aukerazko neurri muga erabilpena"
+  },
+  "altSpeedTimeEnabled": {
+    "message": "Follow a schedule"
+  },
+  "altSpeedTimeBegin": {
+    "message": "Hemendik"
+  },
+  "altSpeedTimeEnd": {
+    "message": "Hona"
+  },
+  "altSpeedTimeDays": {
+    "message": "Active days"
+  },
+  "daySunday": {
+    "message": "Sun"
+  },
+  "dayMonday": {
+    "message": "Mon"
+  },
+  "dayTuesday": {
+    "message": "Tue"
+  },
+  "dayWednesday": {
+    "message": "Wed"
+  },
+  "dayThursday": {
+    "message": "Thu"
+  },
+  "dayFriday": {
+    "message": "Fri"
+  },
+  "daySaturday": {
+    "message": "Sat"
+  },
+  "scriptSettings": {
+    "message": "Exekutatu kanpoko programa"
+  },
+  "scriptTorrentDoneEnabled": {
+    "message": "When a download completes"
+  },
+  "scriptTorrentDoneFilename": {
+    "message": "Script path"
+  },
+  "portTest": {
+    "message": "Check"
+  },
+  "portOpen": {
+    "message": "Connectable"
+  },
+  "portClosed": {
+    "message": "Suhesiturik"
+  },
+  "portTesting": {
+    "message": "Testing..."
+  },
+  "DT_TAB_INFO": {
+    "message": "Info"
+  },
+  "DT_TAB_TRACKERS": {
+    "message": "Aztarnariak"
+  },
+  "DT_COMMENT": {
+    "message": "Aipamena"
+  },
+  "DT_CREATOR": {
+    "message": "Creator"
+  },
+  "DT_DATE_CREATED": {
+    "message": "Date Created"
+  },
+  "DT_PIECES": {
+    "message": "Atalak"
+  },
+  "DT_CORRUPT": {
+    "message": "Corrupt"
+  },
+  "DT_TIME_DOWNLOADING": {
+    "message": "Time Downloading"
+  },
+  "DT_TIME_SEEDING": {
+    "message": "Emaritza denbora"
+  },
+  "DT_WEBSEEDS": {
+    "message": "Web igortzeak"
+  },
+  "DT_TRACKER_TIER": {
+    "message": "Maila"
+  },
+  "DT_TRACKER_LIST": {
+    "message": "Aztarnariak"
+  },
+  "DT_TRACKER_LIST_HELP": {
+    "message": "One URL per line, blank line between tiers"
+  },
+  "DT_USE_GLOBAL": {
+    "message": "Erabili maila muga orokorra"
+  },
+  "DT_CUSTOM": {
+    "message": "Custom"
+  },
+  "DT_UNLIMITED": {
+    "message": "Mugagabea"
+  },
+  "OV_COL_ACTIVITY": {
+    "message": "Azken Jarduera"
+  },
+  "OV_COL_STARTED": {
+    "message": "Started"
+  },
+  "OV_COL_EDITED": {
+    "message": "Edited"
+  },
+  "OV_COL_SIZE_WHEN_DONE": {
+    "message": "Neurria Guztira"
+  },
+  "DT_METADATA": {
+    "message": "Metadata"
+  },
+  "DT_PRIVATE": {
+    "message": "Pribatua"
+  },
+  "DT_PEERS_FROM": {
+    "message": "Hartzaile Iturriak"
+  },
+  "DT_PEERS_FROM_TRACKER": {
+    "message": "Aztarnaria"
+  },
+  "DT_PEERS_FROM_DHT": {
+    "message": "DHT"
+  },
+  "DT_PEERS_FROM_PEX": {
+    "message": "PEX (Hartzaile Aldaketa)"
+  },
+  "DT_PEERS_FROM_LPD": {
+    "message": "LPD"
+  },
+  "DT_PEERS_FROM_LTEP": {
+    "message": "LTEP"
+  },
+  "DT_PEERS_FROM_INCOMING": {
+    "message": "Barrurantz"
+  },
+  "DT_PEERS_FROM_CACHE": {
+    "message": "Katxea"
+  },
+  "DT_DOWNLOAD_LIMIT": {
+    "message": "Jeisketa Muga"
+  },
+  "DT_UPLOAD_LIMIT": {
+    "message": "Igoera Muga"
+  },
+  "DT_ETA_IDLE": {
+    "message": "Idle Timeout"
+  },
+  "sessionStats": {
+    "message": "$active$ aktibo, $paused$ geldituta",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "paused": {
+        "content": "$2"
+      }
+    }
+  },
+  "scriptTorrentAddedEnabled": {
+    "message": "When a torrent is added"
+  },
+  "scriptTorrentAddedFilename": {
+    "message": "Script path (added)"
+  },
+  "scriptTorrentDoneSeedingEnabled": {
+    "message": "When seeding completes"
+  },
+  "scriptTorrentDoneSeedingFilename": {
+    "message": "Script path (done seeding)"
+  },
+  "sequentialDownload": {
+    "message": "Jeitsi hurrenkera sekuentzialean"
+  },
+  "fileCount": {
+    "message": "File count"
+  },
+  "primaryMimeType": {
+    "message": "Content type"
+  },
+  "warningBasicAuthNoSsl": {
+    "message": "Warning: without SSL, your login and password are sent unencrypted over the network."
+  },
+  "backupIncludesCredentials": {
+    "message": "The backup includes your server login and password."
+  },
+  "restoreConnectionChanged": {
+    "message": "This backup changes the server connection: $changes$. Continue?",
+    "placeholders": {
+      "changes": {
+        "content": "$1"
+      }
+    }
+  },
+  "folderAlreadyExists": {
+    "message": "This folder is already in the list"
+  },
+  "restoreSkippedKeys": {
+    "message": "Ignored invalid values"
+  },
+  "notATorrentFile": {
+    "message": "This link is not a torrent file (the server returned a web page)"
+  },
+  "noTorrentCaptured": {
+    "message": "No torrent file was produced by this element"
+  },
+  "bandwidthGroup": {
+    "message": "Bandwidth group"
+  },
+  "noBandwidthGroup": {
+    "message": "No group"
+  },
+  "loading": {
+    "message": "Kargatzen…"
+  },
+  "bandwidthGroups": {
+    "message": "Bandwidth groups"
+  },
+  "honorsSessionLimits": {
+    "message": "Honour session limits"
+  },
+  "noGroupsYet": {
+    "message": "No bandwidth groups yet"
+  },
+  "downloadFile": {
+    "message": "Jeitsiera"
+  },
+  "applyToShownFiles": {
+    "message": "Erakutsitako fitxategi guztiak"
+  },
+  "defaultTrackers": {
+    "message": "Erantsi automatikoki aztarnari hauek deskarga berrietan"
+  },
+  "DT_PEER_LIMIT": {
+    "message": "Gehienezko elkarketa zenbatekoa torrent bakoitzeko"
+  },
+  "optDiagnostic": {
+    "message": "Oharra"
+  },
+  "diagnosticIntro": {
+    "message": "Recent warnings and errors, kept so you can report a problem. The server address and credentials are removed, but please read the report before sharing it."
+  },
+  "diagnosticEmpty": {
+    "message": "Nothing recorded yet."
+  },
+  "diagnosticCopied": {
+    "message": "Kopiaturik"
+  },
+  "diagnosticClear": {
+    "message": "Clear log"
+  },
+  "OV_FL_QUEUED_CHECK": {
+    "message": "Egiaztatzeko ilaratuta"
+  },
+  "addStartMode": {
+    "message": "Gehitzean"
+  },
+  "serverDefault": {
+    "message": "Zerbitzariaren lehenetsia"
+  },
+  "knownDirectories": {
+    "message": "Used by torrents"
+  },
+  "OV_CAT_PAUSED": {
+    "message": "Geldituta"
+  },
+  "torrentErrorNoData": {
+    "message": "No data found. Make sure the drive holding the files is connected, then use \"Behartu berregiaztapena\". To download again, start the torrent after the check."
+  },
+  "torrentErrorNoDataPaused": {
+    "message": "Paused because no data was found. Make sure the drive holding the files is connected, then use \"Behartu berregiaztapena\" again. To download again, start the torrent."
+  },
+  "torrentErrorCorruptPiece": {
+    "message": "Piece #$piece$ is corrupt: use \"Behartu berregiaztapena\".",
+    "placeholders": {
+      "piece": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorSave": {
+    "message": "Couldn't save '$path$': $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      },
+      "code": {
+        "content": "$3"
+      }
+    }
+  },
+  "torrentErrorMove": {
+    "message": "Couldn't move '$from$' to '$to$': $error$ ($code$)",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorMetainfo": {
+    "message": "Couldn't use the metainfo from '$path$' for '$magnet$': $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "magnet": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorResume": {
+    "message": "Couldn't save the resume file: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorPermission": {
+    "message": "Permission denied"
+  },
+  "torrentErrorNoSuchFile": {
+    "message": "No such file or directory"
+  },
+  "torrentErrorNoSpace": {
+    "message": "Ez da lekurik geratzen gailuan"
+  },
+  "torrentErrorReadOnly": {
+    "message": "Read-only file system"
+  },
+  "torrentErrorIo": {
+    "message": "Input/output error"
+  },
+  "torrentErrorTooManyFiles": {
+    "message": "Too many open files"
+  },
+  "torrentErrorFileTooLarge": {
+    "message": "File too large"
+  },
+  "torrentErrorQuota": {
+    "message": "Disk quota exceeded"
+  },
+  "torrentErrorTrackerTimeout": {
+    "message": "Aztarnariak ez du erantzun"
+  },
+  "torrentErrorTrackerConnect": {
+    "message": "Ezin izan da aztarnariarekin konektatu"
+  },
+  "torrentErrorHttp": {
+    "message": "Tracker HTTP response $status$ ($text$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      },
+      "text": {
+        "content": "$2"
+      }
+    }
+  },
+  "torrentErrorUnregistered": {
+    "message": "Torrent not registered with the tracker: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "optSeeding": {
+    "message": "Emaritzan"
+  },
+  "seedTimeTitle": {
+    "message": "Stop seeding after a time, by tracker"
+  },
+  "seedTimeHint": {
+    "message": "A finished torrent is stopped once it has seeded this many hours. Each torrent is stopped only once: start it again and it is left alone. Checked every few minutes while the browser is open. Rules restored from a backup start switched off."
+  },
+  "seedTimeTracker": {
+    "message": "Tracker host or announce URL"
+  },
+  "seedTimeHours": {
+    "message": "Hours of seeding"
+  },
+  "seedTimeNone": {
+    "message": "No rule yet."
+  },
+  "seedTimeInvalidTracker": {
+    "message": "Enter a tracker host, such as tracker.example.org, or its announce URL."
+  },
+  "seedTimeInvalidHours": {
+    "message": "Enter a whole number of hours, from 1 to $max$.",
+    "placeholders": {
+      "max": {
+        "content": "$1",
+        "example": "8760"
+      }
+    }
+  },
+  "seedTimeDuplicate": {
+    "message": "There is already a rule for this tracker."
+  },
+  "seedTimeConfirmStop": {
+    "message": "Torrents that have already seeded this long will be stopped now: $count$. Continue?",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "seedTimeConfirmUnknown": {
+    "message": "The server could not be reached to count them, but torrents that have already seeded this long will be stopped. Continue?"
+  },
+  "seedTimeRuleHours": {
+    "message": "after $hours$ h",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "seedTimeLimitReached": {
+    "message": "Seeding stopped: time limit reached"
+  },
+  "andMore": {
+    "message": "and $count$ more",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "torrentErrorTrackerProtocol": {
+    "message": "Could not connect to the tracker over $protocol$",
+    "placeholders": {
+      "protocol": {
+        "content": "$1",
+        "example": "IPv4"
+      }
+    }
+  },
+  "torrentErrorUnknown": {
+    "message": "Errore ezezaguna"
+  },
+  "navExtension": {
+    "message": "Orokorra"
+  },
+  "navTools": {
+    "message": "Tresnak"
+  },
+  "navConnection": {
+    "message": "Elkarketa"
+  },
+  "navDisplay": {
+    "message": "Interfazea"
+  },
+  "navNotifications": {
+    "message": "Notifications"
+  },
+  "navDownloads": {
+    "message": "Jeitsierak"
+  },
+  "navSpeed": {
+    "message": "Abiadura"
+  },
+  "settingsSearch": {
+    "message": "Bilatu ezarpenetan"
+  },
+  "settingsNoResult": {
+    "message": "No setting matches “$query$”.",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "theme"
+      }
+    }
+  },
+  "save": {
+    "message": "Gorde"
+  },
+  "settingsSaved": {
+    "message": "Saved"
+  },
+  "settingsChangedCount": {
+    "message": "Changed settings: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "settingChanged": {
+    "message": "changed"
+  },
+  "saveFirst": {
+    "message": "Gorde aldaketak lehenik"
+  },
+  "numberRange": {
+    "message": "Enter a whole number from $min$ to $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "numberRangeDecimal": {
+    "message": "Enter a number from $min$ to $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "increase": {
+    "message": "Increase"
+  },
+  "decrease": {
+    "message": "Decrease"
+  },
+  "showPassword": {
+    "message": "Erakutsi pasahitza"
+  },
+  "hidePassword": {
+    "message": "Ezkutatu pasahitza"
+  },
+  "removeItem": {
+    "message": "Remove $name$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "/data/films"
+      }
+    }
+  },
+  "seconds": {
+    "message": "seg"
+  },
+  "panelAccount": {
+    "message": "Egiaztapena"
+  },
+  "panelPaths": {
+    "message": "Paths"
+  },
+  "panelWindow": {
+    "message": "Leihoa"
+  },
+  "panelTorrentList": {
+    "message": "Eskualdaketa Zerrenda"
+  },
+  "panelBackground": {
+    "message": "In the background"
+  },
+  "panelIcon": {
+    "message": "Extension icon"
+  },
+  "panelAdding": {
+    "message": "Adding torrents"
+  },
+  "panelLimits": {
+    "message": "Mugak"
+  },
+  "panelPort": {
+    "message": "Elkarketa"
+  },
+  "panelDiscovery": {
+    "message": "Pribatutatasuna"
+  },
+  "panelRunProgram": {
+    "message": "Exekutatu kanpoko programa"
+  },
+  "panelLog": {
+    "message": "Oharra"
+  },
+  "addressAndPort": {
+    "message": "Address and port"
+  },
+  "addressMissing": {
+    "message": "Enter the address of the server."
+  },
+  "rpcPath": {
+    "message": "Base path"
+  },
+  "scheduleRange": {
+    "message": "Start and end"
+  },
+  "folderPath": {
+    "message": "Path on the server"
+  },
+  "foldersEmpty": {
+    "message": "No folder yet: the context menu adds to the default folder."
+  },
+  "restorePlaceholder": {
+    "message": "Paste a backup here."
+  },
+  "groupDuplicate": {
+    "message": "There is already a group with this name."
+  },
+  "groupSpeedInvalid": {
+    "message": "Enter speeds as whole numbers, or leave the field empty for no limit."
+  },
+  "addressHint": {
+    "message": "IP or host name. The port is 8080 by default."
+  },
+  "sslHint": {
+    "message": "Encrypts the exchanges with the server"
+  },
+  "authHint": {
+    "message": "For an API key (qBittorrent 5.2+), leave the username empty and paste the key as the password"
+  },
+  "rpcPathHint": {
+    "message": "Empty by default. Set it when qBittorrent is behind a reverse proxy, in a subfolder"
+  },
+  "webPathHint": {
+    "message": "To open the web interface from the extension. Empty opens the base path"
+  },
+  "themeHint": {
+    "message": "Light, dark, or the same as the system"
+  },
+  "speedGraphHint": {
+    "message": "At the top of the window"
+  },
+  "freeSpaceHint": {
+    "message": "At the bottom of the window"
+  },
+  "hideSeedingHint": {
+    "message": "They stay active, but are no longer in the list"
+  },
+  "hideFinishedHint": {
+    "message": "To see only what is in progress"
+  },
+  "uiIntervalHint": {
+    "message": "Shorter: a livelier list, but more work for the server"
+  },
+  "notifyDoneHint": {
+    "message": "A browser notification"
+  },
+  "bgIntervalHint": {
+    "message": "While the extension window is closed"
+  },
+  "badgeHint": {
+    "message": "On the icon, in the browser toolbar"
+  },
+  "treeViewHint": {
+    "message": "Submenus instead of a single list"
+  },
+  "defaultFolderHint": {
+    "message": "Adds the server's own folder to the list"
+  },
+  "openDownloadsHint": {
+    "message": "Shows this category each time a torrent is added"
+  },
+  "startAddedHint": {
+    "message": "Otherwise, new torrents wait stopped"
+  },
+  "trashHint": {
+    "message": "Once the torrent has been added"
+  },
+  "incompleteHint": {
+    "message": "Files are moved when the download is complete"
+  },
+  "partHint": {
+    "message": "To recognize unfinished files"
+  },
+  "downloadQueueHint": {
+    "message": "How many torrents download at the same time"
+  },
+  "seedQueueHint": {
+    "message": "How many torrents seed at the same time"
+  },
+  "stalledHint": {
+    "message": "An idle torrent gives up its place in the queue"
+  },
+  "ratioHint": {
+    "message": "At 2, you have uploaded twice the size of the torrent"
+  },
+  "idleHint": {
+    "message": "When nobody is downloading it anymore"
+  },
+  "peerPortHint": {
+    "message": "To be opened on your router"
+  },
+  "upnpHint": {
+    "message": "Opens the port on your router automatically"
+  },
+  "utpHint": {
+    "message": "Gives way to your other uses of the connection"
+  },
+  "peerGlobalHint": {
+    "message": "For all torrents together"
+  },
+  "peerTorrentHint": {
+    "message": "Connections for a single torrent"
+  },
+  "encryptionHint": {
+    "message": "For the exchanges with other peers"
+  },
+  "dhtHint": {
+    "message": "Finds peers without a tracker"
+  },
+  "pexHint": {
+    "message": "Peers pass on their contacts to each other"
+  },
+  "lpdHint": {
+    "message": "Finds peers on your local network"
+  },
+  "scheduleHint": {
+    "message": "Turns on the temporary speed limit at set times"
+  },
+  "scheduleRangeHint": {
+    "message": "Can run past midnight"
+  },
+  "groupsHint": {
+    "message": "One limit shared by several torrents"
+  },
+  "scriptHint": {
+    "message": "Path on the server's machine"
+  },
+  "language": {
+    "message": "Hizkuntza"
+  },
+  "languageBrowser": {
+    "message": "Browser language"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "layoutHint": {
+    "message": "A table, or two lines per torrent with its speeds"
+  },
+  "layoutClassic": {
+    "message": "Klasikoa"
+  },
+  "layoutModern": {
+    "message": "Modern"
+  },
+  "sortBy": {
+    "message": "Ordenatu honen arabera"
+  },
+  "sortAscending": {
+    "message": "Gorantz"
+  },
+  "sortDescending": {
+    "message": "Beherantz"
+  },
+  "sortProgress": {
+    "message": "Garapena"
+  },
+  "selectedCount": {
+    "message": "Hautatuta: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noMatchingTorrents": {
+    "message": "Ez dator bat torrentik"
+  },
+  "startListed": {
+    "message": "Berrekin erakutsitako torrentak: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopListed": {
+    "message": "Pausatu erakutsitako torrentak: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sequentialDownloadHint": {
+    "message": "New torrents download in order, so a video can play before it is complete"
+  },
+  "optionYes": {
+    "message": "Bai"
+  },
+  "optionNo": {
+    "message": "Ez"
+  },
+  "portNotTested": {
+    "message": "Could not be tested"
+  },
+  "preferredTransports": {
+    "message": "Hartzaile elkarketa protokoloa"
+  },
+  "preferredTransportsHint": {
+    "message": "uTP gives way to your other uses of the connection, TCP does not"
+  },
+  "transportUtpFirst": {
+    "message": "uTP first"
+  },
+  "transportTcpFirst": {
+    "message": "TCP first"
+  },
+  "transportUtpOnly": {
+    "message": "uTP only"
+  },
+  "transportTcpOnly": {
+    "message": "TCP only"
+  },
+  "DT_TRACKER_COMPLETED": {
+    "message": "Osatuta"
+  },
+  "DT_TRACKER_LAST": {
+    "message": "Last contact"
+  },
+  "DT_TRACKER_NEXT": {
+    "message": "Hurrengo iragarpena"
+  },
+  "peerPortRandomOnStart": {
+    "message": "Random port at startup"
+  },
+  "peerPortRandomHint": {
+    "message": "The port changes each time the server starts, so it cannot be opened by hand on your router"
+  },
+  "severalTorrents": {
+    "message": "This page offers several torrents. Open it and choose the right one"
+  },
+  "torrentLoginNeeded": {
+    "message": "This site seems to ask for a login. Sign in there, then try again"
+  },
+  "torrentRefused": {
+    "message": "The site refused to give the torrent (error $status$). Open the link once in a tab, then try again",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "403"
+      }
+    }
+  },
+  "reloadPageFirst": {
+    "message": "Reload the page, then try again"
+  },
+  "setSpeedLimit": {
+    "message": "Ezarri abiadura-muga"
+  },
+  "removeSpeedLimit": {
+    "message": "Kendu muga"
+  },
+  "altSpeedDisable": {
+    "message": "Desgaitu aldi baterako abiadura-mugak"
+  },
+  "sessionShort": {
+    "message": "Saioa"
+  },
+  "diskSpace": {
+    "message": "Disk space"
+  },
+  "diskSpaceHint": {
+    "message": "The share of free space under which to warn"
+  },
+  "diskSpaceLow": {
+    "message": "Leku gutxi diskoan"
+  },
+  "diskSpaceCritical": {
+    "message": "Diskoa ia beteta dago"
+  },
+  "diskLowHint": {
+    "message": "In orange at the bottom of the window. 0: never"
+  },
+  "diskCriticalHint": {
+    "message": "In red at the bottom of the window. 0: never"
+  },
+  "diskSpaceNotification": {
+    "message": "Notify when space runs out"
+  },
+  "diskSpaceNotificationHint": {
+    "message": "Once for each limit"
+  },
+  "torrentAddress": {
+    "message": "Torrent fitxategiaren helbidea edo magnet lotura"
+  },
+  "labelsHint": {
+    "message": "Komaz bereizita"
+  },
+  "removeOne": {
+    "message": "Kendu torrenta?"
+  },
+  "removeMany": {
+    "message": "Kendu torrentak?"
+  },
+  "removeDataOne": {
+    "message": "Kendu torrenta eta bere fitxategiak?"
+  },
+  "removeDataMany": {
+    "message": "Kendu torrentak eta beren fitxategiak?"
+  },
+  "removeKeepsData": {
+    "message": "Deskargatutako fitxategiak zerbitzarian geratuko dira."
+  },
+  "removeErasesData": {
+    "message": "Deskargatutako datu guztiak zerbitzaritik ezabatuko dira."
+  },
+  "folder": {
+    "message": "Karpeta"
+  },
+  "groupTransfer": {
+    "message": "Eskualdaketa"
+  },
+  "groupDates": {
+    "message": "Datak"
+  },
+  "groupContent": {
+    "message": "Edukia"
+  },
+  "groupSpeed": {
+    "message": "Abiadura eta konexioak"
+  },
+  "partOf": {
+    "message": "$part$ of $whole$",
+    "placeholders": {
+      "part": {
+        "content": "$1"
+      },
+      "whole": {
+        "content": "$2"
+      }
+    }
+  },
+  "toDownload": {
+    "message": "To download"
+  },
+  "noMatchingFiles": {
+    "message": "Ez dator bat fitxategirik"
+  },
+  "mixedPriority": {
+    "message": "Nahastua"
+  },
+  "setupBackupTitle": {
+    "message": "Restore your settings?"
+  },
+  "setupBackupHint": {
+    "message": "Your browser holds an online backup of this extension. You can pick up right where you left off."
+  },
+  "setupBackupServer": {
+    "message": "Your server, with its username and password"
+  },
+  "setupBackupPrefs": {
+    "message": "Your preferences"
+  },
+  "setupBackupPrefsHint": {
+    "message": "Display, notifications, context menu and folders"
+  },
+  "setupManual": {
+    "message": "Set up by hand"
+  },
+  "setupStepBackup": {
+    "message": "Your backup"
+  },
+  "setupStepAddress": {
+    "message": "Helbidea"
+  },
+  "setupStepReady": {
+    "message": "All set"
+  },
+  "setupAddressTitle": {
+    "message": "Non dago zure zerbitzaria?"
+  },
+  "setupAddressIntro": {
+    "message": "qBittorrentek abian egon behar du, web interfazea gaituta."
+  },
+  "setupAddressLabel": {
+    "message": "qBittorrent address"
+  },
+  "setupAddressHint": {
+    "message": "Paste the address you open in your browser to see the qBittorrent Web UI. The port and the path are worked out for you."
+  },
+  "setupContinue": {
+    "message": "Hurrengoa"
+  },
+  "setupBack": {
+    "message": "Atzera"
+  },
+  "setupConnecting": {
+    "message": "Elkarketatzen"
+  },
+  "setupConnect": {
+    "message": "Konektatu"
+  },
+  "setupAccountTitle": {
+    "message": "Your server is protected"
+  },
+  "setupAccountHint": {
+    "message": "$server$ asks for the username and password of the qBittorrent Web UI, or an API key.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupReadyTitle": {
+    "message": "Konektatuta"
+  },
+  "setupReadyHint": {
+    "message": "$server$ answers. Choose how to show your torrents; you can change it later.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupKeepBackup": {
+    "message": "Keep an online backup"
+  },
+  "setupKeepBackupHint": {
+    "message": "Your settings, password included, will be stored in your browser account for your other computers."
+  },
+  "setupOpenList": {
+    "message": "Ikusi torrentak"
+  },
+  "setupUnreachable": {
+    "message": "Ez dago erantzunik helbide honetan"
+  },
+  "setupUnreachableHint": {
+    "message": "Check the address and the port, and that qBittorrent is running."
+  },
+  "setupCertificateHint": {
+    "message": "If your server uses a certificate of its own, open this address in a tab and accept it first."
+  },
+  "setupDenied": {
+    "message": "The server refuses this computer"
+  },
+  "setupDeniedHint": {
+    "message": "qBittorrent refuses this computer, maybe after failed logins: wait, or check the ban settings of its Web UI."
+  },
+  "setupHostRefused": {
+    "message": "The server refuses this name"
+  },
+  "setupHostRefusedHint": {
+    "message": "Turn off Host header validation in the Web UI settings of qBittorrent, or add this name to its server domains."
+  },
+  "setupNotTransmission": {
+    "message": "Hau ez da qBittorrent"
+  },
+  "setupNotTransmissionHint": {
+    "message": "Something answers at this address, but it is not qBittorrent. Check the port and the path."
+  },
+  "setupWrongAccount": {
+    "message": "Erabiltzaile-izen edo pasahitz okerra"
+  },
+  "setupWrongAccountHint": {
+    "message": "Use the Web UI username and password set in qBittorrent, or an API key with an empty username."
+  },
+  "setupBackupFailed": {
+    "message": "The online backup could not be saved. You can try again in the settings."
+  },
+  "downloadSpeedLimitEnabled": {
+    "message": "Mugatu deskarga-abiadura"
+  },
+  "downloadSpeedLimit": {
+    "message": "Jeisketa Muga"
+  },
+  "uploadSpeedLimitEnabled": {
+    "message": "Mugatu igoera-abiadura"
+  },
+  "uploadSpeedLimit": {
+    "message": "Igoera Muga"
+  },
+  "speedLimitHint": {
+    "message": "For all torrents together, while the alternative limits are off"
+  },
+  "globalSpeedLimits": {
+    "message": "Abiadura Muga Orokorrak"
+  },
+  "globalSpeedLimitsHint": {
+    "message": "qBittorrent keeps its limits in KiB/s"
+  },
+  "altSpeedLimits": {
+    "message": "Aukerazko abiadura mugak"
+  },
+  "altSpeedLimitsHint": {
+    "message": "A second pair of limits, switched on by hand or by the schedule below"
+  },
+  "altSpeedEnabled": {
+    "message": "Use the alternative limits now"
+  },
+  "altSpeedEnabledHint": {
+    "message": "Also the gauge button of the toolbar"
+  },
+  "altDownloadSpeedLimit": {
+    "message": "Alternative download limit"
+  },
+  "altUploadSpeedLimit": {
+    "message": "Alternative upload limit"
+  },
+  "altSpeedValueHint": {
+    "message": "0 esanahi du mugagabe"
+  },
+  "sizeUnits": {
+    "message": "Units"
+  },
+  "sizeUnitsHint": {
+    "message": "Of sizes and speeds"
+  },
+  "sizeUnitsBinary": {
+    "message": "KiB, MiB, GiB (1024)"
+  },
+  "sizeUnitsDecimal": {
+    "message": "kB, MB, GB (1000)"
+  },
+  "badgeCount": {
+    "message": "Number shown"
+  },
+  "badgeCountDownloading": {
+    "message": "Jeisten"
+  },
+  "badgeCountSeeding": {
+    "message": "Emaritzan"
+  },
+  "badgeCountAll": {
+    "message": "Guztiak"
+  },
+  "openSettings": {
+    "message": "Ezarpenak"
+  },
+  "OV_CAT_STALLED": {
+    "message": "Geldituta"
+  },
+  "OV_CAT_CHECKING": {
+    "message": "Egiaztatzen"
+  },
+  "OV_CAT_MOVING": {
+    "message": "Mugitzen"
+  },
+  "OV_CAT_ERRORED": {
+    "message": "Akastuna"
+  },
+  "noCategory": {
+    "message": "Kategoriagabea"
+  },
+  "category": {
+    "message": "Kategoria"
+  },
+  "qbForced": {
+    "message": "behartuta"
+  },
+  "qbMoving": {
+    "message": "Mugitzen"
+  },
+  "qbAllocating": {
+    "message": "Esleitzen"
+  },
+  "qbCheckingResumeData": {
+    "message": "Berrekite datuak egiaztatzen"
+  },
+  "qbMissingFiles": {
+    "message": "Ez dauden Agiriak"
+  },
+  "forceStart": {
+    "message": "Behartu hasiera"
+  },
+  "firstLastPiecePrio": {
+    "message": "Jeitsi lehen eta azken atalak lehenik"
+  },
+  "superSeeding": {
+    "message": "Gain emaritza modua"
+  },
+  "autoTMM": {
+    "message": "Berezgaitasunezko Torrent Kudeaketa"
+  },
+  "contentLayout": {
+    "message": "Edukiaren antolakuntza"
+  },
+  "contentLayoutOriginal": {
+    "message": "Jatorrizkoa"
+  },
+  "contentLayoutSubfolder": {
+    "message": "Sortu azpikarpeta"
+  },
+  "contentLayoutNoSubfolder": {
+    "message": "Ez sortu azpikarpeta"
+  },
+  "skipChecking": {
+    "message": "Saltatu hash egiaztapena"
+  },
+  "addToTopOfQueue": {
+    "message": "Gehitu ilararen goiko aldera."
+  },
+  "availability": {
+    "message": "Eskuragarritasuna"
+  },
+  "timeActive": {
+    "message": "Denbora Ekinean"
+  },
+  "popularity": {
+    "message": "Ospea"
+  },
+  "seedingTimeLimit": {
+    "message": "Emaritza-denboraren muga"
+  },
+  "limitNone": {
+    "message": "Mugagabea"
+  },
+  "contentPath": {
+    "message": "Content path"
+  },
+  "seedingTimeLimitEnabled": {
+    "message": "Emaritza denbora osoa honetara heltzen denean"
+  },
+  "seedingTimeHint": {
+    "message": "The total time the torrent has been seeding"
+  },
+  "shareLimitAction": {
+    "message": "Orduan"
+  },
+  "shareLimitActionHint": {
+    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+  },
+  "shareActionStop": {
+    "message": "Gelditu torrenta"
+  },
+  "shareActionRemove": {
+    "message": "Kendu torrenta"
+  },
+  "shareActionRemoveFiles": {
+    "message": "Kendu torrenta eta bere agiriak"
+  },
+  "addToTopOfQueueHint": {
+    "message": "New torrents go before the ones already waiting"
+  },
+  "autoTmmDefault": {
+    "message": "Berezgaitasunezko Torrent Kudeaketa"
+  },
+  "autoTmmHint": {
+    "message": "Torrents follow their category's folder; changing the category moves the files"
+  },
+  "contentLayoutHint": {
+    "message": "How the files of a new torrent are laid out in its folder"
+  },
+  "queueingEnabled": {
+    "message": "Torrent Lerrokapena"
+  },
+  "queueingHint": {
+    "message": "Only so many torrents run at once; the others wait"
+  },
+  "maxActiveTorrents": {
+    "message": "Gehienezko torrent eraginda"
+  },
+  "maxActiveTorrentsHint": {
+    "message": "Downloads and seeds together"
+  },
+  "ipFilter": {
+    "message": "IP Iragazketa"
+  },
+  "ipFilterEnable": {
+    "message": "IP Iragazketa"
+  },
+  "ipFilterHint": {
+    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+  },
+  "ipFilterPath": {
+    "message": "Iragazki helburua (.dat, .p2p, .p2b)"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "Arazoa aztarnariarekin"
+  },
+  "trackerError": {
+    "message": "Aztarnariaren errorea"
+  },
+  "trackerWarning": {
+    "message": "Aztarnariaren abisua"
+  },
+  "previewFiles": {
+    "message": "Aukeratu fitxategiak…"
+  },
+  "previewLoading": {
+    "message": "Fitxategi-zerrenda eskuratzen…"
+  },
+  "previewNoPeers": {
+    "message": "Hartzaile batek ere ez du fitxategi-zerrenda bidali. Saiatu geroago, edo gehitu torrenta dagoen bezala"
+  },
+  "previewUnreadable": {
+    "message": "Ezin da torrent honen fitxategi-zerrenda irakurri"
+  },
+  "categories": {
+    "message": "Kategoriak"
+  },
+  "categoriesHint": {
+    "message": "Changed on the server at once. Removing one keeps its torrents, but those on automatic management move when a category's folder changes or goes"
+  },
+  "categoryPath": {
+    "message": "Karpeta (hutsik: lehenetsiaren barruan)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "Kendu kategoria"
+  },
+  "categoryDuplicate": {
+    "message": "Badago izen hori duen kategoria bat"
+  },
+  "noCategoriesYet": {
+    "message": "Oraindik ez dago kategoriarik."
+  },
+  "previewChosen": {
+    "message": "$total$ fitxategitik $chosen$",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "Magnet loturak"
+  },
+  "magnetLinksHint": {
+    "message": "Firefox asks which application to use the first time a magnet is clicked: choose qBittorrent Easy Client. Later it can be changed in Firefox's own settings, under Applications"
+  },
+  "magnetClick": {
+    "message": "Magnet lotura batean klik egitean"
+  },
+  "magnetClickHint": {
+    "message": "Added at once, it uses the server's default folder and options"
+  },
+  "magnetClickDialog": {
+    "message": "Ireki gehitzeko leihoa"
+  },
+  "magnetClickAdd": {
+    "message": "Gehitu berehala"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/P"
+  }
+}

@@ -3,7 +3,7 @@
     "message": "qBittorrent Easy Client"
   },
   "appDesc": {
-    "message": "Расширение добавит Web-интерфейс qBittorrent в ваш браузер"
+    "message": "Управляйте торрентами своего сервера qBittorrent из браузера: список, подробности, файлы, пиры, трекеры и ограничения"
   },
   "lang": {
     "message": "ru"
@@ -22,10 +22,6 @@
   },
   "OV_COL_ORDER": {
     "message": "Позиция"
-  },
-  "OV_COL_ORDER_SHORT": {
-    "message": "#",
-    "modifed": 1
   },
   "OV_COL_SIZE": {
     "message": "Размер"
@@ -48,11 +44,6 @@
   "OV_COL_SEEDS_PEERS": {
     "message": "Сиды/Пиры"
   },
-  "OV_COL_SEEDS_PEERS_SHORT": {
-    "message": "С/П",
-    "originalKey": "OV_COL_SEEDS_PEERS",
-    "modifed": 1
-  },
   "OV_COL_DOWNSPD": {
     "message": "Скорость загрузки"
   },
@@ -72,7 +63,7 @@
     "message": "Коэффициент"
   },
   "OV_COL_LABEL": {
-    "message": "Метка"
+    "message": "Метки"
   },
   "OV_COL_DATE_ADDED": {
     "message": "Добавлен"
@@ -93,7 +84,7 @@
     "message": "Приоритет"
   },
   "OV_FL_SEEDING": {
-    "message": "Раздается"
+    "message": "Раздаётся"
   },
   "OV_CAT_ACTIVE": {
     "message": "Активные"
@@ -102,7 +93,7 @@
     "message": "Все"
   },
   "OV_CAT_COMPL": {
-    "message": "Готовые"
+    "message": "Завершённые"
   },
   "OV_CAT_DL": {
     "message": "Загружаемые"
@@ -111,7 +102,7 @@
     "message": "Неактивные"
   },
   "OV_FL_CHECKED": {
-    "message": "Проверено",
+    "message": "Проверяется",
     "modifed": 1
   },
   "OV_FL_DOWNLOADING": {
@@ -122,10 +113,10 @@
     "modifed": 1
   },
   "OV_FL_FINISHED": {
-    "message": "Загружен"
+    "message": "Завершён"
   },
   "OV_FL_PAUSED": {
-    "message": "Пауза"
+    "message": "Остановлен"
   },
   "OV_FL_QUEUED": {
     "message": "В очереди"
@@ -161,7 +152,7 @@
     "message": "Остановить"
   },
   "ML_FORCE_RECHECK": {
-    "message": "Перехешировать"
+    "message": "Проверить принудительно"
   },
   "ML_REMOVE": {
     "message": "Удалить"
@@ -209,7 +200,7 @@
     "message": "Логин"
   },
   "DLG_SETTINGS_4_CONN_18": {
-    "message": "Пароль"
+    "message": "Пароль или ключ API"
   },
   "PRS_COL_IP": {
     "message": "IP/Хост"
@@ -356,7 +347,7 @@
     "message": "Список файлов"
   },
   "selectAll": {
-    "message": "Выбрать всё"
+    "message": "Выделить всё"
   },
   "refresh": {
     "message": "Обновить"
@@ -395,7 +386,7 @@
     "message": "Торрент уже был добавлен ранее"
   },
   "reannounce": {
-    "message": "Запросить пиров"
+    "message": "Запросить больше пиров"
   },
   "extra": {
     "message": "Дополнительно"
@@ -472,14 +463,8 @@
   "blocklist": {
     "message": "Чёрный список"
   },
-  "blocklistEnable": {
-    "message": "Включить чёрный список"
-  },
   "blocklistUrl": {
     "message": "URL чёрного списка"
-  },
-  "blocklistRules": {
-    "message": "Правила"
   },
   "peerFlags": {
     "message": "Флаги"
@@ -494,13 +479,13 @@
     "message": "Макс. пиров на торрент"
   },
   "seedRatioLimited": {
-    "message": "Прекращать раздачу при рейтинге"
+    "message": "По достижении коэффициента раздачи"
   },
   "seedRatioLimit": {
-    "message": "Лимит рейтинга раздачи"
+    "message": "Ограничение коэффициента раздачи"
   },
   "idleSeedingLimitEnabled": {
-    "message": "Прекращать раздачу при простое"
+    "message": "По достижении времени бездействия раздачи"
   },
   "idleSeedingLimit": {
     "message": "Лимит простоя"
@@ -542,7 +527,7 @@
     "message": "мин"
   },
   "OV_CAT_NO_LABEL": {
-    "message": "Без метки"
+    "message": "Без меток"
   },
   "startAddedTorrents": {
     "message": "Запускать добавленные торренты"
@@ -560,7 +545,7 @@
     "message": "Директория для незавершённых"
   },
   "renamePartialFiles": {
-    "message": "Добавлять расширение .part к незавершённым файлам"
+    "message": "Добавлять расширение .!qB к незавершённым файлам"
   },
   "queueSettings": {
     "message": "Очередь"
@@ -632,10 +617,10 @@
     "message": "Проверить порт"
   },
   "portOpen": {
-    "message": "Порт открыт"
+    "message": "Порт доступен"
   },
   "portClosed": {
-    "message": "Порт закрыт"
+    "message": "Порт закрыт сетевым экраном"
   },
   "portTesting": {
     "message": "Проверка..."
@@ -740,7 +725,7 @@
     "message": "Тайм-аут простоя"
   },
   "sessionStats": {
-    "message": "$active$ активных, $paused$ на паузе",
+    "message": "$active$ активных, $paused$ остановленных",
     "placeholders": {
       "active": {
         "content": "$1"
@@ -825,7 +810,7 @@
     "message": "Трекеры по умолчанию"
   },
   "DT_PEER_LIMIT": {
-    "message": "Максимум участников"
+    "message": "Максимум пиров"
   },
   "optDiagnostic": {
     "message": "Диагностика"
@@ -855,16 +840,16 @@
     "message": "Используются торрентами"
   },
   "OV_CAT_PAUSED": {
-    "message": "Пауза"
+    "message": "Остановленные"
   },
   "torrentErrorNoData": {
-    "message": "Данные не найдены. Убедитесь, что диск с файлами подключён, затем выберите «Перехешировать». Чтобы скачать заново, запустите торрент после проверки."
+    "message": "Данные не найдены. Убедитесь, что диск с файлами подключён, затем выберите «Проверить принудительно». Чтобы скачать заново, запустите торрент после проверки."
   },
   "torrentErrorNoDataPaused": {
-    "message": "Приостановлено: данные не найдены. Убедитесь, что диск с файлами подключён, затем снова выберите «Перехешировать». Чтобы скачать заново, запустите торрент."
+    "message": "Приостановлено: данные не найдены. Убедитесь, что диск с файлами подключён, затем снова выберите «Проверить принудительно». Чтобы скачать заново, запустите торрент."
   },
   "torrentErrorCorruptPiece": {
-    "message": "Часть № $piece$ повреждена: выберите «Перехешировать».",
+    "message": "Часть № $piece$ повреждена: выберите «Проверить принудительно».",
     "placeholders": {
       "piece": {
         "content": "$1"
@@ -1222,16 +1207,16 @@
     "message": "Введите скорости целыми числами или оставьте поле пустым, чтобы не ограничивать."
   },
   "addressHint": {
-    "message": "IP или имя хоста. Порт по умолчанию — 9091."
+    "message": "IP или имя хоста. Порт по умолчанию — 8080."
   },
   "sslHint": {
     "message": "Шифрует обмен данными с сервером"
   },
   "authHint": {
-    "message": "Сервер запрашивает имя пользователя и пароль"
+    "message": "Для ключа API (qBittorrent 5.2+) оставьте имя пользователя пустым и вставьте ключ вместо пароля"
   },
   "rpcPathHint": {
-    "message": "По умолчанию /transmission/rpc"
+    "message": "По умолчанию пусто. Заполните, если qBittorrent находится за обратным прокси в подкаталоге"
   },
   "webPathHint": {
     "message": "Чтобы открывать веб-интерфейс из расширения"
@@ -1273,7 +1258,7 @@
     "message": "Показывает эту категорию при каждом добавлении торрента"
   },
   "startAddedHint": {
-    "message": "Иначе новые торренты ждут на паузе"
+    "message": "Иначе новые торренты ждут остановленными"
   },
   "trashHint": {
     "message": "После добавления торрента"
@@ -1325,9 +1310,6 @@
   },
   "lpdHint": {
     "message": "Находит пиров в локальной сети"
-  },
-  "blocklistHint": {
-    "message": "Отклоняет адреса из списка"
   },
   "scheduleHint": {
     "message": "Включает временное ограничение скорости в заданное время"
@@ -1477,7 +1459,7 @@
     "message": "Место на диске"
   },
   "diskSpaceHint": {
-    "message": "Доля свободного места, ниже которой появляется предупреждение (qBittorrent 4.0+)"
+    "message": "Доля свободного места, ниже которой появляется предупреждение"
   },
   "diskSpaceLow": {
     "message": "Мало места на диске"
@@ -1587,7 +1569,7 @@
     "message": "Где находится ваш сервер?"
   },
   "setupAddressIntro": {
-    "message": "qBittorrent должен быть запущен, а удалённый доступ включён."
+    "message": "qBittorrent должен быть запущен, а его веб-интерфейс включён."
   },
   "setupAddressLabel": {
     "message": "Адрес qBittorrent"
@@ -1611,7 +1593,7 @@
     "message": "Ваш сервер защищён"
   },
   "setupAccountHint": {
-    "message": "$server$ запрашивает имя пользователя и пароль qBittorrent.",
+    "message": "$server$ запрашивает имя пользователя и пароль веб-интерфейса qBittorrent или ключ API.",
     "placeholders": {
       "server": {
         "content": "$1"
@@ -1651,13 +1633,13 @@
     "message": "Сервер отклоняет этот компьютер"
   },
   "setupDeniedHint": {
-    "message": "В qBittorrent добавьте IP-адрес этого компьютера в белый список удалённого доступа и повторите попытку."
+    "message": "qBittorrent отклоняет этот компьютер — возможно, после неудачных попыток входа. Подождите или проверьте параметры блокировки в веб-интерфейсе."
   },
   "setupHostRefused": {
     "message": "Сервер отклоняет это имя"
   },
   "setupHostRefusedHint": {
-    "message": "Используйте IP-адрес сервера или добавьте имя в белый список хостов qBittorrent."
+    "message": "Отключите проверку заголовка Host в настройках веб-интерфейса qBittorrent или добавьте это имя в домены сервера."
   },
   "setupNotTransmission": {
     "message": "Это не qBittorrent"
@@ -1669,58 +1651,58 @@
     "message": "Неверное имя пользователя или пароль"
   },
   "setupWrongAccountHint": {
-    "message": "Используйте данные, заданные в qBittorrent для удалённого доступа."
+    "message": "Используйте имя пользователя и пароль веб-интерфейса, заданные в qBittorrent, или ключ API с пустым именем пользователя."
   },
   "setupBackupFailed": {
     "message": "Не удалось сохранить онлайн-копию. Вы можете повторить попытку в настройках."
   },
   "downloadSpeedLimitEnabled": {
-    "message": "Limit the download speed"
+    "message": "Ограничить скорость загрузки"
   },
   "downloadSpeedLimit": {
-    "message": "Download limit"
+    "message": "Ограничение загрузки"
   },
   "uploadSpeedLimitEnabled": {
-    "message": "Limit the upload speed"
+    "message": "Ограничить скорость отдачи"
   },
   "uploadSpeedLimit": {
-    "message": "Upload limit"
+    "message": "Ограничение отдачи"
   },
   "speedLimitHint": {
-    "message": "For all torrents together, while the alternative limits are off"
+    "message": "Для всех торрентов вместе, пока выключены альтернативные ограничения"
   },
   "globalSpeedLimits": {
-    "message": "Global speed limits"
+    "message": "Общие ограничения скорости"
   },
   "globalSpeedLimitsHint": {
-    "message": "qBittorrent keeps its limits in KiB/s"
+    "message": "qBittorrent хранит ограничения в КиБ/с"
   },
   "altSpeedLimits": {
-    "message": "Alternative speed limits"
+    "message": "Альтернативные ограничения скорости"
   },
   "altSpeedLimitsHint": {
-    "message": "A second pair of limits, switched on by hand or by the schedule below"
+    "message": "Вторая пара ограничений, включается вручную или по расписанию ниже"
   },
   "altSpeedEnabled": {
-    "message": "Use the alternative limits now"
+    "message": "Использовать альтернативные ограничения сейчас"
   },
   "altSpeedEnabledHint": {
-    "message": "Also the gauge button of the toolbar"
+    "message": "Также кнопкой со спидометром на панели инструментов"
   },
   "altDownloadSpeedLimit": {
-    "message": "Alternative download limit"
+    "message": "Альтернативное ограничение загрузки"
   },
   "altUploadSpeedLimit": {
-    "message": "Alternative upload limit"
+    "message": "Альтернативное ограничение отдачи"
   },
   "altSpeedValueHint": {
-    "message": "0 means no limit"
+    "message": "0 — без ограничения"
   },
   "sizeUnits": {
-    "message": "Units"
+    "message": "Единицы измерения"
   },
   "sizeUnitsHint": {
-    "message": "Of sizes and speeds"
+    "message": "Для размеров и скоростей"
   },
   "sizeUnitsBinary": {
     "message": "KiB, MiB, GiB (1024)"
@@ -1729,168 +1711,233 @@
     "message": "kB, MB, GB (1000)"
   },
   "badgeCount": {
-    "message": "Number shown"
+    "message": "Показываемое число"
   },
   "badgeCountDownloading": {
-    "message": "Downloading"
+    "message": "Загружается"
   },
   "badgeCountSeeding": {
-    "message": "Seeding"
+    "message": "Раздаётся"
   },
   "badgeCountAll": {
-    "message": "All torrents"
+    "message": "Все"
   },
   "openSettings": {
-    "message": "Settings"
+    "message": "Настройки"
   },
   "OV_CAT_STALLED": {
-    "message": "Stalled"
+    "message": "Простаивающие"
   },
   "OV_CAT_CHECKING": {
-    "message": "Checking"
+    "message": "Проверяется"
   },
   "OV_CAT_MOVING": {
-    "message": "Moving"
+    "message": "Перемещение"
   },
   "OV_CAT_ERRORED": {
-    "message": "Errored"
+    "message": "С ошибкой"
   },
   "noCategory": {
-    "message": "Uncategorized"
+    "message": "Без категории"
   },
   "category": {
-    "message": "Category"
+    "message": "Категория"
   },
   "qbForced": {
-    "message": "forced"
+    "message": "принудительно"
   },
   "qbMoving": {
-    "message": "Moving"
+    "message": "Перемещение"
   },
   "qbAllocating": {
-    "message": "Allocating"
+    "message": "Выделение места"
   },
   "qbCheckingResumeData": {
-    "message": "Checking resume data"
+    "message": "Проверка данных возобновления"
   },
   "qbMissingFiles": {
-    "message": "Missing files"
+    "message": "Файлы отсутствуют"
   },
   "forceStart": {
-    "message": "Force start"
+    "message": "Запустить принудительно"
   },
   "firstLastPiecePrio": {
-    "message": "Download first and last pieces first"
+    "message": "Сначала загрузить первую и последнюю части"
   },
   "superSeeding": {
-    "message": "Super seeding mode"
+    "message": "Режим суперсида"
   },
   "autoTMM": {
-    "message": "Automatic torrent management"
+    "message": "Автоуправление торрентом"
   },
   "contentLayout": {
-    "message": "Content layout"
+    "message": "Размещение содержимого"
   },
   "contentLayoutOriginal": {
-    "message": "Original"
+    "message": "Исходное"
   },
   "contentLayoutSubfolder": {
-    "message": "Create subfolder"
+    "message": "Создать подпапку"
   },
   "contentLayoutNoSubfolder": {
-    "message": "Don't create subfolder"
+    "message": "Не создавать подпапку"
   },
   "skipChecking": {
-    "message": "Skip hash check"
+    "message": "Пропустить проверку хеша"
   },
   "addToTopOfQueue": {
-    "message": "Add to top of queue"
+    "message": "Добавить в начало очереди"
   },
   "availability": {
-    "message": "Availability"
+    "message": "Доступность"
   },
   "timeActive": {
-    "message": "Time active"
+    "message": "Время активности"
   },
   "popularity": {
-    "message": "Popularity"
+    "message": "Популярность"
   },
   "seedingTimeLimit": {
-    "message": "Seeding time limit"
-  },
-  "minutesUnit": {
-    "message": "min"
-  },
-  "limitGlobal": {
-    "message": "Global limit"
+    "message": "Ограничение времени раздачи"
   },
   "limitNone": {
-    "message": "No limit"
-  },
-  "limitCustom": {
-    "message": "Custom"
-  },
-  "nextAnnounce": {
-    "message": "Next announce"
+    "message": "Без ограничения"
   },
   "contentPath": {
-    "message": "Content path"
+    "message": "Путь к содержимому"
   },
   "seedingTimeLimitEnabled": {
-    "message": "When seeding time reaches"
+    "message": "По достижении общего времени раздачи"
   },
   "seedingTimeHint": {
-    "message": "The total time the torrent has been seeding"
+    "message": "Общее время раздачи торрента"
   },
   "shareLimitAction": {
-    "message": "Then"
+    "message": "Затем"
   },
   "shareLimitActionHint": {
-    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+    "message": "Что делает qBittorrent, когда торрент достигает одного из ограничений выше"
   },
   "shareActionStop": {
-    "message": "Stop torrent"
+    "message": "Остановить торрент"
   },
   "shareActionRemove": {
-    "message": "Remove torrent"
+    "message": "Удалить торрент"
   },
   "shareActionRemoveFiles": {
-    "message": "Remove torrent and its files"
+    "message": "Удалить торрент и его файлы"
   },
   "addToTopOfQueueHint": {
-    "message": "New torrents go before the ones already waiting"
+    "message": "Новые торренты встают перед уже ожидающими"
   },
   "autoTmmDefault": {
-    "message": "Automatic torrent management by default"
+    "message": "Автоуправление торрентами по умолчанию"
   },
   "autoTmmHint": {
-    "message": "Torrents follow their category's folder; changing the category moves the files"
+    "message": "Торренты хранятся в папке своей категории; при смене категории файлы перемещаются"
   },
   "contentLayoutHint": {
-    "message": "How the files of a new torrent are laid out in its folder"
+    "message": "Как файлы нового торрента располагаются в его папке"
   },
   "queueingEnabled": {
-    "message": "Torrent queueing"
+    "message": "Очередь торрентов"
   },
   "queueingHint": {
-    "message": "Only so many torrents run at once; the others wait"
+    "message": "Одновременно работает не больше указанного числа торрентов, остальные ждут"
   },
   "maxActiveTorrents": {
-    "message": "Max active torrents"
+    "message": "Максимум активных торрентов"
   },
   "maxActiveTorrentsHint": {
-    "message": "Downloads and seeds together"
+    "message": "Загрузки и раздачи вместе"
   },
   "ipFilter": {
-    "message": "IP filter"
+    "message": "IP-фильтр"
   },
   "ipFilterEnable": {
-    "message": "Use an IP filter"
+    "message": "Использовать IP-фильтр"
   },
   "ipFilterHint": {
-    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+    "message": "Файл на сервере qBittorrent: .dat, .p2p или .p2b"
   },
   "ipFilterPath": {
-    "message": "Filter file"
+    "message": "Файл фильтра"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "Проблема с трекером"
+  },
+  "trackerError": {
+    "message": "Ошибка трекера"
+  },
+  "trackerWarning": {
+    "message": "Предупреждение трекера"
+  },
+  "previewFiles": {
+    "message": "Выбрать файлы…"
+  },
+  "previewLoading": {
+    "message": "Получение списка файлов…"
+  },
+  "previewNoPeers": {
+    "message": "Ни один пир не прислал список файлов. Повторите попытку позже или добавьте торрент как есть"
+  },
+  "previewUnreadable": {
+    "message": "Не удаётся прочитать список файлов этого торрента"
+  },
+  "categories": {
+    "message": "Категории"
+  },
+  "categoriesHint": {
+    "message": "Изменения сразу применяются на сервере. При удалении категории её торренты остаются, но торренты с автоуправлением перемещаются, если папка категории меняется или исчезает"
+  },
+  "categoryPath": {
+    "message": "Папка (пусто: внутри папки по умолчанию)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "Удалить категорию"
+  },
+  "categoryDuplicate": {
+    "message": "Категория с таким именем уже есть"
+  },
+  "noCategoriesYet": {
+    "message": "Категорий пока нет."
+  },
+  "previewChosen": {
+    "message": "$chosen$ из $total$ файлов",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "Magnet-ссылки"
+  },
+  "magnetLinksHint": {
+    "message": "При первом нажатии на magnet-ссылку Firefox спросит, какое приложение использовать: выберите qBittorrent Easy Client. Позже это можно изменить в настройках Firefox, в разделе «Приложения»"
+  },
+  "magnetClick": {
+    "message": "При нажатии на magnet-ссылку"
+  },
+  "magnetClickHint": {
+    "message": "При немедленном добавлении используются папка и параметры сервера по умолчанию"
+  },
+  "magnetClickDialog": {
+    "message": "Открыть окно добавления"
+  },
+  "magnetClickAdd": {
+    "message": "Добавить сразу"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#",
+    "modifed": 1
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "С/П",
+    "originalKey": "OV_COL_SEEDS_PEERS",
+    "modifed": 1
   }
 }

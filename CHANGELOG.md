@@ -1,6 +1,30 @@
 # Changes
 
-## Unreleased
+## 0.4.0
+
+New:
+
+- Magnet links: click one on any page and Firefox can hand it to the add-on. A setting (Context menu, Magnet
+  links) chooses between opening the add window, with the defaults filled in and ready to change, and adding at
+  once without asking. Firefox asks which application to use on the first click.
+- Choose the files of a torrent before adding it, for magnets (qBittorrent 5.2 and later) and .torrent files.
+- The add window shows the server's defaults, and has a download and an upload limit for the new torrent.
+- Filters combine: a state, a category and a tag at once, each with its count.
+- Trackers: the reason a tracker fails shows in the list and in the details, with a filter for torrents that
+  have a tracker problem.
+- Categories: created, given a folder and removed from the settings (Downloads).
+- 61 languages instead of 24: every language qBittorrent has. The new ones use the wording of qBittorrent,
+  Transmission, Deluge and BiglyBT; what those lack is translated for the everyday screens and still in English
+  in parts of the settings. The 24 there before were reviewed against the same programs.
+
+Fixed, for qBittorrent 5.2 and later:
+
+- A torrent's own ratio and seeding time limits were refused.
+- Switching on a global share limit had no effect.
+- Skip hash check had no effect.
+- The next announce of a tracker showed a wrong time, and unreachable trackers had no state.
+
+Also:
 
 - States in their own colours, in the list (both layouts) and in the details window: seeding is bright green
   and finished a muted grey-green, downloading is blue, stalled a paler blue, checking and moving amber, stopped

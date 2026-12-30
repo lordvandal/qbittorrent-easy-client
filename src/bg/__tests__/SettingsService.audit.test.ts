@@ -141,6 +141,7 @@ describe('SettingsService.updateSettings — defaults and edge values', () => {
       altUploadSpeedLimit: 0,
       downloadDir: '',
       serverFolders: [],
+      categories: [],
       downloadDirFreeSpace: undefined,
       blocklistEnabled: false,
       blocklistUrl: '',

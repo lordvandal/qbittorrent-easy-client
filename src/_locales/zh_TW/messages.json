@@ -3,7 +3,7 @@
     "message": "qBittorrent Easy Client"
   },
   "appDesc": {
-    "message": "擴充功能將 qBittorrent 網頁介面加入您的瀏覽器"
+    "message": "在瀏覽器中管理 qBittorrent 伺服器上的種子：清單、詳細資訊、檔案、節點、Tracker 與限制"
   },
   "lang": {
     "message": "zh_TW"
@@ -22,9 +22,6 @@
   },
   "OV_COL_ORDER": {
     "message": "佇列"
-  },
-  "OV_COL_ORDER_SHORT": {
-    "message": "#"
   },
   "OV_COL_SIZE": {
     "message": "大小"
@@ -46,9 +43,6 @@
   },
   "OV_COL_SEEDS_PEERS": {
     "message": "種子/節點"
-  },
-  "OV_COL_SEEDS_PEERS_SHORT": {
-    "message": "種/節"
   },
   "OV_COL_DOWNSPD": {
     "message": "下載速度"
@@ -108,7 +102,7 @@
     "message": "非活動"
   },
   "OV_FL_CHECKED": {
-    "message": "已檢查"
+    "message": "正在檢查"
   },
   "OV_FL_DOWNLOADING": {
     "message": "下載中"
@@ -120,7 +114,7 @@
     "message": "已完成"
   },
   "OV_FL_PAUSED": {
-    "message": "已暫停"
+    "message": "已停止"
   },
   "OV_FL_QUEUED": {
     "message": "佇列中"
@@ -198,7 +192,7 @@
     "message": "使用者名稱"
   },
   "DLG_SETTINGS_4_CONN_18": {
-    "message": "密碼"
+    "message": "密碼或 API 金鑰"
   },
   "PRS_COL_IP": {
     "message": "IP/Host"
@@ -452,14 +446,8 @@
   "blocklist": {
     "message": "封鎖清單"
   },
-  "blocklistEnable": {
-    "message": "啟用封鎖清單"
-  },
   "blocklistUrl": {
     "message": "封鎖清單 URL"
-  },
-  "blocklistRules": {
-    "message": "規則數"
   },
   "peerFlags": {
     "message": "旗標"
@@ -474,13 +462,13 @@
     "message": "單一種子最大節點數"
   },
   "seedRatioLimited": {
-    "message": "達到分享率後停止做種"
+    "message": "當分享率達到"
   },
   "seedRatioLimit": {
     "message": "分享率限制"
   },
   "idleSeedingLimitEnabled": {
-    "message": "閒置超過以下時間後停止做種"
+    "message": "當不活躍做種時間達到"
   },
   "idleSeedingLimit": {
     "message": "閒置限制"
@@ -540,7 +528,7 @@
     "message": "未完成目錄"
   },
   "renamePartialFiles": {
-    "message": "為未完成的檔案加上 .part 副檔名"
+    "message": "為未完成的檔案加上 .!qB 副檔名"
   },
   "queueSettings": {
     "message": "佇列"
@@ -612,10 +600,10 @@
     "message": "測試連接埠"
   },
   "portOpen": {
-    "message": "連接埠已開啟"
+    "message": "連接埠可連線"
   },
   "portClosed": {
-    "message": "連接埠已關閉"
+    "message": "連接埠被防火牆阻擋"
   },
   "portTesting": {
     "message": "測試中..."
@@ -720,7 +708,7 @@
     "message": "閒置逾時"
   },
   "sessionStats": {
-    "message": "$active$ 個活動中，$paused$ 個已暫停",
+    "message": "$active$ 個活動中，$paused$ 個已停止",
     "placeholders": {
       "active": {
         "content": "$1"
@@ -805,7 +793,7 @@
     "message": "預設 Tracker"
   },
   "DT_PEER_LIMIT": {
-    "message": "最大連線數"
+    "message": "最大節點數"
   },
   "optDiagnostic": {
     "message": "診斷"
@@ -835,7 +823,7 @@
     "message": "種子已使用"
   },
   "OV_CAT_PAUSED": {
-    "message": "已暫停"
+    "message": "已停止"
   },
   "torrentErrorNoData": {
     "message": "找不到資料。請確認存放檔案的磁碟機已連接，然後使用「強制重新檢查」。如需重新下載，請在檢查後啟動種子。"
@@ -1202,16 +1190,16 @@
     "message": "請以整數輸入速度，留空表示不限制。"
   },
   "addressHint": {
-    "message": "IP 或主機名稱。預設連接埠為 9091。"
+    "message": "IP 或主機名稱。預設連接埠為 8080。"
   },
   "sslHint": {
     "message": "加密與伺服器之間的通訊"
   },
   "authHint": {
-    "message": "伺服器要求輸入使用者名稱和密碼"
+    "message": "如使用 API 金鑰（qBittorrent 5.2+），請將使用者名稱留空，並把金鑰貼到密碼欄"
   },
   "rpcPathHint": {
-    "message": "預設為 /transmission/rpc"
+    "message": "預設留空。若 qBittorrent 位於反向代理的子目錄下，請填寫此項"
   },
   "webPathHint": {
     "message": "用於從擴充功能開啟網頁介面"
@@ -1253,7 +1241,7 @@
     "message": "每次新增種子時顯示此類別"
   },
   "startAddedHint": {
-    "message": "否則新種子會暫停等待"
+    "message": "否則，新種子會以停止狀態等待"
   },
   "trashHint": {
     "message": "種子新增完成後"
@@ -1305,9 +1293,6 @@
   },
   "lpdHint": {
     "message": "在區域網路中尋找節點"
-  },
-  "blocklistHint": {
-    "message": "拒絕列表中的位址"
   },
   "scheduleHint": {
     "message": "在固定時間啟用暫時速度限制"
@@ -1457,7 +1442,7 @@
     "message": "磁碟空間"
   },
   "diskSpaceHint": {
-    "message": "可用空間低於此比例時發出警告 (qBittorrent 4.0+)"
+    "message": "可用空間低於此比例時發出警告"
   },
   "diskSpaceLow": {
     "message": "磁碟空間不足"
@@ -1567,7 +1552,7 @@
     "message": "您的伺服器在哪裡？"
   },
   "setupAddressIntro": {
-    "message": "qBittorrent 必須正在執行，並已開啟遠端存取。"
+    "message": "qBittorrent 必須正在執行，並已啟用 Web UI。"
   },
   "setupAddressLabel": {
     "message": "qBittorrent 位址"
@@ -1591,7 +1576,7 @@
     "message": "您的伺服器受到保護"
   },
   "setupAccountHint": {
-    "message": "$server$ 需要 qBittorrent 的使用者名稱和密碼。",
+    "message": "$server$ 需要 qBittorrent Web UI 的使用者名稱和密碼，或 API 金鑰。",
     "placeholders": {
       "server": {
         "content": "$1"
@@ -1631,13 +1616,13 @@
     "message": "伺服器拒絕了這部電腦"
   },
   "setupDeniedHint": {
-    "message": "請在 qBittorrent 中將這部電腦的 IP 位址加入遠端存取白名單，然後重試。"
+    "message": "qBittorrent 拒絕了這部電腦，可能是因為多次登入失敗：請稍候，或檢查 Web UI 的封鎖設定。"
   },
   "setupHostRefused": {
     "message": "伺服器拒絕了此名稱"
   },
   "setupHostRefusedHint": {
-    "message": "請改用它的 IP 位址，或將此名稱加入 qBittorrent 的主機白名單。"
+    "message": "請在 qBittorrent 的 Web UI 設定中關閉 Host 標頭驗證，或將此名稱加入伺服器網域。"
   },
   "setupNotTransmission": {
     "message": "這不是 qBittorrent"
@@ -1649,58 +1634,58 @@
     "message": "使用者名稱或密碼錯誤"
   },
   "setupWrongAccountHint": {
-    "message": "請使用在 qBittorrent 中為遠端存取設定的使用者名稱和密碼。"
+    "message": "請使用在 qBittorrent 中設定的 Web UI 使用者名稱和密碼，或使用 API 金鑰並將使用者名稱留空。"
   },
   "setupBackupFailed": {
     "message": "無法儲存線上備份。您可以在設定中重試。"
   },
   "downloadSpeedLimitEnabled": {
-    "message": "Limit the download speed"
+    "message": "限制下載速度"
   },
   "downloadSpeedLimit": {
-    "message": "Download limit"
+    "message": "下載限制"
   },
   "uploadSpeedLimitEnabled": {
-    "message": "Limit the upload speed"
+    "message": "限制上傳速度"
   },
   "uploadSpeedLimit": {
-    "message": "Upload limit"
+    "message": "上傳限制"
   },
   "speedLimitHint": {
-    "message": "For all torrents together, while the alternative limits are off"
+    "message": "對所有種子合計生效，僅在替代限制關閉時使用"
   },
   "globalSpeedLimits": {
-    "message": "Global speed limits"
+    "message": "全域速度限制"
   },
   "globalSpeedLimitsHint": {
-    "message": "qBittorrent keeps its limits in KiB/s"
+    "message": "qBittorrent 以 KiB/s 儲存限制"
   },
   "altSpeedLimits": {
-    "message": "Alternative speed limits"
+    "message": "替代速度限制"
   },
   "altSpeedLimitsHint": {
-    "message": "A second pair of limits, switched on by hand or by the schedule below"
+    "message": "第二組限制，可手動開啟或依下方排程開啟"
   },
   "altSpeedEnabled": {
-    "message": "Use the alternative limits now"
+    "message": "立即使用替代限制"
   },
   "altSpeedEnabledHint": {
-    "message": "Also the gauge button of the toolbar"
+    "message": "也可用工具列上的速度表按鈕切換"
   },
   "altDownloadSpeedLimit": {
-    "message": "Alternative download limit"
+    "message": "替代下載限制"
   },
   "altUploadSpeedLimit": {
-    "message": "Alternative upload limit"
+    "message": "替代上傳限制"
   },
   "altSpeedValueHint": {
-    "message": "0 means no limit"
+    "message": "0 表示無限制"
   },
   "sizeUnits": {
-    "message": "Units"
+    "message": "單位"
   },
   "sizeUnitsHint": {
-    "message": "Of sizes and speeds"
+    "message": "用於大小和速度"
   },
   "sizeUnitsBinary": {
     "message": "KiB, MiB, GiB (1024)"
@@ -1709,168 +1694,230 @@
     "message": "kB, MB, GB (1000)"
   },
   "badgeCount": {
-    "message": "Number shown"
+    "message": "顯示的數字"
   },
   "badgeCountDownloading": {
-    "message": "Downloading"
+    "message": "下載中"
   },
   "badgeCountSeeding": {
-    "message": "Seeding"
+    "message": "做種中"
   },
   "badgeCountAll": {
-    "message": "All torrents"
+    "message": "全部"
   },
   "openSettings": {
-    "message": "Settings"
+    "message": "設定"
   },
   "OV_CAT_STALLED": {
-    "message": "Stalled"
+    "message": "已停滯"
   },
   "OV_CAT_CHECKING": {
-    "message": "Checking"
+    "message": "正在檢查"
   },
   "OV_CAT_MOVING": {
-    "message": "Moving"
+    "message": "正在移動"
   },
   "OV_CAT_ERRORED": {
-    "message": "Errored"
+    "message": "錯誤"
   },
   "noCategory": {
-    "message": "Uncategorized"
+    "message": "未分類"
   },
   "category": {
-    "message": "Category"
+    "message": "分類"
   },
   "qbForced": {
-    "message": "forced"
+    "message": "強制"
   },
   "qbMoving": {
-    "message": "Moving"
+    "message": "正在移動"
   },
   "qbAllocating": {
-    "message": "Allocating"
+    "message": "正在配置空間"
   },
   "qbCheckingResumeData": {
-    "message": "Checking resume data"
+    "message": "正在檢查恢復資料"
   },
   "qbMissingFiles": {
-    "message": "Missing files"
+    "message": "檔案遺失"
   },
   "forceStart": {
-    "message": "Force start"
+    "message": "強制啟動"
   },
   "firstLastPiecePrio": {
-    "message": "Download first and last pieces first"
+    "message": "先下載首尾區塊"
   },
   "superSeeding": {
-    "message": "Super seeding mode"
+    "message": "超級做種模式"
   },
   "autoTMM": {
-    "message": "Automatic torrent management"
+    "message": "自動種子管理"
   },
   "contentLayout": {
-    "message": "Content layout"
+    "message": "內容配置"
   },
   "contentLayoutOriginal": {
-    "message": "Original"
+    "message": "原始"
   },
   "contentLayoutSubfolder": {
-    "message": "Create subfolder"
+    "message": "建立子資料夾"
   },
   "contentLayoutNoSubfolder": {
-    "message": "Don't create subfolder"
+    "message": "不建立子資料夾"
   },
   "skipChecking": {
-    "message": "Skip hash check"
+    "message": "略過雜湊檢查"
   },
   "addToTopOfQueue": {
-    "message": "Add to top of queue"
+    "message": "新增至佇列頂部"
   },
   "availability": {
-    "message": "Availability"
+    "message": "可用性"
   },
   "timeActive": {
-    "message": "Time active"
+    "message": "活動時間"
   },
   "popularity": {
-    "message": "Popularity"
+    "message": "熱門度"
   },
   "seedingTimeLimit": {
-    "message": "Seeding time limit"
-  },
-  "minutesUnit": {
-    "message": "min"
-  },
-  "limitGlobal": {
-    "message": "Global limit"
+    "message": "做種時間限制"
   },
   "limitNone": {
-    "message": "No limit"
-  },
-  "limitCustom": {
-    "message": "Custom"
-  },
-  "nextAnnounce": {
-    "message": "Next announce"
+    "message": "無限制"
   },
   "contentPath": {
-    "message": "Content path"
+    "message": "內容路徑"
   },
   "seedingTimeLimitEnabled": {
-    "message": "When seeding time reaches"
+    "message": "當總做種時間達到"
   },
   "seedingTimeHint": {
-    "message": "The total time the torrent has been seeding"
+    "message": "種子的累計做種時間"
   },
   "shareLimitAction": {
-    "message": "Then"
+    "message": "然後"
   },
   "shareLimitActionHint": {
-    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+    "message": "種子達到上述任一限制時 qBittorrent 執行的動作"
   },
   "shareActionStop": {
-    "message": "Stop torrent"
+    "message": "停止種子"
   },
   "shareActionRemove": {
-    "message": "Remove torrent"
+    "message": "移除種子"
   },
   "shareActionRemoveFiles": {
-    "message": "Remove torrent and its files"
+    "message": "移除種子及其檔案"
   },
   "addToTopOfQueueHint": {
-    "message": "New torrents go before the ones already waiting"
+    "message": "新種子排在已在等待的種子之前"
   },
   "autoTmmDefault": {
-    "message": "Automatic torrent management by default"
+    "message": "預設使用自動種子管理"
   },
   "autoTmmHint": {
-    "message": "Torrents follow their category's folder; changing the category moves the files"
+    "message": "種子跟隨其分類的資料夾；變更分類會移動檔案"
   },
   "contentLayoutHint": {
-    "message": "How the files of a new torrent are laid out in its folder"
+    "message": "新種子的檔案在其資料夾中的排列方式"
   },
   "queueingEnabled": {
-    "message": "Torrent queueing"
+    "message": "種子佇列"
   },
   "queueingHint": {
-    "message": "Only so many torrents run at once; the others wait"
+    "message": "同時只執行這麼多種子，其餘的等待"
   },
   "maxActiveTorrents": {
-    "message": "Max active torrents"
+    "message": "最大活動種子數"
   },
   "maxActiveTorrentsHint": {
-    "message": "Downloads and seeds together"
+    "message": "下載和做種合計"
   },
   "ipFilter": {
-    "message": "IP filter"
+    "message": "IP 過濾器"
   },
   "ipFilterEnable": {
-    "message": "Use an IP filter"
+    "message": "使用 IP 過濾器"
   },
   "ipFilterHint": {
-    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+    "message": "qBittorrent 伺服器上的檔案：.dat、.p2p 或 .p2b"
   },
   "ipFilterPath": {
-    "message": "Filter file"
+    "message": "過濾規則檔案"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "Tracker 異常"
+  },
+  "trackerError": {
+    "message": "Tracker 錯誤"
+  },
+  "trackerWarning": {
+    "message": "Tracker 警告"
+  },
+  "previewFiles": {
+    "message": "選擇檔案…"
+  },
+  "previewLoading": {
+    "message": "正在取得檔案清單…"
+  },
+  "previewNoPeers": {
+    "message": "沒有節點傳送檔案清單。請稍後再試，或直接新增種子"
+  },
+  "previewUnreadable": {
+    "message": "無法讀取此種子的檔案清單"
+  },
+  "categories": {
+    "message": "分類"
+  },
+  "categoriesHint": {
+    "message": "變更會立即在伺服器上生效。移除分類會保留其中的種子，但分類資料夾變更或消失時，自動管理的種子會被移動"
+  },
+  "categoryPath": {
+    "message": "資料夾（留空：位於預設資料夾內）"
+  },
+  "categoryRemoveConfirm": {
+    "message": "移除分類"
+  },
+  "categoryDuplicate": {
+    "message": "已有同名分類"
+  },
+  "noCategoriesYet": {
+    "message": "還沒有分類。"
+  },
+  "previewChosen": {
+    "message": "已選 $chosen$ / $total$ 個檔案",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "磁力連結"
+  },
+  "magnetLinksHint": {
+    "message": "首次點擊磁力連結時，Firefox 會詢問要使用哪個應用程式：請選擇 qBittorrent Easy Client。之後可在 Firefox 設定的「應用程式」中變更"
+  },
+  "magnetClick": {
+    "message": "點擊磁力連結時"
+  },
+  "magnetClickHint": {
+    "message": "立即新增時會使用伺服器的預設資料夾和選項"
+  },
+  "magnetClickDialog": {
+    "message": "開啟新增視窗"
+  },
+  "magnetClickAdd": {
+    "message": "立即新增"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "種/節"
   }
 }

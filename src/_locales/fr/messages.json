@@ -3,7 +3,7 @@
     "message": "qBittorrent Easy Client"
   },
   "appDesc": {
-    "message": "Cette extension vous permet d'utiliser qBittorrent directement dans votre navigateur"
+    "message": "Gérez les torrents de votre serveur qBittorrent depuis votre navigateur : liste, détails, fichiers, pairs, trackers et limites"
   },
   "lang": {
     "message": "fr"
@@ -25,10 +25,6 @@
     "modifed": 1,
     "originalKey": "OV_FL_QUEUED"
   },
-  "OV_COL_ORDER_SHORT": {
-    "message": "#",
-    "originalKey": "OV_COL_ORDER"
-  },
   "OV_COL_SIZE": {
     "message": "Taille"
   },
@@ -45,14 +41,10 @@
     "message": "Sources"
   },
   "OV_COL_PEERS": {
-    "message": "Clients"
+    "message": "Pairs"
   },
   "OV_COL_SEEDS_PEERS": {
     "message": "Sources/Clients"
-  },
-  "OV_COL_SEEDS_PEERS_SHORT": {
-    "message": "S/C",
-    "originalKey": "OV_COL_SEEDS_PEERS"
   },
   "OV_COL_DOWNSPD": {
     "message": "Réception"
@@ -73,7 +65,7 @@
     "message": "Ratio"
   },
   "OV_COL_LABEL": {
-    "message": "Étiquette"
+    "message": "Étiquettes"
   },
   "OV_COL_DATE_ADDED": {
     "message": "Date d'ajout"
@@ -94,16 +86,16 @@
     "message": "Priorité"
   },
   "OV_FL_SEEDING": {
-    "message": "Partage"
+    "message": "En partage"
   },
   "OV_CAT_ACTIVE": {
-    "message": "Actif"
+    "message": "Actifs"
   },
   "OV_CAT_ALL": {
     "message": "Tous"
   },
   "OV_CAT_COMPL": {
-    "message": "Terminé"
+    "message": "Terminés"
   },
   "OV_CAT_DL": {
     "message": "En cours"
@@ -112,7 +104,7 @@
     "message": "Inactif"
   },
   "OV_FL_CHECKED": {
-    "message": "Vérif.",
+    "message": "En vérification",
     "modifed": 1
   },
   "OV_FL_DOWNLOADING": {
@@ -162,7 +154,7 @@
     "message": "Arrêter"
   },
   "ML_FORCE_RECHECK": {
-    "message": "Vérification forcée"
+    "message": "Forcer une revérification"
   },
   "ML_REMOVE": {
     "message": "Supprimer"
@@ -208,7 +200,7 @@
     "message": "Identifiant"
   },
   "DLG_SETTINGS_4_CONN_18": {
-    "message": "Mot de passe"
+    "message": "Mot de passe ou clé API"
   },
   "PRS_COL_IP": {
     "message": "IP/Hôte"
@@ -471,14 +463,8 @@
   "blocklist": {
     "message": "Liste de blocage"
   },
-  "blocklistEnable": {
-    "message": "Utiliser une liste de blocage"
-  },
   "blocklistUrl": {
     "message": "URL de la liste de blocage"
-  },
-  "blocklistRules": {
-    "message": "Règles"
   },
   "peerFlags": {
     "message": "Drapeaux"
@@ -493,13 +479,13 @@
     "message": "Limite par torrent"
   },
   "seedRatioLimited": {
-    "message": "Arrêter au ratio"
+    "message": "Lorsque le ratio atteint"
   },
   "seedRatioLimit": {
     "message": "Limite de ratio"
   },
   "idleSeedingLimitEnabled": {
-    "message": "Arrêter si inactif depuis"
+    "message": "Lorsque la durée de partage inactif atteint"
   },
   "idleSeedingLimit": {
     "message": "Limite d'inactivité"
@@ -541,7 +527,7 @@
     "message": "min"
   },
   "OV_CAT_NO_LABEL": {
-    "message": "Sans label"
+    "message": "Sans étiquette"
   },
   "startAddedTorrents": {
     "message": "Démarrer automatiquement"
@@ -559,7 +545,7 @@
     "message": "Dossier des téléchargements incomplets"
   },
   "renamePartialFiles": {
-    "message": "Ajouter l'extension .part"
+    "message": "Ajouter l'extension .!qB"
   },
   "queueSettings": {
     "message": "File d'attente"
@@ -631,10 +617,10 @@
     "message": "Tester"
   },
   "portOpen": {
-    "message": "Le port est ouvert"
+    "message": "Le port est accessible"
   },
   "portClosed": {
-    "message": "Le port est fermé"
+    "message": "Le port est bloqué par le pare-feu"
   },
   "portTesting": {
     "message": "Test en cours..."
@@ -664,7 +650,7 @@
     "message": "Temps de téléchargement"
   },
   "DT_TIME_SEEDING": {
-    "message": "Temps de seed"
+    "message": "Durée de partage"
   },
   "DT_WEBSEEDS": {
     "message": "Seeds web"
@@ -733,7 +719,7 @@
     "message": "Limite de réception"
   },
   "DT_UPLOAD_LIMIT": {
-    "message": "Limite d'émission"
+    "message": "Limite d'envoi"
   },
   "DT_ETA_IDLE": {
     "message": "Délai d'inactivité"
@@ -854,16 +840,16 @@
     "message": "Utilisés par les torrents"
   },
   "OV_CAT_PAUSED": {
-    "message": "Arrêté"
+    "message": "Arrêtés"
   },
   "torrentErrorNoData": {
-    "message": "Aucune donnée trouvée. Vérifiez que le disque contenant les fichiers est connecté, puis utilisez « Vérification forcée ». Pour retélécharger, démarrez le torrent après la vérification."
+    "message": "Aucune donnée trouvée. Vérifiez que le disque contenant les fichiers est connecté, puis utilisez « Forcer une revérification ». Pour retélécharger, démarrez le torrent après la vérification."
   },
   "torrentErrorNoDataPaused": {
-    "message": "Mis en pause faute de données. Vérifiez que le disque contenant les fichiers est connecté, puis relancez « Vérification forcée ». Pour retélécharger, démarrez le torrent."
+    "message": "Mis en pause faute de données. Vérifiez que le disque contenant les fichiers est connecté, puis relancez « Forcer une revérification ». Pour retélécharger, démarrez le torrent."
   },
   "torrentErrorCorruptPiece": {
-    "message": "Le morceau n° $piece$ est corrompu : utilisez « Vérification forcée ».",
+    "message": "Le morceau n° $piece$ est corrompu : utilisez « Forcer une revérification ».",
     "placeholders": {
       "piece": {
         "content": "$1"
@@ -1221,16 +1207,16 @@
     "message": "Saisissez les vitesses en nombres entiers, ou laissez vide pour ne pas limiter."
   },
   "addressHint": {
-    "message": "IP ou nom d'hôte. Le port est 9091 par défaut."
+    "message": "IP ou nom d'hôte. Le port est 8080 par défaut."
   },
   "sslHint": {
     "message": "Chiffre les échanges avec le serveur"
   },
   "authHint": {
-    "message": "Le serveur demande un identifiant et un mot de passe"
+    "message": "Pour une clé API (qBittorrent 5.2+), laissez l'identifiant vide et collez la clé comme mot de passe"
   },
   "rpcPathHint": {
-    "message": "/transmission/rpc par défaut"
+    "message": "Vide par défaut. À remplir si qBittorrent est derrière un proxy inverse, dans un sous-dossier"
   },
   "webPathHint": {
     "message": "Pour ouvrir l'interface web depuis l'extension"
@@ -1272,7 +1258,7 @@
     "message": "Affiche cette catégorie à chaque ajout de torrent"
   },
   "startAddedHint": {
-    "message": "Sinon, les nouveaux torrents attendent en pause"
+    "message": "Sinon, les nouveaux torrents attendent à l'arrêt"
   },
   "trashHint": {
     "message": "Une fois le torrent ajouté"
@@ -1324,9 +1310,6 @@
   },
   "lpdHint": {
     "message": "Trouve des pairs sur votre réseau local"
-  },
-  "blocklistHint": {
-    "message": "Refuse les adresses de la liste"
   },
   "scheduleHint": {
     "message": "Active la limite de vitesse temporaire à heures fixes"
@@ -1476,7 +1459,7 @@
     "message": "Espace disque"
   },
   "diskSpaceHint": {
-    "message": "La part de place libre sous laquelle prévenir (qBittorrent 4.0+)"
+    "message": "La part de place libre sous laquelle prévenir"
   },
   "diskSpaceLow": {
     "message": "Espace disque faible"
@@ -1586,7 +1569,7 @@
     "message": "Où est votre serveur ?"
   },
   "setupAddressIntro": {
-    "message": "qBittorrent doit être allumé, avec son accès à distance activé."
+    "message": "qBittorrent doit être lancé, avec son interface web activée."
   },
   "setupAddressLabel": {
     "message": "Adresse de qBittorrent"
@@ -1610,7 +1593,7 @@
     "message": "Votre serveur est protégé"
   },
   "setupAccountHint": {
-    "message": "$server$ demande l'identifiant et le mot de passe de qBittorrent.",
+    "message": "$server$ demande l'identifiant et le mot de passe de l'interface web de qBittorrent, ou une clé API.",
     "placeholders": {
       "server": {
         "content": "$1"
@@ -1650,13 +1633,13 @@
     "message": "Le serveur refuse cet ordinateur"
   },
   "setupDeniedHint": {
-    "message": "Dans qBittorrent, ajoutez l'adresse IP de cet ordinateur à la liste blanche de l'accès à distance, puis réessayez."
+    "message": "qBittorrent refuse cet ordinateur, peut-être après des échecs de connexion : patientez, ou vérifiez les réglages de bannissement de l'interface web."
   },
   "setupHostRefused": {
     "message": "Le serveur refuse ce nom"
   },
   "setupHostRefusedHint": {
-    "message": "Utilisez plutôt son adresse IP, ou ajoutez ce nom à la liste blanche des hôtes de qBittorrent."
+    "message": "Désactivez la validation de l'en-tête Host dans les réglages de l'interface web de qBittorrent, ou ajoutez ce nom aux domaines du serveur."
   },
   "setupNotTransmission": {
     "message": "Ce n'est pas qBittorrent"
@@ -1668,58 +1651,58 @@
     "message": "Identifiant ou mot de passe refusé"
   },
   "setupWrongAccountHint": {
-    "message": "Utilisez ceux choisis dans qBittorrent pour l'accès à distance."
+    "message": "Utilisez l'identifiant et le mot de passe de l'interface web définis dans qBittorrent, ou une clé API avec un identifiant vide."
   },
   "setupBackupFailed": {
     "message": "La sauvegarde en ligne n'a pas pu être enregistrée. Vous pourrez réessayer dans les paramètres."
   },
   "downloadSpeedLimitEnabled": {
-    "message": "Limit the download speed"
+    "message": "Limiter la vitesse de téléchargement"
   },
   "downloadSpeedLimit": {
-    "message": "Download limit"
+    "message": "Limite de réception"
   },
   "uploadSpeedLimitEnabled": {
-    "message": "Limit the upload speed"
+    "message": "Limiter la vitesse d'envoi"
   },
   "uploadSpeedLimit": {
-    "message": "Upload limit"
+    "message": "Limite d'envoi"
   },
   "speedLimitHint": {
-    "message": "For all torrents together, while the alternative limits are off"
+    "message": "Pour tous les torrents réunis, tant que les limites alternatives sont désactivées"
   },
   "globalSpeedLimits": {
-    "message": "Global speed limits"
+    "message": "Limites de vitesse globales"
   },
   "globalSpeedLimitsHint": {
-    "message": "qBittorrent keeps its limits in KiB/s"
+    "message": "qBittorrent enregistre ses limites en KiB/s"
   },
   "altSpeedLimits": {
-    "message": "Alternative speed limits"
+    "message": "Limites de vitesse alternatives"
   },
   "altSpeedLimitsHint": {
-    "message": "A second pair of limits, switched on by hand or by the schedule below"
+    "message": "Une seconde paire de limites, activée à la main ou par le planning ci-dessous"
   },
   "altSpeedEnabled": {
-    "message": "Use the alternative limits now"
+    "message": "Utiliser les limites alternatives maintenant"
   },
   "altSpeedEnabledHint": {
-    "message": "Also the gauge button of the toolbar"
+    "message": "Aussi avec le bouton compteur de la barre d'outils"
   },
   "altDownloadSpeedLimit": {
-    "message": "Alternative download limit"
+    "message": "Limite de réception alternative"
   },
   "altUploadSpeedLimit": {
-    "message": "Alternative upload limit"
+    "message": "Limite d'envoi alternative"
   },
   "altSpeedValueHint": {
-    "message": "0 means no limit"
+    "message": "0 : aucune limite"
   },
   "sizeUnits": {
-    "message": "Units"
+    "message": "Unités"
   },
   "sizeUnitsHint": {
-    "message": "Of sizes and speeds"
+    "message": "Pour les tailles et les vitesses"
   },
   "sizeUnitsBinary": {
     "message": "KiB, MiB, GiB (1024)"
@@ -1728,168 +1711,232 @@
     "message": "kB, MB, GB (1000)"
   },
   "badgeCount": {
-    "message": "Number shown"
+    "message": "Nombre affiché"
   },
   "badgeCountDownloading": {
-    "message": "Downloading"
+    "message": "Téléchargement"
   },
   "badgeCountSeeding": {
-    "message": "Seeding"
+    "message": "En partage"
   },
   "badgeCountAll": {
-    "message": "All torrents"
+    "message": "Tous"
   },
   "openSettings": {
-    "message": "Settings"
+    "message": "Paramètres"
   },
   "OV_CAT_STALLED": {
-    "message": "Stalled"
+    "message": "Bloqués"
   },
   "OV_CAT_CHECKING": {
-    "message": "Checking"
+    "message": "En vérification"
   },
   "OV_CAT_MOVING": {
-    "message": "Moving"
+    "message": "En déplacement"
   },
   "OV_CAT_ERRORED": {
-    "message": "Errored"
+    "message": "En erreur"
   },
   "noCategory": {
-    "message": "Uncategorized"
+    "message": "Sans catégorie"
   },
   "category": {
-    "message": "Category"
+    "message": "Catégorie"
   },
   "qbForced": {
-    "message": "forced"
+    "message": "forcé"
   },
   "qbMoving": {
-    "message": "Moving"
+    "message": "En déplacement"
   },
   "qbAllocating": {
-    "message": "Allocating"
+    "message": "Allocation en cours"
   },
   "qbCheckingResumeData": {
-    "message": "Checking resume data"
+    "message": "Vérification des données de reprise"
   },
   "qbMissingFiles": {
-    "message": "Missing files"
+    "message": "Fichiers manquants"
   },
   "forceStart": {
-    "message": "Force start"
+    "message": "Forcer le démarrage"
   },
   "firstLastPiecePrio": {
-    "message": "Download first and last pieces first"
+    "message": "Télécharger d'abord la première et la dernière partie"
   },
   "superSeeding": {
-    "message": "Super seeding mode"
+    "message": "Mode super-partage"
   },
   "autoTMM": {
-    "message": "Automatic torrent management"
+    "message": "Gestion automatique du torrent"
   },
   "contentLayout": {
-    "message": "Content layout"
+    "message": "Disposition du contenu"
   },
   "contentLayoutOriginal": {
-    "message": "Original"
+    "message": "D'origine"
   },
   "contentLayoutSubfolder": {
-    "message": "Create subfolder"
+    "message": "Créer un sous-dossier"
   },
   "contentLayoutNoSubfolder": {
-    "message": "Don't create subfolder"
+    "message": "Ne pas créer de sous-dossier"
   },
   "skipChecking": {
-    "message": "Skip hash check"
+    "message": "Ne pas vérifier les données"
   },
   "addToTopOfQueue": {
-    "message": "Add to top of queue"
+    "message": "Ajouter en tête de file"
   },
   "availability": {
-    "message": "Availability"
+    "message": "Disponibilité"
   },
   "timeActive": {
-    "message": "Time active"
+    "message": "Durée d'activité"
   },
   "popularity": {
-    "message": "Popularity"
+    "message": "Popularité"
   },
   "seedingTimeLimit": {
-    "message": "Seeding time limit"
-  },
-  "minutesUnit": {
-    "message": "min"
-  },
-  "limitGlobal": {
-    "message": "Global limit"
+    "message": "Limite de durée de partage"
   },
   "limitNone": {
-    "message": "No limit"
-  },
-  "limitCustom": {
-    "message": "Custom"
-  },
-  "nextAnnounce": {
-    "message": "Next announce"
+    "message": "Aucune limite"
   },
   "contentPath": {
-    "message": "Content path"
+    "message": "Chemin du contenu"
   },
   "seedingTimeLimitEnabled": {
-    "message": "When seeding time reaches"
+    "message": "Lorsque la durée totale de partage atteint"
   },
   "seedingTimeHint": {
-    "message": "The total time the torrent has been seeding"
+    "message": "La durée totale de partage du torrent"
   },
   "shareLimitAction": {
-    "message": "Then"
+    "message": "Puis"
   },
   "shareLimitActionHint": {
-    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+    "message": "Ce que fait qBittorrent lorsqu'un torrent atteint l'une des limites ci-dessus"
   },
   "shareActionStop": {
-    "message": "Stop torrent"
+    "message": "Arrêter le torrent"
   },
   "shareActionRemove": {
-    "message": "Remove torrent"
+    "message": "Supprimer le torrent"
   },
   "shareActionRemoveFiles": {
-    "message": "Remove torrent and its files"
+    "message": "Supprimer le torrent et ses fichiers"
   },
   "addToTopOfQueueHint": {
-    "message": "New torrents go before the ones already waiting"
+    "message": "Les nouveaux torrents passent avant ceux qui attendent déjà"
   },
   "autoTmmDefault": {
-    "message": "Automatic torrent management by default"
+    "message": "Gestion automatique des torrents par défaut"
   },
   "autoTmmHint": {
-    "message": "Torrents follow their category's folder; changing the category moves the files"
+    "message": "Les torrents suivent le dossier de leur catégorie ; changer de catégorie déplace les fichiers"
   },
   "contentLayoutHint": {
-    "message": "How the files of a new torrent are laid out in its folder"
+    "message": "Comment les fichiers d'un nouveau torrent sont disposés dans son dossier"
   },
   "queueingEnabled": {
-    "message": "Torrent queueing"
+    "message": "File d'attente des torrents"
   },
   "queueingHint": {
-    "message": "Only so many torrents run at once; the others wait"
+    "message": "Seul ce nombre de torrents tourne à la fois ; les autres attendent"
   },
   "maxActiveTorrents": {
-    "message": "Max active torrents"
+    "message": "Nombre max. de torrents actifs"
   },
   "maxActiveTorrentsHint": {
-    "message": "Downloads and seeds together"
+    "message": "Téléchargements et partages confondus"
   },
   "ipFilter": {
-    "message": "IP filter"
+    "message": "Filtre IP"
   },
   "ipFilterEnable": {
-    "message": "Use an IP filter"
+    "message": "Utiliser un filtre IP"
   },
   "ipFilterHint": {
-    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+    "message": "Un fichier sur le serveur qBittorrent : .dat, .p2p ou .p2b"
   },
   "ipFilterPath": {
-    "message": "Filter file"
+    "message": "Fichier du filtre"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "Problème de tracker"
+  },
+  "trackerError": {
+    "message": "Erreur du tracker"
+  },
+  "trackerWarning": {
+    "message": "Avertissement du tracker"
+  },
+  "previewFiles": {
+    "message": "Choisir les fichiers…"
+  },
+  "previewLoading": {
+    "message": "Récupération de la liste des fichiers…"
+  },
+  "previewNoPeers": {
+    "message": "Aucun pair n'a envoyé la liste des fichiers. Réessayez plus tard, ou ajoutez le torrent tel quel"
+  },
+  "previewUnreadable": {
+    "message": "La liste des fichiers de ce torrent est illisible"
+  },
+  "categories": {
+    "message": "Catégories"
+  },
+  "categoriesHint": {
+    "message": "Les changements s'appliquent aussitôt sur le serveur. Supprimer une catégorie conserve ses torrents, mais ceux en gestion automatique sont déplacés si son dossier change ou disparaît"
+  },
+  "categoryPath": {
+    "message": "Dossier (vide : dans le dossier par défaut)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "Supprimer la catégorie"
+  },
+  "categoryDuplicate": {
+    "message": "Une catégorie porte déjà ce nom"
+  },
+  "noCategoriesYet": {
+    "message": "Aucune catégorie pour l'instant."
+  },
+  "previewChosen": {
+    "message": "$chosen$ fichiers sur $total$",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "Liens magnet"
+  },
+  "magnetLinksHint": {
+    "message": "Au premier clic sur un lien magnet, Firefox demande quelle application utiliser : choisissez qBittorrent Easy Client. Ce choix se modifie ensuite dans les paramètres de Firefox, sous Applications"
+  },
+  "magnetClick": {
+    "message": "Au clic sur un lien magnet"
+  },
+  "magnetClickHint": {
+    "message": "L'ajout immédiat utilise le dossier et les options par défaut du serveur"
+  },
+  "magnetClickDialog": {
+    "message": "Ouvrir la fenêtre d'ajout"
+  },
+  "magnetClickAdd": {
+    "message": "Ajouter immédiatement"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#",
+    "originalKey": "OV_COL_ORDER"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/C",
+    "originalKey": "OV_COL_SEEDS_PEERS"
   }
 }

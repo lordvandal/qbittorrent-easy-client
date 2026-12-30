@@ -12,6 +12,7 @@ const TestSelectedLabel = types.model({
 
 const TestConfig = types.model({
   selectedLabel: types.optional(TestSelectedLabel, { label: 'ALL', custom: true }),
+  extraFilters: types.optional(types.array(TestSelectedLabel), []),
   hideSeedingTorrents: types.optional(types.boolean, false),
   hideFinishedTorrents: types.optional(types.boolean, false),
   searchQuery: types.optional(types.string, ''),
@@ -100,6 +101,7 @@ describe('TorrentListStore', () => {
         'CHECKING',
         'MOVING',
         'ERRORED',
+        'TRACKER',
       ]);
       expect(filters.every((f) => f.custom)).toBe(true);
     });
@@ -367,5 +369,33 @@ describe("TorrentListStore — qBittorrent's filters", () => {
       makeTorrent({ id: 2, category: 'films' }),
     ]).torrentList.filters.map((filter) => filter.label);
     expect(labels.slice(-3)).toEqual(['CATEGORY:films', 'CATEGORY:tv', 'CATEGORY:']);
+  });
+});
+
+describe('TorrentListStore — filters together', () => {
+  const root = () =>
+    createRoot(
+      {
+        selectedLabel: { label: 'SEEDING', custom: true },
+        extraFilters: [{ label: 'CATEGORY:films', custom: true }],
+      },
+      [
+        makeTorrent({ id: 1, statusCode: 6, category: 'films', labels: ['hd'] }),
+        makeTorrent({ id: 2, statusCode: 6, category: 'tv' }),
+        makeTorrent({ id: 3, statusCode: 4, category: 'films' }),
+        makeTorrent({ id: 4, statusCode: 6, category: 'films', trackerIssue: 'error' }),
+      ]
+    ).torrentList;
+
+  it('shows what every one of them lets through', () => {
+    expect(root().filteredTorrents.map((torrent) => torrent.id)).toEqual([1, 4]);
+  });
+
+  it('counts a filter beside the others of another kind, not of its own', () => {
+    const list = root();
+    expect(list.filterCount({ label: 'DL', custom: true })).toBe(1);
+    expect(list.filterCount({ label: 'CATEGORY:tv', custom: true })).toBe(1);
+    expect(list.filterCount({ label: 'hd', custom: false })).toBe(1);
+    expect(list.filterCount({ label: 'TRACKER', custom: true })).toBe(1);
   });
 });

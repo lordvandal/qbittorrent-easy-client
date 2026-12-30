@@ -228,6 +228,51 @@ describe.skipIf(!url || !files.length)(
       });
     });
 
+    it('switches a global share limit on with its value', async () => {
+      const before = (await send('session-get')).arguments;
+      await send('session-set', { seedRatioLimited: true });
+      const during = (await send('session-get')).arguments;
+      expect(during.seedRatioLimited).toBe(true);
+      expect(during.seedRatioLimit).toBeGreaterThan(0);
+      await send('session-set', { seedRatioLimited: before.seedRatioLimited });
+    });
+
+    it('makes, edits and removes a category', async () => {
+      const mine = async () =>
+        ((await send('session-get')).arguments['qbt-categories'] as { name: string }[]).find(
+          (category) => category.name === 'easy-client-new'
+        );
+      await send('qbt-category', { change: 'create', name: 'easy-client-new', savePath: '' });
+      expect(await mine()).toMatchObject({ savePath: '' });
+      await send('qbt-category', { change: 'edit', name: 'easy-client-new', savePath: '/tmp/x' });
+      expect(await mine()).toMatchObject({ savePath: '/tmp/x' });
+      await send('qbt-category', { change: 'remove', name: 'easy-client-new' });
+      expect(await mine()).toBeUndefined();
+    });
+
+    it('adds a .torrent with a file left out, and starts it after', async () => {
+      const metainfo = readFileSync(files[files.length - 1]).toString('base64');
+      await send('torrent-remove', { ids: [added[added.length - 1].hashString] });
+      await wait(1500);
+      const response = await send('torrent-add', {
+        metainfo,
+        'download-dir': savePath,
+        paused: false,
+        'files-unwanted': [0],
+        uploadLimit: 77,
+      });
+      const { hashString } = response.arguments['torrent-added'] as { hashString: string };
+      await wait(1500);
+      const [torrent] = (
+        await send('torrent-get', { fields: ['files', 'fileStats'], ids: [hashString] })
+      ).arguments.torrents as Record<string, unknown>[];
+      const wanted = (torrent.fileStats as { wanted: boolean }[]).map((file) => file.wanted);
+      expect(wanted[0]).toBe(false);
+      expect(wanted.slice(1).every(Boolean)).toBe(true);
+      expect(torrent.uploadLimit).toBe(77);
+      expect(torrent.status).not.toBe(TR_STATUS.STOPPED);
+    });
+
     it('removes them, leaving the data', async () => {
       await send('torrent-remove', { ids: added.map((entry) => entry.hashString) });
       await wait(500);

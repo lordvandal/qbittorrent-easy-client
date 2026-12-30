@@ -171,9 +171,7 @@ const TorrentMenuContent = observer(() => {
   // The category list: the server's, and any a selected torrent still has
   const categories = Array.from(
     new Set([
-      ...((client.settings?.serverFolders ?? []) as { name?: string }[])
-        .map((folder) => folder.name ?? '')
-        .filter(Boolean),
+      ...(client.settings?.categories ?? []).map((category) => category.name),
       ...(firstTorrent?.category ? [firstTorrent.category] : []),
     ])
   ).sort((a, b) => a.localeCompare(b));

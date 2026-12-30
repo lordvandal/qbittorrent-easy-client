@@ -1,14 +1,16 @@
 import type { FormEvent } from 'react';
 import allFolders from '../../tools/allFolders';
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
 import DirectorySelect, { readDirectoryChoice } from '../DirectorySelect';
 import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
+import FilePicker from './FilePicker';
 import AddOptions, { readAddOptions } from './AddOptions';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import { TORRENT_ADD_FAILED } from '../../constants';
+import type { SendFilesOptions } from '../../types/messages';
 import withoutEllipsis from '../../tools/withoutEllipsis';
 import { getMessage } from '../../tools/i18n';
 import { findTorrentLinksInText } from '../../tools/magnet';
@@ -20,6 +22,8 @@ interface Folder {
 
 interface PutUrlDialogStore {
   close: () => void;
+  /** A link to start with: a magnet clicked on a page */
+  url?: string;
 }
 
 interface PutUrlDialogProps {
@@ -38,6 +42,12 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
       allFolders(config?.folders as Folder[] | undefined, serverFolders as Folder[] | undefined),
     [config?.folders, serverFolders]
   );
+
+  const [address, setAddress] = useState(dialogStore.url ?? '');
+  // Files can be chosen for one torrent at a time
+  const links = findTorrentLinksInText(address.trim());
+  const single = links.length > 1 ? '' : (links[0] ?? address.trim());
+  const choice = useRef<Pick<SendFilesOptions, 'filesUnwanted' | 'fileCount'> | null>(null);
 
   const handleSubmit = useCallback(
     (e: FormEvent<HTMLFormElement>) => {
@@ -69,7 +79,10 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
         if (choice.kind === 'path') directory = choice.path;
       }
 
-      client?.sendFiles(urls, directory, readAddOptions(form)).catch((err) => {
+      const options = readAddOptions(form);
+      const withFiles =
+        choice.current && urls.length === 1 ? { ...options, ...choice.current } : options;
+      client?.sendFiles(urls, directory, withFiles).catch((err) => {
         // The background already notified this one
         if (err?.code === TORRENT_ADD_FAILED) return;
         showError(getMessage('OV_FL_ERROR') || 'Failed to add torrent', err);
@@ -86,15 +99,35 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
         <div className="dialog-main">
           <label className="dialog-field">
             <span>{getMessage('torrentAddress')}</span>
-            <input type="text" name="url" required />
+            <input
+              type="text"
+              name="url"
+              required
+              value={address}
+              onChange={(e) => {
+                setAddress(e.target.value);
+                choice.current = null;
+              }}
+            />
           </label>
+          {client && (
+            // Keyed: another link has other files
+            <FilePicker
+              key={single}
+              source={single}
+              load={(source) => client.previewTorrent(source)}
+              onChange={(value) => {
+                choice.current = value;
+              }}
+            />
+          )}
           <DirectorySelect
             folders={folders}
             knownDirectories={client?.knownDirectories}
             defaultDirectory={client?.settings?.downloadDir}
           />
           {/* Folded, so the dialog stays as small as a field and two buttons */}
-          <AddOptions />
+          <AddOptions open={Boolean(dialogStore.url)} />
         </div>
         <div className="dialog-foot">
           <button type="button" onClick={handleClose}>

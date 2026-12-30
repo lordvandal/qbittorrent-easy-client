@@ -75,6 +75,9 @@ const TorrentCard = observer(({ torrent, selected, position, total }: TorrentCar
                 <bdi key={i}>{text}</bdi>
               ))}
             </span>
+            {torrent.trackerIssueStr && (
+              <span className="tracker-issue">{torrent.trackerIssueStr}</span>
+            )}
             {torrent.downloadSpeedStr && (
               <span className="rate down">
                 <bdi>{torrent.downloadSpeedStr}</bdi>

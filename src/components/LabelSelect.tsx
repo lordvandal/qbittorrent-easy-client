@@ -1,94 +1,143 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { observer } from 'mobx-react';
-import Select, { Option } from 'rc-select';
+import Select, { Option, OptGroup } from 'rc-select';
 import useRootStore from '../hooks/useRootStore';
-import { getMessage } from '../tools/i18n';
-import { CATEGORY_PREFIX } from '../stores/TorrentListStore';
+import { getMessage, isRtl } from '../tools/i18n';
+import {
+  activeFilters,
+  CATEGORY_PREFIX,
+  filterKind,
+  type Filter,
+  type FilterKind,
+} from '../stores/TorrentListStore';
 
+const idOf = ({ label, custom }: Filter): string => JSON.stringify({ label, custom });
+
+const isCategory = ({ label, custom }: Filter): boolean =>
+  custom && label.startsWith(CATEGORY_PREFIX);
+
+function textOf(filter: Filter): string {
+  const { label, custom } = filter;
+  // A category by its own name; the bare prefix is "no category"
+  if (isCategory(filter)) return label.slice(CATEGORY_PREFIX.length) || getMessage('noCategory');
+  if (!custom) return label;
+  // Falling back to the raw label matters for a filter another build saved: it
+  // has no translation here, and an empty entry says nothing
+  return getMessage(label === 'SEEDING' ? `OV_FL_${label}` : `OV_CAT_${label}`) || label;
+}
+
+const imageOf = (filter: Filter) =>
+  filter.custom ? (
+    <span className="image" data-image={isCategory(filter) ? 'CATEGORY' : filter.label} />
+  ) : null;
+
+const ALL: Filter = { label: 'ALL', custom: true };
+
+const KINDS: [FilterKind, string][] = [
+  ['state', 'OV_COL_STATUS'],
+  ['category', 'category'],
+  ['tag', 'OV_COL_LABEL'],
+];
+
+/**
+ * The filters: one state, one category and one tag at a time, together. The
+ * list stays open while they are chosen, each with the number of torrents it
+ * would leave; a second click takes a filter off, and "All" takes off all.
+ */
 const LabelSelect = observer(() => {
   const rootStore = useRootStore();
   const config = rootStore?.config;
+  const [open, setOpen] = useState(false);
 
-  const handleChange = useCallback(
-    (value: string) => {
-      const selectedLabel = JSON.parse(value) as { label: string; custom: boolean };
-      config?.setSelectedLabel(selectedLabel.label, selectedLabel.custom);
+  const handleSelect = useCallback(
+    (id: string) => {
+      if (!config) return;
+      const filter = JSON.parse(id) as Filter;
+      if (id === idOf(ALL)) {
+        void config.setFilters([]);
+        return;
+      }
+      const kind = filterKind(filter);
+      const others = activeFilters(config).filter((other) => filterKind(other) !== kind);
+      void config.setFilters([...others, filter]);
+    },
+    [config]
+  );
+
+  const handleDeselect = useCallback(
+    (id: string) => {
+      if (!config) return;
+      void config.setFilters(activeFilters(config).filter((other) => idOf(other) !== id));
     },
     [config]
   );
 
   if (!config) return null;
 
-  const selectedLabel = config.selectedLabel;
+  const active = activeFilters(config);
 
-  // The filters list is rebuilt from labels present on CURRENT torrents, but
-  // selectedLabel is persisted: with the last matching torrent gone, the list
-  // filtered down to nothing while the dropdown rendered blank. Keep the ghost
-  // label visible as an entry so the user can see — and leave — the filter.
-  // (`custom: false` is a user label; `custom: true` are the built-in
-  // categories.) The built-ins were assumed always present, but a persisted
-  // selection from another build — or one dropped from customLabels — left
-  // selectedValue null and the Select fell back to uncontrolled and blank,
-  // the exact symptom this exists to prevent. Match on both flags instead.
+  // The list is rebuilt from the tags and categories there are NOW, while the
+  // choice is kept: when its last torrent goes, a filter would be at work that
+  // nobody could see or take off. It stays in the list until it is left
   const filters = rootStore.torrentList.filters.slice();
-  if (!filters.some((f) => f.custom === selectedLabel.custom && f.label === selectedLabel.label)) {
-    filters.push({ label: selectedLabel.label, custom: selectedLabel.custom });
+  for (const filter of active) {
+    if (!filters.some((other) => idOf(other) === idOf(filter))) filters.push(filter);
   }
 
-  let selectedValue: string | null = null;
-  const options = filters.map(({ label, custom: isCustom }) => {
-    const id = JSON.stringify({ label, custom: isCustom });
-
-    const isCategory = isCustom && label.startsWith(CATEGORY_PREFIX);
-    let text: string;
-    if (isCategory) {
-      // A category by its own name; the bare prefix is "no category"
-      text = label.slice(CATEGORY_PREFIX.length) || getMessage('noCategory');
-    } else if (isCustom) {
-      // Falling back to the raw label matters for the ghost entry above: a
-      // built-in persisted by another build has no translation here, and an
-      // untranslated entry rendered as an empty line — the very blankness this
-      // whole mechanism exists to prevent.
-      const key = label === 'SEEDING' ? 'OV_FL_' + label : 'OV_CAT_' + label;
-      text = getMessage(key) || label;
-    } else {
-      text = label;
-    }
-
-    // Scoped to the branch that uses it rather than declared above and left
-    // null for every built-in entry.
-    let image: React.ReactNode = null;
-    if (isCustom) {
-      image = <span className="image" data-image={isCategory ? 'CATEGORY' : label} />;
-    }
-
-    if (selectedLabel.id === id) {
-      selectedValue = id;
-    }
-
+  const option = (filter: Filter) => {
+    const text = textOf(filter);
     return (
-      <Option key={id} value={id}>
-        {image}
+      <Option key={idOf(filter)} value={idOf(filter)}>
+        {imageOf(filter)}
         <span title={text || undefined}>{text}</span>
+        {/* Counted only when it can be seen */}
+        {open && <span className="count">{rootStore.torrentList.filterCount(filter)}</span>}
       </Option>
     );
-  });
+  };
+
+  const groups = KINDS.map(([kind, title]) => ({
+    title,
+    items: filters.filter((filter) => filterKind(filter) === kind),
+  })).filter(({ items }) => items.length > 0);
+
+  const shown = active.length ? active : [ALL];
 
   return (
     <li className="select">
       <Select
-        // Controlled: with defaultValue only, an external change (context-menu
-        // auto-switch to DL, another window's storage sync) filtered the list
-        // while the dropdown kept displaying the stale label
-        value={selectedValue || undefined}
-        onChange={handleChange}
+        // Several at once: this mode keeps the list open and marks each choice
+        mode="multiple"
+        // Controlled: an external change (the switch to "Downloading" after an
+        // add, another window) must show here as well
+        value={shown.map(idOf)}
+        onSelect={handleSelect}
+        onDeselect={handleDeselect}
+        onDropdownVisibleChange={setOpen}
         showSearch={false}
-        optionLabelProp="children"
         virtual={false}
         listHeight={500}
+        // Wider than the box, so that names and counts fit; its outer edge stays put
+        dropdownMatchSelectWidth={250}
+        placement={isRtl() ? 'bottomLeft' : 'bottomRight'}
+        suffixIcon={<span className="rc-select-arrow-icon" />}
         aria-label={getMessage('OV_CAT_ALL')}
+        // One text for all the choices, instead of a tag for each
+        maxTagCount={0}
+        maxTagPlaceholder={
+          <>
+            {imageOf(shown[0])}
+            <span title={shown.map(textOf).join(' + ')}>{shown.map(textOf).join(' + ')}</span>
+          </>
+        }
       >
-        {options}
+        {groups.length > 1
+          ? groups.map(({ title, items }) => (
+              <OptGroup key={title} label={getMessage(title)}>
+                {items.map(option)}
+              </OptGroup>
+            ))
+          : filters.map(option)}
       </Select>
     </li>
   );

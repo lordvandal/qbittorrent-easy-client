@@ -128,3 +128,78 @@ export function magnetInfo(url: string): { hash: string | null; name: string | n
   }
   return { hash, name };
 }
+
+export interface TorrentFile {
+  name: string;
+  size: number;
+}
+
+/** A bencoded value: numbers, byte strings, lists and dictionaries */
+type Bencode = number | Uint8Array | Bencode[] | Map<string, Bencode>;
+
+function decode(data: Uint8Array, pos: number, depth = 0): [Bencode, number] {
+  if (depth > 32) throw new Error('Bencode nested too deep');
+  const c = data[pos];
+  if (c === 0x69) {
+    const end = data.indexOf(0x65, pos);
+    if (end === -1) throw new Error('Bad bencode integer');
+    return [Number(new TextDecoder().decode(data.subarray(pos + 1, end))), end + 1];
+  }
+  if (c === 0x6c) {
+    const list: Bencode[] = [];
+    let p = pos + 1;
+    while (data[p] !== 0x65) {
+      const [value, next] = decode(data, p, depth + 1);
+      list.push(value);
+      p = next;
+    }
+    return [list, p + 1];
+  }
+  if (c === 0x64) {
+    const map = new Map<string, Bencode>();
+    let p = pos + 1;
+    while (data[p] !== 0x65) {
+      const [key, valueStart] = readString(data, p);
+      const [value, next] = decode(data, valueStart, depth + 1);
+      map.set(key, value);
+      p = next;
+    }
+    return [map, p + 1];
+  }
+  const end = skipValue(data, pos);
+  if (end > data.length) throw new Error('Bad bencode string');
+  return [data.subarray(data.indexOf(0x3a, pos) + 1, end), end];
+}
+
+const text = (value: Bencode | undefined): string =>
+  ArrayBuffer.isView(value) ? new TextDecoder().decode(value) : '';
+
+/**
+ * The files of a .torrent in the order qBittorrent numbers them: padding files
+ * are not counted. Null when it is not a torrent, or has only the v2 layout.
+ */
+export function listTorrentFiles(data: Uint8Array): { name: string; files: TorrentFile[] } | null {
+  try {
+    const raw = findInfoDict(data);
+    if (!raw) return null;
+    const [info] = decode(raw, 0);
+    if (!(info instanceof Map)) return null;
+    const name = text(info.get('name.utf-8')) || text(info.get('name'));
+    const length = info.get('length');
+    if (typeof length === 'number') return { name, files: [{ name, size: length }] };
+    const list = info.get('files');
+    if (!Array.isArray(list)) return null;
+    const files: TorrentFile[] = [];
+    for (const file of list) {
+      if (!(file instanceof Map)) return null;
+      if (text(file.get('attr')).includes('p')) continue;
+      const path = file.get('path.utf-8') ?? file.get('path');
+      const size = file.get('length');
+      if (!Array.isArray(path) || typeof size !== 'number') return null;
+      files.push({ name: [name, ...path.map(text)].join('/'), size });
+    }
+    return { name, files };
+  } catch {
+    return null;
+  }
+}

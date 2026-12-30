@@ -1,0 +1,1923 @@
+{
+  "appName": {
+    "message": "qBittorrent Easy Client"
+  },
+  "appDesc": {
+    "message": "მართეთ თქვენი qBittorrent სერვერის ტორენტები ბრაუზერიდან: სია, დეტალები, ფაილები, პირები, ტრეკერები და ლიმიტები"
+  },
+  "lang": {
+    "message": "ka"
+  },
+  "sizeList": {
+    "message": "[\"B\", \"kB\", \"MB\", \"GB\", \"TB\", \"PB\", \"EB\"]"
+  },
+  "sizePsList": {
+    "message": "[\"B/s\", \"kB/s\", \"MB/s\", \"GB/s\", \"TB/s\", \"PB/s\", \"EB/s\"]"
+  },
+  "timeOutList": {
+    "message": "[\"w\", \"d\", \"h\", \"m\", \"s\"]"
+  },
+  "OV_COL_NAME": {
+    "message": "Სახელი"
+  },
+  "OV_COL_ORDER": {
+    "message": "Რიგი"
+  },
+  "OV_COL_SIZE": {
+    "message": "Ზომა"
+  },
+  "OV_COL_REMAINING": {
+    "message": "Დარჩენილი დრო"
+  },
+  "OV_COL_DONE": {
+    "message": "%"
+  },
+  "OV_COL_STATUS": {
+    "message": "Სტატუსი"
+  },
+  "OV_COL_SEEDS": {
+    "message": "Თესლი"
+  },
+  "OV_COL_PEERS": {
+    "message": "Პარტნიორები"
+  },
+  "OV_COL_SEEDS_PEERS": {
+    "message": "Seeds/Peers"
+  },
+  "OV_COL_DOWNSPD": {
+    "message": "Გადმოწერის სიჩქარე"
+  },
+  "OV_COL_UPSPD": {
+    "message": "Ატვირთვის სიჩქარე"
+  },
+  "OV_COL_ETA": {
+    "message": "Დარჩენილი დრო"
+  },
+  "OV_COL_UPPED": {
+    "message": "Ატვირთულია"
+  },
+  "OV_COL_DOWNLOADED": {
+    "message": "Გადმოწერილია"
+  },
+  "OV_COL_SHARED": {
+    "message": "Პროპორციები"
+  },
+  "OV_COL_LABEL": {
+    "message": "Ჭდეები"
+  },
+  "OV_COL_DATE_ADDED": {
+    "message": "Დაემატა"
+  },
+  "OV_COL_DATE_COMPLETED": {
+    "message": "Დასრულების თარიღი"
+  },
+  "Actions": {
+    "message": "Actions"
+  },
+  "FI_COL_NAME": {
+    "message": "Სახელი"
+  },
+  "FI_COL_SIZE": {
+    "message": "Ზომა"
+  },
+  "FI_COL_PRIO": {
+    "message": "Პრიორიტეტი"
+  },
+  "OV_FL_SEEDING": {
+    "message": "Seeding"
+  },
+  "OV_CAT_ACTIVE": {
+    "message": "Აქტიური"
+  },
+  "OV_CAT_ALL": {
+    "message": "Ყველა"
+  },
+  "OV_CAT_COMPL": {
+    "message": "Დასრულებულია"
+  },
+  "OV_CAT_DL": {
+    "message": "Გადმოწერა"
+  },
+  "OV_CAT_INACTIVE": {
+    "message": "არააქტიური"
+  },
+  "OV_FL_CHECKED": {
+    "message": "Შემოწმება"
+  },
+  "OV_FL_DOWNLOADING": {
+    "message": "Გადმოწერა"
+  },
+  "OV_FL_ERROR": {
+    "message": "Შეცდომა"
+  },
+  "OV_FL_FINISHED": {
+    "message": "Დასრულებულია"
+  },
+  "OV_FL_PAUSED": {
+    "message": "Გაჩერებულია"
+  },
+  "OV_FL_QUEUED": {
+    "message": "Რიგშია"
+  },
+  "OV_FL_QUEUED_SEED": {
+    "message": "Რიგშია Seeding-სთვის"
+  },
+  "OV_FL_STOPPED": {
+    "message": "Გაჩერებულია"
+  },
+  "OV_FL_STALLED": {
+    "message": "Გაჭედილი"
+  },
+  "MF_DONT": {
+    "message": "Არ გადმოწერო"
+  },
+  "MF_HIGH": {
+    "message": "Მაღალი"
+  },
+  "MF_LOW": {
+    "message": "Დაბალი"
+  },
+  "MF_NORMAL": {
+    "message": "Ნორმალური"
+  },
+  "ML_START": {
+    "message": "Გაშვება"
+  },
+  "ML_STOP": {
+    "message": "Გაჩერება"
+  },
+  "ML_FORCE_RECHECK": {
+    "message": "Ხელახლა შემოწმების იძულება"
+  },
+  "ML_REMOVE": {
+    "message": "Წაშლა"
+  },
+  "ML_REMOVE_AND": {
+    "message": "Remove And"
+  },
+  "ML_DELETE_TORRENT": {
+    "message": "Delete .torrent"
+  },
+  "ML_DELETE_DATATORRENT": {
+    "message": "Delete .torrent + Data"
+  },
+  "MENU_UNLIMITED": {
+    "message": "Შეუზღუდავი"
+  },
+  "Open_file": {
+    "message": "Ტორენტის ფაილის დამატება..."
+  },
+  "ST_CAPT_WEBUI": {
+    "message": "Web UI"
+  },
+  "MM_FILE_ADD_URL": {
+    "message": "Ტორენტის ბმულის დამატება..."
+  },
+  "STM_TORRENTS_RESUMEALL": {
+    "message": "Ყველას გაგრძელება"
+  },
+  "STM_TORRENTS_PAUSEALL": {
+    "message": "Ყველას დაპაუზება"
+  },
+  "DLG_BTN_CLOSE": {
+    "message": "Დახურვა"
+  },
+  "DLG_BTN_CANCEL": {
+    "message": "Გაუქმება"
+  },
+  "DLG_BTN_APPLY": {
+    "message": "Გამოყენება"
+  },
+  "DLG_SETTINGS_4_CONN_16": {
+    "message": "Მომხმარებელი"
+  },
+  "DLG_SETTINGS_4_CONN_18": {
+    "message": "პაროლი ან API გასაღები"
+  },
+  "PRS_COL_IP": {
+    "message": "IP/Host"
+  },
+  "PRS_COL_CLIENT": {
+    "message": "Კლიენტი"
+  },
+  "PRS_COL_PORT": {
+    "message": "Პორტი"
+  },
+  "defaultPath": {
+    "message": "ნაგულისხმევი საქაღალდე"
+  },
+  "add": {
+    "message": "Დამატება"
+  },
+  "up": {
+    "message": "Აწევა"
+  },
+  "down": {
+    "message": "Ჩამოწევა"
+  },
+  "update": {
+    "message": "Განახლება"
+  },
+  "torrentAdded": {
+    "message": "ტორენტი დაემატა!"
+  },
+  "unexpectedError": {
+    "message": "მოულოდნელი შეცდომა!"
+  },
+  "fileSizeError": {
+    "message": "File is too large"
+  },
+  "privateRedirect": {
+    "message": "The link leads to an address on a private network, so it was not followed."
+  },
+  "backupTooBig": {
+    "message": "This backup is too large for the browser's online storage. The one already there was kept."
+  },
+  "addInTorrentClient": {
+    "message": "qBittorrent-ში დამატება"
+  },
+  "currentDirectory": {
+    "message": "Current directory"
+  },
+  "openInTab": {
+    "message": "ჩანართში გახსნა"
+  },
+  "optCtx": {
+    "message": "კონტექსტური მენიუ"
+  },
+  "backup": {
+    "message": "Backup"
+  },
+  "restore": {
+    "message": "Restore"
+  },
+  "restoreHint": {
+    "message": "Replaces all current settings."
+  },
+  "loadCurrentConfig": {
+    "message": "Load current config"
+  },
+  "configData": {
+    "message": "Configuration data"
+  },
+  "clickLoadConfig": {
+    "message": "Load the current config to see your settings."
+  },
+  "useSSL": {
+    "message": "Გამოიყენე SSL"
+  },
+  "path": {
+    "message": "Ბილიკი"
+  },
+  "hideSeedStatusItem": {
+    "message": "Hide seeding torrents"
+  },
+  "hideFinishStatusItem": {
+    "message": "Hide finished torrents"
+  },
+  "showSpeedGraph": {
+    "message": "Show speed graph"
+  },
+  "popupUpdateInterval": {
+    "message": "List refresh interval"
+  },
+  "showNotificationOnDownloadComplete": {
+    "message": "Notify when a download completes"
+  },
+  "displayActiveTorrentCountIcon": {
+    "message": "Show a number on the icon"
+  },
+  "backgroundUpdateInterval": {
+    "message": "Background refresh interval"
+  },
+  "selectDownloadCategoryOnAddItemFromContextMenu": {
+    "message": "Open “Downloading” after adding a torrent"
+  },
+  "treeViewContextMenu": {
+    "message": "Group folders as tree"
+  },
+  "showDefaultFolderContextMenuItem": {
+    "message": "Show \"Default path\" option"
+  },
+  "dirList": {
+    "message": "Download directories"
+  },
+  "dirListHint": {
+    "message": "Right-click a torrent link to choose destination"
+  },
+  "options": {
+    "message": "Მორგება"
+  },
+  "optSaveInCloud": {
+    "message": "Save to cloud"
+  },
+  "toRestore": {
+    "message": "Restore"
+  },
+  "optGetFromCloud": {
+    "message": "Get from cloud"
+  },
+  "optClearCloudStorage": {
+    "message": "Remove from cloud"
+  },
+  "confirmRestore": {
+    "message": "Are you sure you want to restore this configuration? This will overwrite all current settings."
+  },
+  "confirmClearCloud": {
+    "message": "Are you sure you want to clear the cloud backup?"
+  },
+  "showFileList": {
+    "message": "List of files"
+  },
+  "selectAll": {
+    "message": "Ყველაფრის მონიშვნა"
+  },
+  "refresh": {
+    "message": "Განახლება"
+  },
+  "checkSettings": {
+    "message": "Check the settings"
+  },
+  "showFreeSpace": {
+    "message": "Show free disk space"
+  },
+  "freeSpace": {
+    "message": "Თავისუფალი ადგილი"
+  },
+  "startNow": {
+    "message": "Ახლა დაწყება"
+  },
+  "rename": {
+    "message": "Სახელის გადარქმევა"
+  },
+  "renameText": {
+    "message": "შეიყვანეთ ფაილის სახელი"
+  },
+  "move": {
+    "message": "Ლოკაციის დაყენება"
+  },
+  "moveNewPath": {
+    "message": "შეიყვანეთ ახალი გზა"
+  },
+  "guiPath": {
+    "message": "Web interface path"
+  },
+  "altSpeedEnable": {
+    "message": "სიჩქარის დროებითი ლიმიტები"
+  },
+  "torrentFileIsExists": {
+    "message": "ტორენტი უკვე დამატებულია"
+  },
+  "reannounce": {
+    "message": "Გამოითხოვე მეთვალყურისგან დამატებითი პირები"
+  },
+  "extra": {
+    "message": "Extra"
+  },
+  "queueTop": {
+    "message": "Რიგის თავში"
+  },
+  "queueBottom": {
+    "message": "Რიგის ბოლოში"
+  },
+  "requireAuthentication": {
+    "message": "Ავთენტიკაცია"
+  },
+  "badgeColor": {
+    "message": "Icon badge color"
+  },
+  "magnetUri": {
+    "message": "Მაგნიტური ბმული"
+  },
+  "copy": {
+    "message": "Კოპირება"
+  },
+  "shortName": {
+    "message": "Short name (optional)"
+  },
+  "search": {
+    "message": "Ძებნა"
+  },
+  "theme": {
+    "message": "Ფერების სქემა"
+  },
+  "themeSystem": {
+    "message": "Სისტემა"
+  },
+  "themeLight": {
+    "message": "Ღია"
+  },
+  "themeDark": {
+    "message": "Მუქი"
+  },
+  "openOptions": {
+    "message": "პარამეტრების გახსნა"
+  },
+  "properties": {
+    "message": "Თვისებები"
+  },
+  "copyName": {
+    "message": "Კოპირება: Სახელი"
+  },
+  "copyHash": {
+    "message": "Კოპირება: hash"
+  },
+  "sessionTotals": {
+    "message": "Მიმდინარე სესია"
+  },
+  "responseEmpty": {
+    "message": "Response is empty"
+  },
+  "clearSearch": {
+    "message": "ძიების გასუფთავება"
+  },
+  "errorRetry": {
+    "message": "Კიდევ სცადეთ"
+  },
+  "errorDetails": {
+    "message": "Დაწვრილებით"
+  },
+  "speedGraph": {
+    "message": "Speed graph"
+  },
+  "optServer": {
+    "message": "Server"
+  },
+  "blocklist": {
+    "message": "Ბლოკირების სია"
+  },
+  "blocklistUrl": {
+    "message": "Blocklist URL"
+  },
+  "peerFlags": {
+    "message": "Ალმები"
+  },
+  "peerSettings": {
+    "message": "Პარტნიორები"
+  },
+  "peerLimitGlobal": {
+    "message": "Კავშირების რაოდენობის მაქსიმალური რაოდენობა"
+  },
+  "peerLimitPerTorrent": {
+    "message": "Მაქსიმალური კავშირის რაოდენობა ერთ ტორენტზე"
+  },
+  "seedRatioLimited": {
+    "message": "When ratio reaches"
+  },
+  "seedRatioLimit": {
+    "message": "Seed ratio limit"
+  },
+  "idleSeedingLimitEnabled": {
+    "message": "When inactive seeding time reaches"
+  },
+  "idleSeedingLimit": {
+    "message": "Idle limit"
+  },
+  "networkSettings": {
+    "message": "Ქსელი"
+  },
+  "peerPort": {
+    "message": "Ვუსმენ პორტს"
+  },
+  "portForwardingEnabled": {
+    "message": "UPnP / NAT-PMP-ს გამოყენება ჩემი როუტერიდან პორტის გადამისამართებისთვის"
+  },
+  "encryption": {
+    "message": "Დაშიფრვა"
+  },
+  "encryptionRequired": {
+    "message": "Დაშიფრვის მოთხოვნა"
+  },
+  "encryptionPreferred": {
+    "message": "Მირჩევნია დავშიფრო"
+  },
+  "encryptionTolerated": {
+    "message": "Დაშიფვრის დაშვება"
+  },
+  "dhtEnabled": {
+    "message": "Დეცენტრალიზებული ქსელის (DHT) ჩართვა მეტი პირის მოსაძიებლად"
+  },
+  "pexEnabled": {
+    "message": "Პირების გაცვლის ჩართვა (PeX) მეტი პირის მოსაძიებლად"
+  },
+  "lpdEnabled": {
+    "message": "Ლოკალური პირების აღმოჩენის მხარდაჭერის ჩართვა მეტი პირების საპოვნად"
+  },
+  "utpEnabled": {
+    "message": "Enable uTP"
+  },
+  "minutes": {
+    "message": "წთ"
+  },
+  "OV_CAT_NO_LABEL": {
+    "message": "Ჭდის გარეშე"
+  },
+  "startAddedTorrents": {
+    "message": "Დაწყება დამატებისას"
+  },
+  "trashOriginalTorrentFiles": {
+    "message": ".torrent ფაილების წაშლა დამატების შემდეგ"
+  },
+  "incompleteDirSettings": {
+    "message": "Დაუსრულებელი/ჩამოტვირთვის რეჟიმში"
+  },
+  "incompleteDirEnabled": {
+    "message": "Use a separate folder"
+  },
+  "incompleteDir": {
+    "message": "Incomplete directory"
+  },
+  "renamePartialFiles": {
+    "message": "Არადამთავრებულ ფაილებისთვის .!qB გაფართოების დამატება"
+  },
+  "queueSettings": {
+    "message": "Რიგი"
+  },
+  "downloadQueueEnabled": {
+    "message": "Limit download queue"
+  },
+  "downloadQueueSize": {
+    "message": "Აქტიური ჩამოტვირთების მაქსიმაული რაოდენობა"
+  },
+  "seedQueueEnabled": {
+    "message": "Limit seed queue"
+  },
+  "seedQueueSize": {
+    "message": "Აქტიური ატვირთბის მაქსიმალური რაოდენობა"
+  },
+  "queueStalledEnabled": {
+    "message": "Consider idle after"
+  },
+  "queueStalledMinutes": {
+    "message": "Stalled timeout"
+  },
+  "altSpeedSchedule": {
+    "message": "Ალტერნატიული სიჩქარის ლიმიტის განრიგი"
+  },
+  "altSpeedTimeEnabled": {
+    "message": "Follow a schedule"
+  },
+  "altSpeedTimeBegin": {
+    "message": "Საიდან"
+  },
+  "altSpeedTimeEnd": {
+    "message": "Სადამდე"
+  },
+  "altSpeedTimeDays": {
+    "message": "Active days"
+  },
+  "daySunday": {
+    "message": "Sun"
+  },
+  "dayMonday": {
+    "message": "Mon"
+  },
+  "dayTuesday": {
+    "message": "Tue"
+  },
+  "dayWednesday": {
+    "message": "Wed"
+  },
+  "dayThursday": {
+    "message": "Thu"
+  },
+  "dayFriday": {
+    "message": "Fri"
+  },
+  "daySaturday": {
+    "message": "Sat"
+  },
+  "scriptSettings": {
+    "message": "Scripts"
+  },
+  "scriptTorrentDoneEnabled": {
+    "message": "When a download completes"
+  },
+  "scriptTorrentDoneFilename": {
+    "message": "Script path"
+  },
+  "portTest": {
+    "message": "Check"
+  },
+  "portOpen": {
+    "message": "Connectable"
+  },
+  "portClosed": {
+    "message": "Firewalled"
+  },
+  "portTesting": {
+    "message": "Testing..."
+  },
+  "DT_TAB_INFO": {
+    "message": "Ინფორმაცია"
+  },
+  "DT_TAB_TRACKERS": {
+    "message": "Ტრეკერები"
+  },
+  "DT_COMMENT": {
+    "message": "Კომენტარი"
+  },
+  "DT_CREATOR": {
+    "message": "Creator"
+  },
+  "DT_DATE_CREATED": {
+    "message": "Date Created"
+  },
+  "DT_PIECES": {
+    "message": "Ნაწილები"
+  },
+  "DT_CORRUPT": {
+    "message": "Corrupt"
+  },
+  "DT_TIME_DOWNLOADING": {
+    "message": "Time Downloading"
+  },
+  "DT_TIME_SEEDING": {
+    "message": "Სიდინგის დრო"
+  },
+  "DT_WEBSEEDS": {
+    "message": "HTTP წყაროები"
+  },
+  "DT_TRACKER_TIER": {
+    "message": "Კლასი"
+  },
+  "DT_TRACKER_LIST": {
+    "message": "Ტრეკერები"
+  },
+  "DT_TRACKER_LIST_HELP": {
+    "message": "One URL per line, blank line between tiers"
+  },
+  "DT_USE_GLOBAL": {
+    "message": "Გლობალური პარამეტრების გამოყენება"
+  },
+  "DT_CUSTOM": {
+    "message": "Custom"
+  },
+  "DT_UNLIMITED": {
+    "message": "Შეუზღუდავი"
+  },
+  "OV_COL_ACTIVITY": {
+    "message": "Last Active"
+  },
+  "OV_COL_STARTED": {
+    "message": "Started"
+  },
+  "OV_COL_EDITED": {
+    "message": "Edited"
+  },
+  "OV_COL_SIZE_WHEN_DONE": {
+    "message": "Ჯამური ზომა"
+  },
+  "DT_METADATA": {
+    "message": "Metadata"
+  },
+  "DT_PRIVATE": {
+    "message": "Პირადი"
+  },
+  "DT_PEERS_FROM": {
+    "message": "Peer–ის წყაროები"
+  },
+  "DT_PEERS_FROM_TRACKER": {
+    "message": "Ტრეკერი"
+  },
+  "DT_PEERS_FROM_DHT": {
+    "message": "DHT"
+  },
+  "DT_PEERS_FROM_PEX": {
+    "message": "PEX"
+  },
+  "DT_PEERS_FROM_LPD": {
+    "message": "LPD"
+  },
+  "DT_PEERS_FROM_LTEP": {
+    "message": "LTEP"
+  },
+  "DT_PEERS_FROM_INCOMING": {
+    "message": "Incoming"
+  },
+  "DT_PEERS_FROM_CACHE": {
+    "message": "Კეში"
+  },
+  "DT_DOWNLOAD_LIMIT": {
+    "message": "Ჩამოტვირთვის ლიმიტი"
+  },
+  "DT_UPLOAD_LIMIT": {
+    "message": "Ატვირთვის ლიმიტი"
+  },
+  "DT_ETA_IDLE": {
+    "message": "Idle Timeout"
+  },
+  "sessionStats": {
+    "message": "$active$ აქტიური, $paused$ შეჩერებული",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "paused": {
+        "content": "$2"
+      }
+    }
+  },
+  "scriptTorrentAddedEnabled": {
+    "message": "When a torrent is added"
+  },
+  "scriptTorrentAddedFilename": {
+    "message": "Script path (added)"
+  },
+  "scriptTorrentDoneSeedingEnabled": {
+    "message": "When seeding completes"
+  },
+  "scriptTorrentDoneSeedingFilename": {
+    "message": "Script path (done seeding)"
+  },
+  "sequentialDownload": {
+    "message": "Მიმდევრობით გადმოწერა"
+  },
+  "fileCount": {
+    "message": "File count"
+  },
+  "primaryMimeType": {
+    "message": "Content type"
+  },
+  "warningBasicAuthNoSsl": {
+    "message": "Warning: without SSL, your login and password are sent unencrypted over the network."
+  },
+  "backupIncludesCredentials": {
+    "message": "The backup includes your server login and password."
+  },
+  "restoreConnectionChanged": {
+    "message": "This backup changes the server connection: $changes$. Continue?",
+    "placeholders": {
+      "changes": {
+        "content": "$1"
+      }
+    }
+  },
+  "folderAlreadyExists": {
+    "message": "This folder is already in the list"
+  },
+  "restoreSkippedKeys": {
+    "message": "Ignored invalid values"
+  },
+  "notATorrentFile": {
+    "message": "This link is not a torrent file (the server returned a web page)"
+  },
+  "noTorrentCaptured": {
+    "message": "No torrent file was produced by this element"
+  },
+  "bandwidthGroup": {
+    "message": "Bandwidth group"
+  },
+  "noBandwidthGroup": {
+    "message": "No group"
+  },
+  "loading": {
+    "message": "იტვირთება…"
+  },
+  "bandwidthGroups": {
+    "message": "Bandwidth groups"
+  },
+  "honorsSessionLimits": {
+    "message": "Honour session limits"
+  },
+  "noGroupsYet": {
+    "message": "No bandwidth groups yet"
+  },
+  "downloadFile": {
+    "message": "Გადმოწერა"
+  },
+  "applyToShownFiles": {
+    "message": "ყველა ნაჩვენები ფაილი"
+  },
+  "defaultTrackers": {
+    "message": "Default trackers"
+  },
+  "DT_PEER_LIMIT": {
+    "message": "Მაქსიმალური კავშირის რაოდენობა ერთ ტორენტზე"
+  },
+  "optDiagnostic": {
+    "message": "Ჟურნალი"
+  },
+  "diagnosticIntro": {
+    "message": "Recent warnings and errors, kept so you can report a problem. The server address and credentials are removed, but please read the report before sharing it."
+  },
+  "diagnosticEmpty": {
+    "message": "Nothing recorded yet."
+  },
+  "diagnosticCopied": {
+    "message": "Copied"
+  },
+  "diagnosticClear": {
+    "message": "Clear log"
+  },
+  "OV_FL_QUEUED_CHECK": {
+    "message": "Queued for verification"
+  },
+  "addStartMode": {
+    "message": "დამატებისას"
+  },
+  "serverDefault": {
+    "message": "სერვერის ნაგულისხმევი"
+  },
+  "knownDirectories": {
+    "message": "Used by torrents"
+  },
+  "OV_CAT_PAUSED": {
+    "message": "Გაჩერებულია"
+  },
+  "torrentErrorNoData": {
+    "message": "No data found. Make sure the drive holding the files is connected, then use \"Ხელახლა შემოწმების იძულება\". To download again, start the torrent after the check."
+  },
+  "torrentErrorNoDataPaused": {
+    "message": "Paused because no data was found. Make sure the drive holding the files is connected, then use \"Ხელახლა შემოწმების იძულება\" again. To download again, start the torrent."
+  },
+  "torrentErrorCorruptPiece": {
+    "message": "Piece #$piece$ is corrupt: use \"Ხელახლა შემოწმების იძულება\".",
+    "placeholders": {
+      "piece": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorSave": {
+    "message": "Couldn't save '$path$': $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      },
+      "code": {
+        "content": "$3"
+      }
+    }
+  },
+  "torrentErrorMove": {
+    "message": "Couldn't move '$from$' to '$to$': $error$ ($code$)",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorMetainfo": {
+    "message": "Couldn't use the metainfo from '$path$' for '$magnet$': $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "magnet": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorResume": {
+    "message": "Couldn't save the resume file: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorPermission": {
+    "message": "Permission denied"
+  },
+  "torrentErrorNoSuchFile": {
+    "message": "No such file or directory"
+  },
+  "torrentErrorNoSpace": {
+    "message": "მოწყობილობაზე ადგილი აღარ არის"
+  },
+  "torrentErrorReadOnly": {
+    "message": "Read-only file system"
+  },
+  "torrentErrorIo": {
+    "message": "Input/output error"
+  },
+  "torrentErrorTooManyFiles": {
+    "message": "Too many open files"
+  },
+  "torrentErrorFileTooLarge": {
+    "message": "File too large"
+  },
+  "torrentErrorQuota": {
+    "message": "Disk quota exceeded"
+  },
+  "torrentErrorTrackerTimeout": {
+    "message": "ტრეკერმა არ უპასუხა"
+  },
+  "torrentErrorTrackerConnect": {
+    "message": "Could not connect to tracker"
+  },
+  "torrentErrorHttp": {
+    "message": "Tracker HTTP response $status$ ($text$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      },
+      "text": {
+        "content": "$2"
+      }
+    }
+  },
+  "torrentErrorUnregistered": {
+    "message": "Torrent not registered with the tracker: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "optSeeding": {
+    "message": "Seeding"
+  },
+  "seedTimeTitle": {
+    "message": "Stop seeding after a time, by tracker"
+  },
+  "seedTimeHint": {
+    "message": "A finished torrent is stopped once it has seeded this many hours. Each torrent is stopped only once: start it again and it is left alone. Checked every few minutes while the browser is open. Rules restored from a backup start switched off."
+  },
+  "seedTimeTracker": {
+    "message": "Tracker host or announce URL"
+  },
+  "seedTimeHours": {
+    "message": "Hours of seeding"
+  },
+  "seedTimeNone": {
+    "message": "No rule yet."
+  },
+  "seedTimeInvalidTracker": {
+    "message": "Enter a tracker host, such as tracker.example.org, or its announce URL."
+  },
+  "seedTimeInvalidHours": {
+    "message": "Enter a whole number of hours, from 1 to $max$.",
+    "placeholders": {
+      "max": {
+        "content": "$1",
+        "example": "8760"
+      }
+    }
+  },
+  "seedTimeDuplicate": {
+    "message": "There is already a rule for this tracker."
+  },
+  "seedTimeConfirmStop": {
+    "message": "Torrents that have already seeded this long will be stopped now: $count$. Continue?",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "seedTimeConfirmUnknown": {
+    "message": "The server could not be reached to count them, but torrents that have already seeded this long will be stopped. Continue?"
+  },
+  "seedTimeRuleHours": {
+    "message": "after $hours$ h",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "seedTimeLimitReached": {
+    "message": "Seeding stopped: time limit reached"
+  },
+  "andMore": {
+    "message": "and $count$ more",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "torrentErrorTrackerProtocol": {
+    "message": "Could not connect to the tracker over $protocol$",
+    "placeholders": {
+      "protocol": {
+        "content": "$1",
+        "example": "IPv4"
+      }
+    }
+  },
+  "torrentErrorUnknown": {
+    "message": "უცნობი შეცდომა"
+  },
+  "navExtension": {
+    "message": "Ზოგადი"
+  },
+  "navTools": {
+    "message": "Ხელსაწყოები"
+  },
+  "navConnection": {
+    "message": "Კავშირი"
+  },
+  "navDisplay": {
+    "message": "Ინტერფეისი"
+  },
+  "navNotifications": {
+    "message": "Notifications"
+  },
+  "navDownloads": {
+    "message": "Გადმოწერები"
+  },
+  "navSpeed": {
+    "message": "Სიჩქარე"
+  },
+  "settingsSearch": {
+    "message": "ძიება პარამეტრებში"
+  },
+  "settingsNoResult": {
+    "message": "No setting matches “$query$”.",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "theme"
+      }
+    }
+  },
+  "save": {
+    "message": "Დამახსოვრება"
+  },
+  "settingsSaved": {
+    "message": "Saved"
+  },
+  "settingsChangedCount": {
+    "message": "Changed settings: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "settingChanged": {
+    "message": "changed"
+  },
+  "saveFirst": {
+    "message": "ჯერ შეინახეთ ცვლილებები"
+  },
+  "numberRange": {
+    "message": "Enter a whole number from $min$ to $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "numberRangeDecimal": {
+    "message": "Enter a number from $min$ to $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "increase": {
+    "message": "Increase"
+  },
+  "decrease": {
+    "message": "Decrease"
+  },
+  "showPassword": {
+    "message": "პაროლის ჩვენება"
+  },
+  "hidePassword": {
+    "message": "პაროლის დამალვა"
+  },
+  "removeItem": {
+    "message": "Remove $name$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "/data/films"
+      }
+    }
+  },
+  "seconds": {
+    "message": "s"
+  },
+  "panelAccount": {
+    "message": "Ავთენტიკაცია"
+  },
+  "panelPaths": {
+    "message": "Paths"
+  },
+  "panelWindow": {
+    "message": "Ფანჯარა"
+  },
+  "panelTorrentList": {
+    "message": "Ტორენტების სია"
+  },
+  "panelBackground": {
+    "message": "In the background"
+  },
+  "panelIcon": {
+    "message": "Extension icon"
+  },
+  "panelAdding": {
+    "message": "Adding torrents"
+  },
+  "panelLimits": {
+    "message": "Ლიმიტები"
+  },
+  "panelPort": {
+    "message": "Კავშირი"
+  },
+  "panelDiscovery": {
+    "message": "Პირადი ინფორმაცია"
+  },
+  "panelRunProgram": {
+    "message": "Run a program"
+  },
+  "panelLog": {
+    "message": "Ჟურნალი"
+  },
+  "addressAndPort": {
+    "message": "Address and port"
+  },
+  "addressMissing": {
+    "message": "Enter the address of the server."
+  },
+  "rpcPath": {
+    "message": "Base path"
+  },
+  "scheduleRange": {
+    "message": "Start and end"
+  },
+  "folderPath": {
+    "message": "Path on the server"
+  },
+  "foldersEmpty": {
+    "message": "No folder yet: the context menu adds to the default folder."
+  },
+  "restorePlaceholder": {
+    "message": "Paste a backup here."
+  },
+  "groupDuplicate": {
+    "message": "There is already a group with this name."
+  },
+  "groupSpeedInvalid": {
+    "message": "Enter speeds as whole numbers, or leave the field empty for no limit."
+  },
+  "addressHint": {
+    "message": "IP or host name. The port is 8080 by default."
+  },
+  "sslHint": {
+    "message": "Encrypts the exchanges with the server"
+  },
+  "authHint": {
+    "message": "For an API key (qBittorrent 5.2+), leave the username empty and paste the key as the password"
+  },
+  "rpcPathHint": {
+    "message": "Empty by default. Set it when qBittorrent is behind a reverse proxy, in a subfolder"
+  },
+  "webPathHint": {
+    "message": "To open the web interface from the extension. Empty opens the base path"
+  },
+  "themeHint": {
+    "message": "Light, dark, or the same as the system"
+  },
+  "speedGraphHint": {
+    "message": "At the top of the window"
+  },
+  "freeSpaceHint": {
+    "message": "At the bottom of the window"
+  },
+  "hideSeedingHint": {
+    "message": "They stay active, but are no longer in the list"
+  },
+  "hideFinishedHint": {
+    "message": "To see only what is in progress"
+  },
+  "uiIntervalHint": {
+    "message": "Shorter: a livelier list, but more work for the server"
+  },
+  "notifyDoneHint": {
+    "message": "A browser notification"
+  },
+  "bgIntervalHint": {
+    "message": "While the extension window is closed"
+  },
+  "badgeHint": {
+    "message": "On the icon, in the browser toolbar"
+  },
+  "treeViewHint": {
+    "message": "Submenus instead of a single list"
+  },
+  "defaultFolderHint": {
+    "message": "Adds the server's own folder to the list"
+  },
+  "openDownloadsHint": {
+    "message": "Shows this category each time a torrent is added"
+  },
+  "startAddedHint": {
+    "message": "Otherwise, new torrents wait stopped"
+  },
+  "trashHint": {
+    "message": "Once the torrent has been added"
+  },
+  "incompleteHint": {
+    "message": "Files are moved when the download is complete"
+  },
+  "partHint": {
+    "message": "To recognize unfinished files"
+  },
+  "downloadQueueHint": {
+    "message": "How many torrents download at the same time"
+  },
+  "seedQueueHint": {
+    "message": "How many torrents seed at the same time"
+  },
+  "stalledHint": {
+    "message": "An idle torrent gives up its place in the queue"
+  },
+  "ratioHint": {
+    "message": "At 2, you have uploaded twice the size of the torrent"
+  },
+  "idleHint": {
+    "message": "When nobody is downloading it anymore"
+  },
+  "peerPortHint": {
+    "message": "To be opened on your router"
+  },
+  "upnpHint": {
+    "message": "Opens the port on your router automatically"
+  },
+  "utpHint": {
+    "message": "Gives way to your other uses of the connection"
+  },
+  "peerGlobalHint": {
+    "message": "For all torrents together"
+  },
+  "peerTorrentHint": {
+    "message": "Connections for a single torrent"
+  },
+  "encryptionHint": {
+    "message": "For the exchanges with other peers"
+  },
+  "dhtHint": {
+    "message": "Finds peers without a tracker"
+  },
+  "pexHint": {
+    "message": "Peers pass on their contacts to each other"
+  },
+  "lpdHint": {
+    "message": "Finds peers on your local network"
+  },
+  "scheduleHint": {
+    "message": "Turns on the temporary speed limit at set times"
+  },
+  "scheduleRangeHint": {
+    "message": "Can run past midnight"
+  },
+  "groupsHint": {
+    "message": "One limit shared by several torrents"
+  },
+  "scriptHint": {
+    "message": "Path on the server's machine"
+  },
+  "language": {
+    "message": "Ენა"
+  },
+  "languageBrowser": {
+    "message": "Browser language"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "layoutHint": {
+    "message": "A table, or two lines per torrent with its speeds"
+  },
+  "layoutClassic": {
+    "message": "Classic"
+  },
+  "layoutModern": {
+    "message": "Modern"
+  },
+  "sortBy": {
+    "message": "დალაგება"
+  },
+  "sortAscending": {
+    "message": "ზრდადი"
+  },
+  "sortDescending": {
+    "message": "კლებადი"
+  },
+  "sortProgress": {
+    "message": "Მიმდინარეობა"
+  },
+  "selectedCount": {
+    "message": "მონიშნულია: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noMatchingTorrents": {
+    "message": "შესაბამისი ტორენტი არ არის"
+  },
+  "startListed": {
+    "message": "ნაჩვენები ტორენტების გაგრძელება: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopListed": {
+    "message": "ნაჩვენები ტორენტების დაპაუზება: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sequentialDownloadHint": {
+    "message": "New torrents download in order, so a video can play before it is complete"
+  },
+  "optionYes": {
+    "message": "Დიახ"
+  },
+  "optionNo": {
+    "message": "Არა"
+  },
+  "portNotTested": {
+    "message": "Could not be tested"
+  },
+  "preferredTransports": {
+    "message": "Პირის კავშირის პროტოკოლი"
+  },
+  "preferredTransportsHint": {
+    "message": "uTP gives way to your other uses of the connection, TCP does not"
+  },
+  "transportUtpFirst": {
+    "message": "uTP first"
+  },
+  "transportTcpFirst": {
+    "message": "TCP first"
+  },
+  "transportUtpOnly": {
+    "message": "uTP only"
+  },
+  "transportTcpOnly": {
+    "message": "TCP only"
+  },
+  "DT_TRACKER_COMPLETED": {
+    "message": "Დასრულებულია"
+  },
+  "DT_TRACKER_LAST": {
+    "message": "Last contact"
+  },
+  "DT_TRACKER_NEXT": {
+    "message": "Შემდეგი გამოცხადება"
+  },
+  "peerPortRandomOnStart": {
+    "message": "Random port at startup"
+  },
+  "peerPortRandomHint": {
+    "message": "The port changes each time the server starts, so it cannot be opened by hand on your router"
+  },
+  "severalTorrents": {
+    "message": "This page offers several torrents. Open it and choose the right one"
+  },
+  "torrentLoginNeeded": {
+    "message": "This site seems to ask for a login. Sign in there, then try again"
+  },
+  "torrentRefused": {
+    "message": "The site refused to give the torrent (error $status$). Open the link once in a tab, then try again",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "403"
+      }
+    }
+  },
+  "reloadPageFirst": {
+    "message": "Reload the page, then try again"
+  },
+  "setSpeedLimit": {
+    "message": "სიჩქარის ლიმიტის დაყენება"
+  },
+  "removeSpeedLimit": {
+    "message": "ლიმიტის მოხსნა"
+  },
+  "altSpeedDisable": {
+    "message": "სიჩქარის დროებითი ლიმიტების გამორთვა"
+  },
+  "sessionShort": {
+    "message": "სესია"
+  },
+  "diskSpace": {
+    "message": "Თავისუფალი ადგილი"
+  },
+  "diskSpaceHint": {
+    "message": "The share of free space under which to warn"
+  },
+  "diskSpaceLow": {
+    "message": "დისკზე ცოტა ადგილია"
+  },
+  "diskSpaceCritical": {
+    "message": "დისკი თითქმის სავსეა"
+  },
+  "diskLowHint": {
+    "message": "In orange at the bottom of the window. 0: never"
+  },
+  "diskCriticalHint": {
+    "message": "In red at the bottom of the window. 0: never"
+  },
+  "diskSpaceNotification": {
+    "message": "Notify when space runs out"
+  },
+  "diskSpaceNotificationHint": {
+    "message": "Once for each limit"
+  },
+  "torrentAddress": {
+    "message": "ტორენტ ფაილის მისამართი ან მაგნიტური ბმული"
+  },
+  "labelsHint": {
+    "message": "მძიმეებით გამოყოფილი"
+  },
+  "removeOne": {
+    "message": "წაიშალოს ტორენტი?"
+  },
+  "removeMany": {
+    "message": "წაიშალოს ტორენტები?"
+  },
+  "removeDataOne": {
+    "message": "წაიშალოს ტორენტი და მისი ფაილები?"
+  },
+  "removeDataMany": {
+    "message": "წაიშალოს ტორენტები და მათი ფაილები?"
+  },
+  "removeKeepsData": {
+    "message": "ჩამოტვირთული ფაილები სერვერზე რჩება."
+  },
+  "removeErasesData": {
+    "message": "ყველა ჩამოტვირთული მონაცემი წაიშლება სერვერიდან."
+  },
+  "folder": {
+    "message": "Საქაღალდე"
+  },
+  "groupTransfer": {
+    "message": "Გადაცემა"
+  },
+  "groupDates": {
+    "message": "თარიღები"
+  },
+  "groupContent": {
+    "message": "Შემცველობა"
+  },
+  "groupSpeed": {
+    "message": "სიჩქარე და კავშირები"
+  },
+  "partOf": {
+    "message": "$part$ of $whole$",
+    "placeholders": {
+      "part": {
+        "content": "$1"
+      },
+      "whole": {
+        "content": "$2"
+      }
+    }
+  },
+  "toDownload": {
+    "message": "To download"
+  },
+  "noMatchingFiles": {
+    "message": "შესაბამისი ფაილი არ არის"
+  },
+  "mixedPriority": {
+    "message": "Შერეული"
+  },
+  "setupBackupTitle": {
+    "message": "Restore your settings?"
+  },
+  "setupBackupHint": {
+    "message": "Your browser holds an online backup of this extension. You can pick up right where you left off."
+  },
+  "setupBackupServer": {
+    "message": "Your server, with its username and password"
+  },
+  "setupBackupPrefs": {
+    "message": "Your preferences"
+  },
+  "setupBackupPrefsHint": {
+    "message": "Display, notifications, context menu and folders"
+  },
+  "setupManual": {
+    "message": "Set up by hand"
+  },
+  "setupStepBackup": {
+    "message": "Your backup"
+  },
+  "setupStepAddress": {
+    "message": "Მისამართი"
+  },
+  "setupStepReady": {
+    "message": "All set"
+  },
+  "setupAddressTitle": {
+    "message": "სად არის თქვენი სერვერი?"
+  },
+  "setupAddressIntro": {
+    "message": "qBittorrent გაშვებული უნდა იყოს და მისი ვებინტერფეისი ჩართული."
+  },
+  "setupAddressLabel": {
+    "message": "qBittorrent address"
+  },
+  "setupAddressHint": {
+    "message": "Paste the address you open in your browser to see the qBittorrent Web UI. The port and the path are worked out for you."
+  },
+  "setupContinue": {
+    "message": "Შემდეგ"
+  },
+  "setupBack": {
+    "message": "Back"
+  },
+  "setupConnecting": {
+    "message": "Შეერთება"
+  },
+  "setupConnect": {
+    "message": "დაკავშირება"
+  },
+  "setupAccountTitle": {
+    "message": "Your server is protected"
+  },
+  "setupAccountHint": {
+    "message": "$server$ asks for the username and password of the qBittorrent Web UI, or an API key.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupReadyTitle": {
+    "message": "კავშირი დამყარებულია"
+  },
+  "setupReadyHint": {
+    "message": "$server$ answers. Choose how to show your torrents; you can change it later.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupKeepBackup": {
+    "message": "Keep an online backup"
+  },
+  "setupKeepBackupHint": {
+    "message": "Your settings, password included, will be stored in your browser account for your other computers."
+  },
+  "setupOpenList": {
+    "message": "ტორენტების ნახვა"
+  },
+  "setupUnreachable": {
+    "message": "ამ მისამართიდან პასუხი არ არის"
+  },
+  "setupUnreachableHint": {
+    "message": "Check the address and the port, and that qBittorrent is running."
+  },
+  "setupCertificateHint": {
+    "message": "If your server uses a certificate of its own, open this address in a tab and accept it first."
+  },
+  "setupDenied": {
+    "message": "The server refuses this computer"
+  },
+  "setupDeniedHint": {
+    "message": "qBittorrent refuses this computer, maybe after failed logins: wait, or check the ban settings of its Web UI."
+  },
+  "setupHostRefused": {
+    "message": "The server refuses this name"
+  },
+  "setupHostRefusedHint": {
+    "message": "Turn off Host header validation in the Web UI settings of qBittorrent, or add this name to its server domains."
+  },
+  "setupNotTransmission": {
+    "message": "ეს არ არის qBittorrent"
+  },
+  "setupNotTransmissionHint": {
+    "message": "Something answers at this address, but it is not qBittorrent. Check the port and the path."
+  },
+  "setupWrongAccount": {
+    "message": "არასწორი მომხმარებლის სახელი ან პაროლი"
+  },
+  "setupWrongAccountHint": {
+    "message": "Use the Web UI username and password set in qBittorrent, or an API key with an empty username."
+  },
+  "setupBackupFailed": {
+    "message": "The online backup could not be saved. You can try again in the settings."
+  },
+  "downloadSpeedLimitEnabled": {
+    "message": "ჩამოტვირთვის სიჩქარის შეზღუდვა"
+  },
+  "downloadSpeedLimit": {
+    "message": "Ჩამოტვირთვის ლიმიტი"
+  },
+  "uploadSpeedLimitEnabled": {
+    "message": "ატვირთვის სიჩქარის შეზღუდვა"
+  },
+  "uploadSpeedLimit": {
+    "message": "Ატვირთვის ლიმიტი"
+  },
+  "speedLimitHint": {
+    "message": "For all torrents together, while the alternative limits are off"
+  },
+  "globalSpeedLimits": {
+    "message": "Გლობალური სიჩქარის ლიმიტები"
+  },
+  "globalSpeedLimitsHint": {
+    "message": "qBittorrent keeps its limits in KiB/s"
+  },
+  "altSpeedLimits": {
+    "message": "Ალტერნატიული სიჩქარის ლიმიტები"
+  },
+  "altSpeedLimitsHint": {
+    "message": "A second pair of limits, switched on by hand or by the schedule below"
+  },
+  "altSpeedEnabled": {
+    "message": "Use the alternative limits now"
+  },
+  "altSpeedEnabledHint": {
+    "message": "Also the gauge button of the toolbar"
+  },
+  "altDownloadSpeedLimit": {
+    "message": "Alternative download limit"
+  },
+  "altUploadSpeedLimit": {
+    "message": "Alternative upload limit"
+  },
+  "altSpeedValueHint": {
+    "message": "0 means no limit"
+  },
+  "sizeUnits": {
+    "message": "Units"
+  },
+  "sizeUnitsHint": {
+    "message": "Of sizes and speeds"
+  },
+  "sizeUnitsBinary": {
+    "message": "KiB, MiB, GiB (1024)"
+  },
+  "sizeUnitsDecimal": {
+    "message": "kB, MB, GB (1000)"
+  },
+  "badgeCount": {
+    "message": "Number shown"
+  },
+  "badgeCountDownloading": {
+    "message": "Გადმოწერა"
+  },
+  "badgeCountSeeding": {
+    "message": "Seeding"
+  },
+  "badgeCountAll": {
+    "message": "Ყველა"
+  },
+  "openSettings": {
+    "message": "Მორგება"
+  },
+  "OV_CAT_STALLED": {
+    "message": "Გაჭედილი"
+  },
+  "OV_CAT_CHECKING": {
+    "message": "Შემოწმება"
+  },
+  "OV_CAT_MOVING": {
+    "message": "Გადატანა"
+  },
+  "OV_CAT_ERRORED": {
+    "message": "Შეცდომიანი"
+  },
+  "noCategory": {
+    "message": "Კატეგორიის გარეშე"
+  },
+  "category": {
+    "message": "Კატეგორია"
+  },
+  "qbForced": {
+    "message": "ნაძალადევი"
+  },
+  "qbMoving": {
+    "message": "Გადატანა"
+  },
+  "qbAllocating": {
+    "message": "Ლოკაცია"
+  },
+  "qbCheckingResumeData": {
+    "message": "Გაგრძელების მონაცემების შემოწმება"
+  },
+  "qbMissingFiles": {
+    "message": "Ნაკლული ფაილები"
+  },
+  "forceStart": {
+    "message": "Ფორსირებული სტარტი"
+  },
+  "firstLastPiecePrio": {
+    "message": "Ჯერ პირველი და ბოლო ნაწილების გადმოწერა"
+  },
+  "superSeeding": {
+    "message": "Სუპერ სიდირების რეჟიმი"
+  },
+  "autoTMM": {
+    "message": "Ტორენტის ავტომატური მართვა"
+  },
+  "contentLayout": {
+    "message": "Შემცველობის განლაგება"
+  },
+  "contentLayoutOriginal": {
+    "message": "Ორიგინალი"
+  },
+  "contentLayoutSubfolder": {
+    "message": "Ქვესაქაღალდის შექმნა"
+  },
+  "contentLayoutNoSubfolder": {
+    "message": "Ქვესაქაღალდის არშექმნა"
+  },
+  "skipChecking": {
+    "message": "ჰეშის შემოწმების გამოტოვება"
+  },
+  "addToTopOfQueue": {
+    "message": "Რიგის თავში დამატება"
+  },
+  "availability": {
+    "message": "Ხელმისაწვდომობა"
+  },
+  "timeActive": {
+    "message": "Აქტიური დრო"
+  },
+  "popularity": {
+    "message": "Პოპულარობა"
+  },
+  "seedingTimeLimit": {
+    "message": "სიდირების დროის ლიმიტი"
+  },
+  "limitNone": {
+    "message": "Ლიმიტის გარეშე"
+  },
+  "contentPath": {
+    "message": "Content path"
+  },
+  "seedingTimeLimitEnabled": {
+    "message": "When seeding time reaches"
+  },
+  "seedingTimeHint": {
+    "message": "The total time the torrent has been seeding"
+  },
+  "shareLimitAction": {
+    "message": "Მაშინ"
+  },
+  "shareLimitActionHint": {
+    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+  },
+  "shareActionStop": {
+    "message": "Ტორენტის გაჩერება"
+  },
+  "shareActionRemove": {
+    "message": "Ტორენტის წაშლა"
+  },
+  "shareActionRemoveFiles": {
+    "message": "Ტორენტის და მისი ფაილების დაშლა"
+  },
+  "addToTopOfQueueHint": {
+    "message": "New torrents go before the ones already waiting"
+  },
+  "autoTmmDefault": {
+    "message": "Ტორენტის ავტომატური მართვა"
+  },
+  "autoTmmHint": {
+    "message": "Torrents follow their category's folder; changing the category moves the files"
+  },
+  "contentLayoutHint": {
+    "message": "How the files of a new torrent are laid out in its folder"
+  },
+  "queueingEnabled": {
+    "message": "Ტორენტის რიგი"
+  },
+  "queueingHint": {
+    "message": "Only so many torrents run at once; the others wait"
+  },
+  "maxActiveTorrents": {
+    "message": "Აქტიური ტორენტების მაქსიმალური რაოდენობა"
+  },
+  "maxActiveTorrentsHint": {
+    "message": "Downloads and seeds together"
+  },
+  "ipFilter": {
+    "message": "IP-ის გაფილტრვა"
+  },
+  "ipFilterEnable": {
+    "message": "IP-ის გაფილტრვა"
+  },
+  "ipFilterHint": {
+    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+  },
+  "ipFilterPath": {
+    "message": "Ფილტრის გზა (.dat, .p2p, .p2b)"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "ტრეკერის პრობლემა"
+  },
+  "trackerError": {
+    "message": "ტრეკერის შეცდომა"
+  },
+  "trackerWarning": {
+    "message": "ტრეკერის გაფრთხილება"
+  },
+  "previewFiles": {
+    "message": "ფაილების არჩევა…"
+  },
+  "previewLoading": {
+    "message": "ფაილების სიის მიღება…"
+  },
+  "previewNoPeers": {
+    "message": "არცერთმა პირმა არ გამოგზავნა ფაილების სია. სცადეთ მოგვიანებით ან დაამატეთ ტორენტი ისე, როგორც არის"
+  },
+  "previewUnreadable": {
+    "message": "ამ ტორენტის ფაილების სიის წაკითხვა შეუძლებელია"
+  },
+  "categories": {
+    "message": "Კატეგორიები"
+  },
+  "categoriesHint": {
+    "message": "Changed on the server at once. Removing one keeps its torrents, but those on automatic management move when a category's folder changes or goes"
+  },
+  "categoryPath": {
+    "message": "საქაღალდე (ცარიელი: ნაგულისხმევის შიგნით)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "Კატეგორიის წაშლა"
+  },
+  "categoryDuplicate": {
+    "message": "ამ სახელით კატეგორია უკვე არსებობს"
+  },
+  "noCategoriesYet": {
+    "message": "კატეგორიები ჯერ არ არის."
+  },
+  "previewChosen": {
+    "message": "$chosen$ ფაილი $total$-დან",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "მაგნიტური ბმულები"
+  },
+  "magnetLinksHint": {
+    "message": "Firefox asks which application to use the first time a magnet is clicked: choose qBittorrent Easy Client. Later it can be changed in Firefox's own settings, under Applications"
+  },
+  "magnetClick": {
+    "message": "მაგნიტურ ბმულზე დაჭერისას"
+  },
+  "magnetClickHint": {
+    "message": "Added at once, it uses the server's default folder and options"
+  },
+  "magnetClickDialog": {
+    "message": "დამატების ფანჯრის გახსნა"
+  },
+  "magnetClickAdd": {
+    "message": "მაშინვე დამატება"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/P"
+  }
+}

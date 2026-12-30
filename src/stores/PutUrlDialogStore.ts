@@ -6,6 +6,8 @@ const PutUrlDialogStore = types.compose(
   BaseDialogStore,
   types.model({
     type: types.literal('putUrl'),
+    /** A link to start with: a magnet clicked on a page */
+    url: types.optional(types.string, ''),
   })
 );
 

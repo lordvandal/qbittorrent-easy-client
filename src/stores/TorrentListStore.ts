@@ -21,6 +21,7 @@ const customLabels = [
   'CHECKING',
   'MOVING',
   'ERRORED',
+  'TRACKER',
 ] as const;
 
 const NO_LABEL = 'NO_LABEL';
@@ -63,6 +64,8 @@ function matchesBuiltIn(torrent: ITorrentStore, label: string): boolean {
       return torrent.qbState === 'moving';
     case 'ERRORED':
       return torrent.hasError;
+    case 'TRACKER':
+      return Boolean(torrent.trackerIssueStr);
     case NO_LABEL:
       return !torrent.labels || torrent.labels.length === 0;
     default:
@@ -73,9 +76,34 @@ function matchesBuiltIn(torrent: ITorrentStore, label: string): boolean {
   }
 }
 
+export type FilterKind = 'state' | 'category' | 'tag';
+
+/** Filters of different kinds narrow the list together, one of each kind */
+export function filterKind({ label, custom }: Filter): FilterKind {
+  if (!custom || label === NO_LABEL) return 'tag';
+  return label.startsWith(CATEGORY_PREFIX) ? 'category' : 'state';
+}
+
+const isAll = ({ label, custom }: Filter): boolean => custom && label === 'ALL';
+
+const matches = (torrent: ITorrentStore, filter: Filter): boolean =>
+  filter.custom
+    ? matchesBuiltIn(torrent, filter.label)
+    : Boolean(torrent.labels?.includes(filter.label));
+
+/** The filters at work: the main one and the ones added to it, without "All" */
+export function activeFilters(config: {
+  selectedLabel: Filter;
+  extraFilters?: readonly Filter[];
+}): Filter[] {
+  return [config.selectedLabel, ...(config.extraFilters ?? [])]
+    .filter((filter) => !isAll(filter))
+    .map(({ label, custom }) => ({ label, custom }));
+}
+
 const sortTorrents = createColumnSorter(torrentColumnMap, torrentSpecialHandlers);
 
-interface Filter {
+export interface Filter {
   label: string;
   custom: boolean;
 }
@@ -113,11 +141,9 @@ const TorrentListStore = types
         // torrents still carry; then "no category"
         const categories = new Set<string>();
         const client = rootStore.client as {
-          settings?: { serverFolders?: { name?: string }[] };
+          settings?: { categories?: { name: string }[] };
         };
-        for (const folder of client.settings?.serverFolders ?? []) {
-          if (folder.name) categories.add(folder.name);
-        }
+        for (const category of client.settings?.categories ?? []) categories.add(category.name);
         for (const torrent of rootStore.client.torrents.values()) {
           if (torrent.category) categories.add(torrent.category);
         }
@@ -144,7 +170,8 @@ const TorrentListStore = types
         // Same maybe-guard as filters: config and client may not be attached yet
         const rootStore = getRoot<{
           config?: {
-            selectedLabel: { label: string; custom: boolean };
+            selectedLabel: Filter;
+            extraFilters?: Filter[];
             hideSeedingTorrents: boolean;
             hideFinishedTorrents: boolean;
             searchQuery: string;
@@ -154,18 +181,10 @@ const TorrentListStore = types
           };
         }>(self);
         if (!rootStore.config || !rootStore.client) return [];
-        const filter = rootStore.config.selectedLabel;
-
+        const active = activeFilters(rootStore.config);
         const result: ITorrentStore[] = [];
         for (const torrent of rootStore.client.torrents.values()) {
-          if (filter.custom) {
-            if (matchesBuiltIn(torrent, filter.label)) result.push(torrent);
-          } else {
-            // Filter by torrent label
-            if (torrent.labels && torrent.labels.includes(filter.label)) {
-              result.push(torrent);
-            }
-          }
+          if (active.every((filter) => matches(torrent, filter))) result.push(torrent);
         }
 
         const { hideSeedingTorrents, hideFinishedTorrents, searchQuery } = rootStore.config;
@@ -224,11 +243,29 @@ const TorrentListStore = types
       /** Whether a category or a search, both in sight, leaves torrents out */
       get isNarrowed(): boolean {
         const { config } = getRoot<{
-          config?: { selectedLabel: { label: string; custom: boolean }; searchQuery: string };
+          config?: { selectedLabel: Filter; extraFilters?: Filter[]; searchQuery: string };
         }>(self);
         if (!config) return false;
-        const { label, custom } = config.selectedLabel;
-        return !!config.searchQuery || !custom || label !== 'ALL';
+        return !!config.searchQuery || activeFilters(config).length > 0;
+      },
+      /**
+       * How many torrents a filter would show beside the ones of other kinds
+       * already at work: what choosing it leads to
+       */
+      filterCount(filter: Filter): number {
+        const rootStore = getRoot<{
+          config?: { selectedLabel: Filter; extraFilters?: Filter[] };
+          client?: { torrents: Map<number, ITorrentStore> };
+        }>(self);
+        if (!rootStore.config || !rootStore.client) return 0;
+        const others = activeFilters(rootStore.config).filter(
+          (other) => filterKind(other) !== filterKind(filter)
+        );
+        let count = 0;
+        for (const torrent of rootStore.client.torrents.values()) {
+          if (matches(torrent, filter) && others.every((other) => matches(torrent, other))) count++;
+        }
+        return count;
       },
       get _sortedIds(): number[] {
         return this.sortedTorrentIds;

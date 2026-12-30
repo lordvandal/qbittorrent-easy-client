@@ -111,6 +111,9 @@ const TorrentDetailsInfoTab = observer(({ torrent, details }: TorrentDetailsInfo
       <div className={`props-summary ${progressClass(torrent)}`}>
         <div className="line">
           <strong>{torrent.stateText}</strong>
+          {torrent.trackerIssueStr && (
+            <span className="tracker-issue">{torrent.trackerIssueStr}</span>
+          )}
           <span className="figures">
             <bdi>{size}</bdi>
             {torrent.eta >= 0 && (

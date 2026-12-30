@@ -3,7 +3,7 @@
     "message": "qBittorrent Easy Client"
   },
   "appDesc": {
-    "message": "Ekstensi menambahkan antarmuka web qBittorrent ke browser Anda"
+    "message": "Kelola torrent di server qBittorrent Anda dari browser: daftar, detail, berkas, peer, tracker, dan batas"
   },
   "lang": {
     "message": "id"
@@ -22,9 +22,6 @@
   },
   "OV_COL_ORDER": {
     "message": "Antrian"
-  },
-  "OV_COL_ORDER_SHORT": {
-    "message": "#"
   },
   "OV_COL_SIZE": {
     "message": "Ukuran"
@@ -47,9 +44,6 @@
   "OV_COL_SEEDS_PEERS": {
     "message": "Seed/Peer"
   },
-  "OV_COL_SEEDS_PEERS_SHORT": {
-    "message": "S/P"
-  },
   "OV_COL_DOWNSPD": {
     "message": "Kec. Unduh"
   },
@@ -69,7 +63,7 @@
     "message": "Rasio"
   },
   "OV_COL_LABEL": {
-    "message": "Label"
+    "message": "Tag"
   },
   "OV_COL_DATE_ADDED": {
     "message": "Ditambahkan"
@@ -108,7 +102,7 @@
     "message": "Tidak Aktif"
   },
   "OV_FL_CHECKED": {
-    "message": "Diperiksa"
+    "message": "Memeriksa"
   },
   "OV_FL_DOWNLOADING": {
     "message": "Mengunduh"
@@ -120,13 +114,13 @@
     "message": "Selesai"
   },
   "OV_FL_PAUSED": {
-    "message": "Dijeda"
+    "message": "Dihentikan"
   },
   "OV_FL_QUEUED": {
     "message": "Dalam Antrian"
   },
   "OV_FL_QUEUED_SEED": {
-    "message": "Antrian Semai"
+    "message": "Antrean semai"
   },
   "OV_FL_STOPPED": {
     "message": "Dihentikan"
@@ -198,7 +192,7 @@
     "message": "Nama Pengguna"
   },
   "DLG_SETTINGS_4_CONN_18": {
-    "message": "Kata Sandi"
+    "message": "Kata sandi atau kunci API"
   },
   "PRS_COL_IP": {
     "message": "IP/Host"
@@ -452,14 +446,8 @@
   "blocklist": {
     "message": "Daftar blokir"
   },
-  "blocklistEnable": {
-    "message": "Aktifkan daftar blokir"
-  },
   "blocklistUrl": {
     "message": "URL daftar blokir"
-  },
-  "blocklistRules": {
-    "message": "Aturan"
   },
   "peerFlags": {
     "message": "Flag"
@@ -474,13 +462,13 @@
     "message": "Maksimum peer per torrent"
   },
   "seedRatioLimited": {
-    "message": "Berhenti menyemai pada rasio"
+    "message": "Saat rasio mencapai"
   },
   "seedRatioLimit": {
     "message": "Batas rasio seed"
   },
   "idleSeedingLimitEnabled": {
-    "message": "Berhenti menyemai jika diam selama"
+    "message": "Saat waktu menyemai tidak aktif mencapai"
   },
   "idleSeedingLimit": {
     "message": "Batas diam"
@@ -522,7 +510,7 @@
     "message": "mnt"
   },
   "OV_CAT_NO_LABEL": {
-    "message": "Tanpa label"
+    "message": "Tanpa tag"
   },
   "startAddedTorrents": {
     "message": "Mulai torrent yang ditambahkan"
@@ -540,7 +528,7 @@
     "message": "Direktori unduhan belum selesai"
   },
   "renamePartialFiles": {
-    "message": "Ganti nama file parsial dengan ekstensi .part"
+    "message": "Ganti nama file parsial dengan ekstensi .!qB"
   },
   "queueSettings": {
     "message": "Antrian"
@@ -612,10 +600,10 @@
     "message": "Uji port"
   },
   "portOpen": {
-    "message": "Port terbuka"
+    "message": "Port dapat dijangkau"
   },
   "portClosed": {
-    "message": "Port tertutup"
+    "message": "Port diblokir firewall"
   },
   "portTesting": {
     "message": "Menguji..."
@@ -720,7 +708,7 @@
     "message": "Batas Waktu Diam"
   },
   "sessionStats": {
-    "message": "$active$ aktif, $paused$ dijeda",
+    "message": "$active$ aktif, $paused$ dihentikan",
     "placeholders": {
       "active": {
         "content": "$1"
@@ -835,7 +823,7 @@
     "message": "Dipakai oleh torrent"
   },
   "OV_CAT_PAUSED": {
-    "message": "Dijeda"
+    "message": "Dihentikan"
   },
   "torrentErrorNoData": {
     "message": "Data tidak ditemukan. Pastikan drive berisi berkas tersambung, lalu gunakan \"Paksa Periksa Ulang\". Untuk mengunduh ulang, mulai torrent setelah pemeriksaan."
@@ -957,10 +945,10 @@
     }
   },
   "optSeeding": {
-    "message": "Berbagi"
+    "message": "Menyemai"
   },
   "seedTimeTitle": {
-    "message": "Hentikan berbagi setelah waktu tertentu, per tracker"
+    "message": "Berhenti menyemai setelah waktu tertentu, per tracker"
   },
   "seedTimeHint": {
     "message": "Torrent yang selesai dihentikan setelah berbagi selama jumlah jam ini. Setiap torrent hanya dihentikan sekali: jalankan lagi dan torrent itu dibiarkan. Diperiksa setiap beberapa menit selama peramban terbuka. Aturan yang dipulihkan dari cadangan dimulai dalam keadaan nonaktif."
@@ -1202,16 +1190,16 @@
     "message": "Masukkan kecepatan dalam bilangan bulat, atau kosongkan jika tanpa batas."
   },
   "addressHint": {
-    "message": "IP atau nama host. Port bawaannya 9091."
+    "message": "IP atau nama host. Port bawaannya 8080."
   },
   "sslHint": {
     "message": "Mengenkripsi komunikasi dengan server"
   },
   "authHint": {
-    "message": "Server meminta nama pengguna dan kata sandi"
+    "message": "Untuk kunci API (qBittorrent 5.2+), kosongkan nama pengguna dan tempel kunci sebagai kata sandi"
   },
   "rpcPathHint": {
-    "message": "Bawaannya /transmission/rpc"
+    "message": "Kosong secara bawaan. Isi jika qBittorrent berada di balik reverse proxy, di dalam subfolder"
   },
   "webPathHint": {
     "message": "Untuk membuka antarmuka web dari ekstensi"
@@ -1253,7 +1241,7 @@
     "message": "Menampilkan kategori ini setiap kali torrent ditambahkan"
   },
   "startAddedHint": {
-    "message": "Jika tidak, torrent baru menunggu dalam keadaan jeda"
+    "message": "Jika tidak, torrent baru menunggu dalam keadaan berhenti"
   },
   "trashHint": {
     "message": "Setelah torrent ditambahkan"
@@ -1305,9 +1293,6 @@
   },
   "lpdHint": {
     "message": "Menemukan peer di jaringan lokal Anda"
-  },
-  "blocklistHint": {
-    "message": "Menolak alamat yang ada di daftar"
   },
   "scheduleHint": {
     "message": "Mengaktifkan batas kecepatan sementara pada jam tertentu"
@@ -1457,7 +1442,7 @@
     "message": "Ruang disk"
   },
   "diskSpaceHint": {
-    "message": "Persentase ruang kosong yang memicu peringatan (qBittorrent 4.0+)"
+    "message": "Persentase ruang kosong yang memicu peringatan"
   },
   "diskSpaceLow": {
     "message": "Ruang disk menipis"
@@ -1567,7 +1552,7 @@
     "message": "Di mana server Anda?"
   },
   "setupAddressIntro": {
-    "message": "qBittorrent harus berjalan dengan akses jarak jauh aktif."
+    "message": "qBittorrent harus berjalan dengan antarmuka web yang aktif."
   },
   "setupAddressLabel": {
     "message": "Alamat qBittorrent"
@@ -1591,7 +1576,7 @@
     "message": "Server Anda dilindungi"
   },
   "setupAccountHint": {
-    "message": "$server$ meminta nama pengguna dan kata sandi qBittorrent.",
+    "message": "$server$ meminta nama pengguna dan kata sandi antarmuka web qBittorrent, atau kunci API.",
     "placeholders": {
       "server": {
         "content": "$1"
@@ -1631,13 +1616,13 @@
     "message": "Server menolak komputer ini"
   },
   "setupDeniedHint": {
-    "message": "Di qBittorrent, tambahkan alamat IP komputer ini ke daftar putih akses jarak jauh, lalu coba lagi."
+    "message": "qBittorrent menolak komputer ini, mungkin karena beberapa kali gagal masuk: tunggu, atau periksa pengaturan pemblokiran di antarmuka web."
   },
   "setupHostRefused": {
     "message": "Server menolak nama ini"
   },
   "setupHostRefusedHint": {
-    "message": "Gunakan alamat IP-nya, atau tambahkan nama ini ke daftar putih host qBittorrent."
+    "message": "Matikan validasi header Host di pengaturan antarmuka web qBittorrent, atau tambahkan nama ini ke domain server."
   },
   "setupNotTransmission": {
     "message": "Ini bukan qBittorrent"
@@ -1649,58 +1634,58 @@
     "message": "Nama pengguna atau kata sandi salah"
   },
   "setupWrongAccountHint": {
-    "message": "Gunakan yang dipilih di qBittorrent untuk akses jarak jauh."
+    "message": "Gunakan nama pengguna dan kata sandi antarmuka web yang diatur di qBittorrent, atau kunci API dengan nama pengguna kosong."
   },
   "setupBackupFailed": {
     "message": "Cadangan online tidak dapat disimpan. Anda dapat mencoba lagi di pengaturan."
   },
   "downloadSpeedLimitEnabled": {
-    "message": "Limit the download speed"
+    "message": "Batasi kecepatan unduh"
   },
   "downloadSpeedLimit": {
-    "message": "Download limit"
+    "message": "Batas Unduh"
   },
   "uploadSpeedLimitEnabled": {
-    "message": "Limit the upload speed"
+    "message": "Batasi kecepatan unggah"
   },
   "uploadSpeedLimit": {
-    "message": "Upload limit"
+    "message": "Batas Unggah"
   },
   "speedLimitHint": {
-    "message": "For all torrents together, while the alternative limits are off"
+    "message": "Untuk semua torrent secara keseluruhan, selama batas alternatif tidak aktif"
   },
   "globalSpeedLimits": {
-    "message": "Global speed limits"
+    "message": "Batas kecepatan global"
   },
   "globalSpeedLimitsHint": {
-    "message": "qBittorrent keeps its limits in KiB/s"
+    "message": "qBittorrent menyimpan batasnya dalam KiB/s"
   },
   "altSpeedLimits": {
-    "message": "Alternative speed limits"
+    "message": "Batas kecepatan alternatif"
   },
   "altSpeedLimitsHint": {
-    "message": "A second pair of limits, switched on by hand or by the schedule below"
+    "message": "Pasangan batas kedua, diaktifkan secara manual atau oleh jadwal di bawah"
   },
   "altSpeedEnabled": {
-    "message": "Use the alternative limits now"
+    "message": "Gunakan batas alternatif sekarang"
   },
   "altSpeedEnabledHint": {
-    "message": "Also the gauge button of the toolbar"
+    "message": "Juga lewat tombol spidometer di bilah alat"
   },
   "altDownloadSpeedLimit": {
-    "message": "Alternative download limit"
+    "message": "Batas unduh alternatif"
   },
   "altUploadSpeedLimit": {
-    "message": "Alternative upload limit"
+    "message": "Batas unggah alternatif"
   },
   "altSpeedValueHint": {
-    "message": "0 means no limit"
+    "message": "0 berarti tanpa batas"
   },
   "sizeUnits": {
-    "message": "Units"
+    "message": "Satuan"
   },
   "sizeUnitsHint": {
-    "message": "Of sizes and speeds"
+    "message": "Untuk ukuran dan kecepatan"
   },
   "sizeUnitsBinary": {
     "message": "KiB, MiB, GiB (1024)"
@@ -1709,168 +1694,230 @@
     "message": "kB, MB, GB (1000)"
   },
   "badgeCount": {
-    "message": "Number shown"
+    "message": "Angka yang ditampilkan"
   },
   "badgeCountDownloading": {
-    "message": "Downloading"
+    "message": "Mengunduh"
   },
   "badgeCountSeeding": {
-    "message": "Seeding"
+    "message": "Menyemai"
   },
   "badgeCountAll": {
-    "message": "All torrents"
+    "message": "Semua"
   },
   "openSettings": {
-    "message": "Settings"
+    "message": "Pengaturan"
   },
   "OV_CAT_STALLED": {
-    "message": "Stalled"
+    "message": "Terhenti"
   },
   "OV_CAT_CHECKING": {
-    "message": "Checking"
+    "message": "Memeriksa"
   },
   "OV_CAT_MOVING": {
-    "message": "Moving"
+    "message": "Memindahkan"
   },
   "OV_CAT_ERRORED": {
-    "message": "Errored"
+    "message": "Bermasalah"
   },
   "noCategory": {
-    "message": "Uncategorized"
+    "message": "Tanpa kategori"
   },
   "category": {
-    "message": "Category"
+    "message": "Kategori"
   },
   "qbForced": {
-    "message": "forced"
+    "message": "dipaksa"
   },
   "qbMoving": {
-    "message": "Moving"
+    "message": "Memindahkan"
   },
   "qbAllocating": {
-    "message": "Allocating"
+    "message": "Mengalokasikan"
   },
   "qbCheckingResumeData": {
-    "message": "Checking resume data"
+    "message": "Memeriksa data kelanjutan"
   },
   "qbMissingFiles": {
-    "message": "Missing files"
+    "message": "Berkas hilang"
   },
   "forceStart": {
-    "message": "Force start"
+    "message": "Paksa mulai"
   },
   "firstLastPiecePrio": {
-    "message": "Download first and last pieces first"
+    "message": "Unduh bagian pertama dan terakhir terlebih dahulu"
   },
   "superSeeding": {
-    "message": "Super seeding mode"
+    "message": "Mode super seeding"
   },
   "autoTMM": {
-    "message": "Automatic torrent management"
+    "message": "Manajemen torrent otomatis"
   },
   "contentLayout": {
-    "message": "Content layout"
+    "message": "Tata letak konten"
   },
   "contentLayoutOriginal": {
-    "message": "Original"
+    "message": "Asli"
   },
   "contentLayoutSubfolder": {
-    "message": "Create subfolder"
+    "message": "Buat subfolder"
   },
   "contentLayoutNoSubfolder": {
-    "message": "Don't create subfolder"
+    "message": "Jangan buat subfolder"
   },
   "skipChecking": {
-    "message": "Skip hash check"
+    "message": "Lewati pemeriksaan hash"
   },
   "addToTopOfQueue": {
-    "message": "Add to top of queue"
+    "message": "Tambahkan ke antrean teratas"
   },
   "availability": {
-    "message": "Availability"
+    "message": "Ketersediaan"
   },
   "timeActive": {
-    "message": "Time active"
+    "message": "Lama aktif"
   },
   "popularity": {
-    "message": "Popularity"
+    "message": "Popularitas"
   },
   "seedingTimeLimit": {
-    "message": "Seeding time limit"
-  },
-  "minutesUnit": {
-    "message": "min"
-  },
-  "limitGlobal": {
-    "message": "Global limit"
+    "message": "Batas waktu menyemai"
   },
   "limitNone": {
-    "message": "No limit"
-  },
-  "limitCustom": {
-    "message": "Custom"
-  },
-  "nextAnnounce": {
-    "message": "Next announce"
+    "message": "Tanpa batas"
   },
   "contentPath": {
-    "message": "Content path"
+    "message": "Lokasi konten"
   },
   "seedingTimeLimitEnabled": {
-    "message": "When seeding time reaches"
+    "message": "Saat total waktu menyemai mencapai"
   },
   "seedingTimeHint": {
-    "message": "The total time the torrent has been seeding"
+    "message": "Total waktu torrent menyemai"
   },
   "shareLimitAction": {
-    "message": "Then"
+    "message": "Lalu"
   },
   "shareLimitActionHint": {
-    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+    "message": "Tindakan qBittorrent saat torrent mencapai salah satu batas di atas"
   },
   "shareActionStop": {
-    "message": "Stop torrent"
+    "message": "Hentikan torrent"
   },
   "shareActionRemove": {
-    "message": "Remove torrent"
+    "message": "Hapus torrent"
   },
   "shareActionRemoveFiles": {
-    "message": "Remove torrent and its files"
+    "message": "Hapus torrent dan berkasnya"
   },
   "addToTopOfQueueHint": {
-    "message": "New torrents go before the ones already waiting"
+    "message": "Torrent baru ditempatkan sebelum torrent yang sudah menunggu"
   },
   "autoTmmDefault": {
-    "message": "Automatic torrent management by default"
+    "message": "Manajemen torrent otomatis secara bawaan"
   },
   "autoTmmHint": {
-    "message": "Torrents follow their category's folder; changing the category moves the files"
+    "message": "Torrent mengikuti folder kategorinya; mengganti kategori akan memindahkan berkas"
   },
   "contentLayoutHint": {
-    "message": "How the files of a new torrent are laid out in its folder"
+    "message": "Bagaimana berkas torrent baru ditata di foldernya"
   },
   "queueingEnabled": {
-    "message": "Torrent queueing"
+    "message": "Antrean torrent"
   },
   "queueingHint": {
-    "message": "Only so many torrents run at once; the others wait"
+    "message": "Hanya sejumlah ini torrent berjalan sekaligus; yang lain menunggu"
   },
   "maxActiveTorrents": {
-    "message": "Max active torrents"
+    "message": "Maks. torrent aktif"
   },
   "maxActiveTorrentsHint": {
-    "message": "Downloads and seeds together"
+    "message": "Unduhan dan semaian secara keseluruhan"
   },
   "ipFilter": {
-    "message": "IP filter"
+    "message": "Filter IP"
   },
   "ipFilterEnable": {
-    "message": "Use an IP filter"
+    "message": "Gunakan filter IP"
   },
   "ipFilterHint": {
-    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+    "message": "Berkas di server qBittorrent: .dat, .p2p, atau .p2b"
   },
   "ipFilterPath": {
-    "message": "Filter file"
+    "message": "Berkas filter"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "Masalah tracker"
+  },
+  "trackerError": {
+    "message": "Kesalahan tracker"
+  },
+  "trackerWarning": {
+    "message": "Peringatan tracker"
+  },
+  "previewFiles": {
+    "message": "Pilih berkas…"
+  },
+  "previewLoading": {
+    "message": "Mengambil daftar berkas…"
+  },
+  "previewNoPeers": {
+    "message": "Tidak ada peer yang mengirim daftar berkas. Coba lagi nanti, atau tambahkan torrent apa adanya"
+  },
+  "previewUnreadable": {
+    "message": "Daftar berkas torrent ini tidak dapat dibaca"
+  },
+  "categories": {
+    "message": "Kategori"
+  },
+  "categoriesHint": {
+    "message": "Perubahan langsung berlaku di server. Menghapus kategori tidak menghapus torrentnya, tetapi torrent dengan manajemen otomatis akan dipindahkan jika folder kategori berubah atau hilang"
+  },
+  "categoryPath": {
+    "message": "Folder (kosong: di dalam folder bawaan)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "Hapus kategori"
+  },
+  "categoryDuplicate": {
+    "message": "Sudah ada kategori dengan nama ini"
+  },
+  "noCategoriesYet": {
+    "message": "Belum ada kategori."
+  },
+  "previewChosen": {
+    "message": "$chosen$ dari $total$ berkas",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "Tautan magnet"
+  },
+  "magnetLinksHint": {
+    "message": "Saat pertama kali tautan magnet diklik, Firefox menanyakan aplikasi mana yang digunakan: pilih qBittorrent Easy Client. Nanti dapat diubah di pengaturan Firefox, pada bagian Aplikasi"
+  },
+  "magnetClick": {
+    "message": "Saat tautan magnet diklik"
+  },
+  "magnetClickHint": {
+    "message": "Penambahan langsung memakai folder dan opsi bawaan server"
+  },
+  "magnetClickDialog": {
+    "message": "Buka jendela penambahan"
+  },
+  "magnetClickAdd": {
+    "message": "Tambahkan langsung"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/P"
   }
 }

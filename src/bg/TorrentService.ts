@@ -1,3 +1,5 @@
+import { listTorrentFiles } from '../tools/infoHash';
+import type { TorrentPreview } from '../types/messages';
 import getLogger from '../tools/getLogger';
 import { normalizeTorrent } from './normalizeTorrent';
 import type { TorrentId } from '../types';
@@ -64,7 +66,6 @@ export interface PeerData {
 
 export interface TorrentAddOptions {
   paused?: boolean;
-  cookies?: string;
   peerLimit?: number;
   bandwidthPriority?: BandwidthPriority;
   filesWanted?: number[];
@@ -80,6 +81,11 @@ export interface TorrentAddOptions {
   skipChecking?: boolean;
   firstLastPiecePrio?: boolean;
   addToTopOfQueue?: boolean;
+  /** The torrent's own limits, in KiB/s */
+  downloadLimit?: number;
+  uploadLimit?: number;
+  /** How many files the preview showed: a magnet's choice needs all of them */
+  fileCount?: number;
 }
 
 /**
@@ -226,6 +232,8 @@ export type QbTorrentFields = {
   reannounceIn?: number;
   /** Minutes; -2 the global limit, -1 none */
   seedingTimeLimit?: number;
+  /** What its trackers answer: 'error', 'warning' or '' */
+  trackerIssue?: string;
 };
 
 /** The qBittorrent switches a torrent has, set one at a time */
@@ -774,7 +782,6 @@ class TorrentService {
       }
       if (options) {
         if (options.paused !== undefined) query.arguments['paused'] = options.paused;
-        if (options.cookies !== undefined) query.arguments['cookies'] = options.cookies;
         if (options.peerLimit !== undefined) query.arguments['peer-limit'] = options.peerLimit;
         if (options.bandwidthPriority !== undefined)
           query.arguments['bandwidthPriority'] = options.bandwidthPriority;
@@ -798,7 +805,11 @@ class TorrentService {
         if (options.contentLayout) query.arguments['qbt-contentLayout'] = options.contentLayout;
         if (options.skipChecking) query.arguments['qbt-skipChecking'] = true;
         if (options.firstLastPiecePrio) query.arguments['qbt-firstLastPiecePrio'] = true;
-        if (options.addToTopOfQueue) query.arguments['qbt-addToTopOfQueue'] = true;
+        if (options.fileCount) query.arguments['qbt-fileCount'] = options.fileCount;
+        if (options.downloadLimit) query.arguments['downloadLimit'] = options.downloadLimit;
+        if (options.uploadLimit) query.arguments['uploadLimit'] = options.uploadLimit;
+        if (options.addToTopOfQueue !== undefined)
+          query.arguments['qbt-addToTopOfQueue'] = options.addToTopOfQueue;
       }
       return query;
     }
@@ -821,6 +832,40 @@ class TorrentService {
       if (torrentDuplicate) {
         this.notifier.torrentIsExistsNotify(torrentDuplicate);
       }
+    });
+  }
+
+  /**
+   * The files of a torrent before it is added. A .torrent is read here, with
+   * the browser's own session like when it is added; a magnet by the server.
+   */
+  async previewTorrent(url: string): Promise<TorrentPreview> {
+    const [link = url] = findTorrentLinksInText(url);
+    const source: TorrentSource = /^magnet:/i.test(link)
+      ? { url: link }
+      : await resolveTorrent({ url: link }, (request, foundOn) =>
+          downloadFileFromUrl(request, { pageUrl: foundOn })
+        );
+    if (source.blob) {
+      const listed = listTorrentFiles(new Uint8Array(await readBlobAsArrayBuffer(source.blob)));
+      if (!listed) throw new Error(getMessage('previewUnreadable'));
+      return listed;
+    }
+    const response = await this.transport.sendAction({
+      method: 'qbt-preview',
+      arguments: { filename: source.url },
+    });
+    return response.arguments as TorrentPreview;
+  }
+
+  changeCategory(
+    change: 'create' | 'edit' | 'remove',
+    name: string,
+    savePath = ''
+  ): Promise<TransmissionResponse> {
+    return this.transport.sendAction({
+      method: 'qbt-category',
+      arguments: { change, name, savePath },
     });
   }
 

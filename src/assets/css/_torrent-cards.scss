@@ -149,6 +149,11 @@
     }
   }
 
+  .tracker-issue {
+    flex: none;
+    color: var(--state-work-text);
+  }
+
   .rate {
     flex: none;
     display: flex;

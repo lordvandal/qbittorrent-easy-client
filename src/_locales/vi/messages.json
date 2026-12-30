@@ -3,7 +3,7 @@
     "message": "qBittorrent Easy Client"
   },
   "appDesc": {
-    "message": "Tiện ích mở rộng thêm giao diện web qBittorrent vào trình duyệt của bạn"
+    "message": "Quản lý các torrent trên máy chủ qBittorrent ngay từ trình duyệt: danh sách, chi tiết, tệp, peer, tracker và giới hạn"
   },
   "lang": {
     "message": "vi"
@@ -22,9 +22,6 @@
   },
   "OV_COL_ORDER": {
     "message": "Hàng đợi"
-  },
-  "OV_COL_ORDER_SHORT": {
-    "message": "#"
   },
   "OV_COL_SIZE": {
     "message": "Kích thước"
@@ -46,9 +43,6 @@
   },
   "OV_COL_SEEDS_PEERS": {
     "message": "Seed/Peer"
-  },
-  "OV_COL_SEEDS_PEERS_SHORT": {
-    "message": "S/P"
   },
   "OV_COL_DOWNSPD": {
     "message": "Tốc độ tải"
@@ -108,7 +102,7 @@
     "message": "Không hoạt động"
   },
   "OV_FL_CHECKED": {
-    "message": "Đã kiểm tra"
+    "message": "Đang kiểm tra"
   },
   "OV_FL_DOWNLOADING": {
     "message": "Đang tải"
@@ -120,7 +114,7 @@
     "message": "Hoàn tất"
   },
   "OV_FL_PAUSED": {
-    "message": "Tạm dừng"
+    "message": "Đã dừng"
   },
   "OV_FL_QUEUED": {
     "message": "Trong hàng đợi"
@@ -153,7 +147,7 @@
     "message": "Dừng"
   },
   "ML_FORCE_RECHECK": {
-    "message": "Bắt buộc kiểm tra lại"
+    "message": "Buộc kiểm tra lại"
   },
   "ML_REMOVE": {
     "message": "Xóa"
@@ -198,7 +192,7 @@
     "message": "Tên đăng nhập"
   },
   "DLG_SETTINGS_4_CONN_18": {
-    "message": "Mật khẩu"
+    "message": "Mật khẩu hoặc khóa API"
   },
   "PRS_COL_IP": {
     "message": "IP/Host"
@@ -452,14 +446,8 @@
   "blocklist": {
     "message": "Danh sách chặn"
   },
-  "blocklistEnable": {
-    "message": "Bật danh sách chặn"
-  },
   "blocklistUrl": {
     "message": "URL danh sách chặn"
-  },
-  "blocklistRules": {
-    "message": "Quy tắc"
   },
   "peerFlags": {
     "message": "Cờ"
@@ -474,13 +462,13 @@
     "message": "Số peer tối đa mỗi torrent"
   },
   "seedRatioLimited": {
-    "message": "Dừng chia sẻ khi đạt tỷ lệ"
+    "message": "Khi tỷ lệ đạt"
   },
   "seedRatioLimit": {
     "message": "Giới hạn tỷ lệ chia sẻ"
   },
   "idleSeedingLimitEnabled": {
-    "message": "Dừng chia sẻ nếu không hoạt động trong"
+    "message": "Khi thời gian chia sẻ không hoạt động đạt"
   },
   "idleSeedingLimit": {
     "message": "Giới hạn không hoạt động"
@@ -540,7 +528,7 @@
     "message": "Thư mục chưa hoàn tất"
   },
   "renamePartialFiles": {
-    "message": "Thêm phần mở rộng .part vào tập tin chưa hoàn tất"
+    "message": "Thêm phần mở rộng .!qB vào tập tin chưa hoàn tất"
   },
   "queueSettings": {
     "message": "Hàng đợi"
@@ -612,10 +600,10 @@
     "message": "Kiểm tra cổng"
   },
   "portOpen": {
-    "message": "Cổng đang mở"
+    "message": "Cổng truy cập được"
   },
   "portClosed": {
-    "message": "Cổng bị đóng"
+    "message": "Cổng bị tường lửa chặn"
   },
   "portTesting": {
     "message": "Đang kiểm tra..."
@@ -720,7 +708,7 @@
     "message": "Thời gian chờ không hoạt động"
   },
   "sessionStats": {
-    "message": "$active$ đang hoạt động, $paused$ tạm dừng",
+    "message": "$active$ đang hoạt động, $paused$ đã dừng",
     "placeholders": {
       "active": {
         "content": "$1"
@@ -835,16 +823,16 @@
     "message": "Đang được torrent dùng"
   },
   "OV_CAT_PAUSED": {
-    "message": "Tạm dừng"
+    "message": "Đã dừng"
   },
   "torrentErrorNoData": {
-    "message": "Không tìm thấy dữ liệu. Hãy đảm bảo ổ đĩa chứa tệp đã được kết nối, rồi dùng \"Bắt buộc kiểm tra lại\". Để tải lại, hãy khởi động torrent sau khi kiểm tra."
+    "message": "Không tìm thấy dữ liệu. Hãy đảm bảo ổ đĩa chứa tệp đã được kết nối, rồi dùng \"Buộc kiểm tra lại\". Để tải lại, hãy khởi động torrent sau khi kiểm tra."
   },
   "torrentErrorNoDataPaused": {
-    "message": "Đã tạm dừng vì không tìm thấy dữ liệu. Hãy đảm bảo ổ đĩa chứa tệp đã được kết nối, rồi dùng lại \"Bắt buộc kiểm tra lại\". Để tải lại, hãy khởi động torrent."
+    "message": "Đã tạm dừng vì không tìm thấy dữ liệu. Hãy đảm bảo ổ đĩa chứa tệp đã được kết nối, rồi dùng lại \"Buộc kiểm tra lại\". Để tải lại, hãy khởi động torrent."
   },
   "torrentErrorCorruptPiece": {
-    "message": "Mảnh số $piece$ bị hỏng: hãy dùng \"Bắt buộc kiểm tra lại\".",
+    "message": "Mảnh số $piece$ bị hỏng: hãy dùng \"Buộc kiểm tra lại\".",
     "placeholders": {
       "piece": {
         "content": "$1"
@@ -1202,16 +1190,16 @@
     "message": "Nhập tốc độ bằng số nguyên, hoặc để trống nếu không giới hạn."
   },
   "addressHint": {
-    "message": "IP hoặc tên máy. Cổng mặc định là 9091."
+    "message": "IP hoặc tên máy. Cổng mặc định là 8080."
   },
   "sslHint": {
     "message": "Mã hóa trao đổi với máy chủ"
   },
   "authHint": {
-    "message": "Máy chủ yêu cầu tên người dùng và mật khẩu"
+    "message": "Nếu dùng khóa API (qBittorrent 5.2+), hãy để trống tên đăng nhập và dán khóa vào ô mật khẩu"
   },
   "rpcPathHint": {
-    "message": "Mặc định là /transmission/rpc"
+    "message": "Mặc định để trống. Hãy điền khi qBittorrent nằm sau proxy ngược, trong một thư mục con"
   },
   "webPathHint": {
     "message": "Để mở giao diện web từ tiện ích"
@@ -1253,7 +1241,7 @@
     "message": "Hiện danh mục này mỗi khi thêm torrent"
   },
   "startAddedHint": {
-    "message": "Nếu không, torrent mới sẽ chờ ở trạng thái tạm dừng"
+    "message": "Nếu không, torrent mới sẽ chờ ở trạng thái dừng"
   },
   "trashHint": {
     "message": "Sau khi torrent đã được thêm"
@@ -1305,9 +1293,6 @@
   },
   "lpdHint": {
     "message": "Tìm peer trong mạng nội bộ của bạn"
-  },
-  "blocklistHint": {
-    "message": "Từ chối các địa chỉ trong danh sách"
   },
   "scheduleHint": {
     "message": "Bật giới hạn tốc độ tạm thời vào giờ cố định"
@@ -1457,7 +1442,7 @@
     "message": "Dung lượng đĩa"
   },
   "diskSpaceHint": {
-    "message": "Tỷ lệ dung lượng trống mà dưới mức đó sẽ cảnh báo (qBittorrent 4.0+)"
+    "message": "Tỷ lệ dung lượng trống mà dưới mức đó sẽ cảnh báo"
   },
   "diskSpaceLow": {
     "message": "Sắp hết dung lượng đĩa"
@@ -1567,7 +1552,7 @@
     "message": "Máy chủ của bạn ở đâu?"
   },
   "setupAddressIntro": {
-    "message": "qBittorrent phải đang chạy và bật truy cập từ xa."
+    "message": "qBittorrent phải đang chạy và đã bật giao diện web."
   },
   "setupAddressLabel": {
     "message": "Địa chỉ qBittorrent"
@@ -1591,7 +1576,7 @@
     "message": "Máy chủ của bạn được bảo vệ"
   },
   "setupAccountHint": {
-    "message": "$server$ yêu cầu tên người dùng và mật khẩu của qBittorrent.",
+    "message": "$server$ yêu cầu tên đăng nhập và mật khẩu của giao diện web qBittorrent, hoặc một khóa API.",
     "placeholders": {
       "server": {
         "content": "$1"
@@ -1631,13 +1616,13 @@
     "message": "Máy chủ từ chối máy tính này"
   },
   "setupDeniedHint": {
-    "message": "Trong qBittorrent, thêm địa chỉ IP của máy tính này vào danh sách cho phép truy cập từ xa, rồi thử lại."
+    "message": "qBittorrent đang từ chối máy tính này, có thể do đăng nhập sai nhiều lần: hãy chờ, hoặc kiểm tra cài đặt chặn trong giao diện web."
   },
   "setupHostRefused": {
     "message": "Máy chủ từ chối tên này"
   },
   "setupHostRefusedHint": {
-    "message": "Hãy dùng địa chỉ IP, hoặc thêm tên này vào danh sách máy chủ được phép của qBittorrent."
+    "message": "Tắt xác thực tiêu đề Host trong cài đặt giao diện web của qBittorrent, hoặc thêm tên này vào danh sách tên miền máy chủ."
   },
   "setupNotTransmission": {
     "message": "Đây không phải là qBittorrent"
@@ -1649,58 +1634,58 @@
     "message": "Sai tên người dùng hoặc mật khẩu"
   },
   "setupWrongAccountHint": {
-    "message": "Dùng thông tin đã chọn trong qBittorrent cho truy cập từ xa."
+    "message": "Dùng tên đăng nhập và mật khẩu giao diện web đã đặt trong qBittorrent, hoặc khóa API với tên đăng nhập để trống."
   },
   "setupBackupFailed": {
     "message": "Không thể lưu bản sao lưu trực tuyến. Bạn có thể thử lại trong phần cài đặt."
   },
   "downloadSpeedLimitEnabled": {
-    "message": "Limit the download speed"
+    "message": "Giới hạn tốc độ tải xuống"
   },
   "downloadSpeedLimit": {
-    "message": "Download limit"
+    "message": "Giới hạn tải xuống"
   },
   "uploadSpeedLimitEnabled": {
-    "message": "Limit the upload speed"
+    "message": "Giới hạn tốc độ tải lên"
   },
   "uploadSpeedLimit": {
-    "message": "Upload limit"
+    "message": "Giới hạn tải lên"
   },
   "speedLimitHint": {
-    "message": "For all torrents together, while the alternative limits are off"
+    "message": "Cho tất cả torrent cộng lại, khi giới hạn thay thế đang tắt"
   },
   "globalSpeedLimits": {
-    "message": "Global speed limits"
+    "message": "Giới hạn tốc độ chung"
   },
   "globalSpeedLimitsHint": {
-    "message": "qBittorrent keeps its limits in KiB/s"
+    "message": "qBittorrent lưu các giới hạn theo KiB/s"
   },
   "altSpeedLimits": {
-    "message": "Alternative speed limits"
+    "message": "Giới hạn tốc độ thay thế"
   },
   "altSpeedLimitsHint": {
-    "message": "A second pair of limits, switched on by hand or by the schedule below"
+    "message": "Cặp giới hạn thứ hai, bật thủ công hoặc theo lịch bên dưới"
   },
   "altSpeedEnabled": {
-    "message": "Use the alternative limits now"
+    "message": "Dùng giới hạn thay thế ngay bây giờ"
   },
   "altSpeedEnabledHint": {
-    "message": "Also the gauge button of the toolbar"
+    "message": "Cũng có thể bật bằng nút đồng hồ tốc độ trên thanh công cụ"
   },
   "altDownloadSpeedLimit": {
-    "message": "Alternative download limit"
+    "message": "Giới hạn tải xuống thay thế"
   },
   "altUploadSpeedLimit": {
-    "message": "Alternative upload limit"
+    "message": "Giới hạn tải lên thay thế"
   },
   "altSpeedValueHint": {
-    "message": "0 means no limit"
+    "message": "0 nghĩa là không giới hạn"
   },
   "sizeUnits": {
-    "message": "Units"
+    "message": "Đơn vị"
   },
   "sizeUnitsHint": {
-    "message": "Of sizes and speeds"
+    "message": "Cho kích thước và tốc độ"
   },
   "sizeUnitsBinary": {
     "message": "KiB, MiB, GiB (1024)"
@@ -1709,168 +1694,230 @@
     "message": "kB, MB, GB (1000)"
   },
   "badgeCount": {
-    "message": "Number shown"
+    "message": "Số hiển thị"
   },
   "badgeCountDownloading": {
-    "message": "Downloading"
+    "message": "Đang tải"
   },
   "badgeCountSeeding": {
-    "message": "Seeding"
+    "message": "Đang chia sẻ"
   },
   "badgeCountAll": {
-    "message": "All torrents"
+    "message": "Tất cả"
   },
   "openSettings": {
-    "message": "Settings"
+    "message": "Cài đặt"
   },
   "OV_CAT_STALLED": {
-    "message": "Stalled"
+    "message": "Bị đình trệ"
   },
   "OV_CAT_CHECKING": {
-    "message": "Checking"
+    "message": "Đang kiểm tra"
   },
   "OV_CAT_MOVING": {
-    "message": "Moving"
+    "message": "Đang di chuyển"
   },
   "OV_CAT_ERRORED": {
-    "message": "Errored"
+    "message": "Bị lỗi"
   },
   "noCategory": {
-    "message": "Uncategorized"
+    "message": "Chưa phân loại"
   },
   "category": {
-    "message": "Category"
+    "message": "Danh mục"
   },
   "qbForced": {
-    "message": "forced"
+    "message": "bắt buộc"
   },
   "qbMoving": {
-    "message": "Moving"
+    "message": "Đang di chuyển"
   },
   "qbAllocating": {
-    "message": "Allocating"
+    "message": "Đang cấp phát dung lượng"
   },
   "qbCheckingResumeData": {
-    "message": "Checking resume data"
+    "message": "Đang kiểm tra dữ liệu tiếp tục"
   },
   "qbMissingFiles": {
-    "message": "Missing files"
+    "message": "Thiếu tệp"
   },
   "forceStart": {
-    "message": "Force start"
+    "message": "Buộc bắt đầu"
   },
   "firstLastPiecePrio": {
-    "message": "Download first and last pieces first"
+    "message": "Tải phần đầu và phần cuối trước"
   },
   "superSeeding": {
-    "message": "Super seeding mode"
+    "message": "Chế độ siêu chia sẻ"
   },
   "autoTMM": {
-    "message": "Automatic torrent management"
+    "message": "Quản lý torrent tự động"
   },
   "contentLayout": {
-    "message": "Content layout"
+    "message": "Bố cục nội dung"
   },
   "contentLayoutOriginal": {
-    "message": "Original"
+    "message": "Gốc"
   },
   "contentLayoutSubfolder": {
-    "message": "Create subfolder"
+    "message": "Tạo thư mục con"
   },
   "contentLayoutNoSubfolder": {
-    "message": "Don't create subfolder"
+    "message": "Không tạo thư mục con"
   },
   "skipChecking": {
-    "message": "Skip hash check"
+    "message": "Bỏ qua kiểm tra hash"
   },
   "addToTopOfQueue": {
-    "message": "Add to top of queue"
+    "message": "Thêm vào đầu hàng đợi"
   },
   "availability": {
-    "message": "Availability"
+    "message": "Mức khả dụng"
   },
   "timeActive": {
-    "message": "Time active"
+    "message": "Thời gian hoạt động"
   },
   "popularity": {
-    "message": "Popularity"
+    "message": "Độ phổ biến"
   },
   "seedingTimeLimit": {
-    "message": "Seeding time limit"
-  },
-  "minutesUnit": {
-    "message": "min"
-  },
-  "limitGlobal": {
-    "message": "Global limit"
+    "message": "Giới hạn thời gian chia sẻ"
   },
   "limitNone": {
-    "message": "No limit"
-  },
-  "limitCustom": {
-    "message": "Custom"
-  },
-  "nextAnnounce": {
-    "message": "Next announce"
+    "message": "Không giới hạn"
   },
   "contentPath": {
-    "message": "Content path"
+    "message": "Đường dẫn nội dung"
   },
   "seedingTimeLimitEnabled": {
-    "message": "When seeding time reaches"
+    "message": "Khi tổng thời gian chia sẻ đạt"
   },
   "seedingTimeHint": {
-    "message": "The total time the torrent has been seeding"
+    "message": "Tổng thời gian torrent đã chia sẻ"
   },
   "shareLimitAction": {
-    "message": "Then"
+    "message": "Sau đó"
   },
   "shareLimitActionHint": {
-    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+    "message": "qBittorrent sẽ làm gì khi torrent đạt một trong các giới hạn trên"
   },
   "shareActionStop": {
-    "message": "Stop torrent"
+    "message": "Dừng torrent"
   },
   "shareActionRemove": {
-    "message": "Remove torrent"
+    "message": "Xóa torrent"
   },
   "shareActionRemoveFiles": {
-    "message": "Remove torrent and its files"
+    "message": "Xóa torrent và các tệp"
   },
   "addToTopOfQueueHint": {
-    "message": "New torrents go before the ones already waiting"
+    "message": "Torrent mới được xếp trước các torrent đang chờ"
   },
   "autoTmmDefault": {
-    "message": "Automatic torrent management by default"
+    "message": "Mặc định quản lý torrent tự động"
   },
   "autoTmmHint": {
-    "message": "Torrents follow their category's folder; changing the category moves the files"
+    "message": "Torrent được lưu trong thư mục của danh mục; đổi danh mục sẽ di chuyển tệp"
   },
   "contentLayoutHint": {
-    "message": "How the files of a new torrent are laid out in its folder"
+    "message": "Cách sắp xếp các tệp của torrent mới trong thư mục"
   },
   "queueingEnabled": {
-    "message": "Torrent queueing"
+    "message": "Hàng đợi torrent"
   },
   "queueingHint": {
-    "message": "Only so many torrents run at once; the others wait"
+    "message": "Chỉ chừng này torrent chạy cùng lúc; số còn lại phải chờ"
   },
   "maxActiveTorrents": {
-    "message": "Max active torrents"
+    "message": "Số torrent hoạt động tối đa"
   },
   "maxActiveTorrentsHint": {
-    "message": "Downloads and seeds together"
+    "message": "Tính chung cả tải xuống và chia sẻ"
   },
   "ipFilter": {
-    "message": "IP filter"
+    "message": "Bộ lọc IP"
   },
   "ipFilterEnable": {
-    "message": "Use an IP filter"
+    "message": "Dùng bộ lọc IP"
   },
   "ipFilterHint": {
-    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+    "message": "Một tệp trên máy chủ qBittorrent: .dat, .p2p hoặc .p2b"
   },
   "ipFilterPath": {
-    "message": "Filter file"
+    "message": "Tệp bộ lọc"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "Sự cố tracker"
+  },
+  "trackerError": {
+    "message": "Lỗi tracker"
+  },
+  "trackerWarning": {
+    "message": "Cảnh báo từ tracker"
+  },
+  "previewFiles": {
+    "message": "Chọn tệp…"
+  },
+  "previewLoading": {
+    "message": "Đang lấy danh sách tệp…"
+  },
+  "previewNoPeers": {
+    "message": "Không có peer nào gửi danh sách tệp. Hãy thử lại sau, hoặc thêm toàn bộ torrent"
+  },
+  "previewUnreadable": {
+    "message": "Không thể đọc danh sách tệp của torrent này"
+  },
+  "categories": {
+    "message": "Danh mục"
+  },
+  "categoriesHint": {
+    "message": "Thay đổi có hiệu lực ngay trên máy chủ. Xóa danh mục vẫn giữ lại các torrent, nhưng những torrent được quản lý tự động sẽ bị di chuyển khi thư mục của danh mục thay đổi hoặc không còn"
+  },
+  "categoryPath": {
+    "message": "Thư mục (để trống: nằm trong thư mục mặc định)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "Xóa danh mục"
+  },
+  "categoryDuplicate": {
+    "message": "Đã có danh mục mang tên này"
+  },
+  "noCategoriesYet": {
+    "message": "Chưa có danh mục nào."
+  },
+  "previewChosen": {
+    "message": "$chosen$ trong số $total$ tệp",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "Liên kết magnet"
+  },
+  "magnetLinksHint": {
+    "message": "Lần đầu nhấp vào liên kết magnet, Firefox sẽ hỏi dùng ứng dụng nào: hãy chọn qBittorrent Easy Client. Sau này có thể đổi trong phần Ứng dụng của cài đặt Firefox"
+  },
+  "magnetClick": {
+    "message": "Khi nhấp vào liên kết magnet"
+  },
+  "magnetClickHint": {
+    "message": "Thêm ngay sẽ dùng thư mục và tùy chọn mặc định của máy chủ"
+  },
+  "magnetClickDialog": {
+    "message": "Mở cửa sổ thêm torrent"
+  },
+  "magnetClickAdd": {
+    "message": "Thêm ngay"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/P"
   }
 }

@@ -1,0 +1,1923 @@
+{
+  "appName": {
+    "message": "qBittorrent Easy Client"
+  },
+  "appDesc": {
+    "message": "Halda oma qBittorrenti serveri torrenteid brauserist: loend, üksikasjad, failid, partnerid, jälgijad ja piirangud"
+  },
+  "lang": {
+    "message": "et"
+  },
+  "sizeList": {
+    "message": "[\"B\", \"kB\", \"MB\", \"GB\", \"TB\", \"PB\", \"EB\"]"
+  },
+  "sizePsList": {
+    "message": "[\"B/s\", \"kB/s\", \"MB/s\", \"GB/s\", \"TB/s\", \"PB/s\", \"EB/s\"]"
+  },
+  "timeOutList": {
+    "message": "[\"w\", \"d\", \"h\", \"m\", \"s\"]"
+  },
+  "OV_COL_NAME": {
+    "message": "Nimi"
+  },
+  "OV_COL_ORDER": {
+    "message": "Järjekord"
+  },
+  "OV_COL_SIZE": {
+    "message": "Suurus"
+  },
+  "OV_COL_REMAINING": {
+    "message": "Järelejäänud"
+  },
+  "OV_COL_DONE": {
+    "message": "%"
+  },
+  "OV_COL_STATUS": {
+    "message": "Olek"
+  },
+  "OV_COL_SEEDS": {
+    "message": "Seemneid"
+  },
+  "OV_COL_PEERS": {
+    "message": "Partnerid"
+  },
+  "OV_COL_SEEDS_PEERS": {
+    "message": "Seeds/Peers"
+  },
+  "OV_COL_DOWNSPD": {
+    "message": "Alla Kiirus"
+  },
+  "OV_COL_UPSPD": {
+    "message": "Üles Kiirus"
+  },
+  "OV_COL_ETA": {
+    "message": "EETA"
+  },
+  "OV_COL_UPPED": {
+    "message": "Üleslaaditud"
+  },
+  "OV_COL_DOWNLOADED": {
+    "message": "Allalaaditud"
+  },
+  "OV_COL_SHARED": {
+    "message": "Suhe"
+  },
+  "OV_COL_LABEL": {
+    "message": "Sildid"
+  },
+  "OV_COL_DATE_ADDED": {
+    "message": "Lisatud"
+  },
+  "OV_COL_DATE_COMPLETED": {
+    "message": "Lõpetatud"
+  },
+  "Actions": {
+    "message": "Toimingud"
+  },
+  "FI_COL_NAME": {
+    "message": "Nimi"
+  },
+  "FI_COL_SIZE": {
+    "message": "Suurus"
+  },
+  "FI_COL_PRIO": {
+    "message": "Prioriteet"
+  },
+  "OV_FL_SEEDING": {
+    "message": "Jagamisel"
+  },
+  "OV_CAT_ACTIVE": {
+    "message": "Aktiivsed"
+  },
+  "OV_CAT_ALL": {
+    "message": "Kõik"
+  },
+  "OV_CAT_COMPL": {
+    "message": "Lõpetatud"
+  },
+  "OV_CAT_DL": {
+    "message": "Allalaadimisel"
+  },
+  "OV_CAT_INACTIVE": {
+    "message": "Mitteaktiivsed"
+  },
+  "OV_FL_CHECKED": {
+    "message": "Kontrollin"
+  },
+  "OV_FL_DOWNLOADING": {
+    "message": "Allalaadimisel"
+  },
+  "OV_FL_ERROR": {
+    "message": "Viga"
+  },
+  "OV_FL_FINISHED": {
+    "message": "Lõpetatud"
+  },
+  "OV_FL_PAUSED": {
+    "message": "Peatatud"
+  },
+  "OV_FL_QUEUED": {
+    "message": "Järjekorras"
+  },
+  "OV_FL_QUEUED_SEED": {
+    "message": "Ootejärjekorras jagamiseks"
+  },
+  "OV_FL_STOPPED": {
+    "message": "Peatatud"
+  },
+  "OV_FL_STALLED": {
+    "message": "Ootel"
+  },
+  "MF_DONT": {
+    "message": "Ära lae alla"
+  },
+  "MF_HIGH": {
+    "message": "Kõrge"
+  },
+  "MF_LOW": {
+    "message": "Madal"
+  },
+  "MF_NORMAL": {
+    "message": "Tavaline"
+  },
+  "ML_START": {
+    "message": "Käivita"
+  },
+  "ML_STOP": {
+    "message": "Stop"
+  },
+  "ML_FORCE_RECHECK": {
+    "message": "Sunni ülekontrolli"
+  },
+  "ML_REMOVE": {
+    "message": "Eemalda"
+  },
+  "ML_REMOVE_AND": {
+    "message": "Remove And"
+  },
+  "ML_DELETE_TORRENT": {
+    "message": "Delete .torrent"
+  },
+  "ML_DELETE_DATATORRENT": {
+    "message": "Delete .torrent + Data"
+  },
+  "MENU_UNLIMITED": {
+    "message": "Piiramatu"
+  },
+  "Open_file": {
+    "message": "Lisa Torrenti Fail..."
+  },
+  "ST_CAPT_WEBUI": {
+    "message": "Web UI"
+  },
+  "MM_FILE_ADD_URL": {
+    "message": "Lisa Torrenti Link..."
+  },
+  "STM_TORRENTS_RESUMEALL": {
+    "message": "Jätka kõiki"
+  },
+  "STM_TORRENTS_PAUSEALL": {
+    "message": "Peata kõik"
+  },
+  "DLG_BTN_CLOSE": {
+    "message": "Sulge"
+  },
+  "DLG_BTN_CANCEL": {
+    "message": "Tühista"
+  },
+  "DLG_BTN_APPLY": {
+    "message": "Rakenda"
+  },
+  "DLG_SETTINGS_4_CONN_16": {
+    "message": "Kasutajanimi"
+  },
+  "DLG_SETTINGS_4_CONN_18": {
+    "message": "Parool või API-võti"
+  },
+  "PRS_COL_IP": {
+    "message": "IP/Host"
+  },
+  "PRS_COL_CLIENT": {
+    "message": "Klient"
+  },
+  "PRS_COL_PORT": {
+    "message": "Port"
+  },
+  "defaultPath": {
+    "message": "Vaikekaust"
+  },
+  "add": {
+    "message": "Lisa"
+  },
+  "up": {
+    "message": "Liiguta üles"
+  },
+  "down": {
+    "message": "Liiguta alla"
+  },
+  "update": {
+    "message": "Uuenda"
+  },
+  "torrentAdded": {
+    "message": "Torrent on lisatud!"
+  },
+  "unexpectedError": {
+    "message": "Ootamatu viga!"
+  },
+  "fileSizeError": {
+    "message": "File is too large"
+  },
+  "privateRedirect": {
+    "message": "The link leads to an address on a private network, so it was not followed."
+  },
+  "backupTooBig": {
+    "message": "This backup is too large for the browser's online storage. The one already there was kept."
+  },
+  "addInTorrentClient": {
+    "message": "Lisa qBittorrenti"
+  },
+  "currentDirectory": {
+    "message": "Current directory"
+  },
+  "openInTab": {
+    "message": "Ava kaardil"
+  },
+  "optCtx": {
+    "message": "Kontekstimenüü"
+  },
+  "backup": {
+    "message": "Backup"
+  },
+  "restore": {
+    "message": "Taasta"
+  },
+  "restoreHint": {
+    "message": "Replaces all current settings."
+  },
+  "loadCurrentConfig": {
+    "message": "Load current config"
+  },
+  "configData": {
+    "message": "Configuration data"
+  },
+  "clickLoadConfig": {
+    "message": "Load the current config to see your settings."
+  },
+  "useSSL": {
+    "message": "Use SSL"
+  },
+  "path": {
+    "message": "Asukoht"
+  },
+  "hideSeedStatusItem": {
+    "message": "Hide seeding torrents"
+  },
+  "hideFinishStatusItem": {
+    "message": "Hide finished torrents"
+  },
+  "showSpeedGraph": {
+    "message": "Show speed graph"
+  },
+  "popupUpdateInterval": {
+    "message": "List refresh interval"
+  },
+  "showNotificationOnDownloadComplete": {
+    "message": "Notify when a download completes"
+  },
+  "displayActiveTorrentCountIcon": {
+    "message": "Show a number on the icon"
+  },
+  "backgroundUpdateInterval": {
+    "message": "Background refresh interval"
+  },
+  "selectDownloadCategoryOnAddItemFromContextMenu": {
+    "message": "Open “Downloading” after adding a torrent"
+  },
+  "treeViewContextMenu": {
+    "message": "Group folders as tree"
+  },
+  "showDefaultFolderContextMenuItem": {
+    "message": "Show \"Default path\" option"
+  },
+  "dirList": {
+    "message": "Download directories"
+  },
+  "dirListHint": {
+    "message": "Right-click a torrent link to choose destination"
+  },
+  "options": {
+    "message": "Valikud"
+  },
+  "optSaveInCloud": {
+    "message": "Save to cloud"
+  },
+  "toRestore": {
+    "message": "Taasta"
+  },
+  "optGetFromCloud": {
+    "message": "Get from cloud"
+  },
+  "optClearCloudStorage": {
+    "message": "Remove from cloud"
+  },
+  "confirmRestore": {
+    "message": "Are you sure you want to restore this configuration? This will overwrite all current settings."
+  },
+  "confirmClearCloud": {
+    "message": "Are you sure you want to clear the cloud backup?"
+  },
+  "showFileList": {
+    "message": "List of files"
+  },
+  "selectAll": {
+    "message": "Vali kõik"
+  },
+  "refresh": {
+    "message": "Värskenda"
+  },
+  "checkSettings": {
+    "message": "Check the settings"
+  },
+  "showFreeSpace": {
+    "message": "Show free disk space"
+  },
+  "freeSpace": {
+    "message": "Vaba ruumi"
+  },
+  "startNow": {
+    "message": "Käivita kohe"
+  },
+  "rename": {
+    "message": "Ümbernimeta"
+  },
+  "renameText": {
+    "message": "Sisesta faili nimi"
+  },
+  "move": {
+    "message": "Määra asukoht"
+  },
+  "moveNewPath": {
+    "message": "Sisesta uus asukoht"
+  },
+  "guiPath": {
+    "message": "Web interface path"
+  },
+  "altSpeedEnable": {
+    "message": "Ajutised kiiruspiirangud"
+  },
+  "torrentFileIsExists": {
+    "message": "Torrent on juba varem lisatud"
+  },
+  "reannounce": {
+    "message": "Küsi jälitajalt veel partnereid"
+  },
+  "extra": {
+    "message": "Extra"
+  },
+  "queueTop": {
+    "message": "Esimeseks Järjekorras"
+  },
+  "queueBottom": {
+    "message": "Järjekorras viimaseks"
+  },
+  "requireAuthentication": {
+    "message": "Audentimine"
+  },
+  "badgeColor": {
+    "message": "Icon badge color"
+  },
+  "magnetUri": {
+    "message": "Magneti link"
+  },
+  "copy": {
+    "message": "Kopeeri"
+  },
+  "shortName": {
+    "message": "Short name (optional)"
+  },
+  "search": {
+    "message": "Otsi"
+  },
+  "theme": {
+    "message": "Värvi teema"
+  },
+  "themeSystem": {
+    "message": "Süsteem"
+  },
+  "themeLight": {
+    "message": "Hele"
+  },
+  "themeDark": {
+    "message": "Tume"
+  },
+  "openOptions": {
+    "message": "Ava seaded"
+  },
+  "properties": {
+    "message": "Omadused"
+  },
+  "copyName": {
+    "message": "Kopeeri: Nimi"
+  },
+  "copyHash": {
+    "message": "Kopeeri: hash"
+  },
+  "sessionTotals": {
+    "message": "Aktiivne seanss"
+  },
+  "responseEmpty": {
+    "message": "Response is empty"
+  },
+  "clearSearch": {
+    "message": "Tühjenda otsing"
+  },
+  "errorRetry": {
+    "message": "Retry"
+  },
+  "errorDetails": {
+    "message": "Üksikasjad"
+  },
+  "speedGraph": {
+    "message": "Speed graph"
+  },
+  "optServer": {
+    "message": "Server"
+  },
+  "blocklist": {
+    "message": "Blokinimekiri"
+  },
+  "blocklistUrl": {
+    "message": "Blocklist URL"
+  },
+  "peerFlags": {
+    "message": "Lipud"
+  },
+  "peerSettings": {
+    "message": "Partnerid"
+  },
+  "peerLimitGlobal": {
+    "message": "Globaalselt maksimum kogus ühendusi"
+  },
+  "peerLimitPerTorrent": {
+    "message": "Maksimum kogus ühendusi ühel torrentil"
+  },
+  "seedRatioLimited": {
+    "message": "Kui suhe jõuab"
+  },
+  "seedRatioLimit": {
+    "message": "Seed ratio limit"
+  },
+  "idleSeedingLimitEnabled": {
+    "message": "When inactive seeding time reaches"
+  },
+  "idleSeedingLimit": {
+    "message": "Idle limit"
+  },
+  "networkSettings": {
+    "message": "Võrk"
+  },
+  "peerPort": {
+    "message": "Kuulatav port"
+  },
+  "portForwardingEnabled": {
+    "message": "Kasuta UPnP / NAT-PMP port forwarding'ut minu ruuterist"
+  },
+  "encryption": {
+    "message": "Krüptimine"
+  },
+  "encryptionRequired": {
+    "message": "Nõua krüpteering"
+  },
+  "encryptionPreferred": {
+    "message": "Eelistatakse krüptimist"
+  },
+  "encryptionTolerated": {
+    "message": "Luba krüpteering"
+  },
+  "dhtEnabled": {
+    "message": "Luba DHT (detsentraliseeritud võrk), et leida rohkem partnereid"
+  },
+  "pexEnabled": {
+    "message": "Luba Peer Exchange (PeX), et leida rohkem partnereid"
+  },
+  "lpdEnabled": {
+    "message": "Luba Kohalike Partnerite Avastamine, et leida rohkem partnereid"
+  },
+  "utpEnabled": {
+    "message": "Enable uTP"
+  },
+  "minutes": {
+    "message": "min"
+  },
+  "OV_CAT_NO_LABEL": {
+    "message": "Sildistamata"
+  },
+  "startAddedTorrents": {
+    "message": "Lisamisel torrent käivitatakse"
+  },
+  "trashOriginalTorrentFiles": {
+    "message": "Kustuta pärast .torrent failid"
+  },
+  "incompleteDirSettings": {
+    "message": "Poolikud Torrentid"
+  },
+  "incompleteDirEnabled": {
+    "message": "Use a separate folder"
+  },
+  "incompleteDir": {
+    "message": "Incomplete directory"
+  },
+  "renamePartialFiles": {
+    "message": "Lisa .!qB laiend poolikutele failidele"
+  },
+  "queueSettings": {
+    "message": "Järjekord"
+  },
+  "downloadQueueEnabled": {
+    "message": "Limit download queue"
+  },
+  "downloadQueueSize": {
+    "message": "Maksimaalselt aktiivseid allalaadimisi"
+  },
+  "seedQueueEnabled": {
+    "message": "Limit seed queue"
+  },
+  "seedQueueSize": {
+    "message": "Maksimaalselt aktiivseid üleslaadimisi"
+  },
+  "queueStalledEnabled": {
+    "message": "Consider idle after"
+  },
+  "queueStalledMinutes": {
+    "message": "Stalled timeout"
+  },
+  "altSpeedSchedule": {
+    "message": "Planeeri alternatiivsete kiiruste limiidi kasutust"
+  },
+  "altSpeedTimeEnabled": {
+    "message": "Follow a schedule"
+  },
+  "altSpeedTimeBegin": {
+    "message": "Ajast"
+  },
+  "altSpeedTimeEnd": {
+    "message": "Kuni"
+  },
+  "altSpeedTimeDays": {
+    "message": "Active days"
+  },
+  "daySunday": {
+    "message": "Sun"
+  },
+  "dayMonday": {
+    "message": "Mon"
+  },
+  "dayTuesday": {
+    "message": "Tue"
+  },
+  "dayWednesday": {
+    "message": "Wed"
+  },
+  "dayThursday": {
+    "message": "Thu"
+  },
+  "dayFriday": {
+    "message": "Fri"
+  },
+  "daySaturday": {
+    "message": "Sat"
+  },
+  "scriptSettings": {
+    "message": "Käivita välispidine programm"
+  },
+  "scriptTorrentDoneEnabled": {
+    "message": "Käivita kui torrent on valmis"
+  },
+  "scriptTorrentDoneFilename": {
+    "message": "Script path"
+  },
+  "portTest": {
+    "message": "Check"
+  },
+  "portOpen": {
+    "message": "Connectable"
+  },
+  "portClosed": {
+    "message": "Firewalled"
+  },
+  "portTesting": {
+    "message": "Testing..."
+  },
+  "DT_TAB_INFO": {
+    "message": "Info"
+  },
+  "DT_TAB_TRACKERS": {
+    "message": "Jälitajad"
+  },
+  "DT_COMMENT": {
+    "message": "Kommentaar"
+  },
+  "DT_CREATOR": {
+    "message": "Creator"
+  },
+  "DT_DATE_CREATED": {
+    "message": "Date Created"
+  },
+  "DT_PIECES": {
+    "message": "Tükke"
+  },
+  "DT_CORRUPT": {
+    "message": "Corrupt"
+  },
+  "DT_TIME_DOWNLOADING": {
+    "message": "Time Downloading"
+  },
+  "DT_TIME_SEEDING": {
+    "message": "Time Seeding"
+  },
+  "DT_WEBSEEDS": {
+    "message": "Veebi seemned"
+  },
+  "DT_TRACKER_TIER": {
+    "message": "Järk"
+  },
+  "DT_TRACKER_LIST": {
+    "message": "Jälitajad"
+  },
+  "DT_TRACKER_LIST_HELP": {
+    "message": "One URL per line, blank line between tiers"
+  },
+  "DT_USE_GLOBAL": {
+    "message": "Kasuta üleüldist jagamise limiiti"
+  },
+  "DT_CUSTOM": {
+    "message": "Custom"
+  },
+  "DT_UNLIMITED": {
+    "message": "Piiramatu"
+  },
+  "OV_COL_ACTIVITY": {
+    "message": "Last Active"
+  },
+  "OV_COL_STARTED": {
+    "message": "Started"
+  },
+  "OV_COL_EDITED": {
+    "message": "Edited"
+  },
+  "OV_COL_SIZE_WHEN_DONE": {
+    "message": "Kogu suurus"
+  },
+  "DT_METADATA": {
+    "message": "Metadata"
+  },
+  "DT_PRIVATE": {
+    "message": "Privaatne"
+  },
+  "DT_PEERS_FROM": {
+    "message": "Peer Sources"
+  },
+  "DT_PEERS_FROM_TRACKER": {
+    "message": "Jälitaja"
+  },
+  "DT_PEERS_FROM_DHT": {
+    "message": "DHT"
+  },
+  "DT_PEERS_FROM_PEX": {
+    "message": "PEX"
+  },
+  "DT_PEERS_FROM_LPD": {
+    "message": "LPD"
+  },
+  "DT_PEERS_FROM_LTEP": {
+    "message": "LTEP"
+  },
+  "DT_PEERS_FROM_INCOMING": {
+    "message": "Incoming"
+  },
+  "DT_PEERS_FROM_CACHE": {
+    "message": "Puhver"
+  },
+  "DT_DOWNLOAD_LIMIT": {
+    "message": "Allalaadimise Limiit"
+  },
+  "DT_UPLOAD_LIMIT": {
+    "message": "Üleslaadimise Limiit"
+  },
+  "DT_ETA_IDLE": {
+    "message": "Idle Timeout"
+  },
+  "sessionStats": {
+    "message": "$active$ aktiivset, $paused$ peatatud",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "paused": {
+        "content": "$2"
+      }
+    }
+  },
+  "scriptTorrentAddedEnabled": {
+    "message": "Käivita kui torrent on lisatud"
+  },
+  "scriptTorrentAddedFilename": {
+    "message": "Script path (added)"
+  },
+  "scriptTorrentDoneSeedingEnabled": {
+    "message": "When seeding completes"
+  },
+  "scriptTorrentDoneSeedingFilename": {
+    "message": "Script path (done seeding)"
+  },
+  "sequentialDownload": {
+    "message": "Järjestikuses allalaadimine"
+  },
+  "fileCount": {
+    "message": "File count"
+  },
+  "primaryMimeType": {
+    "message": "Content type"
+  },
+  "warningBasicAuthNoSsl": {
+    "message": "Warning: without SSL, your login and password are sent unencrypted over the network."
+  },
+  "backupIncludesCredentials": {
+    "message": "The backup includes your server login and password."
+  },
+  "restoreConnectionChanged": {
+    "message": "This backup changes the server connection: $changes$. Continue?",
+    "placeholders": {
+      "changes": {
+        "content": "$1"
+      }
+    }
+  },
+  "folderAlreadyExists": {
+    "message": "This folder is already in the list"
+  },
+  "restoreSkippedKeys": {
+    "message": "Ignored invalid values"
+  },
+  "notATorrentFile": {
+    "message": "This link is not a torrent file (the server returned a web page)"
+  },
+  "noTorrentCaptured": {
+    "message": "No torrent file was produced by this element"
+  },
+  "bandwidthGroup": {
+    "message": "Bandwidth group"
+  },
+  "noBandwidthGroup": {
+    "message": "No group"
+  },
+  "loading": {
+    "message": "Laadimine…"
+  },
+  "bandwidthGroups": {
+    "message": "Bandwidth groups"
+  },
+  "honorsSessionLimits": {
+    "message": "Honour session limits"
+  },
+  "noGroupsYet": {
+    "message": "No bandwidth groups yet"
+  },
+  "downloadFile": {
+    "message": "Allalaadimine"
+  },
+  "applyToShownFiles": {
+    "message": "Kõik kuvatud failid"
+  },
+  "defaultTrackers": {
+    "message": "Default trackers"
+  },
+  "DT_PEER_LIMIT": {
+    "message": "Maksimum kogus ühendusi ühel torrentil"
+  },
+  "optDiagnostic": {
+    "message": "Logid"
+  },
+  "diagnosticIntro": {
+    "message": "Recent warnings and errors, kept so you can report a problem. The server address and credentials are removed, but please read the report before sharing it."
+  },
+  "diagnosticEmpty": {
+    "message": "Nothing recorded yet."
+  },
+  "diagnosticCopied": {
+    "message": "Kopeeritud"
+  },
+  "diagnosticClear": {
+    "message": "Clear log"
+  },
+  "OV_FL_QUEUED_CHECK": {
+    "message": "Kontrollimise ootel"
+  },
+  "addStartMode": {
+    "message": "Lisamisel"
+  },
+  "serverDefault": {
+    "message": "Serveri vaikeväärtus"
+  },
+  "knownDirectories": {
+    "message": "Used by torrents"
+  },
+  "OV_CAT_PAUSED": {
+    "message": "Peatatud"
+  },
+  "torrentErrorNoData": {
+    "message": "No data found. Make sure the drive holding the files is connected, then use \"Sunni ülekontrolli\". To download again, start the torrent after the check."
+  },
+  "torrentErrorNoDataPaused": {
+    "message": "Paused because no data was found. Make sure the drive holding the files is connected, then use \"Sunni ülekontrolli\" again. To download again, start the torrent."
+  },
+  "torrentErrorCorruptPiece": {
+    "message": "Piece #$piece$ is corrupt: use \"Sunni ülekontrolli\".",
+    "placeholders": {
+      "piece": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorSave": {
+    "message": "Couldn't save '$path$': $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      },
+      "code": {
+        "content": "$3"
+      }
+    }
+  },
+  "torrentErrorMove": {
+    "message": "Couldn't move '$from$' to '$to$': $error$ ($code$)",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorMetainfo": {
+    "message": "Couldn't use the metainfo from '$path$' for '$magnet$': $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "magnet": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorResume": {
+    "message": "Couldn't save the resume file: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorPermission": {
+    "message": "Permission denied"
+  },
+  "torrentErrorNoSuchFile": {
+    "message": "No such file or directory"
+  },
+  "torrentErrorNoSpace": {
+    "message": "Seadmes pole enam ruumi"
+  },
+  "torrentErrorReadOnly": {
+    "message": "Read-only file system"
+  },
+  "torrentErrorIo": {
+    "message": "Input/output error"
+  },
+  "torrentErrorTooManyFiles": {
+    "message": "Too many open files"
+  },
+  "torrentErrorFileTooLarge": {
+    "message": "File too large"
+  },
+  "torrentErrorQuota": {
+    "message": "Disk quota exceeded"
+  },
+  "torrentErrorTrackerTimeout": {
+    "message": "Jälgija ei vastanud"
+  },
+  "torrentErrorTrackerConnect": {
+    "message": "Ei saanud ühendust jälitajaga"
+  },
+  "torrentErrorHttp": {
+    "message": "Tracker HTTP response $status$ ($text$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      },
+      "text": {
+        "content": "$2"
+      }
+    }
+  },
+  "torrentErrorUnregistered": {
+    "message": "Torrent not registered with the tracker: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "optSeeding": {
+    "message": "Jagamisel"
+  },
+  "seedTimeTitle": {
+    "message": "Stop seeding after a time, by tracker"
+  },
+  "seedTimeHint": {
+    "message": "A finished torrent is stopped once it has seeded this many hours. Each torrent is stopped only once: start it again and it is left alone. Checked every few minutes while the browser is open. Rules restored from a backup start switched off."
+  },
+  "seedTimeTracker": {
+    "message": "Tracker host or announce URL"
+  },
+  "seedTimeHours": {
+    "message": "Hours of seeding"
+  },
+  "seedTimeNone": {
+    "message": "No rule yet."
+  },
+  "seedTimeInvalidTracker": {
+    "message": "Enter a tracker host, such as tracker.example.org, or its announce URL."
+  },
+  "seedTimeInvalidHours": {
+    "message": "Enter a whole number of hours, from 1 to $max$.",
+    "placeholders": {
+      "max": {
+        "content": "$1",
+        "example": "8760"
+      }
+    }
+  },
+  "seedTimeDuplicate": {
+    "message": "There is already a rule for this tracker."
+  },
+  "seedTimeConfirmStop": {
+    "message": "Torrents that have already seeded this long will be stopped now: $count$. Continue?",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "seedTimeConfirmUnknown": {
+    "message": "The server could not be reached to count them, but torrents that have already seeded this long will be stopped. Continue?"
+  },
+  "seedTimeRuleHours": {
+    "message": "after $hours$ h",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "seedTimeLimitReached": {
+    "message": "Seeding stopped: time limit reached"
+  },
+  "andMore": {
+    "message": "and $count$ more",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "torrentErrorTrackerProtocol": {
+    "message": "Could not connect to the tracker over $protocol$",
+    "placeholders": {
+      "protocol": {
+        "content": "$1",
+        "example": "IPv4"
+      }
+    }
+  },
+  "torrentErrorUnknown": {
+    "message": "Tundmatu viga"
+  },
+  "navExtension": {
+    "message": "Üldine"
+  },
+  "navTools": {
+    "message": "Tööriistad"
+  },
+  "navConnection": {
+    "message": "Ühendus"
+  },
+  "navDisplay": {
+    "message": "Kasutajaliides"
+  },
+  "navNotifications": {
+    "message": "Notifications"
+  },
+  "navDownloads": {
+    "message": "Allalaadimised"
+  },
+  "navSpeed": {
+    "message": "Kiirus"
+  },
+  "settingsSearch": {
+    "message": "Otsi seadetest"
+  },
+  "settingsNoResult": {
+    "message": "No setting matches “$query$”.",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "theme"
+      }
+    }
+  },
+  "save": {
+    "message": "Salvesta"
+  },
+  "settingsSaved": {
+    "message": "Saved"
+  },
+  "settingsChangedCount": {
+    "message": "Changed settings: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "settingChanged": {
+    "message": "changed"
+  },
+  "saveFirst": {
+    "message": "Salvesta esmalt oma muudatused"
+  },
+  "numberRange": {
+    "message": "Enter a whole number from $min$ to $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "numberRangeDecimal": {
+    "message": "Enter a number from $min$ to $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "increase": {
+    "message": "Increase"
+  },
+  "decrease": {
+    "message": "Decrease"
+  },
+  "showPassword": {
+    "message": "Näita parooli"
+  },
+  "hidePassword": {
+    "message": "Peida parool"
+  },
+  "removeItem": {
+    "message": "Remove $name$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "/data/films"
+      }
+    }
+  },
+  "seconds": {
+    "message": "s"
+  },
+  "panelAccount": {
+    "message": "Audentimine"
+  },
+  "panelPaths": {
+    "message": "Paths"
+  },
+  "panelWindow": {
+    "message": "Aken"
+  },
+  "panelTorrentList": {
+    "message": "Ülekandeloend"
+  },
+  "panelBackground": {
+    "message": "In the background"
+  },
+  "panelIcon": {
+    "message": "Extension icon"
+  },
+  "panelAdding": {
+    "message": "Adding torrents"
+  },
+  "panelLimits": {
+    "message": "Piirangud"
+  },
+  "panelPort": {
+    "message": "Ühendus"
+  },
+  "panelDiscovery": {
+    "message": "Privaatsus"
+  },
+  "panelRunProgram": {
+    "message": "Käivita välispidine programm"
+  },
+  "panelLog": {
+    "message": "Logid"
+  },
+  "addressAndPort": {
+    "message": "Address and port"
+  },
+  "addressMissing": {
+    "message": "Enter the address of the server."
+  },
+  "rpcPath": {
+    "message": "Base path"
+  },
+  "scheduleRange": {
+    "message": "Start and end"
+  },
+  "folderPath": {
+    "message": "Path on the server"
+  },
+  "foldersEmpty": {
+    "message": "No folder yet: the context menu adds to the default folder."
+  },
+  "restorePlaceholder": {
+    "message": "Paste a backup here."
+  },
+  "groupDuplicate": {
+    "message": "There is already a group with this name."
+  },
+  "groupSpeedInvalid": {
+    "message": "Enter speeds as whole numbers, or leave the field empty for no limit."
+  },
+  "addressHint": {
+    "message": "IP or host name. The port is 8080 by default."
+  },
+  "sslHint": {
+    "message": "Encrypts the exchanges with the server"
+  },
+  "authHint": {
+    "message": "For an API key (qBittorrent 5.2+), leave the username empty and paste the key as the password"
+  },
+  "rpcPathHint": {
+    "message": "Empty by default. Set it when qBittorrent is behind a reverse proxy, in a subfolder"
+  },
+  "webPathHint": {
+    "message": "To open the web interface from the extension. Empty opens the base path"
+  },
+  "themeHint": {
+    "message": "Light, dark, or the same as the system"
+  },
+  "speedGraphHint": {
+    "message": "At the top of the window"
+  },
+  "freeSpaceHint": {
+    "message": "At the bottom of the window"
+  },
+  "hideSeedingHint": {
+    "message": "They stay active, but are no longer in the list"
+  },
+  "hideFinishedHint": {
+    "message": "To see only what is in progress"
+  },
+  "uiIntervalHint": {
+    "message": "Shorter: a livelier list, but more work for the server"
+  },
+  "notifyDoneHint": {
+    "message": "A browser notification"
+  },
+  "bgIntervalHint": {
+    "message": "While the extension window is closed"
+  },
+  "badgeHint": {
+    "message": "On the icon, in the browser toolbar"
+  },
+  "treeViewHint": {
+    "message": "Submenus instead of a single list"
+  },
+  "defaultFolderHint": {
+    "message": "Adds the server's own folder to the list"
+  },
+  "openDownloadsHint": {
+    "message": "Shows this category each time a torrent is added"
+  },
+  "startAddedHint": {
+    "message": "Otherwise, new torrents wait stopped"
+  },
+  "trashHint": {
+    "message": "Once the torrent has been added"
+  },
+  "incompleteHint": {
+    "message": "Files are moved when the download is complete"
+  },
+  "partHint": {
+    "message": "To recognize unfinished files"
+  },
+  "downloadQueueHint": {
+    "message": "How many torrents download at the same time"
+  },
+  "seedQueueHint": {
+    "message": "How many torrents seed at the same time"
+  },
+  "stalledHint": {
+    "message": "An idle torrent gives up its place in the queue"
+  },
+  "ratioHint": {
+    "message": "At 2, you have uploaded twice the size of the torrent"
+  },
+  "idleHint": {
+    "message": "When nobody is downloading it anymore"
+  },
+  "peerPortHint": {
+    "message": "To be opened on your router"
+  },
+  "upnpHint": {
+    "message": "Opens the port on your router automatically"
+  },
+  "utpHint": {
+    "message": "Gives way to your other uses of the connection"
+  },
+  "peerGlobalHint": {
+    "message": "For all torrents together"
+  },
+  "peerTorrentHint": {
+    "message": "Connections for a single torrent"
+  },
+  "encryptionHint": {
+    "message": "For the exchanges with other peers"
+  },
+  "dhtHint": {
+    "message": "Finds peers without a tracker"
+  },
+  "pexHint": {
+    "message": "Peers pass on their contacts to each other"
+  },
+  "lpdHint": {
+    "message": "Finds peers on your local network"
+  },
+  "scheduleHint": {
+    "message": "Turns on the temporary speed limit at set times"
+  },
+  "scheduleRangeHint": {
+    "message": "Can run past midnight"
+  },
+  "groupsHint": {
+    "message": "One limit shared by several torrents"
+  },
+  "scriptHint": {
+    "message": "Path on the server's machine"
+  },
+  "language": {
+    "message": "Keel"
+  },
+  "languageBrowser": {
+    "message": "Browser language"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "layoutHint": {
+    "message": "A table, or two lines per torrent with its speeds"
+  },
+  "layoutClassic": {
+    "message": "Classic"
+  },
+  "layoutModern": {
+    "message": "Modern"
+  },
+  "sortBy": {
+    "message": "Sortimisalus"
+  },
+  "sortAscending": {
+    "message": "Kasvav"
+  },
+  "sortDescending": {
+    "message": "Kahanev"
+  },
+  "sortProgress": {
+    "message": "Edenemine"
+  },
+  "selectedCount": {
+    "message": "Valitud: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noMatchingTorrents": {
+    "message": "Sobivaid torrenteid pole"
+  },
+  "startListed": {
+    "message": "Jätka kuvatud torrenteid: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopListed": {
+    "message": "Peata ajutiselt kuvatud torrentid: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sequentialDownloadHint": {
+    "message": "New torrents download in order, so a video can play before it is complete"
+  },
+  "optionYes": {
+    "message": "Jah"
+  },
+  "optionNo": {
+    "message": "Ei"
+  },
+  "portNotTested": {
+    "message": "Could not be tested"
+  },
+  "preferredTransports": {
+    "message": "Partneri ühenduse protokoll"
+  },
+  "preferredTransportsHint": {
+    "message": "uTP gives way to your other uses of the connection, TCP does not"
+  },
+  "transportUtpFirst": {
+    "message": "uTP first"
+  },
+  "transportTcpFirst": {
+    "message": "TCP first"
+  },
+  "transportUtpOnly": {
+    "message": "uTP only"
+  },
+  "transportTcpOnly": {
+    "message": "TCP only"
+  },
+  "DT_TRACKER_COMPLETED": {
+    "message": "Lõpetatud"
+  },
+  "DT_TRACKER_LAST": {
+    "message": "Last contact"
+  },
+  "DT_TRACKER_NEXT": {
+    "message": "Next contact"
+  },
+  "peerPortRandomOnStart": {
+    "message": "Random port at startup"
+  },
+  "peerPortRandomHint": {
+    "message": "The port changes each time the server starts, so it cannot be opened by hand on your router"
+  },
+  "severalTorrents": {
+    "message": "This page offers several torrents. Open it and choose the right one"
+  },
+  "torrentLoginNeeded": {
+    "message": "This site seems to ask for a login. Sign in there, then try again"
+  },
+  "torrentRefused": {
+    "message": "The site refused to give the torrent (error $status$). Open the link once in a tab, then try again",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "403"
+      }
+    }
+  },
+  "reloadPageFirst": {
+    "message": "Reload the page, then try again"
+  },
+  "setSpeedLimit": {
+    "message": "Määra kiiruspiirang"
+  },
+  "removeSpeedLimit": {
+    "message": "Eemalda piirang"
+  },
+  "altSpeedDisable": {
+    "message": "Lülita ajutised kiiruspiirangud välja"
+  },
+  "sessionShort": {
+    "message": "Seanss"
+  },
+  "diskSpace": {
+    "message": "Vaba ruumi"
+  },
+  "diskSpaceHint": {
+    "message": "The share of free space under which to warn"
+  },
+  "diskSpaceLow": {
+    "message": "Kettaruumi on vähe"
+  },
+  "diskSpaceCritical": {
+    "message": "Ketas on peaaegu täis"
+  },
+  "diskLowHint": {
+    "message": "In orange at the bottom of the window. 0: never"
+  },
+  "diskCriticalHint": {
+    "message": "In red at the bottom of the window. 0: never"
+  },
+  "diskSpaceNotification": {
+    "message": "Notify when space runs out"
+  },
+  "diskSpaceNotificationHint": {
+    "message": "Once for each limit"
+  },
+  "torrentAddress": {
+    "message": "Torrentifaili aadress või magnetlink"
+  },
+  "labelsHint": {
+    "message": "Komadega eraldatud"
+  },
+  "removeOne": {
+    "message": "Kas eemaldada torrent?"
+  },
+  "removeMany": {
+    "message": "Kas eemaldada torrentid?"
+  },
+  "removeDataOne": {
+    "message": "Kas eemaldada torrent koos failidega?"
+  },
+  "removeDataMany": {
+    "message": "Kas eemaldada torrentid koos failidega?"
+  },
+  "removeKeepsData": {
+    "message": "Allalaaditud failid jäävad serverisse."
+  },
+  "removeErasesData": {
+    "message": "Kõik allalaaditud andmed kustutatakse serverist."
+  },
+  "folder": {
+    "message": "Kaust"
+  },
+  "groupTransfer": {
+    "message": "Ülekandmine"
+  },
+  "groupDates": {
+    "message": "Kuupäevad"
+  },
+  "groupContent": {
+    "message": "Sisu"
+  },
+  "groupSpeed": {
+    "message": "Kiirus ja ühendused"
+  },
+  "partOf": {
+    "message": "$part$ of $whole$",
+    "placeholders": {
+      "part": {
+        "content": "$1"
+      },
+      "whole": {
+        "content": "$2"
+      }
+    }
+  },
+  "toDownload": {
+    "message": "To download"
+  },
+  "noMatchingFiles": {
+    "message": "Sobivaid faile pole"
+  },
+  "mixedPriority": {
+    "message": "Miksitud"
+  },
+  "setupBackupTitle": {
+    "message": "Restore your settings?"
+  },
+  "setupBackupHint": {
+    "message": "Your browser holds an online backup of this extension. You can pick up right where you left off."
+  },
+  "setupBackupServer": {
+    "message": "Your server, with its username and password"
+  },
+  "setupBackupPrefs": {
+    "message": "Your preferences"
+  },
+  "setupBackupPrefsHint": {
+    "message": "Display, notifications, context menu and folders"
+  },
+  "setupManual": {
+    "message": "Set up by hand"
+  },
+  "setupStepBackup": {
+    "message": "Your backup"
+  },
+  "setupStepAddress": {
+    "message": "Aadress"
+  },
+  "setupStepReady": {
+    "message": "All set"
+  },
+  "setupAddressTitle": {
+    "message": "Kus su server asub?"
+  },
+  "setupAddressIntro": {
+    "message": "qBittorrent peab töötama ja selle veebiliides olema sisse lülitatud."
+  },
+  "setupAddressLabel": {
+    "message": "qBittorrent address"
+  },
+  "setupAddressHint": {
+    "message": "Paste the address you open in your browser to see the qBittorrent Web UI. The port and the path are worked out for you."
+  },
+  "setupContinue": {
+    "message": "Järgmine"
+  },
+  "setupBack": {
+    "message": "Tagasi"
+  },
+  "setupConnecting": {
+    "message": "Connecting…"
+  },
+  "setupConnect": {
+    "message": "Ühenda"
+  },
+  "setupAccountTitle": {
+    "message": "Your server is protected"
+  },
+  "setupAccountHint": {
+    "message": "$server$ asks for the username and password of the qBittorrent Web UI, or an API key.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupReadyTitle": {
+    "message": "Ühendus on loodud"
+  },
+  "setupReadyHint": {
+    "message": "$server$ answers. Choose how to show your torrents; you can change it later.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupKeepBackup": {
+    "message": "Keep an online backup"
+  },
+  "setupKeepBackupHint": {
+    "message": "Your settings, password included, will be stored in your browser account for your other computers."
+  },
+  "setupOpenList": {
+    "message": "Näita torrenteid"
+  },
+  "setupUnreachable": {
+    "message": "Sellelt aadressilt ei vastata"
+  },
+  "setupUnreachableHint": {
+    "message": "Check the address and the port, and that qBittorrent is running."
+  },
+  "setupCertificateHint": {
+    "message": "If your server uses a certificate of its own, open this address in a tab and accept it first."
+  },
+  "setupDenied": {
+    "message": "The server refuses this computer"
+  },
+  "setupDeniedHint": {
+    "message": "qBittorrent refuses this computer, maybe after failed logins: wait, or check the ban settings of its Web UI."
+  },
+  "setupHostRefused": {
+    "message": "The server refuses this name"
+  },
+  "setupHostRefusedHint": {
+    "message": "Turn off Host header validation in the Web UI settings of qBittorrent, or add this name to its server domains."
+  },
+  "setupNotTransmission": {
+    "message": "See ei ole qBittorrent"
+  },
+  "setupNotTransmissionHint": {
+    "message": "Something answers at this address, but it is not qBittorrent. Check the port and the path."
+  },
+  "setupWrongAccount": {
+    "message": "Vale kasutajanimi või parool"
+  },
+  "setupWrongAccountHint": {
+    "message": "Use the Web UI username and password set in qBittorrent, or an API key with an empty username."
+  },
+  "setupBackupFailed": {
+    "message": "The online backup could not be saved. You can try again in the settings."
+  },
+  "downloadSpeedLimitEnabled": {
+    "message": "Piira allalaadimiskiirust"
+  },
+  "downloadSpeedLimit": {
+    "message": "Allalaadimise Limiit"
+  },
+  "uploadSpeedLimitEnabled": {
+    "message": "Piira üleslaadimiskiirust"
+  },
+  "uploadSpeedLimit": {
+    "message": "Üleslaadimise Limiit"
+  },
+  "speedLimitHint": {
+    "message": "For all torrents together, while the alternative limits are off"
+  },
+  "globalSpeedLimits": {
+    "message": "Üldine kiiruse limiidid"
+  },
+  "globalSpeedLimitsHint": {
+    "message": "qBittorrent keeps its limits in KiB/s"
+  },
+  "altSpeedLimits": {
+    "message": "Alternatiivsed kiiruse limiidid"
+  },
+  "altSpeedLimitsHint": {
+    "message": "A second pair of limits, switched on by hand or by the schedule below"
+  },
+  "altSpeedEnabled": {
+    "message": "Use the alternative limits now"
+  },
+  "altSpeedEnabledHint": {
+    "message": "Also the gauge button of the toolbar"
+  },
+  "altDownloadSpeedLimit": {
+    "message": "Alternative download limit"
+  },
+  "altUploadSpeedLimit": {
+    "message": "Alternative upload limit"
+  },
+  "altSpeedValueHint": {
+    "message": "0 tähendab piiramatut"
+  },
+  "sizeUnits": {
+    "message": "Units"
+  },
+  "sizeUnitsHint": {
+    "message": "Of sizes and speeds"
+  },
+  "sizeUnitsBinary": {
+    "message": "KiB, MiB, GiB (1024)"
+  },
+  "sizeUnitsDecimal": {
+    "message": "kB, MB, GB (1000)"
+  },
+  "badgeCount": {
+    "message": "Number shown"
+  },
+  "badgeCountDownloading": {
+    "message": "Allalaadimisel"
+  },
+  "badgeCountSeeding": {
+    "message": "Jagamisel"
+  },
+  "badgeCountAll": {
+    "message": "Kõik"
+  },
+  "openSettings": {
+    "message": "Seaded"
+  },
+  "OV_CAT_STALLED": {
+    "message": "Ootel"
+  },
+  "OV_CAT_CHECKING": {
+    "message": "Kontrollin"
+  },
+  "OV_CAT_MOVING": {
+    "message": "Liigutan"
+  },
+  "OV_CAT_ERRORED": {
+    "message": "Vigane"
+  },
+  "noCategory": {
+    "message": "Kategooriata"
+  },
+  "category": {
+    "message": "Kategooria"
+  },
+  "qbForced": {
+    "message": "sunnitud"
+  },
+  "qbMoving": {
+    "message": "Liigutan"
+  },
+  "qbAllocating": {
+    "message": "Allocating"
+  },
+  "qbCheckingResumeData": {
+    "message": "Kontrollin jätkamise andmeid"
+  },
+  "qbMissingFiles": {
+    "message": "Puuduvad Failid"
+  },
+  "forceStart": {
+    "message": "Sunni Käivitama"
+  },
+  "firstLastPiecePrio": {
+    "message": "Lae alla esmalt esimene ja viimane tükk"
+  },
+  "superSeeding": {
+    "message": "Super jagamise režiim"
+  },
+  "autoTMM": {
+    "message": "Automaatne Torrenti Haldamine"
+  },
+  "contentLayout": {
+    "message": "Sisu paigutus"
+  },
+  "contentLayoutOriginal": {
+    "message": "Algne"
+  },
+  "contentLayoutSubfolder": {
+    "message": "Loo alamkaust"
+  },
+  "contentLayoutNoSubfolder": {
+    "message": "Ära loo alamkausta"
+  },
+  "skipChecking": {
+    "message": "Jäta räsi kontrollimata"
+  },
+  "addToTopOfQueue": {
+    "message": "Lisa ootejärjekorras esimeseks"
+  },
+  "availability": {
+    "message": "Saadavus"
+  },
+  "timeActive": {
+    "message": "Aeg Aktiivne"
+  },
+  "popularity": {
+    "message": "Populaarsus"
+  },
+  "seedingTimeLimit": {
+    "message": "Jagamisaja piirang"
+  },
+  "limitNone": {
+    "message": "Piiramatu"
+  },
+  "contentPath": {
+    "message": "Content path"
+  },
+  "seedingTimeLimitEnabled": {
+    "message": "When seeding time reaches"
+  },
+  "seedingTimeHint": {
+    "message": "The total time the torrent has been seeding"
+  },
+  "shareLimitAction": {
+    "message": "Siis"
+  },
+  "shareLimitActionHint": {
+    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+  },
+  "shareActionStop": {
+    "message": "Peata torrent"
+  },
+  "shareActionRemove": {
+    "message": "Eemalda torrent"
+  },
+  "shareActionRemoveFiles": {
+    "message": "Eemalda torrent ja selle failid"
+  },
+  "addToTopOfQueueHint": {
+    "message": "New torrents go before the ones already waiting"
+  },
+  "autoTmmDefault": {
+    "message": "Automaatne Torrenti Haldamine"
+  },
+  "autoTmmHint": {
+    "message": "Torrents follow their category's folder; changing the category moves the files"
+  },
+  "contentLayoutHint": {
+    "message": "How the files of a new torrent are laid out in its folder"
+  },
+  "queueingEnabled": {
+    "message": "Torrent queueing"
+  },
+  "queueingHint": {
+    "message": "Only so many torrents run at once; the others wait"
+  },
+  "maxActiveTorrents": {
+    "message": "Maksimaalselt aktiivseid torrenteid"
+  },
+  "maxActiveTorrentsHint": {
+    "message": "Downloads and seeds together"
+  },
+  "ipFilter": {
+    "message": "IP Filteering"
+  },
+  "ipFilterEnable": {
+    "message": "IP Filteering"
+  },
+  "ipFilterHint": {
+    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+  },
+  "ipFilterPath": {
+    "message": "Filter file"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "Probleem jälgijaga"
+  },
+  "trackerError": {
+    "message": "Jälgija viga"
+  },
+  "trackerWarning": {
+    "message": "Jälgija hoiatus"
+  },
+  "previewFiles": {
+    "message": "Vali failid…"
+  },
+  "previewLoading": {
+    "message": "Faililoendi hankimine…"
+  },
+  "previewNoPeers": {
+    "message": "Ükski partner ei saatnud faililoendit. Proovi hiljem uuesti või lisa torrent nii, nagu see on"
+  },
+  "previewUnreadable": {
+    "message": "Selle torrenti faililoendit ei saa lugeda"
+  },
+  "categories": {
+    "message": "Kategooriad"
+  },
+  "categoriesHint": {
+    "message": "Changed on the server at once. Removing one keeps its torrents, but those on automatic management move when a category's folder changes or goes"
+  },
+  "categoryPath": {
+    "message": "Kaust (tühi: vaikekausta all)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "Eemalda kategooria"
+  },
+  "categoryDuplicate": {
+    "message": "Sellise nimega kategooria on juba olemas"
+  },
+  "noCategoriesYet": {
+    "message": "Kategooriaid veel pole."
+  },
+  "previewChosen": {
+    "message": "$chosen$ / $total$ faili",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "Magnetlingid"
+  },
+  "magnetLinksHint": {
+    "message": "Firefox asks which application to use the first time a magnet is clicked: choose qBittorrent Easy Client. Later it can be changed in Firefox's own settings, under Applications"
+  },
+  "magnetClick": {
+    "message": "Magnetlingil klõpsamisel"
+  },
+  "magnetClickHint": {
+    "message": "Added at once, it uses the server's default folder and options"
+  },
+  "magnetClickDialog": {
+    "message": "Ava lisamisaken"
+  },
+  "magnetClickAdd": {
+    "message": "Lisa kohe"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/P"
+  }
+}

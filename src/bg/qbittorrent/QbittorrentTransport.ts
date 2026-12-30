@@ -20,7 +20,13 @@ import {
   type QbTorrent,
   type QbTracker,
 } from './mapping';
-import { findName, magnetInfo, torrentInfoHash } from './infoHash';
+import {
+  findName,
+  listTorrentFiles,
+  magnetInfo,
+  torrentInfoHash,
+  type TorrentFile,
+} from '../../tools/infoHash';
 import { installOriginFix, removeOriginFix } from './originFix';
 
 interface TransportConfig {
@@ -106,6 +112,23 @@ function versionAtLeast(version: string, minimum: string): boolean {
   return true;
 }
 
+/** The global share limits: session keys, qBittorrent's preference, a first value */
+const SHARE_LIMITS = [
+  { key: 'seedRatioLimit', switchKey: 'seedRatioLimited', pref: 'max_ratio', fallback: 2 },
+  {
+    key: 'idle-seeding-limit',
+    switchKey: 'idle-seeding-limit-enabled',
+    pref: 'max_inactive_seeding_time',
+    fallback: 30,
+  },
+  {
+    key: 'qbt-seeding-time-limit',
+    switchKey: 'qbt-seeding-time-limit-enabled',
+    pref: 'max_seeding_time',
+    fallback: 1440,
+  },
+] as const;
+
 /**
  * Speaks qBittorrent's WebUI API (v2) while answering the Transmission RPC
  * requests the rest of the add-on sends.
@@ -148,6 +171,9 @@ class QbittorrentTransport implements RpcTransport {
    * none. Transmission keeps both, so the value of a switched-off limit is
    * remembered here, in kB/s.
    */
+  /** The global share limits' last values and switches, by session key */
+  private shareLimits = new Map<string, number>();
+  private shareLimitsOn = new Map<string, boolean>();
   private limits = {
     down: { value: 0, enabled: false },
     up: { value: 0, enabled: false },
@@ -252,7 +278,7 @@ class QbittorrentTransport implements RpcTransport {
     if (answer.status === 401) {
       throw httpError(
         401,
-        `Unauthorized: qBittorrent refused the request, check Host header validation and CSRF protection (${where})`
+        `Unauthorized: qBittorrent refused the request, check the API key, Host header validation and CSRF protection (${where})`
       );
     }
     if (answer.status === 404) {
@@ -456,6 +482,10 @@ class QbittorrentTransport implements RpcTransport {
         return this.serverStateNow().then((state) => ({
           'port-is-open': state.connection_status === 'connected',
         }));
+      case 'qbt-preview':
+        return this.previewMagnet(args);
+      case 'qbt-category':
+        return this.changeCategory(args);
       case 'group-get':
         // qBittorrent has no bandwidth groups
         return Promise.resolve({ group: [] });
@@ -720,6 +750,11 @@ class QbittorrentTransport implements RpcTransport {
           typeof timeLimit === 'number'
             ? Math.max(-2, Math.trunc(timeLimit))
             : (torrent?.seeding_time_limit ?? -2);
+        const before = torrent && {
+          ratio_limit: torrent.ratio_limit,
+          inactive_seeding_time_limit: torrent.inactive_seeding_time_limit,
+          seeding_time_limit: torrent.seeding_time_limit,
+        };
         if (torrent) {
           torrent.ratio_limit = ratio;
           torrent.inactive_seeding_time_limit = idle;
@@ -732,7 +767,15 @@ class QbittorrentTransport implements RpcTransport {
               ratioLimit: String(ratio),
               seedingTimeLimit: String(time),
               inactiveSeedingTimeLimit: String(idle),
+              // Required from WebAPI 2.12 and 2.15.3 on, and sent as they are:
+              // left out, the call is refused. Older servers ignore them
+              shareLimitAction: torrent?.share_limit_action ?? 'Default',
+              shareLimitsMode: torrent?.share_limits_mode ?? 'Default',
             },
+          }).catch((err) => {
+            // Refused: the values kept above were never the server's
+            if (torrent) Object.assign(torrent, before);
+            throw err;
           })
         );
       }
@@ -854,9 +897,11 @@ class QbittorrentTransport implements RpcTransport {
     const form = new FormData();
     let hash: string | null;
     let name: string | null;
+    let files: TorrentFile[] | null = null;
 
     if (typeof args.metainfo === 'string') {
       const bytes = base64ToBytes(args.metainfo);
+      files = listTorrentFiles(bytes)?.files ?? null;
       hash = await torrentInfoHash(bytes);
       name = findName(bytes);
       form.append(
@@ -903,10 +948,46 @@ class QbittorrentTransport implements RpcTransport {
     if (typeof args['qbt-contentLayout'] === 'string') {
       form.append('contentLayout', args['qbt-contentLayout']);
     }
-    if (args['qbt-skipChecking'] === true) form.append('skip_checking', 'true');
+    if (args['qbt-skipChecking'] === true) {
+      // "skip_checking" until WebAPI 2.16, "seedMode" from then on
+      form.append('skip_checking', 'true');
+      form.append('seedMode', 'true');
+    }
     if (args['qbt-firstLastPiecePrio'] === true) form.append('firstLastPiecePrio', 'true');
-    if (args['qbt-addToTopOfQueue'] === true) form.append('addToTopOfQueue', 'true');
-    if (typeof args.cookies === 'string' && args.cookies) form.append('cookie', args.cookies);
+    if (typeof args['qbt-addToTopOfQueue'] === 'boolean') {
+      form.append('addToTopOfQueue', String(args['qbt-addToTopOfQueue']));
+    }
+    for (const [key, param] of [
+      ['downloadLimit', 'dlLimit'],
+      ['uploadLimit', 'upLimit'],
+    ] as const) {
+      const limit = Number(args[key] ?? 0);
+      if (limit > 0) form.append(param, String(limit * SPEED_UNIT));
+    }
+
+    // Files left out in the preview. A magnet's are known to the server, which
+    // takes their priorities with it. A .torrent is added stopped, its files
+    // set, then started: that works on every version, and nothing unwanted is
+    // fetched in between
+    const unwanted = Array.isArray(args['files-unwanted'])
+      ? (args['files-unwanted'] as number[])
+      : [];
+    const chooseAfter = unwanted.length > 0 && files !== null;
+    let startAfter = false;
+    if (unwanted.length && !chooseAfter) {
+      const count = Number(args['qbt-fileCount']);
+      if (!(count > 0)) throw refused('The files of this torrent are not known yet');
+      form.append(
+        'filePriorities',
+        Array.from({ length: count }, (_, i) => (unwanted.includes(i) ? 0 : 1)).join(',')
+      );
+    }
+    if (chooseAfter) {
+      startAfter =
+        typeof args.paused === 'boolean' ? !args.paused : await this.startsAddedTorrents();
+      form.set('paused', 'true');
+      form.set('stopped', 'true');
+    }
 
     const text = await this.api('torrents/add', { body: form });
     if (/^fails/i.test(text.trim())) {
@@ -919,6 +1000,7 @@ class QbittorrentTransport implements RpcTransport {
       // A .torrent link qBittorrent downloads itself: its hash is not known here
       return { 'torrent-added': { id: 0, name: name ?? String(args.filename ?? 'torrent') } };
     }
+    if (chooseAfter && files) await this.leaveOutFiles(hash, files, unwanted, startAfter);
     const added = await this.fetchList([hash]).catch(() => []);
     const torrent = added[0];
     return {
@@ -928,6 +1010,79 @@ class QbittorrentTransport implements RpcTransport {
         hashString: hash,
       },
     };
+  }
+
+  private async startsAddedTorrents(): Promise<boolean> {
+    const prefs = await this.json<Record<string, unknown>>('app/preferences');
+    return !(prefs.add_stopped_enabled ?? prefs.start_paused_enabled ?? false);
+  }
+
+  /** Leaves files out of a torrent just added stopped, then starts it if wanted */
+  private async leaveOutFiles(
+    hash: string,
+    expected: TorrentFile[],
+    unwanted: number[],
+    start: boolean
+  ): Promise<void> {
+    // The torrent takes a moment to be in the list
+    let files: QbFile[] = [];
+    for (let attempt = 0; attempt < 20 && !files.length; attempt++) {
+      if (attempt) await new Promise((resolve) => setTimeout(resolve, 250));
+      files = await this.json<QbFile[]>('torrents/files', { query: { hash } }).catch(() => []);
+    }
+    const sameFiles =
+      files.length === expected.length &&
+      files.every((file, i) => (file.index ?? i) === i && file.size === expected[i].size);
+    if (!sameFiles) {
+      throw refused(
+        'Added, but left stopped: its files could not be matched with the ones chosen. Choose them in its file list, then start it'
+      );
+    }
+    await this.api('torrents/filePrio', {
+      form: { hash, id: unwanted.join('|'), priority: '0' },
+    });
+    if (start) {
+      const names = await this.startStopNames();
+      await this.api(names.start, { form: { hashes: hash } });
+    }
+  }
+
+  /**
+   * The files of a magnet, before it is added. The server fetches them from
+   * the swarm, so the first answers may be "not yet": ask again.
+   */
+  private async previewMagnet(args: Args): Promise<Args> {
+    const version = await this.ensureWebApiVersion();
+    if (!versionAtLeast(version, '2.11.9')) {
+      throw refused('The files of a magnet can be shown from qBittorrent 5.2 on');
+    }
+    const data = await this.json<{
+      info?: { name?: string; files?: { path: string; length: number; priority?: number }[] };
+    }>('torrents/fetchMetadata', { form: { source: String(args.filename) } });
+    if (!data.info?.files?.length) return { pending: true };
+    return {
+      name: data.info.name ?? '',
+      files: data.info.files.map((file) => ({
+        name: file.path,
+        size: file.length,
+        // Left out already by the server's "excluded file names"
+        ...(file.priority === 0 ? { excluded: true } : {}),
+      })),
+    };
+  }
+
+  private async changeCategory(args: Args): Promise<Args> {
+    const category = String(args.name ?? '');
+    if (!category) throw refused('A category needs a name');
+    if (args.change === 'remove') {
+      await this.api('torrents/removeCategories', { form: { categories: category } });
+    } else {
+      const path = args.change === 'create' ? 'createCategory' : 'editCategory';
+      await this.api(`torrents/${path}`, {
+        form: { category, savePath: String(args.savePath ?? '').trim() },
+      });
+    }
+    return {};
   }
 
   // ------------------------------------------------------------- Session
@@ -967,6 +1122,16 @@ class QbittorrentTransport implements RpcTransport {
       settings[key] = this.limits[side].value;
       settings[`${key}-enabled`] = this.limits[side].enabled;
     }
+    // The share limits as well: switched off, qBittorrent gives -1 for them
+    for (const limit of SHARE_LIMITS) {
+      const value = Number(prefs[limit.pref]);
+      const kept = this.shareLimits.get(limit.key) ?? limit.fallback;
+      const enabled = prefs[`${limit.pref}_enabled`] === true && value >= 0;
+      this.shareLimits.set(limit.key, value >= 0 ? value : kept);
+      this.shareLimitsOn.set(limit.key, enabled);
+      settings[limit.key] = value >= 0 ? value : kept;
+      settings[limit.switchKey] = enabled;
+    }
     this.rpcVersion = settings['rpc-version'] as number;
     return settings;
   }
@@ -985,6 +1150,29 @@ class QbittorrentTransport implements RpcTransport {
       if (hasValue) limit.value = Math.max(0, Number(args[key]));
       if (hasSwitch) limit.enabled = Boolean(args[`${key}-enabled`]);
       prefs[pref] = limit.enabled ? limit.value * SPEED_UNIT : 0;
+    }
+
+    // A share limit is switched on together with its value, and off alone: with
+    // the switch only, qBittorrent 5.2 changes nothing and 4.x takes the limit
+    // as 0, which stops every seeding torrent at once
+    for (const limit of SHARE_LIMITS) {
+      const hasValue = limit.key in args;
+      const hasSwitch = limit.switchKey in args;
+      if (!hasValue && !hasSwitch) continue;
+      const value = hasValue
+        ? Math.max(0, Number(args[limit.key]))
+        : (this.shareLimits.get(limit.key) ?? limit.fallback);
+      const on = hasSwitch
+        ? Boolean(args[limit.switchKey])
+        : (this.shareLimitsOn.get(limit.key) ?? false);
+      this.shareLimits.set(limit.key, value);
+      this.shareLimitsOn.set(limit.key, on);
+      if (on) {
+        prefs[`${limit.pref}_enabled`] = true;
+        prefs[limit.pref] = value;
+      } else if (hasSwitch) {
+        prefs[`${limit.pref}_enabled`] = false;
+      }
     }
 
     const jobs: Promise<unknown>[] = [];

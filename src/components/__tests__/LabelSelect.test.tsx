@@ -1,11 +1,14 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, cleanup, fireEvent, screen, act } from '@testing-library/react';
+import { render, cleanup, fireEvent, act } from '@testing-library/react';
 import { observable, runInAction } from 'mobx';
 
 const store = vi.hoisted(() => ({
   config: undefined as unknown,
-  torrentList: { filters: [] as { label: string; custom: boolean }[] },
+  torrentList: {
+    filters: [] as { label: string; custom: boolean }[],
+    filterCount: (_filter: unknown): number => 0,
+  },
 }));
 vi.mock('../../hooks/useRootStore', () => ({ default: () => store }));
 
@@ -32,13 +35,17 @@ const label = (text: string, custom = false) => ({ label: text, custom });
 function config(selected: { label: string; custom: boolean }) {
   return {
     selectedLabel: { ...selected, id: JSON.stringify(selected) },
-    setSelectedLabel: vi.fn(),
+    extraFilters: [] as { label: string; custom: boolean }[],
+    setFilters: vi.fn(),
   };
 }
 
 beforeEach(() => {
   store.config = config(label('ALL', true));
-  store.torrentList = { filters: [label('ALL', true), label('DL', true), label('tv')] };
+  store.torrentList = {
+    filterCount: () => 7,
+    filters: [label('ALL', true), label('DL', true), label('tv')],
+  };
 });
 
 const draw = () => render(<LabelSelect />);
@@ -50,7 +57,7 @@ const shown = () => document.querySelector('.rc-select-selection-item')?.textCon
 function openOptions() {
   fireEvent.mouseDown(document.querySelector('.rc-select-selector') as HTMLElement);
   return Array.from(document.querySelectorAll('.rc-select-item-option-content')).map(
-    (el) => el.textContent ?? ''
+    (el) => el.querySelector('span[title]')?.textContent ?? ''
   );
 }
 
@@ -59,7 +66,7 @@ describe('LabelSelect — a selection that no longer exists', () => {
     // The last torrent carrying it was removed; without this the list is
     // filtered by something the user cannot see.
     store.config = config(label('tv'));
-    store.torrentList = { filters: [label('ALL', true)] };
+    store.torrentList = { filterCount: () => 7, filters: [label('ALL', true)] };
     draw();
 
     expect(shown()).toBe('tv');
@@ -67,7 +74,7 @@ describe('LabelSelect — a selection that no longer exists', () => {
 
   it('offers it as an entry, so the filter can be left', () => {
     store.config = config(label('tv'));
-    store.torrentList = { filters: [label('ALL', true)] };
+    store.torrentList = { filterCount: () => 7, filters: [label('ALL', true)] };
     draw();
 
     expect(openOptions()).toContain('tv');
@@ -93,7 +100,7 @@ describe('LabelSelect — a selection that no longer exists', () => {
     // Matching on text alone treats a user label called DL as the built-in
     // one, so the real selection is never added back.
     store.config = config(label('DL', false));
-    store.torrentList = { filters: [label('DL', true)] };
+    store.torrentList = { filterCount: () => 7, filters: [label('DL', true)] };
     draw();
 
     expect(openOptions()).toHaveLength(2);
@@ -156,26 +163,44 @@ describe('LabelSelect — what it displays', () => {
 });
 
 describe('LabelSelect — choosing', () => {
-  it('persists the label and whether it is a built-in', () => {
-    // Both halves matter: the store needs the flag to filter correctly.
+  const setFilters = () => (store.config as ReturnType<typeof config>).setFilters;
+  const click = (text: string) => {
     draw();
     openOptions();
-    fireEvent.click(screen.getByText('tv'));
-
-    expect((store.config as ReturnType<typeof config>).setSelectedLabel).toHaveBeenCalledWith(
-      'tv',
-      false
+    fireEvent.click(
+      Array.from(document.querySelectorAll('.rc-select-item-option-content span[title]')).find(
+        (el) => el.textContent === text
+      ) as HTMLElement
     );
+  };
+
+  it('adds a filter of another kind to the one at work', () => {
+    store.config = config(label('DL', true));
+    click('tv');
+    expect(setFilters()).toHaveBeenCalledWith([label('DL', true), label('tv')]);
   });
 
-  it('persists a built-in with its flag set', () => {
-    draw();
-    openOptions();
-    fireEvent.click(screen.getByText('OV_CAT_DL'));
+  it('replaces the one of the same kind', () => {
+    store.config = { ...config(label('SEEDING', true)), extraFilters: [label('tv')] };
+    click('OV_CAT_DL');
+    expect(setFilters()).toHaveBeenCalledWith([label('tv'), label('DL', true)]);
+  });
 
-    expect((store.config as ReturnType<typeof config>).setSelectedLabel).toHaveBeenCalledWith(
-      'DL',
-      true
-    );
+  it('takes one off when it is clicked again, and all with "All"', () => {
+    store.config = { ...config(label('DL', true)), extraFilters: [label('tv')] };
+    click('tv');
+    expect(setFilters()).toHaveBeenCalledWith([label('DL', true)]);
+    cleanup();
+    click('OV_CAT_ALL');
+    expect(setFilters()).toHaveBeenLastCalledWith([]);
+  });
+
+  it('names them all while closed, and counts them once open', () => {
+    store.config = { ...config(label('DL', true)), extraFilters: [label('tv')] };
+    draw();
+    expect(shown()).toBe('OV_CAT_DL + tv');
+    expect(document.querySelector('.count')).toBeNull();
+    openOptions();
+    expect(document.querySelector('.count')?.textContent).toBe('7');
   });
 });

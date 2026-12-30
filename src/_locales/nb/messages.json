@@ -3,7 +3,7 @@
     "message": "qBittorrent Easy Client"
   },
   "appDesc": {
-    "message": "Utvidelsen legger til qBittorrent webgrensesnitt i nettleseren din"
+    "message": "Behandle torrentene på qBittorrent-serveren din fra nettleseren: liste, detaljer, filer, peers, trackere og grenser"
   },
   "lang": {
     "message": "nb"
@@ -22,9 +22,6 @@
   },
   "OV_COL_ORDER": {
     "message": "Kø"
-  },
-  "OV_COL_ORDER_SHORT": {
-    "message": "#"
   },
   "OV_COL_SIZE": {
     "message": "Størrelse"
@@ -47,9 +44,6 @@
   "OV_COL_SEEDS_PEERS": {
     "message": "Seedere/Peers"
   },
-  "OV_COL_SEEDS_PEERS_SHORT": {
-    "message": "S/P"
-  },
   "OV_COL_DOWNSPD": {
     "message": "Nedlasting"
   },
@@ -69,7 +63,7 @@
     "message": "Forhold"
   },
   "OV_COL_LABEL": {
-    "message": "Etikett"
+    "message": "Etiketter"
   },
   "OV_COL_DATE_ADDED": {
     "message": "Lagt til"
@@ -108,7 +102,7 @@
     "message": "Inaktive"
   },
   "OV_FL_CHECKED": {
-    "message": "Sjekket"
+    "message": "Kontrollerer"
   },
   "OV_FL_DOWNLOADING": {
     "message": "Laster ned"
@@ -120,7 +114,7 @@
     "message": "Ferdig"
   },
   "OV_FL_PAUSED": {
-    "message": "Pauset"
+    "message": "Stoppet"
   },
   "OV_FL_QUEUED": {
     "message": "I kø"
@@ -153,7 +147,7 @@
     "message": "Stopp"
   },
   "ML_FORCE_RECHECK": {
-    "message": "Tving sjekk på nytt"
+    "message": "Tving ny kontroll"
   },
   "ML_REMOVE": {
     "message": "Fjern"
@@ -198,7 +192,7 @@
     "message": "Brukernavn"
   },
   "DLG_SETTINGS_4_CONN_18": {
-    "message": "Passord"
+    "message": "Passord eller API-nøkkel"
   },
   "PRS_COL_IP": {
     "message": "IP/Host"
@@ -452,14 +446,8 @@
   "blocklist": {
     "message": "Blokkeringsliste"
   },
-  "blocklistEnable": {
-    "message": "Aktiver blokkeringsliste"
-  },
   "blocklistUrl": {
     "message": "URL til blokkeringsliste"
-  },
-  "blocklistRules": {
-    "message": "Regler"
   },
   "peerFlags": {
     "message": "Flagg"
@@ -474,13 +462,13 @@
     "message": "Maks antall peers per torrent"
   },
   "seedRatioLimited": {
-    "message": "Stopp seeding ved delingsforhold"
+    "message": "Når forholdet når"
   },
   "seedRatioLimit": {
-    "message": "Grense for delingsforhold"
+    "message": "Grense for seedeforhold"
   },
   "idleSeedingLimitEnabled": {
-    "message": "Stopp seeding ved inaktivitet i"
+    "message": "Når inaktiv seedetid når"
   },
   "idleSeedingLimit": {
     "message": "Inaktivitetsgrense"
@@ -540,7 +528,7 @@
     "message": "Mappe for ufullstendige nedlastinger"
   },
   "renamePartialFiles": {
-    "message": "Gi ufullstendige filer filendelsen .part"
+    "message": "Gi ufullstendige filer filendelsen .!qB"
   },
   "queueSettings": {
     "message": "Kø"
@@ -612,10 +600,10 @@
     "message": "Test port"
   },
   "portOpen": {
-    "message": "Porten er åpen"
+    "message": "Porten kan nås"
   },
   "portClosed": {
-    "message": "Porten er stengt"
+    "message": "Porten er blokkert av en brannmur"
   },
   "portTesting": {
     "message": "Tester..."
@@ -720,7 +708,7 @@
     "message": "Tidsgrense for inaktivitet"
   },
   "sessionStats": {
-    "message": "$active$ aktive, $paused$ pauset",
+    "message": "$active$ aktive, $paused$ stoppet",
     "placeholders": {
       "active": {
         "content": "$1"
@@ -835,16 +823,16 @@
     "message": "Brukt av torrenter"
   },
   "OV_CAT_PAUSED": {
-    "message": "Pauset"
+    "message": "Stoppet"
   },
   "torrentErrorNoData": {
-    "message": "Fant ingen data. Kontroller at disken med filene er tilkoblet, og bruk deretter «Tving sjekk på nytt». Start torrenten etter kontrollen for å laste ned på nytt."
+    "message": "Fant ingen data. Kontroller at disken med filene er tilkoblet, og bruk deretter «Tving ny kontroll». Start torrenten etter kontrollen for å laste ned på nytt."
   },
   "torrentErrorNoDataPaused": {
-    "message": "Satt på pause fordi ingen data ble funnet. Kontroller at disken med filene er tilkoblet, og bruk deretter «Tving sjekk på nytt» igjen. Start torrenten for å laste ned på nytt."
+    "message": "Satt på pause fordi ingen data ble funnet. Kontroller at disken med filene er tilkoblet, og bruk deretter «Tving ny kontroll» igjen. Start torrenten for å laste ned på nytt."
   },
   "torrentErrorCorruptPiece": {
-    "message": "Del nr. $piece$ er skadet: bruk «Tving sjekk på nytt».",
+    "message": "Del nr. $piece$ er skadet: bruk «Tving ny kontroll».",
     "placeholders": {
       "piece": {
         "content": "$1"
@@ -957,10 +945,10 @@
     }
   },
   "optSeeding": {
-    "message": "Deling"
+    "message": "Seeding"
   },
   "seedTimeTitle": {
-    "message": "Stopp deling etter en tid, per tracker"
+    "message": "Stopp seeding etter en tid, per tracker"
   },
   "seedTimeHint": {
     "message": "En ferdig torrent stoppes når den har delt i så mange timer. Hver torrent stoppes bare én gang: start den igjen, så får den være. Sjekkes med noen minutters mellomrom mens nettleseren er åpen. Regler gjenopprettet fra en sikkerhetskopi starter avslått."
@@ -1202,16 +1190,16 @@
     "message": "Skriv inn hastigheter som heltall, eller la feltet stå tomt for ingen grense."
   },
   "addressHint": {
-    "message": "IP eller vertsnavn. Standardporten er 9091."
+    "message": "IP eller vertsnavn. Standardporten er 8080."
   },
   "sslHint": {
     "message": "Krypterer kommunikasjonen med serveren"
   },
   "authHint": {
-    "message": "Serveren ber om brukernavn og passord"
+    "message": "For en API-nøkkel (qBittorrent 5.2+) lar du brukernavnet stå tomt og limer inn nøkkelen som passord"
   },
   "rpcPathHint": {
-    "message": "/transmission/rpc som standard"
+    "message": "Tom som standard. Fyll ut når qBittorrent står bak en omvendt proxy, i en undermappe"
   },
   "webPathHint": {
     "message": "For å åpne webgrensesnittet fra utvidelsen"
@@ -1253,7 +1241,7 @@
     "message": "Viser denne kategorien hver gang en torrent legges til"
   },
   "startAddedHint": {
-    "message": "Ellers venter nye torrenter på pause"
+    "message": "Ellers venter nye torrenter stoppet"
   },
   "trashHint": {
     "message": "Når torrenten er lagt til"
@@ -1305,9 +1293,6 @@
   },
   "lpdHint": {
     "message": "Finner peers på det lokale nettverket"
-  },
-  "blocklistHint": {
-    "message": "Avviser adressene på listen"
   },
   "scheduleHint": {
     "message": "Slår på den midlertidige hastighetsgrensen til faste tider"
@@ -1457,7 +1442,7 @@
     "message": "Diskplass"
   },
   "diskSpaceHint": {
-    "message": "Andelen ledig plass som utløser et varsel (qBittorrent 4.0+)"
+    "message": "Andelen ledig plass som utløser et varsel"
   },
   "diskSpaceLow": {
     "message": "Lite diskplass"
@@ -1567,7 +1552,7 @@
     "message": "Hvor er serveren din?"
   },
   "setupAddressIntro": {
-    "message": "qBittorrent må kjøre, med fjerntilgang slått på."
+    "message": "qBittorrent må kjøre, med nettgrensesnittet slått på."
   },
   "setupAddressLabel": {
     "message": "Adressen til qBittorrent"
@@ -1591,7 +1576,7 @@
     "message": "Serveren din er beskyttet"
   },
   "setupAccountHint": {
-    "message": "$server$ ber om brukernavnet og passordet til qBittorrent.",
+    "message": "$server$ ber om brukernavnet og passordet til nettgrensesnittet i qBittorrent, eller en API-nøkkel.",
     "placeholders": {
       "server": {
         "content": "$1"
@@ -1631,13 +1616,13 @@
     "message": "Serveren avviser denne datamaskinen"
   },
   "setupDeniedHint": {
-    "message": "Legg til IP-adressen til denne datamaskinen i hvitelisten for fjerntilgang i qBittorrent, og prøv igjen."
+    "message": "qBittorrent avviser denne datamaskinen, kanskje etter mislykkede innlogginger: vent, eller sjekk innstillingene for utestenging i nettgrensesnittet."
   },
   "setupHostRefused": {
     "message": "Serveren avviser dette navnet"
   },
   "setupHostRefusedHint": {
-    "message": "Bruk IP-adressen i stedet, eller legg navnet til i hvitelisten for verter i qBittorrent."
+    "message": "Slå av validering av Host-hodet i innstillingene for nettgrensesnittet i qBittorrent, eller legg til navnet blant tjenerdomenene."
   },
   "setupNotTransmission": {
     "message": "Dette er ikke qBittorrent"
@@ -1649,58 +1634,58 @@
     "message": "Feil brukernavn eller passord"
   },
   "setupWrongAccountHint": {
-    "message": "Bruk dem som er valgt i qBittorrent for fjerntilgang."
+    "message": "Bruk brukernavnet og passordet for nettgrensesnittet som er satt i qBittorrent, eller en API-nøkkel med tomt brukernavn."
   },
   "setupBackupFailed": {
     "message": "Sikkerhetskopien kunne ikke lagres på nett. Du kan prøve igjen i innstillingene."
   },
   "downloadSpeedLimitEnabled": {
-    "message": "Limit the download speed"
+    "message": "Begrens nedlastingshastigheten"
   },
   "downloadSpeedLimit": {
-    "message": "Download limit"
+    "message": "Nedlastingsgrense"
   },
   "uploadSpeedLimitEnabled": {
-    "message": "Limit the upload speed"
+    "message": "Begrens opplastingshastigheten"
   },
   "uploadSpeedLimit": {
-    "message": "Upload limit"
+    "message": "Opplastingsgrense"
   },
   "speedLimitHint": {
-    "message": "For all torrents together, while the alternative limits are off"
+    "message": "For alle torrenter samlet, så lenge de alternative grensene er av"
   },
   "globalSpeedLimits": {
-    "message": "Global speed limits"
+    "message": "Globale hastighetsgrenser"
   },
   "globalSpeedLimitsHint": {
-    "message": "qBittorrent keeps its limits in KiB/s"
+    "message": "qBittorrent lagrer grensene sine i KiB/s"
   },
   "altSpeedLimits": {
-    "message": "Alternative speed limits"
+    "message": "Alternative hastighetsgrenser"
   },
   "altSpeedLimitsHint": {
-    "message": "A second pair of limits, switched on by hand or by the schedule below"
+    "message": "Et ekstra sett med grenser, slått på manuelt eller av tidsplanen nedenfor"
   },
   "altSpeedEnabled": {
-    "message": "Use the alternative limits now"
+    "message": "Bruk de alternative grensene nå"
   },
   "altSpeedEnabledHint": {
-    "message": "Also the gauge button of the toolbar"
+    "message": "Også med speedometerknappen på verktøylinjen"
   },
   "altDownloadSpeedLimit": {
-    "message": "Alternative download limit"
+    "message": "Alternativ nedlastingsgrense"
   },
   "altUploadSpeedLimit": {
-    "message": "Alternative upload limit"
+    "message": "Alternativ opplastingsgrense"
   },
   "altSpeedValueHint": {
-    "message": "0 means no limit"
+    "message": "0 betyr ingen grense"
   },
   "sizeUnits": {
-    "message": "Units"
+    "message": "Enheter"
   },
   "sizeUnitsHint": {
-    "message": "Of sizes and speeds"
+    "message": "For størrelser og hastigheter"
   },
   "sizeUnitsBinary": {
     "message": "KiB, MiB, GiB (1024)"
@@ -1709,168 +1694,230 @@
     "message": "kB, MB, GB (1000)"
   },
   "badgeCount": {
-    "message": "Number shown"
+    "message": "Tall som vises"
   },
   "badgeCountDownloading": {
-    "message": "Downloading"
+    "message": "Laster ned"
   },
   "badgeCountSeeding": {
-    "message": "Seeding"
+    "message": "Seeder"
   },
   "badgeCountAll": {
-    "message": "All torrents"
+    "message": "Alle"
   },
   "openSettings": {
-    "message": "Settings"
+    "message": "Innstillinger"
   },
   "OV_CAT_STALLED": {
-    "message": "Stalled"
+    "message": "Står fast"
   },
   "OV_CAT_CHECKING": {
-    "message": "Checking"
+    "message": "Kontrollerer"
   },
   "OV_CAT_MOVING": {
-    "message": "Moving"
+    "message": "Flytter"
   },
   "OV_CAT_ERRORED": {
-    "message": "Errored"
+    "message": "Med feil"
   },
   "noCategory": {
-    "message": "Uncategorized"
+    "message": "Uten kategori"
   },
   "category": {
-    "message": "Category"
+    "message": "Kategori"
   },
   "qbForced": {
-    "message": "forced"
+    "message": "tvunget"
   },
   "qbMoving": {
-    "message": "Moving"
+    "message": "Flytter"
   },
   "qbAllocating": {
-    "message": "Allocating"
+    "message": "Tildeler plass"
   },
   "qbCheckingResumeData": {
-    "message": "Checking resume data"
+    "message": "Kontrollerer gjenopptakelsesdata"
   },
   "qbMissingFiles": {
-    "message": "Missing files"
+    "message": "Mangler filer"
   },
   "forceStart": {
-    "message": "Force start"
+    "message": "Tving start"
   },
   "firstLastPiecePrio": {
-    "message": "Download first and last pieces first"
+    "message": "Last ned første og siste del først"
   },
   "superSeeding": {
-    "message": "Super seeding mode"
+    "message": "Superseeding-modus"
   },
   "autoTMM": {
-    "message": "Automatic torrent management"
+    "message": "Automatisk torrentbehandling"
   },
   "contentLayout": {
-    "message": "Content layout"
+    "message": "Oppsett av innhold"
   },
   "contentLayoutOriginal": {
-    "message": "Original"
+    "message": "Opprinnelig"
   },
   "contentLayoutSubfolder": {
-    "message": "Create subfolder"
+    "message": "Lag undermappe"
   },
   "contentLayoutNoSubfolder": {
-    "message": "Don't create subfolder"
+    "message": "Ikke lag undermappe"
   },
   "skipChecking": {
-    "message": "Skip hash check"
+    "message": "Hopp over hashkontroll"
   },
   "addToTopOfQueue": {
-    "message": "Add to top of queue"
+    "message": "Legg øverst i køen"
   },
   "availability": {
-    "message": "Availability"
+    "message": "Tilgjengelighet"
   },
   "timeActive": {
-    "message": "Time active"
+    "message": "Aktiv tid"
   },
   "popularity": {
-    "message": "Popularity"
+    "message": "Popularitet"
   },
   "seedingTimeLimit": {
-    "message": "Seeding time limit"
-  },
-  "minutesUnit": {
-    "message": "min"
-  },
-  "limitGlobal": {
-    "message": "Global limit"
+    "message": "Tidsgrense for seeding"
   },
   "limitNone": {
-    "message": "No limit"
-  },
-  "limitCustom": {
-    "message": "Custom"
-  },
-  "nextAnnounce": {
-    "message": "Next announce"
+    "message": "Ingen grense"
   },
   "contentPath": {
-    "message": "Content path"
+    "message": "Sti til innholdet"
   },
   "seedingTimeLimitEnabled": {
-    "message": "When seeding time reaches"
+    "message": "Når total seedetid når"
   },
   "seedingTimeHint": {
-    "message": "The total time the torrent has been seeding"
+    "message": "Den totale tiden torrenten har seedet"
   },
   "shareLimitAction": {
-    "message": "Then"
+    "message": "Deretter"
   },
   "shareLimitActionHint": {
-    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+    "message": "Hva qBittorrent gjør når en torrent når en av grensene ovenfor"
   },
   "shareActionStop": {
-    "message": "Stop torrent"
+    "message": "Stopp torrenten"
   },
   "shareActionRemove": {
-    "message": "Remove torrent"
+    "message": "Fjern torrenten"
   },
   "shareActionRemoveFiles": {
-    "message": "Remove torrent and its files"
+    "message": "Fjern torrenten og filene"
   },
   "addToTopOfQueueHint": {
-    "message": "New torrents go before the ones already waiting"
+    "message": "Nye torrenter legges foran dem som allerede venter"
   },
   "autoTmmDefault": {
-    "message": "Automatic torrent management by default"
+    "message": "Automatisk torrentbehandling som standard"
   },
   "autoTmmHint": {
-    "message": "Torrents follow their category's folder; changing the category moves the files"
+    "message": "Torrenter følger mappen til kategorien sin; bytter du kategori, flyttes filene"
   },
   "contentLayoutHint": {
-    "message": "How the files of a new torrent are laid out in its folder"
+    "message": "Hvordan filene i en ny torrent legges i mappen dens"
   },
   "queueingEnabled": {
-    "message": "Torrent queueing"
+    "message": "Torrentkø"
   },
   "queueingHint": {
-    "message": "Only so many torrents run at once; the others wait"
+    "message": "Bare så mange torrenter kjører samtidig; de andre venter"
   },
   "maxActiveTorrents": {
-    "message": "Max active torrents"
+    "message": "Maks. aktive torrenter"
   },
   "maxActiveTorrentsHint": {
-    "message": "Downloads and seeds together"
+    "message": "Nedlastinger og seeding samlet"
   },
   "ipFilter": {
-    "message": "IP filter"
+    "message": "IP-filter"
   },
   "ipFilterEnable": {
-    "message": "Use an IP filter"
+    "message": "Bruk et IP-filter"
   },
   "ipFilterHint": {
-    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+    "message": "En fil på qBittorrent-serveren: .dat, .p2p eller .p2b"
   },
   "ipFilterPath": {
-    "message": "Filter file"
+    "message": "Filterfil"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "Trackerproblem"
+  },
+  "trackerError": {
+    "message": "Trackerfeil"
+  },
+  "trackerWarning": {
+    "message": "Trackeradvarsel"
+  },
+  "previewFiles": {
+    "message": "Velg filer…"
+  },
+  "previewLoading": {
+    "message": "Henter fillisten…"
+  },
+  "previewNoPeers": {
+    "message": "Ingen peer sendte fillisten. Prøv igjen senere, eller legg til torrenten som den er"
+  },
+  "previewUnreadable": {
+    "message": "Fillisten til denne torrenten kan ikke leses"
+  },
+  "categories": {
+    "message": "Kategorier"
+  },
+  "categoriesHint": {
+    "message": "Endres på serveren med en gang. Fjerner du en kategori, beholdes torrentene i den, men de som behandles automatisk, flyttes når mappen til kategorien endres eller forsvinner"
+  },
+  "categoryPath": {
+    "message": "Mappe (tom: under standardmappen)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "Fjern kategori"
+  },
+  "categoryDuplicate": {
+    "message": "Det finnes allerede en kategori med dette navnet"
+  },
+  "noCategoriesYet": {
+    "message": "Ingen kategorier ennå."
+  },
+  "previewChosen": {
+    "message": "$chosen$ av $total$ filer",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "Magnetlenker"
+  },
+  "magnetLinksHint": {
+    "message": "Første gang du klikker på en magnetlenke, spør Firefox hvilket program som skal brukes: velg qBittorrent Easy Client. Det kan endres senere i innstillingene til Firefox, under Programmer"
+  },
+  "magnetClick": {
+    "message": "Når du klikker på en magnetlenke"
+  },
+  "magnetClickHint": {
+    "message": "Legges den til med en gang, brukes standardmappen og standardvalgene til serveren"
+  },
+  "magnetClickDialog": {
+    "message": "Åpne vinduet for å legge til"
+  },
+  "magnetClickAdd": {
+    "message": "Legg til med en gang"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/P"
   }
 }

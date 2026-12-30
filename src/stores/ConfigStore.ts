@@ -170,6 +170,8 @@ const ConfigStore = types
     showSpeedGraph: types.optional(types.boolean, true),
 
     selectDownloadCategoryAfterPutTorrentFromContextMenu: types.optional(types.boolean, false),
+    /** A magnet clicked on a page: the add window, or added at once */
+    magnetClick: types.optional(types.enumeration(['dialog', 'add']), 'dialog'),
     treeViewContextMenu: types.optional(types.boolean, true),
     putDefaultPathInContextMenu: types.optional(types.boolean, true),
 
@@ -220,6 +222,11 @@ const ConfigStore = types
     ),
 
     selectedLabel: types.optional(SelectedLabelStore, { label: 'ALL', custom: true }),
+    /** Filters beside the main one: at most one per kind (state, category, tag) */
+    extraFilters: types.optional(
+      types.array(types.model({ label: types.string, custom: types.boolean })),
+      []
+    ),
 
     detailPeerWidths: types.optional(types.frozen<Record<string, number>>(), {}),
 
@@ -325,9 +332,21 @@ const ConfigStore = types
       },
       setSelectedLabel(label: string, isCustom: boolean) {
         self.selectedLabel = cast({ label, custom: isCustom });
+        // Set from outside the menu (a torrent just added is shown under
+        // "Downloading"): a category left on could hide the very torrent
+        const hadExtra = self.extraFilters.length > 0;
+        if (hadExtra) self.extraFilters = cast([]);
         return storageSet({
           selectedLabel: { label, custom: isCustom },
+          ...(hadExtra ? { extraFilters: [] } : {}),
         });
+      },
+      /** The first filter is the main one; none is "All" */
+      setFilters(filters: { label: string; custom: boolean }[]) {
+        const [selectedLabel = { label: 'ALL', custom: true }, ...extraFilters] = filters;
+        self.selectedLabel = cast({ ...selectedLabel });
+        self.extraFilters = cast(extraFilters);
+        return storageSet({ selectedLabel, extraFilters });
       },
       setOptions(obj: Record<string, unknown>) {
         Object.assign(self, obj);

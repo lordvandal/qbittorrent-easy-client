@@ -3,7 +3,7 @@
     "message": "qBittorrent Easy Client"
   },
   "appDesc": {
-    "message": "ส่วนขยายเพิ่มเว็บอินเทอร์เฟซ qBittorrent ในเบราว์เซอร์ของคุณ"
+    "message": "จัดการทอร์เรนต์บนเซิร์ฟเวอร์ qBittorrent จากเบราว์เซอร์: รายการ รายละเอียด ไฟล์ เพียร์ แทรกเกอร์ และขีดจำกัด"
   },
   "lang": {
     "message": "th"
@@ -22,9 +22,6 @@
   },
   "OV_COL_ORDER": {
     "message": "คิว"
-  },
-  "OV_COL_ORDER_SHORT": {
-    "message": "#"
   },
   "OV_COL_SIZE": {
     "message": "ขนาด"
@@ -46,9 +43,6 @@
   },
   "OV_COL_SEEDS_PEERS": {
     "message": "ซีด/เพียร์"
-  },
-  "OV_COL_SEEDS_PEERS_SHORT": {
-    "message": "ซ/พ"
   },
   "OV_COL_DOWNSPD": {
     "message": "ดาวน์โหลด"
@@ -108,7 +102,7 @@
     "message": "ไม่ได้ใช้งาน"
   },
   "OV_FL_CHECKED": {
-    "message": "ตรวจสอบแล้ว"
+    "message": "กำลังตรวจสอบ"
   },
   "OV_FL_DOWNLOADING": {
     "message": "กำลังดาวน์โหลด"
@@ -120,7 +114,7 @@
     "message": "เสร็จสิ้น"
   },
   "OV_FL_PAUSED": {
-    "message": "หยุดชั่วคราว"
+    "message": "หยุดแล้ว"
   },
   "OV_FL_QUEUED": {
     "message": "อยู่ในคิว"
@@ -198,7 +192,7 @@
     "message": "ชื่อผู้ใช้"
   },
   "DLG_SETTINGS_4_CONN_18": {
-    "message": "รหัสผ่าน"
+    "message": "รหัสผ่านหรือคีย์ API"
   },
   "PRS_COL_IP": {
     "message": "IP/Host"
@@ -452,14 +446,8 @@
   "blocklist": {
     "message": "รายการบล็อก"
   },
-  "blocklistEnable": {
-    "message": "เปิดใช้รายการบล็อก"
-  },
   "blocklistUrl": {
     "message": "URL รายการบล็อก"
-  },
-  "blocklistRules": {
-    "message": "กฎ"
   },
   "peerFlags": {
     "message": "แฟล็ก"
@@ -474,13 +462,13 @@
     "message": "จำนวนเพียร์สูงสุดต่อทอร์เรนต์"
   },
   "seedRatioLimited": {
-    "message": "หยุดซีดเมื่อถึงอัตราส่วน"
+    "message": "เมื่ออัตราส่วนถึง"
   },
   "seedRatioLimit": {
     "message": "ขีดจำกัดอัตราส่วนซีด"
   },
   "idleSeedingLimitEnabled": {
-    "message": "หยุดซีดเมื่อไม่มีการใช้งานนาน"
+    "message": "เมื่อเวลาซีดที่ไม่มีการใช้งานถึง"
   },
   "idleSeedingLimit": {
     "message": "ขีดจำกัดเวลาว่าง"
@@ -540,7 +528,7 @@
     "message": "โฟลเดอร์ไฟล์ไม่สมบูรณ์"
   },
   "renamePartialFiles": {
-    "message": "เติมนามสกุล .part ให้ไฟล์ที่ยังไม่สมบูรณ์"
+    "message": "เติมนามสกุล .!qB ให้ไฟล์ที่ยังไม่สมบูรณ์"
   },
   "queueSettings": {
     "message": "คิว"
@@ -612,10 +600,10 @@
     "message": "ทดสอบพอร์ต"
   },
   "portOpen": {
-    "message": "พอร์ตเปิดอยู่"
+    "message": "เข้าถึงพอร์ตได้"
   },
   "portClosed": {
-    "message": "พอร์ตปิดอยู่"
+    "message": "พอร์ตถูกไฟร์วอลล์บล็อก"
   },
   "portTesting": {
     "message": "กำลังทดสอบ..."
@@ -720,7 +708,7 @@
     "message": "หมดเวลาเมื่อว่าง"
   },
   "sessionStats": {
-    "message": "$active$ ใช้งานอยู่, $paused$ หยุดชั่วคราว",
+    "message": "$active$ ใช้งานอยู่, $paused$ หยุดแล้ว",
     "placeholders": {
       "active": {
         "content": "$1"
@@ -835,7 +823,7 @@
     "message": "ใช้โดยทอร์เรนต์"
   },
   "OV_CAT_PAUSED": {
-    "message": "หยุดชั่วคราว"
+    "message": "หยุดแล้ว"
   },
   "torrentErrorNoData": {
     "message": "ไม่พบข้อมูล ตรวจสอบว่าไดรฟ์ที่มีไฟล์เชื่อมต่ออยู่ แล้วใช้ \"บังคับตรวจสอบใหม่\" หากต้องการดาวน์โหลดใหม่ ให้เริ่มทอร์เรนต์หลังการตรวจสอบ"
@@ -957,10 +945,10 @@
     }
   },
   "optSeeding": {
-    "message": "การปล่อย"
+    "message": "การซีด"
   },
   "seedTimeTitle": {
-    "message": "หยุดปล่อยหลังจากเวลาที่กำหนด ตามแทร็กเกอร์"
+    "message": "หยุดซีดหลังจากเวลาที่กำหนด ตามแทรกเกอร์"
   },
   "seedTimeHint": {
     "message": "ทอร์เรนต์ที่เสร็จแล้วจะถูกหยุดเมื่อปล่อยครบจำนวนชั่วโมงนี้ แต่ละทอร์เรนต์จะถูกหยุดเพียงครั้งเดียว: เริ่มใหม่แล้วจะไม่ถูกแตะต้องอีก ตรวจสอบทุกไม่กี่นาทีขณะที่เบราว์เซอร์เปิดอยู่ กฎที่กู้คืนจากข้อมูลสำรองจะเริ่มต้นในสถานะปิด"
@@ -1202,16 +1190,16 @@
     "message": "ป้อนความเร็วเป็นจำนวนเต็ม หรือเว้นว่างไว้หากไม่จำกัด"
   },
   "addressHint": {
-    "message": "IP หรือชื่อโฮสต์ พอร์ตเริ่มต้นคือ 9091"
+    "message": "IP หรือชื่อโฮสต์ พอร์ตเริ่มต้นคือ 8080"
   },
   "sslHint": {
     "message": "เข้ารหัสการสื่อสารกับเซิร์ฟเวอร์"
   },
   "authHint": {
-    "message": "เซิร์ฟเวอร์ขอชื่อผู้ใช้และรหัสผ่าน"
+    "message": "หากใช้คีย์ API (qBittorrent 5.2+) ให้เว้นชื่อผู้ใช้ว่างไว้และวางคีย์ในช่องรหัสผ่าน"
   },
   "rpcPathHint": {
-    "message": "ค่าเริ่มต้นคือ /transmission/rpc"
+    "message": "เว้นว่างเป็นค่าเริ่มต้น ให้กรอกเมื่อ qBittorrent อยู่หลังพร็อกซีย้อนกลับในโฟลเดอร์ย่อย"
   },
   "webPathHint": {
     "message": "สำหรับเปิดเว็บอินเทอร์เฟซจากส่วนขยาย"
@@ -1253,7 +1241,7 @@
     "message": "แสดงหมวดหมู่นี้ทุกครั้งที่เพิ่มทอร์เรนต์"
   },
   "startAddedHint": {
-    "message": "มิฉะนั้นทอร์เรนต์ใหม่จะรอในสถานะหยุดชั่วคราว"
+    "message": "มิฉะนั้น ทอร์เรนต์ใหม่จะรอในสถานะหยุด"
   },
   "trashHint": {
     "message": "หลังจากเพิ่มทอร์เรนต์แล้ว"
@@ -1305,9 +1293,6 @@
   },
   "lpdHint": {
     "message": "ค้นหาเพียร์ในเครือข่ายภายในของคุณ"
-  },
-  "blocklistHint": {
-    "message": "ปฏิเสธที่อยู่ในรายการ"
   },
   "scheduleHint": {
     "message": "เปิดใช้ขีดจำกัดความเร็วชั่วคราวตามเวลาที่กำหนด"
@@ -1457,7 +1442,7 @@
     "message": "พื้นที่ดิสก์"
   },
   "diskSpaceHint": {
-    "message": "สัดส่วนพื้นที่ว่างที่จะเตือนเมื่อต่ำกว่านี้ (qBittorrent 4.0+)"
+    "message": "สัดส่วนพื้นที่ว่างที่จะเตือนเมื่อต่ำกว่านี้"
   },
   "diskSpaceLow": {
     "message": "พื้นที่ดิสก์เหลือน้อย"
@@ -1567,7 +1552,7 @@
     "message": "เซิร์ฟเวอร์ของคุณอยู่ที่ไหน"
   },
   "setupAddressIntro": {
-    "message": "qBittorrent ต้องทำงานอยู่ และเปิดการเข้าถึงระยะไกลไว้"
+    "message": "qBittorrent ต้องทำงานอยู่ และเปิดใช้เว็บอินเทอร์เฟซไว้"
   },
   "setupAddressLabel": {
     "message": "ที่อยู่ของ qBittorrent"
@@ -1591,7 +1576,7 @@
     "message": "เซิร์ฟเวอร์ของคุณมีการป้องกัน"
   },
   "setupAccountHint": {
-    "message": "$server$ ขอชื่อผู้ใช้และรหัสผ่านของ qBittorrent",
+    "message": "$server$ ขอชื่อผู้ใช้และรหัสผ่านของเว็บอินเทอร์เฟซ qBittorrent หรือคีย์ API",
     "placeholders": {
       "server": {
         "content": "$1"
@@ -1631,13 +1616,13 @@
     "message": "เซิร์ฟเวอร์ปฏิเสธคอมพิวเตอร์เครื่องนี้"
   },
   "setupDeniedHint": {
-    "message": "ใน qBittorrent ให้เพิ่มที่อยู่ IP ของคอมพิวเตอร์นี้ในรายการที่อนุญาตสำหรับการเข้าถึงระยะไกล แล้วลองอีกครั้ง"
+    "message": "qBittorrent ปฏิเสธคอมพิวเตอร์เครื่องนี้ อาจเพราะเข้าสู่ระบบไม่สำเร็จหลายครั้ง โปรดรอ หรือตรวจสอบการตั้งค่าการแบนในเว็บอินเทอร์เฟซ"
   },
   "setupHostRefused": {
     "message": "เซิร์ฟเวอร์ปฏิเสธชื่อนี้"
   },
   "setupHostRefusedHint": {
-    "message": "ใช้ที่อยู่ IP แทน หรือเพิ่มชื่อนี้ในรายการโฮสต์ที่อนุญาตของ qBittorrent"
+    "message": "ปิดการตรวจสอบส่วนหัว Host ในการตั้งค่าเว็บอินเทอร์เฟซของ qBittorrent หรือเพิ่มชื่อนี้ในโดเมนของเซิร์ฟเวอร์"
   },
   "setupNotTransmission": {
     "message": "นี่ไม่ใช่ qBittorrent"
@@ -1649,58 +1634,58 @@
     "message": "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"
   },
   "setupWrongAccountHint": {
-    "message": "ใช้ชื่อผู้ใช้และรหัสผ่านที่กำหนดใน qBittorrent สำหรับการเข้าถึงระยะไกล"
+    "message": "ใช้ชื่อผู้ใช้และรหัสผ่านของเว็บอินเทอร์เฟซที่ตั้งไว้ใน qBittorrent หรือใช้คีย์ API โดยเว้นชื่อผู้ใช้ว่างไว้"
   },
   "setupBackupFailed": {
     "message": "บันทึกข้อมูลสำรองออนไลน์ไม่ได้ คุณลองอีกครั้งได้ในการตั้งค่า"
   },
   "downloadSpeedLimitEnabled": {
-    "message": "Limit the download speed"
+    "message": "จำกัดความเร็วดาวน์โหลด"
   },
   "downloadSpeedLimit": {
-    "message": "Download limit"
+    "message": "ขีดจำกัดดาวน์โหลด"
   },
   "uploadSpeedLimitEnabled": {
-    "message": "Limit the upload speed"
+    "message": "จำกัดความเร็วอัปโหลด"
   },
   "uploadSpeedLimit": {
-    "message": "Upload limit"
+    "message": "ขีดจำกัดอัปโหลด"
   },
   "speedLimitHint": {
-    "message": "For all torrents together, while the alternative limits are off"
+    "message": "สำหรับทอร์เรนต์ทั้งหมดรวมกัน ขณะที่ปิดขีดจำกัดสำรองอยู่"
   },
   "globalSpeedLimits": {
-    "message": "Global speed limits"
+    "message": "ขีดจำกัดความเร็วส่วนกลาง"
   },
   "globalSpeedLimitsHint": {
-    "message": "qBittorrent keeps its limits in KiB/s"
+    "message": "qBittorrent เก็บขีดจำกัดเป็น KiB/s"
   },
   "altSpeedLimits": {
-    "message": "Alternative speed limits"
+    "message": "ขีดจำกัดความเร็วสำรอง"
   },
   "altSpeedLimitsHint": {
-    "message": "A second pair of limits, switched on by hand or by the schedule below"
+    "message": "ขีดจำกัดชุดที่สอง เปิดด้วยตนเองหรือตามกำหนดเวลาด้านล่าง"
   },
   "altSpeedEnabled": {
-    "message": "Use the alternative limits now"
+    "message": "ใช้ขีดจำกัดสำรองตอนนี้"
   },
   "altSpeedEnabledHint": {
-    "message": "Also the gauge button of the toolbar"
+    "message": "เปิดได้จากปุ่มมาตรวัดความเร็วบนแถบเครื่องมือด้วย"
   },
   "altDownloadSpeedLimit": {
-    "message": "Alternative download limit"
+    "message": "ขีดจำกัดดาวน์โหลดสำรอง"
   },
   "altUploadSpeedLimit": {
-    "message": "Alternative upload limit"
+    "message": "ขีดจำกัดอัปโหลดสำรอง"
   },
   "altSpeedValueHint": {
-    "message": "0 means no limit"
+    "message": "0 หมายถึงไม่จำกัด"
   },
   "sizeUnits": {
-    "message": "Units"
+    "message": "หน่วย"
   },
   "sizeUnitsHint": {
-    "message": "Of sizes and speeds"
+    "message": "สำหรับขนาดและความเร็ว"
   },
   "sizeUnitsBinary": {
     "message": "KiB, MiB, GiB (1024)"
@@ -1709,168 +1694,230 @@
     "message": "kB, MB, GB (1000)"
   },
   "badgeCount": {
-    "message": "Number shown"
+    "message": "ตัวเลขที่แสดง"
   },
   "badgeCountDownloading": {
-    "message": "Downloading"
+    "message": "กำลังดาวน์โหลด"
   },
   "badgeCountSeeding": {
-    "message": "Seeding"
+    "message": "กำลังซีด"
   },
   "badgeCountAll": {
-    "message": "All torrents"
+    "message": "ทั้งหมด"
   },
   "openSettings": {
-    "message": "Settings"
+    "message": "การตั้งค่า"
   },
   "OV_CAT_STALLED": {
-    "message": "Stalled"
+    "message": "หยุดนิ่ง"
   },
   "OV_CAT_CHECKING": {
-    "message": "Checking"
+    "message": "กำลังตรวจสอบ"
   },
   "OV_CAT_MOVING": {
-    "message": "Moving"
+    "message": "กำลังย้าย"
   },
   "OV_CAT_ERRORED": {
-    "message": "Errored"
+    "message": "มีข้อผิดพลาด"
   },
   "noCategory": {
-    "message": "Uncategorized"
+    "message": "ไม่มีหมวดหมู่"
   },
   "category": {
-    "message": "Category"
+    "message": "หมวดหมู่"
   },
   "qbForced": {
-    "message": "forced"
+    "message": "บังคับ"
   },
   "qbMoving": {
-    "message": "Moving"
+    "message": "กำลังย้าย"
   },
   "qbAllocating": {
-    "message": "Allocating"
+    "message": "กำลังจองพื้นที่"
   },
   "qbCheckingResumeData": {
-    "message": "Checking resume data"
+    "message": "กำลังตรวจสอบข้อมูลสำหรับทำต่อ"
   },
   "qbMissingFiles": {
-    "message": "Missing files"
+    "message": "ไฟล์หายไป"
   },
   "forceStart": {
-    "message": "Force start"
+    "message": "บังคับเริ่ม"
   },
   "firstLastPiecePrio": {
-    "message": "Download first and last pieces first"
+    "message": "ดาวน์โหลดชิ้นแรกและชิ้นสุดท้ายก่อน"
   },
   "superSeeding": {
-    "message": "Super seeding mode"
+    "message": "โหมดซูเปอร์ซีด"
   },
   "autoTMM": {
-    "message": "Automatic torrent management"
+    "message": "การจัดการทอร์เรนต์อัตโนมัติ"
   },
   "contentLayout": {
-    "message": "Content layout"
+    "message": "การจัดวางเนื้อหา"
   },
   "contentLayoutOriginal": {
-    "message": "Original"
+    "message": "ตามต้นฉบับ"
   },
   "contentLayoutSubfolder": {
-    "message": "Create subfolder"
+    "message": "สร้างโฟลเดอร์ย่อย"
   },
   "contentLayoutNoSubfolder": {
-    "message": "Don't create subfolder"
+    "message": "ไม่สร้างโฟลเดอร์ย่อย"
   },
   "skipChecking": {
-    "message": "Skip hash check"
+    "message": "ข้ามการตรวจสอบแฮช"
   },
   "addToTopOfQueue": {
-    "message": "Add to top of queue"
+    "message": "เพิ่มไว้บนสุดของคิว"
   },
   "availability": {
-    "message": "Availability"
+    "message": "ความพร้อมใช้งาน"
   },
   "timeActive": {
-    "message": "Time active"
+    "message": "เวลาที่ทำงาน"
   },
   "popularity": {
-    "message": "Popularity"
+    "message": "ความนิยม"
   },
   "seedingTimeLimit": {
-    "message": "Seeding time limit"
-  },
-  "minutesUnit": {
-    "message": "min"
-  },
-  "limitGlobal": {
-    "message": "Global limit"
+    "message": "ขีดจำกัดเวลาซีด"
   },
   "limitNone": {
-    "message": "No limit"
-  },
-  "limitCustom": {
-    "message": "Custom"
-  },
-  "nextAnnounce": {
-    "message": "Next announce"
+    "message": "ไม่จำกัด"
   },
   "contentPath": {
-    "message": "Content path"
+    "message": "เส้นทางเนื้อหา"
   },
   "seedingTimeLimitEnabled": {
-    "message": "When seeding time reaches"
+    "message": "เมื่อเวลาซีดรวมถึง"
   },
   "seedingTimeHint": {
-    "message": "The total time the torrent has been seeding"
+    "message": "เวลารวมที่ทอร์เรนต์ซีดมาแล้ว"
   },
   "shareLimitAction": {
-    "message": "Then"
+    "message": "จากนั้น"
   },
   "shareLimitActionHint": {
-    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+    "message": "สิ่งที่ qBittorrent จะทำเมื่อทอร์เรนต์ถึงขีดจำกัดข้อใดข้อหนึ่งข้างต้น"
   },
   "shareActionStop": {
-    "message": "Stop torrent"
+    "message": "หยุดทอร์เรนต์"
   },
   "shareActionRemove": {
-    "message": "Remove torrent"
+    "message": "ลบทอร์เรนต์"
   },
   "shareActionRemoveFiles": {
-    "message": "Remove torrent and its files"
+    "message": "ลบทอร์เรนต์และไฟล์"
   },
   "addToTopOfQueueHint": {
-    "message": "New torrents go before the ones already waiting"
+    "message": "ทอร์เรนต์ใหม่จะอยู่ก่อนทอร์เรนต์ที่รออยู่แล้ว"
   },
   "autoTmmDefault": {
-    "message": "Automatic torrent management by default"
+    "message": "จัดการทอร์เรนต์อัตโนมัติเป็นค่าเริ่มต้น"
   },
   "autoTmmHint": {
-    "message": "Torrents follow their category's folder; changing the category moves the files"
+    "message": "ทอร์เรนต์จะอยู่ในโฟลเดอร์ตามหมวดหมู่ การเปลี่ยนหมวดหมู่จะย้ายไฟล์"
   },
   "contentLayoutHint": {
-    "message": "How the files of a new torrent are laid out in its folder"
+    "message": "วิธีจัดวางไฟล์ของทอร์เรนต์ใหม่ในโฟลเดอร์"
   },
   "queueingEnabled": {
-    "message": "Torrent queueing"
+    "message": "คิวทอร์เรนต์"
   },
   "queueingHint": {
-    "message": "Only so many torrents run at once; the others wait"
+    "message": "ทอร์เรนต์ทำงานพร้อมกันได้เท่านี้ ที่เหลือจะรอ"
   },
   "maxActiveTorrents": {
-    "message": "Max active torrents"
+    "message": "ทอร์เรนต์ที่ใช้งานสูงสุด"
   },
   "maxActiveTorrentsHint": {
-    "message": "Downloads and seeds together"
+    "message": "รวมทั้งการดาวน์โหลดและการซีด"
   },
   "ipFilter": {
-    "message": "IP filter"
+    "message": "ตัวกรอง IP"
   },
   "ipFilterEnable": {
-    "message": "Use an IP filter"
+    "message": "ใช้ตัวกรอง IP"
   },
   "ipFilterHint": {
-    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+    "message": "ไฟล์บนเซิร์ฟเวอร์ qBittorrent: .dat, .p2p หรือ .p2b"
   },
   "ipFilterPath": {
-    "message": "Filter file"
+    "message": "ไฟล์ตัวกรอง"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "ปัญหาแทรกเกอร์"
+  },
+  "trackerError": {
+    "message": "ข้อผิดพลาดของแทรกเกอร์"
+  },
+  "trackerWarning": {
+    "message": "คำเตือนจากแทรกเกอร์"
+  },
+  "previewFiles": {
+    "message": "เลือกไฟล์…"
+  },
+  "previewLoading": {
+    "message": "กำลังดึงรายการไฟล์…"
+  },
+  "previewNoPeers": {
+    "message": "ไม่มีเพียร์ส่งรายการไฟล์มา ลองใหม่ภายหลัง หรือเพิ่มทอร์เรนต์ทั้งหมดตามเดิม"
+  },
+  "previewUnreadable": {
+    "message": "อ่านรายการไฟล์ของทอร์เรนต์นี้ไม่ได้"
+  },
+  "categories": {
+    "message": "หมวดหมู่"
+  },
+  "categoriesHint": {
+    "message": "การเปลี่ยนแปลงมีผลบนเซิร์ฟเวอร์ทันที การลบหมวดหมู่จะไม่ลบทอร์เรนต์ แต่ทอร์เรนต์ที่จัดการอัตโนมัติจะถูกย้ายเมื่อโฟลเดอร์ของหมวดหมู่เปลี่ยนหรือหายไป"
+  },
+  "categoryPath": {
+    "message": "โฟลเดอร์ (เว้นว่าง: อยู่ในโฟลเดอร์เริ่มต้น)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "ลบหมวดหมู่"
+  },
+  "categoryDuplicate": {
+    "message": "มีหมวดหมู่ชื่อนี้อยู่แล้ว"
+  },
+  "noCategoriesYet": {
+    "message": "ยังไม่มีหมวดหมู่"
+  },
+  "previewChosen": {
+    "message": "$chosen$ จาก $total$ ไฟล์",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "ลิงก์แม็กเน็ต"
+  },
+  "magnetLinksHint": {
+    "message": "เมื่อคลิกลิงก์แม็กเน็ตครั้งแรก Firefox จะถามว่าจะใช้แอปพลิเคชันใด ให้เลือก qBittorrent Easy Client ภายหลังเปลี่ยนได้ในการตั้งค่าของ Firefox ที่หัวข้อแอปพลิเคชัน"
+  },
+  "magnetClick": {
+    "message": "เมื่อคลิกลิงก์แม็กเน็ต"
+  },
+  "magnetClickHint": {
+    "message": "การเพิ่มทันทีจะใช้โฟลเดอร์และตัวเลือกเริ่มต้นของเซิร์ฟเวอร์"
+  },
+  "magnetClickDialog": {
+    "message": "เปิดหน้าต่างเพิ่มทอร์เรนต์"
+  },
+  "magnetClickAdd": {
+    "message": "เพิ่มทันที"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "ซ/พ"
   }
 }

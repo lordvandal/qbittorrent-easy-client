@@ -3,7 +3,7 @@
     "message": "qBittorrent Easy Client"
   },
   "appDesc": {
-    "message": "Extensia adaugă interfața web qBittorrent în browserul dvs."
+    "message": "Gestionați torrentele de pe serverul qBittorrent direct din browser: listă, detalii, fișiere, peers, trackere și limite"
   },
   "lang": {
     "message": "ro"
@@ -22,9 +22,6 @@
   },
   "OV_COL_ORDER": {
     "message": "Coadă"
-  },
-  "OV_COL_ORDER_SHORT": {
-    "message": "#"
   },
   "OV_COL_SIZE": {
     "message": "Dimensiune"
@@ -46,9 +43,6 @@
   },
   "OV_COL_SEEDS_PEERS": {
     "message": "Seeds/Peers"
-  },
-  "OV_COL_SEEDS_PEERS_SHORT": {
-    "message": "S/P"
   },
   "OV_COL_DOWNSPD": {
     "message": "Descărcare"
@@ -102,13 +96,13 @@
     "message": "Finalizate"
   },
   "OV_CAT_DL": {
-    "message": "Descărcare"
+    "message": "În descărcare"
   },
   "OV_CAT_INACTIVE": {
     "message": "Inactive"
   },
   "OV_FL_CHECKED": {
-    "message": "Verificat"
+    "message": "Se verifică"
   },
   "OV_FL_DOWNLOADING": {
     "message": "Se descarcă"
@@ -126,7 +120,7 @@
     "message": "În coadă"
   },
   "OV_FL_QUEUED_SEED": {
-    "message": "Coadă seeding"
+    "message": "În coadă la seeding"
   },
   "OV_FL_STOPPED": {
     "message": "Oprit"
@@ -183,7 +177,7 @@
     "message": "Reia toate torrentele"
   },
   "STM_TORRENTS_PAUSEALL": {
-    "message": "Pauză toate torrentele"
+    "message": "Pune în pauză toate torrentele"
   },
   "DLG_BTN_CLOSE": {
     "message": "Închide"
@@ -198,7 +192,7 @@
     "message": "Nume utilizator"
   },
   "DLG_SETTINGS_4_CONN_18": {
-    "message": "Parolă"
+    "message": "Parolă sau cheie API"
   },
   "PRS_COL_IP": {
     "message": "IP/Host"
@@ -210,16 +204,16 @@
     "message": "Port"
   },
   "defaultPath": {
-    "message": "Director implicit"
+    "message": "Dosar implicit"
   },
   "add": {
     "message": "Adaugă"
   },
   "up": {
-    "message": "Sus"
+    "message": "Mută mai sus"
   },
   "down": {
-    "message": "Jos"
+    "message": "Mută mai jos"
   },
   "update": {
     "message": "Actualizează"
@@ -243,7 +237,7 @@
     "message": "Adaugă în qBittorrent"
   },
   "currentDirectory": {
-    "message": "Director curent"
+    "message": "Dosar curent"
   },
   "openInTab": {
     "message": "Deschide în filă"
@@ -252,13 +246,13 @@
     "message": "Meniu contextual"
   },
   "backup": {
-    "message": "Backup"
+    "message": "Copie de rezervă"
   },
   "restore": {
     "message": "Restaurare"
   },
   "restoreHint": {
-    "message": "Importați setările dintr-un backup anterior sau din cloud"
+    "message": "Înlocuiește toate setările curente."
   },
   "loadCurrentConfig": {
     "message": "Încarcă configurația curentă"
@@ -267,7 +261,7 @@
     "message": "Date de configurare"
   },
   "clickLoadConfig": {
-    "message": "Faceți clic pe \"Încarcă configurația curentă\" pentru a vedea setările"
+    "message": "Încărcați configurația curentă pentru a vedea setările."
   },
   "useSSL": {
     "message": "Folosește SSL"
@@ -276,37 +270,37 @@
     "message": "Cale"
   },
   "hideSeedStatusItem": {
-    "message": "Ascunde torrentele cu starea \"Seeding\""
+    "message": "Ascunde torrentele aflate la seeding"
   },
   "hideFinishStatusItem": {
-    "message": "Ascunde torrentele cu starea \"Terminat\""
+    "message": "Ascunde torrentele terminate"
   },
   "showSpeedGraph": {
     "message": "Afișează graficul vitezei"
   },
   "popupUpdateInterval": {
-    "message": "Interval actualizare listă torrente"
+    "message": "Interval de actualizare a listei"
   },
   "showNotificationOnDownloadComplete": {
-    "message": "Afișează notificare la finalizarea descărcării"
+    "message": "Anunță când se termină o descărcare"
   },
   "displayActiveTorrentCountIcon": {
-    "message": "Afișează un număr pe iconiță"
+    "message": "Afișează un număr pe pictogramă"
   },
   "backgroundUpdateInterval": {
-    "message": "Interval actualizare în fundal"
+    "message": "Interval de actualizare în fundal"
   },
   "selectDownloadCategoryOnAddItemFromContextMenu": {
-    "message": "Deschide categoria \"Descărcare\" când adaugi un torrent"
+    "message": "Deschide „În descărcare” după adăugarea unui torrent"
   },
   "treeViewContextMenu": {
-    "message": "Grupează directoarele ca arbore"
+    "message": "Grupează dosarele ca arbore"
   },
   "showDefaultFolderContextMenuItem": {
-    "message": "Afișează opțiunea \"Cale implicită\""
+    "message": "Afișează opțiunea „Cale implicită”"
   },
   "dirList": {
-    "message": "Directoare de descărcare"
+    "message": "Dosare de descărcare"
   },
   "dirListHint": {
     "message": "Clic dreapta pe un link torrent pentru a alege destinația"
@@ -327,10 +321,10 @@
     "message": "Șterge stocarea în cloud"
   },
   "confirmRestore": {
-    "message": "Sigur doriți să restaurați această configurație? Aceasta va suprascrie toate setările curente."
+    "message": "Sigur doriți să restaurați această configurație? Toate setările curente vor fi suprascrise."
   },
   "confirmClearCloud": {
-    "message": "Sigur doriți să ștergeți backup-ul din cloud?"
+    "message": "Sigur doriți să ștergeți copia de rezervă din cloud?"
   },
   "showFileList": {
     "message": "Lista de fișiere"
@@ -390,7 +384,7 @@
     "message": "Este necesară autentificarea"
   },
   "badgeColor": {
-    "message": "Culoarea insignei pictogramei"
+    "message": "Culoarea insignei de pe pictogramă"
   },
   "magnetUri": {
     "message": "Link magnet"
@@ -399,7 +393,7 @@
     "message": "Copiază"
   },
   "shortName": {
-    "message": "Nume scurt"
+    "message": "Nume scurt (opțional)"
   },
   "search": {
     "message": "Caută"
@@ -411,7 +405,7 @@
     "message": "Sistem"
   },
   "themeLight": {
-    "message": "Luminoasă"
+    "message": "Deschisă"
   },
   "themeDark": {
     "message": "Întunecată"
@@ -452,14 +446,8 @@
   "blocklist": {
     "message": "Listă de blocare"
   },
-  "blocklistEnable": {
-    "message": "Activează lista de blocare"
-  },
   "blocklistUrl": {
     "message": "URL-ul listei de blocare"
-  },
-  "blocklistRules": {
-    "message": "Reguli"
   },
   "peerFlags": {
     "message": "Indicatori"
@@ -534,13 +522,13 @@
     "message": "Descărcări incomplete"
   },
   "incompleteDirEnabled": {
-    "message": "Folosește directorul pentru descărcări incomplete"
+    "message": "Folosește un dosar separat"
   },
   "incompleteDir": {
-    "message": "Director pentru incomplete"
+    "message": "Dosar pentru descărcări incomplete"
   },
   "renamePartialFiles": {
-    "message": "Redenumește fișierele parțiale cu extensia .part"
+    "message": "Adaugă extensia .!qB"
   },
   "queueSettings": {
     "message": "Coadă"
@@ -555,7 +543,7 @@
     "message": "Limitează coada de seeding"
   },
   "seedQueueSize": {
-    "message": "Număr maxim de seeduri simultane"
+    "message": "Număr maxim de torrente la seeding simultan"
   },
   "queueStalledEnabled": {
     "message": "Consideră inactiv după"
@@ -564,10 +552,10 @@
     "message": "Timp limită de stagnare"
   },
   "altSpeedSchedule": {
-    "message": "Program limită de viteză"
+    "message": "Programarea limitei de viteză"
   },
   "altSpeedTimeEnabled": {
-    "message": "Activează programul limitei de viteză"
+    "message": "Urmează un program"
   },
   "altSpeedTimeBegin": {
     "message": "Ora de început"
@@ -603,7 +591,7 @@
     "message": "Script"
   },
   "scriptTorrentDoneEnabled": {
-    "message": "Rulează un script la finalizarea descărcării"
+    "message": "La terminarea unei descărcări"
   },
   "scriptTorrentDoneFilename": {
     "message": "Calea scriptului"
@@ -612,10 +600,10 @@
     "message": "Verifică"
   },
   "portOpen": {
-    "message": "Accesibil"
+    "message": "Portul este accesibil"
   },
   "portClosed": {
-    "message": "Blocat de firewall"
+    "message": "Portul este blocat de firewall"
   },
   "portTesting": {
     "message": "Se testează..."
@@ -648,7 +636,7 @@
     "message": "Timp de seeding"
   },
   "DT_WEBSEEDS": {
-    "message": "Web Seeds"
+    "message": "Web seeds"
   },
   "DT_TRACKER_TIER": {
     "message": "Nivel"
@@ -720,7 +708,7 @@
     "message": "Timp limită de inactivitate"
   },
   "sessionStats": {
-    "message": "$active$ active, $paused$ în pauză",
+    "message": "$active$ active, $paused$ oprite",
     "placeholders": {
       "active": {
         "content": "$1"
@@ -731,13 +719,13 @@
     }
   },
   "scriptTorrentAddedEnabled": {
-    "message": "Rulează un script la adăugarea unui torrent"
+    "message": "La adăugarea unui torrent"
   },
   "scriptTorrentAddedFilename": {
     "message": "Calea scriptului (adăugat)"
   },
   "scriptTorrentDoneSeedingEnabled": {
-    "message": "Rulează un script la finalizarea seedingului"
+    "message": "La terminarea seedingului"
   },
   "scriptTorrentDoneSeedingFilename": {
     "message": "Calea scriptului (seeding finalizat)"
@@ -805,7 +793,7 @@
     "message": "Trackere implicite"
   },
   "DT_PEER_LIMIT": {
-    "message": "Număr maxim de parteneri"
+    "message": "Număr maxim de peers"
   },
   "optDiagnostic": {
     "message": "Diagnosticare"
@@ -820,7 +808,7 @@
     "message": "Copiat"
   },
   "diagnosticClear": {
-    "message": "Șterge jurnalul"
+    "message": "Șterge logul"
   },
   "OV_FL_QUEUED_CHECK": {
     "message": "În coadă pentru verificare"
@@ -957,25 +945,25 @@
     }
   },
   "optSeeding": {
-    "message": "Partajare"
+    "message": "Seeding"
   },
   "seedTimeTitle": {
-    "message": "Oprește partajarea după un timp, pe tracker"
+    "message": "Oprește seedingul după un timp, pe tracker"
   },
   "seedTimeHint": {
-    "message": "Un torent terminat este oprit după ce a partajat atâtea ore. Fiecare torent este oprit o singură dată: porniți-l din nou și este lăsat în pace. Verificat la câteva minute cât timp browserul este deschis. Regulile restaurate dintr-o copie de rezervă pornesc dezactivate."
+    "message": "Un torrent terminat este oprit după ce a fost la seeding atâtea ore. Fiecare torrent este oprit o singură dată: dacă îl porniți din nou, extensia nu îl mai atinge. Verificarea se face la câteva minute, cât timp browserul este deschis. Regulile restaurate dintr-o copie de rezervă sunt dezactivate la început."
   },
   "seedTimeTracker": {
-    "message": "Gazda trackerului sau URL-ul de anunț"
+    "message": "Numele de gazdă al trackerului sau URL-ul de announce"
   },
   "seedTimeHours": {
-    "message": "Ore de partajare"
+    "message": "Ore de seeding"
   },
   "seedTimeNone": {
     "message": "Încă nicio regulă."
   },
   "seedTimeInvalidTracker": {
-    "message": "Introduceți gazda unui tracker, de exemplu tracker.example.org, sau URL-ul său de anunț."
+    "message": "Introduceți numele de gazdă al unui tracker, de exemplu tracker.example.org, sau URL-ul lui de announce."
   },
   "seedTimeInvalidHours": {
     "message": "Introduceți un număr întreg de ore, de la 1 la $max$.",
@@ -990,7 +978,7 @@
     "message": "Există deja o regulă pentru acest tracker."
   },
   "seedTimeConfirmStop": {
-    "message": "Torentele care au partajat deja atât timp vor fi oprite acum: $count$. Continuați?",
+    "message": "Torrentele care au deja atâta timp de seeding vor fi oprite acum: $count$. Continuați?",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -999,7 +987,7 @@
     }
   },
   "seedTimeConfirmUnknown": {
-    "message": "Serverul nu a putut fi contactat pentru a le număra, dar torentele care au partajat deja atât timp vor fi oprite. Continuați?"
+    "message": "Serverul nu a putut fi contactat pentru a le număra, dar torrentele care au deja atâta timp de seeding vor fi oprite. Continuați?"
   },
   "seedTimeRuleHours": {
     "message": "după $hours$ h",
@@ -1011,7 +999,7 @@
     }
   },
   "seedTimeLimitReached": {
-    "message": "Partajare oprită: limita de timp atinsă"
+    "message": "Seeding oprit: limita de timp a fost atinsă"
   },
   "andMore": {
     "message": "și încă $count$",
@@ -1157,7 +1145,7 @@
     "message": "Pictograma extensiei"
   },
   "panelAdding": {
-    "message": "Adăugare"
+    "message": "Adăugarea torrentelor"
   },
   "panelLimits": {
     "message": "Limite"
@@ -1172,7 +1160,7 @@
     "message": "Rulează un program"
   },
   "panelLog": {
-    "message": "Jurnal"
+    "message": "Log"
   },
   "addressAndPort": {
     "message": "Adresă și port"
@@ -1181,7 +1169,7 @@
     "message": "Introduceți adresa serverului."
   },
   "rpcPath": {
-    "message": "Calea serverului"
+    "message": "Cale de bază"
   },
   "scheduleRange": {
     "message": "Început și sfârșit"
@@ -1202,22 +1190,22 @@
     "message": "Introduceți vitezele ca numere întregi sau lăsați câmpul gol pentru nicio limită."
   },
   "addressHint": {
-    "message": "IP sau nume de gazdă. Portul implicit este 9091."
+    "message": "IP sau nume de gazdă. Portul implicit este 8080."
   },
   "sslHint": {
     "message": "Criptează comunicarea cu serverul"
   },
   "authHint": {
-    "message": "Serverul cere un nume de utilizator și o parolă"
+    "message": "Pentru o cheie API (qBittorrent 5.2+), lăsați gol numele de utilizator și lipiți cheia ca parolă"
   },
   "rpcPathHint": {
-    "message": "Implicit /transmission/rpc"
+    "message": "Implicit gol. Completați când qBittorrent se află în spatele unui reverse proxy, într-un subdosar"
   },
   "webPathHint": {
-    "message": "Pentru a deschide interfața web din extensie"
+    "message": "Pentru a deschide interfața web din extensie. Dacă e gol, se deschide calea de bază"
   },
   "themeHint": {
-    "message": "Luminos, întunecat sau ca sistemul"
+    "message": "Deschisă, întunecată sau ca a sistemului"
   },
   "speedGraphHint": {
     "message": "În partea de sus a ferestrei"
@@ -1235,7 +1223,7 @@
     "message": "Mai scurt: listă mai vie, dar mai multă muncă pentru server"
   },
   "notifyDoneHint": {
-    "message": "O notificare a browserului"
+    "message": "O notificare în browser"
   },
   "bgIntervalHint": {
     "message": "Când fereastra extensiei este închisă"
@@ -1253,7 +1241,7 @@
     "message": "Afișează această categorie la fiecare torrent adăugat"
   },
   "startAddedHint": {
-    "message": "Altfel, torrentele noi așteaptă în pauză"
+    "message": "Altfel, torrentele noi așteaptă oprite"
   },
   "trashHint": {
     "message": "După ce torrentul a fost adăugat"
@@ -1268,7 +1256,7 @@
     "message": "Câte torrente se descarcă simultan"
   },
   "seedQueueHint": {
-    "message": "Câte torrente se partajează simultan"
+    "message": "Câte torrente sunt la seeding simultan"
   },
   "stalledHint": {
     "message": "Un torrent inactiv își cedează locul în coadă"
@@ -1301,13 +1289,10 @@
     "message": "Găsește peers fără tracker"
   },
   "pexHint": {
-    "message": "Peers își transmit contactele între ei"
+    "message": "Peers își transmit contactele unii altora"
   },
   "lpdHint": {
     "message": "Găsește peers în rețeaua locală"
-  },
-  "blocklistHint": {
-    "message": "Refuză adresele din listă"
   },
   "scheduleHint": {
     "message": "Activează limita temporară de viteză la ore fixe"
@@ -1371,7 +1356,7 @@
     }
   },
   "stopListed": {
-    "message": "Pauză torrentele afișate: $count$",
+    "message": "Pune în pauză torrentele afișate: $count$",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -1457,7 +1442,7 @@
     "message": "Spațiu pe disc"
   },
   "diskSpaceHint": {
-    "message": "Procentul de spațiu liber sub care se afișează un avertisment (qBittorrent 4.0+)"
+    "message": "Procentul de spațiu liber sub care se afișează un avertisment"
   },
   "diskSpaceLow": {
     "message": "Spațiu redus pe disc"
@@ -1484,16 +1469,16 @@
     "message": "Separate prin virgule"
   },
   "removeOne": {
-    "message": "Elimini torrentul?"
+    "message": "Eliminați torrentul?"
   },
   "removeMany": {
-    "message": "Elimini torrentele?"
+    "message": "Eliminați torrentele?"
   },
   "removeDataOne": {
-    "message": "Elimini torrentul și fișierele lui?"
+    "message": "Eliminați torrentul și fișierele lui?"
   },
   "removeDataMany": {
-    "message": "Elimini torrentele și fișierele lor?"
+    "message": "Eliminați torrentele și fișierele lor?"
   },
   "removeKeepsData": {
     "message": "Fișierele descărcate rămân pe server."
@@ -1534,13 +1519,13 @@
     "message": "Niciun fișier nu corespunde"
   },
   "mixedPriority": {
-    "message": "Mixtă"
+    "message": "Diferite"
   },
   "setupBackupTitle": {
     "message": "Restaurați setările?"
   },
   "setupBackupHint": {
-    "message": "Browserul păstrează un backup online al acestei extensii. Puteți continua exact de unde ați rămas."
+    "message": "Browserul păstrează o copie de rezervă online a acestei extensii. Puteți continua exact de unde ați rămas."
   },
   "setupBackupServer": {
     "message": "Serverul dvs., cu numele de utilizator și parola"
@@ -1555,7 +1540,7 @@
     "message": "Configurare manuală"
   },
   "setupStepBackup": {
-    "message": "Backupul dvs."
+    "message": "Copia de rezervă"
   },
   "setupStepAddress": {
     "message": "Adresă"
@@ -1567,13 +1552,13 @@
     "message": "Unde este serverul dvs.?"
   },
   "setupAddressIntro": {
-    "message": "qBittorrent trebuie să ruleze, cu accesul la distanță activat."
+    "message": "qBittorrent trebuie să ruleze și să aibă interfața web activată."
   },
   "setupAddressLabel": {
     "message": "Adresa qBittorrent"
   },
   "setupAddressHint": {
-    "message": "Lipiți adresa pe care o deschideți în browser pentru a vedea qBittorrent. Portul și calea sunt recunoscute automat."
+    "message": "Lipiți adresa pe care o deschideți în browser pentru interfața web qBittorrent. Portul și calea sunt recunoscute automat."
   },
   "setupContinue": {
     "message": "Continuă"
@@ -1591,7 +1576,7 @@
     "message": "Serverul dvs. este protejat"
   },
   "setupAccountHint": {
-    "message": "$server$ cere numele de utilizator și parola pentru qBittorrent.",
+    "message": "$server$ cere numele de utilizator și parola interfeței web qBittorrent sau o cheie API.",
     "placeholders": {
       "server": {
         "content": "$1"
@@ -1610,34 +1595,34 @@
     }
   },
   "setupKeepBackup": {
-    "message": "Păstrează un backup online"
+    "message": "Păstrează o copie de rezervă online"
   },
   "setupKeepBackupHint": {
-    "message": "Setările, inclusiv parola, vor fi salvate în contul browserului pentru celelalte computere ale dvs."
+    "message": "Setările, inclusiv parola, vor fi salvate în contul browserului, pentru celelalte calculatoare ale dvs."
   },
   "setupOpenList": {
-    "message": "Vezi torrentele mele"
+    "message": "Vezi torrentele"
   },
   "setupUnreachable": {
     "message": "Niciun răspuns la această adresă"
   },
   "setupUnreachableHint": {
-    "message": "Verificați adresa și portul, și că qBittorrent rulează."
+    "message": "Verificați adresa și portul, precum și dacă qBittorrent rulează."
   },
   "setupCertificateHint": {
     "message": "Dacă serverul folosește un certificat propriu, deschideți mai întâi această adresă într-o filă și acceptați-l."
   },
   "setupDenied": {
-    "message": "Serverul refuză acest computer"
+    "message": "Serverul refuză acest calculator"
   },
   "setupDeniedHint": {
-    "message": "În qBittorrent, adăugați adresa IP a acestui computer la lista albă a accesului la distanță, apoi încercați din nou."
+    "message": "qBittorrent refuză acest calculator, poate din cauza unor autentificări eșuate: așteptați sau verificați setările de blocare din interfața web."
   },
   "setupHostRefused": {
     "message": "Serverul refuză acest nume"
   },
   "setupHostRefusedHint": {
-    "message": "Folosiți adresa lui IP sau adăugați numele la lista albă de gazde din qBittorrent."
+    "message": "Dezactivați validarea antetului Host în setările interfeței web din qBittorrent sau adăugați acest nume la domeniile serverului."
   },
   "setupNotTransmission": {
     "message": "Acesta nu este qBittorrent"
@@ -1649,10 +1634,10 @@
     "message": "Nume de utilizator sau parolă greșite"
   },
   "setupWrongAccountHint": {
-    "message": "Folosiți-le pe cele alese în qBittorrent pentru accesul la distanță."
+    "message": "Folosiți numele de utilizator și parola interfeței web setate în qBittorrent sau o cheie API cu numele de utilizator gol."
   },
   "setupBackupFailed": {
-    "message": "Backupul online nu a putut fi salvat. Puteți încerca din nou în setări."
+    "message": "Copia de rezervă online nu a putut fi salvată. Puteți încerca din nou din setări."
   },
   "downloadSpeedLimitEnabled": {
     "message": "Limitează viteza de descărcare"
@@ -1679,13 +1664,13 @@
     "message": "Limite alternative de viteză"
   },
   "altSpeedLimitsHint": {
-    "message": "O a doua pereche de limite, pornită manual sau de programul de mai jos"
+    "message": "A doua pereche de limite, pornită manual sau de programul de mai jos"
   },
   "altSpeedEnabled": {
     "message": "Folosește acum limitele alternative"
   },
   "altSpeedEnabledHint": {
-    "message": "Le comută și butonul cu vitezometru din bara de unelte"
+    "message": "Se pot comuta și cu butonul vitezometru din bara de instrumente"
   },
   "altDownloadSpeedLimit": {
     "message": "Limita alternativă de descărcare"
@@ -1718,13 +1703,13 @@
     "message": "În seeding"
   },
   "badgeCountAll": {
-    "message": "Toate torrentele"
+    "message": "Toate"
   },
   "openSettings": {
     "message": "Setări"
   },
   "OV_CAT_STALLED": {
-    "message": "Blocate"
+    "message": "Stagnate"
   },
   "OV_CAT_CHECKING": {
     "message": "În verificare"
@@ -1748,19 +1733,19 @@
     "message": "Se mută"
   },
   "qbAllocating": {
-    "message": "Alocare spațiu"
+    "message": "Se alocă spațiu"
   },
   "qbCheckingResumeData": {
-    "message": "Verificare date de reluare"
+    "message": "Se verifică datele de reluare"
   },
   "qbMissingFiles": {
-    "message": "Fișiere lipsă"
+    "message": "Lipsesc fișiere"
   },
   "forceStart": {
-    "message": "Pornire forțată"
+    "message": "Forțează pornirea"
   },
   "firstLastPiecePrio": {
-    "message": "Descarcă întâi prima și ultima bucată"
+    "message": "Descarcă mai întâi prima și ultima bucată"
   },
   "superSeeding": {
     "message": "Mod super seeding"
@@ -1775,13 +1760,13 @@
     "message": "Originală"
   },
   "contentLayoutSubfolder": {
-    "message": "Creează subfolder"
+    "message": "Creează un subdosar"
   },
   "contentLayoutNoSubfolder": {
-    "message": "Fără subfolder"
+    "message": "Nu crea subdosar"
   },
   "skipChecking": {
-    "message": "Sari peste verificarea hash"
+    "message": "Omite verificarea hash"
   },
   "addToTopOfQueue": {
     "message": "Adaugă la începutul cozii"
@@ -1796,22 +1781,10 @@
     "message": "Popularitate"
   },
   "seedingTimeLimit": {
-    "message": "Limită timp de seeding"
-  },
-  "minutesUnit": {
-    "message": "min"
-  },
-  "limitGlobal": {
-    "message": "Limita globală"
+    "message": "Limită de timp pentru seeding"
   },
   "limitNone": {
     "message": "Fără limită"
-  },
-  "limitCustom": {
-    "message": "Personalizat"
-  },
-  "nextAnnounce": {
-    "message": "Următorul announce"
   },
   "contentPath": {
     "message": "Calea conținutului"
@@ -1835,31 +1808,31 @@
     "message": "Elimină torrentul"
   },
   "shareActionRemoveFiles": {
-    "message": "Elimină torrentul și fișierele"
+    "message": "Elimină torrentul și fișierele lui"
   },
   "addToTopOfQueueHint": {
     "message": "Torrentele noi trec înaintea celor care așteaptă deja"
   },
   "autoTmmDefault": {
-    "message": "Gestionare automată implicit"
+    "message": "Gestionare automată a torrentelor în mod implicit"
   },
   "autoTmmHint": {
-    "message": "Torrentele urmează folderul categoriei; schimbarea categoriei mută fișierele"
+    "message": "Torrentele stau în dosarul categoriei; schimbarea categoriei mută fișierele"
   },
   "contentLayoutHint": {
-    "message": "Cum sunt așezate fișierele unui torrent nou în folder"
+    "message": "Cum sunt așezate fișierele unui torrent nou în dosarul lui"
   },
   "queueingEnabled": {
-    "message": "Coadă de torrente"
+    "message": "Coadă pentru torrente"
   },
   "queueingHint": {
-    "message": "Rulează doar atâtea torrente simultan; celelalte așteaptă"
+    "message": "Rulează doar atâtea torrente odată; celelalte așteaptă"
   },
   "maxActiveTorrents": {
     "message": "Număr maxim de torrente active"
   },
   "maxActiveTorrentsHint": {
-    "message": "Descărcări și seed-uri împreună"
+    "message": "Descărcări și seeding împreună"
   },
   "ipFilter": {
     "message": "Filtru IP"
@@ -1871,6 +1844,80 @@
     "message": "Un fișier pe serverul qBittorrent: .dat, .p2p sau .p2b"
   },
   "ipFilterPath": {
-    "message": "Fișier filtru"
+    "message": "Fișierul filtrului"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "Problemă cu trackerul"
+  },
+  "trackerError": {
+    "message": "Eroare de tracker"
+  },
+  "trackerWarning": {
+    "message": "Avertisment de la tracker"
+  },
+  "previewFiles": {
+    "message": "Alegeți fișierele…"
+  },
+  "previewLoading": {
+    "message": "Se preia lista de fișiere…"
+  },
+  "previewNoPeers": {
+    "message": "Niciun peer nu a trimis lista de fișiere. Încercați mai târziu sau adăugați torrentul așa cum este"
+  },
+  "previewUnreadable": {
+    "message": "Lista de fișiere a acestui torrent nu poate fi citită"
+  },
+  "categories": {
+    "message": "Categorii"
+  },
+  "categoriesHint": {
+    "message": "Modificările se aplică imediat pe server. La eliminarea unei categorii torrentele ei rămân, dar cele cu gestionare automată se mută dacă dosarul categoriei se schimbă sau dispare"
+  },
+  "categoryPath": {
+    "message": "Dosar (gol: în cel implicit)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "Elimină categoria"
+  },
+  "categoryDuplicate": {
+    "message": "Există deja o categorie cu acest nume"
+  },
+  "noCategoriesYet": {
+    "message": "Nicio categorie încă."
+  },
+  "previewChosen": {
+    "message": "$chosen$ din $total$ fișiere",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "Linkuri magnet"
+  },
+  "magnetLinksHint": {
+    "message": "La primul clic pe un link magnet, Firefox întreabă ce aplicație să folosească: alegeți qBittorrent Easy Client. Alegerea se poate schimba ulterior în setările Firefox, la Aplicații"
+  },
+  "magnetClick": {
+    "message": "La clic pe un link magnet"
+  },
+  "magnetClickHint": {
+    "message": "Adăugarea imediată folosește dosarul și opțiunile implicite ale serverului"
+  },
+  "magnetClickDialog": {
+    "message": "Deschide fereastra de adăugare"
+  },
+  "magnetClickAdd": {
+    "message": "Adaugă imediat"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/P"
   }
 }

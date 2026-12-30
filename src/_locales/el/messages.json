@@ -3,7 +3,7 @@
     "message": "qBittorrent Easy Client"
   },
   "appDesc": {
-    "message": "Η επέκταση προσθέτει τη διεπαφή ιστού του qBittorrent στον περιηγητή σας"
+    "message": "Διαχειριστείτε τα torrent του διακομιστή qBittorrent από τον περιηγητή σας: λίστα, λεπτομέρειες, αρχεία, peers, trackers και όρια"
   },
   "lang": {
     "message": "el"
@@ -22,9 +22,6 @@
   },
   "OV_COL_ORDER": {
     "message": "Ουρά"
-  },
-  "OV_COL_ORDER_SHORT": {
-    "message": "#"
   },
   "OV_COL_SIZE": {
     "message": "Μέγεθος"
@@ -47,9 +44,6 @@
   "OV_COL_SEEDS_PEERS": {
     "message": "Seeds/Peers"
   },
-  "OV_COL_SEEDS_PEERS_SHORT": {
-    "message": "S/P"
-  },
   "OV_COL_DOWNSPD": {
     "message": "Λήψη"
   },
@@ -69,7 +63,7 @@
     "message": "Αναλογία"
   },
   "OV_COL_LABEL": {
-    "message": "Ετικέτα"
+    "message": "Ετικέτες"
   },
   "OV_COL_DATE_ADDED": {
     "message": "Προστέθηκε"
@@ -108,7 +102,7 @@
     "message": "Ανενεργά"
   },
   "OV_FL_CHECKED": {
-    "message": "Ελεγμένο"
+    "message": "Γίνεται έλεγχος"
   },
   "OV_FL_DOWNLOADING": {
     "message": "Λήψη"
@@ -120,7 +114,7 @@
     "message": "Ολοκληρώθηκε"
   },
   "OV_FL_PAUSED": {
-    "message": "Σε παύση"
+    "message": "Σταματημένο"
   },
   "OV_FL_QUEUED": {
     "message": "Σε ουρά"
@@ -198,7 +192,7 @@
     "message": "Όνομα χρήστη"
   },
   "DLG_SETTINGS_4_CONN_18": {
-    "message": "Κωδικός"
+    "message": "Κωδικός πρόσβασης ή κλειδί API"
   },
   "PRS_COL_IP": {
     "message": "IP/Host"
@@ -452,14 +446,8 @@
   "blocklist": {
     "message": "Λίστα αποκλεισμού"
   },
-  "blocklistEnable": {
-    "message": "Ενεργοποίηση λίστας αποκλεισμού"
-  },
   "blocklistUrl": {
     "message": "URL λίστας αποκλεισμού"
-  },
-  "blocklistRules": {
-    "message": "Κανόνες"
   },
   "peerFlags": {
     "message": "Σημαίες"
@@ -474,13 +462,13 @@
     "message": "Μέγιστοι peers ανά torrent"
   },
   "seedRatioLimited": {
-    "message": "Διακοπή διαμοιρασμού σε αναλογία"
+    "message": "Όταν η αναλογία φτάσει"
   },
   "seedRatioLimit": {
     "message": "Όριο αναλογίας διαμοιρασμού"
   },
   "idleSeedingLimitEnabled": {
-    "message": "Διακοπή διαμοιρασμού μετά από αδράνεια"
+    "message": "Όταν ο χρόνος ανενεργού διαμοιρασμού φτάσει"
   },
   "idleSeedingLimit": {
     "message": "Όριο αδράνειας"
@@ -540,7 +528,7 @@
     "message": "Φάκελος ημιτελών λήψεων"
   },
   "renamePartialFiles": {
-    "message": "Μετονομασία ημιτελών αρχείων με επέκταση .part"
+    "message": "Μετονομασία ημιτελών αρχείων με επέκταση .!qB"
   },
   "queueSettings": {
     "message": "Ουρά"
@@ -612,10 +600,10 @@
     "message": "Έλεγχος θύρας"
   },
   "portOpen": {
-    "message": "Η θύρα είναι ανοικτή"
+    "message": "Η θύρα είναι προσβάσιμη"
   },
   "portClosed": {
-    "message": "Η θύρα είναι κλειστή"
+    "message": "Η θύρα αποκλείεται από το τείχος προστασίας"
   },
   "portTesting": {
     "message": "Έλεγχος..."
@@ -720,7 +708,7 @@
     "message": "Όριο αδράνειας"
   },
   "sessionStats": {
-    "message": "$active$ ενεργά, $paused$ σε παύση",
+    "message": "$active$ ενεργά, $paused$ σταματημένα",
     "placeholders": {
       "active": {
         "content": "$1"
@@ -805,7 +793,7 @@
     "message": "Προεπιλεγμένοι ιχνηλάτες"
   },
   "DT_PEER_LIMIT": {
-    "message": "Μέγιστος αριθμός ομότιμων"
+    "message": "Μέγιστος αριθμός peers"
   },
   "optDiagnostic": {
     "message": "Διαγνωστικά"
@@ -835,7 +823,7 @@
     "message": "Σε χρήση από torrent"
   },
   "OV_CAT_PAUSED": {
-    "message": "Σε παύση"
+    "message": "Σταματημένα"
   },
   "torrentErrorNoData": {
     "message": "Δεν βρέθηκαν δεδομένα. Βεβαιωθείτε ότι ο δίσκος με τα αρχεία είναι συνδεδεμένος και, στη συνέχεια, χρησιμοποιήστε το «Αναγκαστικός επανέλεγχος». Για νέα λήψη, ξεκινήστε το torrent μετά τον έλεγχο."
@@ -1202,16 +1190,16 @@
     "message": "Εισαγάγετε ταχύτητες ως ακέραιους αριθμούς ή αφήστε το πεδίο κενό για κανένα όριο."
   },
   "addressHint": {
-    "message": "IP ή όνομα κεντρικού υπολογιστή. Η προεπιλεγμένη θύρα είναι 9091."
+    "message": "IP ή όνομα κεντρικού υπολογιστή. Η προεπιλεγμένη θύρα είναι 8080."
   },
   "sslHint": {
     "message": "Κρυπτογραφεί την επικοινωνία με τον διακομιστή"
   },
   "authHint": {
-    "message": "Ο διακομιστής ζητά όνομα χρήστη και κωδικό"
+    "message": "Για κλειδί API (qBittorrent 5.2+), αφήστε κενό το όνομα χρήστη και επικολλήστε το κλειδί ως κωδικό πρόσβασης"
   },
   "rpcPathHint": {
-    "message": "Προεπιλογή: /transmission/rpc"
+    "message": "Κενό από προεπιλογή. Συμπληρώστε το όταν το qBittorrent βρίσκεται πίσω από αντίστροφο διακομιστή μεσολάβησης, σε υποφάκελο"
   },
   "webPathHint": {
     "message": "Για άνοιγμα της διεπαφής web από την επέκταση"
@@ -1253,7 +1241,7 @@
     "message": "Εμφανίζει αυτή την κατηγορία κάθε φορά που προστίθεται torrent"
   },
   "startAddedHint": {
-    "message": "Διαφορετικά, τα νέα torrents περιμένουν σε παύση"
+    "message": "Διαφορετικά, τα νέα torrent περιμένουν σταματημένα"
   },
   "trashHint": {
     "message": "Μόλις προστεθεί το torrent"
@@ -1305,9 +1293,6 @@
   },
   "lpdHint": {
     "message": "Βρίσκει peers στο τοπικό σας δίκτυο"
-  },
-  "blocklistHint": {
-    "message": "Απορρίπτει τις διευθύνσεις της λίστας"
   },
   "scheduleHint": {
     "message": "Ενεργοποιεί το προσωρινό όριο ταχύτητας σε καθορισμένες ώρες"
@@ -1457,7 +1442,7 @@
     "message": "Χώρος στον δίσκο"
   },
   "diskSpaceHint": {
-    "message": "Το ποσοστό ελεύθερου χώρου κάτω από το οποίο εμφανίζεται προειδοποίηση (qBittorrent 4.0+)"
+    "message": "Το ποσοστό ελεύθερου χώρου κάτω από το οποίο εμφανίζεται προειδοποίηση"
   },
   "diskSpaceLow": {
     "message": "Λίγος χώρος στον δίσκο"
@@ -1567,7 +1552,7 @@
     "message": "Πού είναι ο διακομιστής σας;"
   },
   "setupAddressIntro": {
-    "message": "Το qBittorrent πρέπει να εκτελείται, με ενεργή την απομακρυσμένη πρόσβαση."
+    "message": "Το qBittorrent πρέπει να εκτελείται, με ενεργή τη διεπαφή ιστού του."
   },
   "setupAddressLabel": {
     "message": "Διεύθυνση του qBittorrent"
@@ -1591,7 +1576,7 @@
     "message": "Ο διακομιστής σας προστατεύεται"
   },
   "setupAccountHint": {
-    "message": "Το $server$ ζητά το όνομα χρήστη και τον κωδικό του qBittorrent.",
+    "message": "Το $server$ ζητά το όνομα χρήστη και τον κωδικό της διεπαφής ιστού του qBittorrent ή ένα κλειδί API.",
     "placeholders": {
       "server": {
         "content": "$1"
@@ -1631,13 +1616,13 @@
     "message": "Ο διακομιστής απορρίπτει αυτόν τον υπολογιστή"
   },
   "setupDeniedHint": {
-    "message": "Στο qBittorrent, προσθέστε τη διεύθυνση IP αυτού του υπολογιστή στη λίστα επιτρεπόμενων της απομακρυσμένης πρόσβασης και δοκιμάστε ξανά."
+    "message": "Το qBittorrent απορρίπτει αυτόν τον υπολογιστή, ίσως μετά από αποτυχημένες συνδέσεις: περιμένετε ή ελέγξτε τις ρυθμίσεις αποκλεισμού της διεπαφής ιστού."
   },
   "setupHostRefused": {
     "message": "Ο διακομιστής απορρίπτει αυτό το όνομα"
   },
   "setupHostRefusedHint": {
-    "message": "Χρησιμοποιήστε τη διεύθυνση IP του ή προσθέστε το όνομα στη λίστα επιτρεπόμενων κεντρικών υπολογιστών του qBittorrent."
+    "message": "Απενεργοποιήστε την επικύρωση της κεφαλίδας Host στις ρυθμίσεις διεπαφής ιστού του qBittorrent ή προσθέστε αυτό το όνομα στους τομείς του διακομιστή."
   },
   "setupNotTransmission": {
     "message": "Αυτό δεν είναι το qBittorrent"
@@ -1649,58 +1634,58 @@
     "message": "Λάθος όνομα χρήστη ή κωδικός"
   },
   "setupWrongAccountHint": {
-    "message": "Χρησιμοποιήστε αυτά που ορίστηκαν στο qBittorrent για την απομακρυσμένη πρόσβαση."
+    "message": "Χρησιμοποιήστε το όνομα χρήστη και τον κωδικό της διεπαφής ιστού που έχουν οριστεί στο qBittorrent ή ένα κλειδί API με κενό όνομα χρήστη."
   },
   "setupBackupFailed": {
     "message": "Δεν ήταν δυνατή η αποθήκευση του διαδικτυακού αντιγράφου. Μπορείτε να δοκιμάσετε ξανά στις ρυθμίσεις."
   },
   "downloadSpeedLimitEnabled": {
-    "message": "Limit the download speed"
+    "message": "Περιορισμός της ταχύτητας λήψης"
   },
   "downloadSpeedLimit": {
-    "message": "Download limit"
+    "message": "Όριο λήψης"
   },
   "uploadSpeedLimitEnabled": {
-    "message": "Limit the upload speed"
+    "message": "Περιορισμός της ταχύτητας αποστολής"
   },
   "uploadSpeedLimit": {
-    "message": "Upload limit"
+    "message": "Όριο αποστολής"
   },
   "speedLimitHint": {
-    "message": "For all torrents together, while the alternative limits are off"
+    "message": "Για όλα τα torrent μαζί, όσο τα εναλλακτικά όρια είναι ανενεργά"
   },
   "globalSpeedLimits": {
-    "message": "Global speed limits"
+    "message": "Καθολικά όρια ταχύτητας"
   },
   "globalSpeedLimitsHint": {
-    "message": "qBittorrent keeps its limits in KiB/s"
+    "message": "Το qBittorrent αποθηκεύει τα όριά του σε KiB/s"
   },
   "altSpeedLimits": {
-    "message": "Alternative speed limits"
+    "message": "Εναλλακτικά όρια ταχύτητας"
   },
   "altSpeedLimitsHint": {
-    "message": "A second pair of limits, switched on by hand or by the schedule below"
+    "message": "Ένα δεύτερο ζεύγος ορίων, που ενεργοποιείται χειροκίνητα ή με το παρακάτω πρόγραμμα"
   },
   "altSpeedEnabled": {
-    "message": "Use the alternative limits now"
+    "message": "Χρήση των εναλλακτικών ορίων τώρα"
   },
   "altSpeedEnabledHint": {
-    "message": "Also the gauge button of the toolbar"
+    "message": "Και με το κουμπί ταχυμέτρου της γραμμής εργαλείων"
   },
   "altDownloadSpeedLimit": {
-    "message": "Alternative download limit"
+    "message": "Εναλλακτικό όριο λήψης"
   },
   "altUploadSpeedLimit": {
-    "message": "Alternative upload limit"
+    "message": "Εναλλακτικό όριο αποστολής"
   },
   "altSpeedValueHint": {
-    "message": "0 means no limit"
+    "message": "0 σημαίνει χωρίς όριο"
   },
   "sizeUnits": {
-    "message": "Units"
+    "message": "Μονάδες"
   },
   "sizeUnitsHint": {
-    "message": "Of sizes and speeds"
+    "message": "Για μεγέθη και ταχύτητες"
   },
   "sizeUnitsBinary": {
     "message": "KiB, MiB, GiB (1024)"
@@ -1709,168 +1694,230 @@
     "message": "kB, MB, GB (1000)"
   },
   "badgeCount": {
-    "message": "Number shown"
+    "message": "Εμφανιζόμενος αριθμός"
   },
   "badgeCountDownloading": {
-    "message": "Downloading"
+    "message": "Λήψη"
   },
   "badgeCountSeeding": {
-    "message": "Seeding"
+    "message": "Διαμοιρασμός"
   },
   "badgeCountAll": {
-    "message": "All torrents"
+    "message": "Όλα"
   },
   "openSettings": {
-    "message": "Settings"
+    "message": "Ρυθμίσεις"
   },
   "OV_CAT_STALLED": {
-    "message": "Stalled"
+    "message": "Στάσιμα"
   },
   "OV_CAT_CHECKING": {
-    "message": "Checking"
+    "message": "Γίνεται έλεγχος"
   },
   "OV_CAT_MOVING": {
-    "message": "Moving"
+    "message": "Μετακίνηση"
   },
   "OV_CAT_ERRORED": {
-    "message": "Errored"
+    "message": "Με σφάλματα"
   },
   "noCategory": {
-    "message": "Uncategorized"
+    "message": "Χωρίς κατηγορία"
   },
   "category": {
-    "message": "Category"
+    "message": "Κατηγορία"
   },
   "qbForced": {
-    "message": "forced"
+    "message": "εξαναγκασμένο"
   },
   "qbMoving": {
-    "message": "Moving"
+    "message": "Μετακίνηση"
   },
   "qbAllocating": {
-    "message": "Allocating"
+    "message": "Δέσμευση χώρου"
   },
   "qbCheckingResumeData": {
-    "message": "Checking resume data"
+    "message": "Έλεγχος δεδομένων συνέχισης"
   },
   "qbMissingFiles": {
-    "message": "Missing files"
+    "message": "Λείπουν αρχεία"
   },
   "forceStart": {
-    "message": "Force start"
+    "message": "Εξαναγκασμένη έναρξη"
   },
   "firstLastPiecePrio": {
-    "message": "Download first and last pieces first"
+    "message": "Λήψη πρώτου και τελευταίου κομματιού πρώτα"
   },
   "superSeeding": {
-    "message": "Super seeding mode"
+    "message": "Λειτουργία super seeding"
   },
   "autoTMM": {
-    "message": "Automatic torrent management"
+    "message": "Αυτόματη διαχείριση torrent"
   },
   "contentLayout": {
-    "message": "Content layout"
+    "message": "Διάταξη περιεχομένου"
   },
   "contentLayoutOriginal": {
-    "message": "Original"
+    "message": "Αρχική"
   },
   "contentLayoutSubfolder": {
-    "message": "Create subfolder"
+    "message": "Δημιουργία υποφακέλου"
   },
   "contentLayoutNoSubfolder": {
-    "message": "Don't create subfolder"
+    "message": "Να μη δημιουργηθεί υποφάκελος"
   },
   "skipChecking": {
-    "message": "Skip hash check"
+    "message": "Παράλειψη ελέγχου hash"
   },
   "addToTopOfQueue": {
-    "message": "Add to top of queue"
+    "message": "Προσθήκη στην αρχή της ουράς"
   },
   "availability": {
-    "message": "Availability"
+    "message": "Διαθεσιμότητα"
   },
   "timeActive": {
-    "message": "Time active"
+    "message": "Χρόνος δραστηριότητας"
   },
   "popularity": {
-    "message": "Popularity"
+    "message": "Δημοτικότητα"
   },
   "seedingTimeLimit": {
-    "message": "Seeding time limit"
-  },
-  "minutesUnit": {
-    "message": "min"
-  },
-  "limitGlobal": {
-    "message": "Global limit"
+    "message": "Χρονικό όριο διαμοιρασμού"
   },
   "limitNone": {
-    "message": "No limit"
-  },
-  "limitCustom": {
-    "message": "Custom"
-  },
-  "nextAnnounce": {
-    "message": "Next announce"
+    "message": "Χωρίς όριο"
   },
   "contentPath": {
-    "message": "Content path"
+    "message": "Διαδρομή περιεχομένου"
   },
   "seedingTimeLimitEnabled": {
-    "message": "When seeding time reaches"
+    "message": "Όταν ο συνολικός χρόνος διαμοιρασμού φτάσει"
   },
   "seedingTimeHint": {
-    "message": "The total time the torrent has been seeding"
+    "message": "Ο συνολικός χρόνος διαμοιρασμού του torrent"
   },
   "shareLimitAction": {
-    "message": "Then"
+    "message": "Στη συνέχεια"
   },
   "shareLimitActionHint": {
-    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+    "message": "Τι κάνει το qBittorrent όταν ένα torrent φτάσει σε κάποιο από τα παραπάνω όρια"
   },
   "shareActionStop": {
-    "message": "Stop torrent"
+    "message": "Διακοπή torrent"
   },
   "shareActionRemove": {
-    "message": "Remove torrent"
+    "message": "Αφαίρεση torrent"
   },
   "shareActionRemoveFiles": {
-    "message": "Remove torrent and its files"
+    "message": "Αφαίρεση torrent και των αρχείων του"
   },
   "addToTopOfQueueHint": {
-    "message": "New torrents go before the ones already waiting"
+    "message": "Τα νέα torrent μπαίνουν πριν από όσα ήδη περιμένουν"
   },
   "autoTmmDefault": {
-    "message": "Automatic torrent management by default"
+    "message": "Αυτόματη διαχείριση torrent από προεπιλογή"
   },
   "autoTmmHint": {
-    "message": "Torrents follow their category's folder; changing the category moves the files"
+    "message": "Τα torrent ακολουθούν τον φάκελο της κατηγορίας τους· η αλλαγή κατηγορίας μετακινεί τα αρχεία"
   },
   "contentLayoutHint": {
-    "message": "How the files of a new torrent are laid out in its folder"
+    "message": "Πώς διατάσσονται τα αρχεία ενός νέου torrent στον φάκελό του"
   },
   "queueingEnabled": {
-    "message": "Torrent queueing"
+    "message": "Ουρά torrent"
   },
   "queueingHint": {
-    "message": "Only so many torrents run at once; the others wait"
+    "message": "Μόνο τόσα torrent εκτελούνται ταυτόχρονα· τα υπόλοιπα περιμένουν"
   },
   "maxActiveTorrents": {
-    "message": "Max active torrents"
+    "message": "Μέγιστα ενεργά torrent"
   },
   "maxActiveTorrentsHint": {
-    "message": "Downloads and seeds together"
+    "message": "Λήψεις και διαμοιρασμοί μαζί"
   },
   "ipFilter": {
-    "message": "IP filter"
+    "message": "Φίλτρο IP"
   },
   "ipFilterEnable": {
-    "message": "Use an IP filter"
+    "message": "Χρήση φίλτρου IP"
   },
   "ipFilterHint": {
-    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+    "message": "Ένα αρχείο στον διακομιστή του qBittorrent: .dat, .p2p ή .p2b"
   },
   "ipFilterPath": {
-    "message": "Filter file"
+    "message": "Αρχείο φίλτρου"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "Πρόβλημα tracker"
+  },
+  "trackerError": {
+    "message": "Σφάλμα tracker"
+  },
+  "trackerWarning": {
+    "message": "Προειδοποίηση tracker"
+  },
+  "previewFiles": {
+    "message": "Επιλογή αρχείων…"
+  },
+  "previewLoading": {
+    "message": "Ανάκτηση της λίστας αρχείων…"
+  },
+  "previewNoPeers": {
+    "message": "Κανένας peer δεν έστειλε τη λίστα αρχείων. Δοκιμάστε ξανά αργότερα ή προσθέστε το torrent ως έχει"
+  },
+  "previewUnreadable": {
+    "message": "Δεν είναι δυνατή η ανάγνωση της λίστας αρχείων αυτού του torrent"
+  },
+  "categories": {
+    "message": "Κατηγορίες"
+  },
+  "categoriesHint": {
+    "message": "Οι αλλαγές ισχύουν αμέσως στον διακομιστή. Η αφαίρεση μιας κατηγορίας διατηρεί τα torrent της, αλλά όσα έχουν αυτόματη διαχείριση μετακινούνται όταν ο φάκελος της κατηγορίας αλλάξει ή πάψει να υπάρχει"
+  },
+  "categoryPath": {
+    "message": "Φάκελος (κενό: μέσα στον προεπιλεγμένο)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "Αφαίρεση κατηγορίας"
+  },
+  "categoryDuplicate": {
+    "message": "Υπάρχει ήδη κατηγορία με αυτό το όνομα"
+  },
+  "noCategoriesYet": {
+    "message": "Δεν υπάρχουν ακόμη κατηγορίες."
+  },
+  "previewChosen": {
+    "message": "$chosen$ από $total$ αρχεία",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "Σύνδεσμοι magnet"
+  },
+  "magnetLinksHint": {
+    "message": "Την πρώτη φορά που κάνετε κλικ σε σύνδεσμο magnet, ο Firefox ρωτά ποια εφαρμογή να χρησιμοποιήσει: επιλέξτε το qBittorrent Easy Client. Αργότερα μπορείτε να το αλλάξετε στις ρυθμίσεις του Firefox, στην ενότητα «Εφαρμογές»"
+  },
+  "magnetClick": {
+    "message": "Με κλικ σε σύνδεσμο magnet"
+  },
+  "magnetClickHint": {
+    "message": "Με την άμεση προσθήκη χρησιμοποιούνται ο προεπιλεγμένος φάκελος και οι επιλογές του διακομιστή"
+  },
+  "magnetClickDialog": {
+    "message": "Άνοιγμα του παραθύρου προσθήκης"
+  },
+  "magnetClickAdd": {
+    "message": "Άμεση προσθήκη"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/P"
   }
 }

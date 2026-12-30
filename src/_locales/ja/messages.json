@@ -1,0 +1,1923 @@
+{
+  "appName": {
+    "message": "qBittorrent Easy Client"
+  },
+  "appDesc": {
+    "message": "qBittorrent サーバーの Torrent をブラウザーから管理: 一覧、詳細、ファイル、ピア、トラッカー、制限"
+  },
+  "lang": {
+    "message": "ja"
+  },
+  "sizeList": {
+    "message": "[\"B\", \"kB\", \"MB\", \"GB\", \"TB\", \"PB\", \"EB\"]"
+  },
+  "sizePsList": {
+    "message": "[\"B/s\", \"kB/s\", \"MB/s\", \"GB/s\", \"TB/s\", \"PB/s\", \"EB/s\"]"
+  },
+  "timeOutList": {
+    "message": "[\"w\", \"d\", \"h\", \"m\", \"s\"]"
+  },
+  "OV_COL_NAME": {
+    "message": "名前"
+  },
+  "OV_COL_ORDER": {
+    "message": "キュー"
+  },
+  "OV_COL_SIZE": {
+    "message": "サイズ"
+  },
+  "OV_COL_REMAINING": {
+    "message": "残り"
+  },
+  "OV_COL_DONE": {
+    "message": "%"
+  },
+  "OV_COL_STATUS": {
+    "message": "状態"
+  },
+  "OV_COL_SEEDS": {
+    "message": "シード数"
+  },
+  "OV_COL_PEERS": {
+    "message": "ピア"
+  },
+  "OV_COL_SEEDS_PEERS": {
+    "message": "シード/ピア"
+  },
+  "OV_COL_DOWNSPD": {
+    "message": "ダウン速度"
+  },
+  "OV_COL_UPSPD": {
+    "message": "アップ速度"
+  },
+  "OV_COL_ETA": {
+    "message": "予測所要時間"
+  },
+  "OV_COL_UPPED": {
+    "message": "アップロード量"
+  },
+  "OV_COL_DOWNLOADED": {
+    "message": "ダウンロード量"
+  },
+  "OV_COL_SHARED": {
+    "message": "共有比"
+  },
+  "OV_COL_LABEL": {
+    "message": "タグ"
+  },
+  "OV_COL_DATE_ADDED": {
+    "message": "追加"
+  },
+  "OV_COL_DATE_COMPLETED": {
+    "message": "完了日時"
+  },
+  "Actions": {
+    "message": "アクション"
+  },
+  "FI_COL_NAME": {
+    "message": "名前"
+  },
+  "FI_COL_SIZE": {
+    "message": "サイズ"
+  },
+  "FI_COL_PRIO": {
+    "message": "優先度"
+  },
+  "OV_FL_SEEDING": {
+    "message": "シード中"
+  },
+  "OV_CAT_ACTIVE": {
+    "message": "稼働中"
+  },
+  "OV_CAT_ALL": {
+    "message": "すべて"
+  },
+  "OV_CAT_COMPL": {
+    "message": "完了"
+  },
+  "OV_CAT_DL": {
+    "message": "ダウンロード中"
+  },
+  "OV_CAT_INACTIVE": {
+    "message": "非アクティブ"
+  },
+  "OV_FL_CHECKED": {
+    "message": "チェック中"
+  },
+  "OV_FL_DOWNLOADING": {
+    "message": "ダウンロード中"
+  },
+  "OV_FL_ERROR": {
+    "message": "エラー"
+  },
+  "OV_FL_FINISHED": {
+    "message": "完了"
+  },
+  "OV_FL_PAUSED": {
+    "message": "停止"
+  },
+  "OV_FL_QUEUED": {
+    "message": "待機中"
+  },
+  "OV_FL_QUEUED_SEED": {
+    "message": "シードの処理待ちに追加"
+  },
+  "OV_FL_STOPPED": {
+    "message": "停止"
+  },
+  "OV_FL_STALLED": {
+    "message": "停滞中"
+  },
+  "MF_DONT": {
+    "message": "ダウンロードしない"
+  },
+  "MF_HIGH": {
+    "message": "高"
+  },
+  "MF_LOW": {
+    "message": "低"
+  },
+  "MF_NORMAL": {
+    "message": "標準"
+  },
+  "ML_START": {
+    "message": "開始"
+  },
+  "ML_STOP": {
+    "message": "停止"
+  },
+  "ML_FORCE_RECHECK": {
+    "message": "強制再チェック"
+  },
+  "ML_REMOVE": {
+    "message": "削除"
+  },
+  "ML_REMOVE_AND": {
+    "message": "Remove And"
+  },
+  "ML_DELETE_TORRENT": {
+    "message": "Delete .torrent"
+  },
+  "ML_DELETE_DATATORRENT": {
+    "message": "Delete .torrent + Data"
+  },
+  "MENU_UNLIMITED": {
+    "message": "無制限"
+  },
+  "Open_file": {
+    "message": "Torrentファイルを追加..."
+  },
+  "ST_CAPT_WEBUI": {
+    "message": "Web UI"
+  },
+  "MM_FILE_ADD_URL": {
+    "message": "Torrentリンクを追加..."
+  },
+  "STM_TORRENTS_RESUMEALL": {
+    "message": "全て再開"
+  },
+  "STM_TORRENTS_PAUSEALL": {
+    "message": "すべて停止"
+  },
+  "DLG_BTN_CLOSE": {
+    "message": "閉じる"
+  },
+  "DLG_BTN_CANCEL": {
+    "message": "キャンセル"
+  },
+  "DLG_BTN_APPLY": {
+    "message": "適用"
+  },
+  "DLG_SETTINGS_4_CONN_16": {
+    "message": "ユーザー名"
+  },
+  "DLG_SETTINGS_4_CONN_18": {
+    "message": "パスワードまたは API キー"
+  },
+  "PRS_COL_IP": {
+    "message": "IP/Host"
+  },
+  "PRS_COL_CLIENT": {
+    "message": "クライアント"
+  },
+  "PRS_COL_PORT": {
+    "message": "ポート"
+  },
+  "defaultPath": {
+    "message": "既定のフォルダー"
+  },
+  "add": {
+    "message": "追加"
+  },
+  "up": {
+    "message": "上へ"
+  },
+  "down": {
+    "message": "下へ"
+  },
+  "update": {
+    "message": "更新"
+  },
+  "torrentAdded": {
+    "message": "Torrent を追加しました！"
+  },
+  "unexpectedError": {
+    "message": "予期しないエラーが発生しました"
+  },
+  "fileSizeError": {
+    "message": "File is too large"
+  },
+  "privateRedirect": {
+    "message": "The link leads to an address on a private network, so it was not followed."
+  },
+  "backupTooBig": {
+    "message": "This backup is too large for the browser's online storage. The one already there was kept."
+  },
+  "addInTorrentClient": {
+    "message": "qBittorrent に追加"
+  },
+  "currentDirectory": {
+    "message": "Current directory"
+  },
+  "openInTab": {
+    "message": "タブで開く"
+  },
+  "optCtx": {
+    "message": "コンテキストメニュー"
+  },
+  "backup": {
+    "message": "バックアップ"
+  },
+  "restore": {
+    "message": "リストア"
+  },
+  "restoreHint": {
+    "message": "Replaces all current settings."
+  },
+  "loadCurrentConfig": {
+    "message": "Load current config"
+  },
+  "configData": {
+    "message": "Configuration data"
+  },
+  "clickLoadConfig": {
+    "message": "Load the current config to see your settings."
+  },
+  "useSSL": {
+    "message": "Ssl を使用"
+  },
+  "path": {
+    "message": "パス"
+  },
+  "hideSeedStatusItem": {
+    "message": "Hide seeding torrents"
+  },
+  "hideFinishStatusItem": {
+    "message": "Hide finished torrents"
+  },
+  "showSpeedGraph": {
+    "message": "Show speed graph"
+  },
+  "popupUpdateInterval": {
+    "message": "List refresh interval"
+  },
+  "showNotificationOnDownloadComplete": {
+    "message": "Notify when a download completes"
+  },
+  "displayActiveTorrentCountIcon": {
+    "message": "Show a number on the icon"
+  },
+  "backgroundUpdateInterval": {
+    "message": "Background refresh interval"
+  },
+  "selectDownloadCategoryOnAddItemFromContextMenu": {
+    "message": "Open “Downloading” after adding a torrent"
+  },
+  "treeViewContextMenu": {
+    "message": "Group folders as tree"
+  },
+  "showDefaultFolderContextMenuItem": {
+    "message": "Show \"Default path\" option"
+  },
+  "dirList": {
+    "message": "Download directories"
+  },
+  "dirListHint": {
+    "message": "Right-click a torrent link to choose destination"
+  },
+  "options": {
+    "message": "オプション"
+  },
+  "optSaveInCloud": {
+    "message": "Save to cloud"
+  },
+  "toRestore": {
+    "message": "リストア"
+  },
+  "optGetFromCloud": {
+    "message": "Get from cloud"
+  },
+  "optClearCloudStorage": {
+    "message": "Remove from cloud"
+  },
+  "confirmRestore": {
+    "message": "Are you sure you want to restore this configuration? This will overwrite all current settings."
+  },
+  "confirmClearCloud": {
+    "message": "Are you sure you want to clear the cloud backup?"
+  },
+  "showFileList": {
+    "message": "List of files"
+  },
+  "selectAll": {
+    "message": "すべて選択"
+  },
+  "refresh": {
+    "message": "更新"
+  },
+  "checkSettings": {
+    "message": "Check the settings"
+  },
+  "showFreeSpace": {
+    "message": "Show free disk space"
+  },
+  "freeSpace": {
+    "message": "空き容量"
+  },
+  "startNow": {
+    "message": "すぐに開始"
+  },
+  "rename": {
+    "message": "名前を変更"
+  },
+  "renameText": {
+    "message": "ファイル名を入力"
+  },
+  "move": {
+    "message": "場所を設定"
+  },
+  "moveNewPath": {
+    "message": "新しいパスを入力"
+  },
+  "guiPath": {
+    "message": "Web interface path"
+  },
+  "altSpeedEnable": {
+    "message": "一時的な速度制限"
+  },
+  "torrentFileIsExists": {
+    "message": "この Torrent はすでに追加されています"
+  },
+  "reannounce": {
+    "message": "トラッカーにピア増加を要求"
+  },
+  "extra": {
+    "message": "Extra"
+  },
+  "queueTop": {
+    "message": "キューの 最上部へ"
+  },
+  "queueBottom": {
+    "message": "キューの最下部へ"
+  },
+  "requireAuthentication": {
+    "message": "認証"
+  },
+  "badgeColor": {
+    "message": "Icon badge color"
+  },
+  "magnetUri": {
+    "message": "マグネットリンク"
+  },
+  "copy": {
+    "message": "コピー"
+  },
+  "shortName": {
+    "message": "Short name (optional)"
+  },
+  "search": {
+    "message": "検索"
+  },
+  "theme": {
+    "message": "配色"
+  },
+  "themeSystem": {
+    "message": "システム"
+  },
+  "themeLight": {
+    "message": "ライト"
+  },
+  "themeDark": {
+    "message": "ダーク"
+  },
+  "openOptions": {
+    "message": "設定を開く"
+  },
+  "properties": {
+    "message": "プロパティ"
+  },
+  "copyName": {
+    "message": "コピー: 名前"
+  },
+  "copyHash": {
+    "message": "コピー: hash"
+  },
+  "sessionTotals": {
+    "message": "現在のセッション"
+  },
+  "responseEmpty": {
+    "message": "Response is empty"
+  },
+  "clearSearch": {
+    "message": "検索をクリア"
+  },
+  "errorRetry": {
+    "message": "リトライ"
+  },
+  "errorDetails": {
+    "message": "詳細"
+  },
+  "speedGraph": {
+    "message": "Speed graph"
+  },
+  "optServer": {
+    "message": "Server"
+  },
+  "blocklist": {
+    "message": "ブロックリスト"
+  },
+  "blocklistUrl": {
+    "message": "Blocklist URL"
+  },
+  "peerFlags": {
+    "message": "フラグ"
+  },
+  "peerSettings": {
+    "message": "ピア"
+  },
+  "peerLimitGlobal": {
+    "message": "グローバルの最大接続数"
+  },
+  "peerLimitPerTorrent": {
+    "message": "Torrentごとの接続数の上限"
+  },
+  "seedRatioLimited": {
+    "message": "次の比率に達したとき"
+  },
+  "seedRatioLimit": {
+    "message": "Seed ratio limit"
+  },
+  "idleSeedingLimitEnabled": {
+    "message": "非稼働シード時間に達したとき"
+  },
+  "idleSeedingLimit": {
+    "message": "Idle limit"
+  },
+  "networkSettings": {
+    "message": "ネットワーク"
+  },
+  "peerPort": {
+    "message": "接続待ちポート"
+  },
+  "portForwardingEnabled": {
+    "message": "ルーターからのポート転送にUPnP/NAT-PMPを使用する"
+  },
+  "encryption": {
+    "message": "暗号化"
+  },
+  "encryptionRequired": {
+    "message": "暗号化を必須にする"
+  },
+  "encryptionPreferred": {
+    "message": "暗号化を優先"
+  },
+  "encryptionTolerated": {
+    "message": "暗号化を許可する"
+  },
+  "dhtEnabled": {
+    "message": "Dht(分散ネットワーク)を有効にする(ピア検出数の向上)"
+  },
+  "pexEnabled": {
+    "message": "ピア交換(PeX)を有効にする(ピア検出数の向上)"
+  },
+  "lpdEnabled": {
+    "message": "ローカルピア検出(lsd)を有効にする(ピア検出数の向上)"
+  },
+  "utpEnabled": {
+    "message": "Enable uTP"
+  },
+  "minutes": {
+    "message": "分"
+  },
+  "OV_CAT_NO_LABEL": {
+    "message": "タグなし"
+  },
+  "startAddedTorrents": {
+    "message": "追加と共に開始"
+  },
+  "trashOriginalTorrentFiles": {
+    "message": "その後\".torrent\"ファイルを削除"
+  },
+  "incompleteDirSettings": {
+    "message": "ダウンロード中の Torrent"
+  },
+  "incompleteDirEnabled": {
+    "message": "Use a separate folder"
+  },
+  "incompleteDir": {
+    "message": "Incomplete directory"
+  },
+  "renamePartialFiles": {
+    "message": "完了していないファイルに拡張子(.!qB)を付加する"
+  },
+  "queueSettings": {
+    "message": "キュー"
+  },
+  "downloadQueueEnabled": {
+    "message": "Limit download queue"
+  },
+  "downloadQueueSize": {
+    "message": "稼働中ダウンロード数の上限"
+  },
+  "seedQueueEnabled": {
+    "message": "Limit seed queue"
+  },
+  "seedQueueSize": {
+    "message": "稼働中アップロード数の上限"
+  },
+  "queueStalledEnabled": {
+    "message": "Consider idle after"
+  },
+  "queueStalledMinutes": {
+    "message": "Stalled timeout"
+  },
+  "altSpeedSchedule": {
+    "message": "代替速度制限を使用するスケジュール"
+  },
+  "altSpeedTimeEnabled": {
+    "message": "Follow a schedule"
+  },
+  "altSpeedTimeBegin": {
+    "message": "開始"
+  },
+  "altSpeedTimeEnd": {
+    "message": "終了"
+  },
+  "altSpeedTimeDays": {
+    "message": "Active days"
+  },
+  "daySunday": {
+    "message": "Sun"
+  },
+  "dayMonday": {
+    "message": "Mon"
+  },
+  "dayTuesday": {
+    "message": "Tue"
+  },
+  "dayWednesday": {
+    "message": "Wed"
+  },
+  "dayThursday": {
+    "message": "Thu"
+  },
+  "dayFriday": {
+    "message": "Fri"
+  },
+  "daySaturday": {
+    "message": "Sat"
+  },
+  "scriptSettings": {
+    "message": "外部プログラムの実行"
+  },
+  "scriptTorrentDoneEnabled": {
+    "message": "Torrentの完了時に実行"
+  },
+  "scriptTorrentDoneFilename": {
+    "message": "Script path"
+  },
+  "portTest": {
+    "message": "Check"
+  },
+  "portOpen": {
+    "message": "Connectable"
+  },
+  "portClosed": {
+    "message": "ファイアウォールあり"
+  },
+  "portTesting": {
+    "message": "Testing..."
+  },
+  "DT_TAB_INFO": {
+    "message": "情報"
+  },
+  "DT_TAB_TRACKERS": {
+    "message": "トラッカー"
+  },
+  "DT_COMMENT": {
+    "message": "コメント"
+  },
+  "DT_CREATOR": {
+    "message": "Creator"
+  },
+  "DT_DATE_CREATED": {
+    "message": "作成日時"
+  },
+  "DT_PIECES": {
+    "message": "ピース数"
+  },
+  "DT_CORRUPT": {
+    "message": "Corrupt"
+  },
+  "DT_TIME_DOWNLOADING": {
+    "message": "Time Downloading"
+  },
+  "DT_TIME_SEEDING": {
+    "message": "シード時間"
+  },
+  "DT_WEBSEEDS": {
+    "message": "ウェブシード"
+  },
+  "DT_TRACKER_TIER": {
+    "message": "ティア"
+  },
+  "DT_TRACKER_LIST": {
+    "message": "トラッカー"
+  },
+  "DT_TRACKER_LIST_HELP": {
+    "message": "One URL per line, blank line between tiers"
+  },
+  "DT_USE_GLOBAL": {
+    "message": "全体の共有比上限を使用"
+  },
+  "DT_CUSTOM": {
+    "message": "Custom"
+  },
+  "DT_UNLIMITED": {
+    "message": "無制限"
+  },
+  "OV_COL_ACTIVITY": {
+    "message": "Last Active"
+  },
+  "OV_COL_STARTED": {
+    "message": "Started"
+  },
+  "OV_COL_EDITED": {
+    "message": "Edited"
+  },
+  "OV_COL_SIZE_WHEN_DONE": {
+    "message": "合計サイズ"
+  },
+  "DT_METADATA": {
+    "message": "Metadata"
+  },
+  "DT_PRIVATE": {
+    "message": "プライベート"
+  },
+  "DT_PEERS_FROM": {
+    "message": "ピアのソース"
+  },
+  "DT_PEERS_FROM_TRACKER": {
+    "message": "トラッカー"
+  },
+  "DT_PEERS_FROM_DHT": {
+    "message": "DHT"
+  },
+  "DT_PEERS_FROM_PEX": {
+    "message": "PEX"
+  },
+  "DT_PEERS_FROM_LPD": {
+    "message": "LPD"
+  },
+  "DT_PEERS_FROM_LTEP": {
+    "message": "LTEP"
+  },
+  "DT_PEERS_FROM_INCOMING": {
+    "message": "Incoming"
+  },
+  "DT_PEERS_FROM_CACHE": {
+    "message": "キャッシュ"
+  },
+  "DT_DOWNLOAD_LIMIT": {
+    "message": "ダウンロード制限"
+  },
+  "DT_UPLOAD_LIMIT": {
+    "message": "アップロード制限"
+  },
+  "DT_ETA_IDLE": {
+    "message": "Idle Timeout"
+  },
+  "sessionStats": {
+    "message": "$active$件アクティブ、$paused$件停止",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "paused": {
+        "content": "$2"
+      }
+    }
+  },
+  "scriptTorrentAddedEnabled": {
+    "message": "Torrentの追加時に実行"
+  },
+  "scriptTorrentAddedFilename": {
+    "message": "Script path (added)"
+  },
+  "scriptTorrentDoneSeedingEnabled": {
+    "message": "When seeding completes"
+  },
+  "scriptTorrentDoneSeedingFilename": {
+    "message": "Script path (done seeding)"
+  },
+  "sequentialDownload": {
+    "message": "ピースを先頭から順番にダウンロードする"
+  },
+  "fileCount": {
+    "message": "File count"
+  },
+  "primaryMimeType": {
+    "message": "Content type"
+  },
+  "warningBasicAuthNoSsl": {
+    "message": "Warning: without SSL, your login and password are sent unencrypted over the network."
+  },
+  "backupIncludesCredentials": {
+    "message": "The backup includes your server login and password."
+  },
+  "restoreConnectionChanged": {
+    "message": "This backup changes the server connection: $changes$. Continue?",
+    "placeholders": {
+      "changes": {
+        "content": "$1"
+      }
+    }
+  },
+  "folderAlreadyExists": {
+    "message": "This folder is already in the list"
+  },
+  "restoreSkippedKeys": {
+    "message": "Ignored invalid values"
+  },
+  "notATorrentFile": {
+    "message": "This link is not a torrent file (the server returned a web page)"
+  },
+  "noTorrentCaptured": {
+    "message": "No torrent file was produced by this element"
+  },
+  "bandwidthGroup": {
+    "message": "Bandwidth group"
+  },
+  "noBandwidthGroup": {
+    "message": "No group"
+  },
+  "loading": {
+    "message": "読み込み中…"
+  },
+  "bandwidthGroups": {
+    "message": "Bandwidth groups"
+  },
+  "honorsSessionLimits": {
+    "message": "Honour session limits"
+  },
+  "noGroupsYet": {
+    "message": "No bandwidth groups yet"
+  },
+  "downloadFile": {
+    "message": "ダウンロード"
+  },
+  "applyToShownFiles": {
+    "message": "表示中のすべてのファイル"
+  },
+  "defaultTrackers": {
+    "message": "新しいダウンロードに以下のトラッカーを自動的に付加する"
+  },
+  "DT_PEER_LIMIT": {
+    "message": "Torrentごとの接続数の上限"
+  },
+  "optDiagnostic": {
+    "message": "ログ"
+  },
+  "diagnosticIntro": {
+    "message": "Recent warnings and errors, kept so you can report a problem. The server address and credentials are removed, but please read the report before sharing it."
+  },
+  "diagnosticEmpty": {
+    "message": "Nothing recorded yet."
+  },
+  "diagnosticCopied": {
+    "message": "コピーしました"
+  },
+  "diagnosticClear": {
+    "message": "Clear log"
+  },
+  "OV_FL_QUEUED_CHECK": {
+    "message": "検証待ち"
+  },
+  "addStartMode": {
+    "message": "追加時"
+  },
+  "serverDefault": {
+    "message": "サーバーの既定値"
+  },
+  "knownDirectories": {
+    "message": "Used by torrents"
+  },
+  "OV_CAT_PAUSED": {
+    "message": "停止"
+  },
+  "torrentErrorNoData": {
+    "message": "No data found. Make sure the drive holding the files is connected, then use \"強制再チェック\". To download again, start the torrent after the check."
+  },
+  "torrentErrorNoDataPaused": {
+    "message": "Paused because no data was found. Make sure the drive holding the files is connected, then use \"強制再チェック\" again. To download again, start the torrent."
+  },
+  "torrentErrorCorruptPiece": {
+    "message": "Piece #$piece$ is corrupt: use \"強制再チェック\".",
+    "placeholders": {
+      "piece": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorSave": {
+    "message": "Couldn't save '$path$': $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      },
+      "code": {
+        "content": "$3"
+      }
+    }
+  },
+  "torrentErrorMove": {
+    "message": "Couldn't move '$from$' to '$to$': $error$ ($code$)",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorMetainfo": {
+    "message": "Couldn't use the metainfo from '$path$' for '$magnet$': $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "magnet": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorResume": {
+    "message": "Couldn't save the resume file: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorPermission": {
+    "message": "Permission denied"
+  },
+  "torrentErrorNoSuchFile": {
+    "message": "No such file or directory"
+  },
+  "torrentErrorNoSpace": {
+    "message": "デバイスに空き容量がありません"
+  },
+  "torrentErrorReadOnly": {
+    "message": "Read-only file system"
+  },
+  "torrentErrorIo": {
+    "message": "Input/output error"
+  },
+  "torrentErrorTooManyFiles": {
+    "message": "Too many open files"
+  },
+  "torrentErrorFileTooLarge": {
+    "message": "File too large"
+  },
+  "torrentErrorQuota": {
+    "message": "Disk quota exceeded"
+  },
+  "torrentErrorTrackerTimeout": {
+    "message": "トラッカーが応答しませんでした"
+  },
+  "torrentErrorTrackerConnect": {
+    "message": "トラッカーに接続できません"
+  },
+  "torrentErrorHttp": {
+    "message": "Tracker HTTP response $status$ ($text$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      },
+      "text": {
+        "content": "$2"
+      }
+    }
+  },
+  "torrentErrorUnregistered": {
+    "message": "Torrent not registered with the tracker: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "optSeeding": {
+    "message": "シード中"
+  },
+  "seedTimeTitle": {
+    "message": "Stop seeding after a time, by tracker"
+  },
+  "seedTimeHint": {
+    "message": "A finished torrent is stopped once it has seeded this many hours. Each torrent is stopped only once: start it again and it is left alone. Checked every few minutes while the browser is open. Rules restored from a backup start switched off."
+  },
+  "seedTimeTracker": {
+    "message": "Tracker host or announce URL"
+  },
+  "seedTimeHours": {
+    "message": "Hours of seeding"
+  },
+  "seedTimeNone": {
+    "message": "No rule yet."
+  },
+  "seedTimeInvalidTracker": {
+    "message": "Enter a tracker host, such as tracker.example.org, or its announce URL."
+  },
+  "seedTimeInvalidHours": {
+    "message": "Enter a whole number of hours, from 1 to $max$.",
+    "placeholders": {
+      "max": {
+        "content": "$1",
+        "example": "8760"
+      }
+    }
+  },
+  "seedTimeDuplicate": {
+    "message": "There is already a rule for this tracker."
+  },
+  "seedTimeConfirmStop": {
+    "message": "Torrents that have already seeded this long will be stopped now: $count$. Continue?",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "seedTimeConfirmUnknown": {
+    "message": "The server could not be reached to count them, but torrents that have already seeded this long will be stopped. Continue?"
+  },
+  "seedTimeRuleHours": {
+    "message": "after $hours$ h",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "seedTimeLimitReached": {
+    "message": "Seeding stopped: time limit reached"
+  },
+  "andMore": {
+    "message": "and $count$ more",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "torrentErrorTrackerProtocol": {
+    "message": "Could not connect to the tracker over $protocol$",
+    "placeholders": {
+      "protocol": {
+        "content": "$1",
+        "example": "IPv4"
+      }
+    }
+  },
+  "torrentErrorUnknown": {
+    "message": "不明なエラー"
+  },
+  "navExtension": {
+    "message": "全般"
+  },
+  "navTools": {
+    "message": "ツール"
+  },
+  "navConnection": {
+    "message": "接続"
+  },
+  "navDisplay": {
+    "message": "インターフェース"
+  },
+  "navNotifications": {
+    "message": "Notifications"
+  },
+  "navDownloads": {
+    "message": "ダウンロード"
+  },
+  "navSpeed": {
+    "message": "速度"
+  },
+  "settingsSearch": {
+    "message": "設定を検索"
+  },
+  "settingsNoResult": {
+    "message": "No setting matches “$query$”.",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "theme"
+      }
+    }
+  },
+  "save": {
+    "message": "保存"
+  },
+  "settingsSaved": {
+    "message": "Saved"
+  },
+  "settingsChangedCount": {
+    "message": "Changed settings: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "settingChanged": {
+    "message": "changed"
+  },
+  "saveFirst": {
+    "message": "先に変更を保存してください"
+  },
+  "numberRange": {
+    "message": "Enter a whole number from $min$ to $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "numberRangeDecimal": {
+    "message": "Enter a number from $min$ to $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "increase": {
+    "message": "Increase"
+  },
+  "decrease": {
+    "message": "Decrease"
+  },
+  "showPassword": {
+    "message": "パスワードを表示"
+  },
+  "hidePassword": {
+    "message": "パスワードを隠す"
+  },
+  "removeItem": {
+    "message": "Remove $name$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "/data/films"
+      }
+    }
+  },
+  "seconds": {
+    "message": "秒"
+  },
+  "panelAccount": {
+    "message": "認証"
+  },
+  "panelPaths": {
+    "message": "Paths"
+  },
+  "panelWindow": {
+    "message": "ウィンドウ"
+  },
+  "panelTorrentList": {
+    "message": "転送リスト"
+  },
+  "panelBackground": {
+    "message": "In the background"
+  },
+  "panelIcon": {
+    "message": "Extension icon"
+  },
+  "panelAdding": {
+    "message": "Adding torrents"
+  },
+  "panelLimits": {
+    "message": "制限"
+  },
+  "panelPort": {
+    "message": "接続"
+  },
+  "panelDiscovery": {
+    "message": "プライバシー"
+  },
+  "panelRunProgram": {
+    "message": "外部プログラムの実行"
+  },
+  "panelLog": {
+    "message": "ログ"
+  },
+  "addressAndPort": {
+    "message": "Address and port"
+  },
+  "addressMissing": {
+    "message": "Enter the address of the server."
+  },
+  "rpcPath": {
+    "message": "Base path"
+  },
+  "scheduleRange": {
+    "message": "Start and end"
+  },
+  "folderPath": {
+    "message": "Path on the server"
+  },
+  "foldersEmpty": {
+    "message": "No folder yet: the context menu adds to the default folder."
+  },
+  "restorePlaceholder": {
+    "message": "Paste a backup here."
+  },
+  "groupDuplicate": {
+    "message": "There is already a group with this name."
+  },
+  "groupSpeedInvalid": {
+    "message": "Enter speeds as whole numbers, or leave the field empty for no limit."
+  },
+  "addressHint": {
+    "message": "IP or host name. The port is 8080 by default."
+  },
+  "sslHint": {
+    "message": "Encrypts the exchanges with the server"
+  },
+  "authHint": {
+    "message": "For an API key (qBittorrent 5.2+), leave the username empty and paste the key as the password"
+  },
+  "rpcPathHint": {
+    "message": "Empty by default. Set it when qBittorrent is behind a reverse proxy, in a subfolder"
+  },
+  "webPathHint": {
+    "message": "To open the web interface from the extension. Empty opens the base path"
+  },
+  "themeHint": {
+    "message": "Light, dark, or the same as the system"
+  },
+  "speedGraphHint": {
+    "message": "At the top of the window"
+  },
+  "freeSpaceHint": {
+    "message": "At the bottom of the window"
+  },
+  "hideSeedingHint": {
+    "message": "They stay active, but are no longer in the list"
+  },
+  "hideFinishedHint": {
+    "message": "To see only what is in progress"
+  },
+  "uiIntervalHint": {
+    "message": "Shorter: a livelier list, but more work for the server"
+  },
+  "notifyDoneHint": {
+    "message": "A browser notification"
+  },
+  "bgIntervalHint": {
+    "message": "While the extension window is closed"
+  },
+  "badgeHint": {
+    "message": "On the icon, in the browser toolbar"
+  },
+  "treeViewHint": {
+    "message": "Submenus instead of a single list"
+  },
+  "defaultFolderHint": {
+    "message": "Adds the server's own folder to the list"
+  },
+  "openDownloadsHint": {
+    "message": "Shows this category each time a torrent is added"
+  },
+  "startAddedHint": {
+    "message": "Otherwise, new torrents wait stopped"
+  },
+  "trashHint": {
+    "message": "Once the torrent has been added"
+  },
+  "incompleteHint": {
+    "message": "Files are moved when the download is complete"
+  },
+  "partHint": {
+    "message": "To recognize unfinished files"
+  },
+  "downloadQueueHint": {
+    "message": "How many torrents download at the same time"
+  },
+  "seedQueueHint": {
+    "message": "How many torrents seed at the same time"
+  },
+  "stalledHint": {
+    "message": "An idle torrent gives up its place in the queue"
+  },
+  "ratioHint": {
+    "message": "At 2, you have uploaded twice the size of the torrent"
+  },
+  "idleHint": {
+    "message": "When nobody is downloading it anymore"
+  },
+  "peerPortHint": {
+    "message": "To be opened on your router"
+  },
+  "upnpHint": {
+    "message": "Opens the port on your router automatically"
+  },
+  "utpHint": {
+    "message": "Gives way to your other uses of the connection"
+  },
+  "peerGlobalHint": {
+    "message": "For all torrents together"
+  },
+  "peerTorrentHint": {
+    "message": "Connections for a single torrent"
+  },
+  "encryptionHint": {
+    "message": "For the exchanges with other peers"
+  },
+  "dhtHint": {
+    "message": "Finds peers without a tracker"
+  },
+  "pexHint": {
+    "message": "Peers pass on their contacts to each other"
+  },
+  "lpdHint": {
+    "message": "Finds peers on your local network"
+  },
+  "scheduleHint": {
+    "message": "Turns on the temporary speed limit at set times"
+  },
+  "scheduleRangeHint": {
+    "message": "Can run past midnight"
+  },
+  "groupsHint": {
+    "message": "One limit shared by several torrents"
+  },
+  "scriptHint": {
+    "message": "Path on the server's machine"
+  },
+  "language": {
+    "message": "言語"
+  },
+  "languageBrowser": {
+    "message": "Browser language"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "layoutHint": {
+    "message": "A table, or two lines per torrent with its speeds"
+  },
+  "layoutClassic": {
+    "message": "Classic"
+  },
+  "layoutModern": {
+    "message": "Modern"
+  },
+  "sortBy": {
+    "message": "並べ替え"
+  },
+  "sortAscending": {
+    "message": "昇順"
+  },
+  "sortDescending": {
+    "message": "降順"
+  },
+  "sortProgress": {
+    "message": "進捗状況"
+  },
+  "selectedCount": {
+    "message": "選択中: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noMatchingTorrents": {
+    "message": "一致する Torrent はありません"
+  },
+  "startListed": {
+    "message": "表示中の Torrent を再開: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopListed": {
+    "message": "表示中の Torrent を一時停止: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sequentialDownloadHint": {
+    "message": "New torrents download in order, so a video can play before it is complete"
+  },
+  "optionYes": {
+    "message": "はい"
+  },
+  "optionNo": {
+    "message": "いいえ"
+  },
+  "portNotTested": {
+    "message": "Could not be tested"
+  },
+  "preferredTransports": {
+    "message": "ピア接続プロトコル"
+  },
+  "preferredTransportsHint": {
+    "message": "uTP gives way to your other uses of the connection, TCP does not"
+  },
+  "transportUtpFirst": {
+    "message": "uTP first"
+  },
+  "transportTcpFirst": {
+    "message": "TCP first"
+  },
+  "transportUtpOnly": {
+    "message": "uTP only"
+  },
+  "transportTcpOnly": {
+    "message": "TCP only"
+  },
+  "DT_TRACKER_COMPLETED": {
+    "message": "完了"
+  },
+  "DT_TRACKER_LAST": {
+    "message": "Last contact"
+  },
+  "DT_TRACKER_NEXT": {
+    "message": "次のアナウンス"
+  },
+  "peerPortRandomOnStart": {
+    "message": "Random port at startup"
+  },
+  "peerPortRandomHint": {
+    "message": "The port changes each time the server starts, so it cannot be opened by hand on your router"
+  },
+  "severalTorrents": {
+    "message": "This page offers several torrents. Open it and choose the right one"
+  },
+  "torrentLoginNeeded": {
+    "message": "This site seems to ask for a login. Sign in there, then try again"
+  },
+  "torrentRefused": {
+    "message": "The site refused to give the torrent (error $status$). Open the link once in a tab, then try again",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "403"
+      }
+    }
+  },
+  "reloadPageFirst": {
+    "message": "Reload the page, then try again"
+  },
+  "setSpeedLimit": {
+    "message": "速度制限を設定"
+  },
+  "removeSpeedLimit": {
+    "message": "制限を解除"
+  },
+  "altSpeedDisable": {
+    "message": "一時的な速度制限をオフにする"
+  },
+  "sessionShort": {
+    "message": "セッション"
+  },
+  "diskSpace": {
+    "message": "空き容量"
+  },
+  "diskSpaceHint": {
+    "message": "The share of free space under which to warn"
+  },
+  "diskSpaceLow": {
+    "message": "ディスクの空き容量が少なくなっています"
+  },
+  "diskSpaceCritical": {
+    "message": "ディスクがほぼいっぱいです"
+  },
+  "diskLowHint": {
+    "message": "In orange at the bottom of the window. 0: never"
+  },
+  "diskCriticalHint": {
+    "message": "In red at the bottom of the window. 0: never"
+  },
+  "diskSpaceNotification": {
+    "message": "Notify when space runs out"
+  },
+  "diskSpaceNotificationHint": {
+    "message": "Once for each limit"
+  },
+  "torrentAddress": {
+    "message": "Torrent ファイルのアドレスまたはマグネットリンク"
+  },
+  "labelsHint": {
+    "message": "カンマ区切り"
+  },
+  "removeOne": {
+    "message": "この Torrent を削除しますか？"
+  },
+  "removeMany": {
+    "message": "選択した Torrent を削除しますか？"
+  },
+  "removeDataOne": {
+    "message": "この Torrent とファイルを削除しますか？"
+  },
+  "removeDataMany": {
+    "message": "選択した Torrent とファイルを削除しますか？"
+  },
+  "removeKeepsData": {
+    "message": "ダウンロードしたファイルはサーバーに残ります。"
+  },
+  "removeErasesData": {
+    "message": "ダウンロードしたすべてのデータがサーバーから消去されます。"
+  },
+  "folder": {
+    "message": "フォルダ"
+  },
+  "groupTransfer": {
+    "message": "転送"
+  },
+  "groupDates": {
+    "message": "日時"
+  },
+  "groupContent": {
+    "message": "コンテンツ"
+  },
+  "groupSpeed": {
+    "message": "速度と接続"
+  },
+  "partOf": {
+    "message": "$part$ of $whole$",
+    "placeholders": {
+      "part": {
+        "content": "$1"
+      },
+      "whole": {
+        "content": "$2"
+      }
+    }
+  },
+  "toDownload": {
+    "message": "To download"
+  },
+  "noMatchingFiles": {
+    "message": "一致するファイルはありません"
+  },
+  "mixedPriority": {
+    "message": "混在"
+  },
+  "setupBackupTitle": {
+    "message": "Restore your settings?"
+  },
+  "setupBackupHint": {
+    "message": "Your browser holds an online backup of this extension. You can pick up right where you left off."
+  },
+  "setupBackupServer": {
+    "message": "Your server, with its username and password"
+  },
+  "setupBackupPrefs": {
+    "message": "Your preferences"
+  },
+  "setupBackupPrefsHint": {
+    "message": "Display, notifications, context menu and folders"
+  },
+  "setupManual": {
+    "message": "Set up by hand"
+  },
+  "setupStepBackup": {
+    "message": "Your backup"
+  },
+  "setupStepAddress": {
+    "message": "アドレス"
+  },
+  "setupStepReady": {
+    "message": "All set"
+  },
+  "setupAddressTitle": {
+    "message": "サーバーはどこにありますか？"
+  },
+  "setupAddressIntro": {
+    "message": "qBittorrent が起動していて、Web UI が有効になっている必要があります。"
+  },
+  "setupAddressLabel": {
+    "message": "qBittorrent address"
+  },
+  "setupAddressHint": {
+    "message": "Paste the address you open in your browser to see the qBittorrent Web UI. The port and the path are worked out for you."
+  },
+  "setupContinue": {
+    "message": "次へ"
+  },
+  "setupBack": {
+    "message": "戻る"
+  },
+  "setupConnecting": {
+    "message": "接続中"
+  },
+  "setupConnect": {
+    "message": "接続"
+  },
+  "setupAccountTitle": {
+    "message": "Your server is protected"
+  },
+  "setupAccountHint": {
+    "message": "$server$ asks for the username and password of the qBittorrent Web UI, or an API key.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupReadyTitle": {
+    "message": "接続しました"
+  },
+  "setupReadyHint": {
+    "message": "$server$ answers. Choose how to show your torrents; you can change it later.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupKeepBackup": {
+    "message": "Keep an online backup"
+  },
+  "setupKeepBackupHint": {
+    "message": "Your settings, password included, will be stored in your browser account for your other computers."
+  },
+  "setupOpenList": {
+    "message": "Torrent を表示"
+  },
+  "setupUnreachable": {
+    "message": "このアドレスから応答がありません"
+  },
+  "setupUnreachableHint": {
+    "message": "Check the address and the port, and that qBittorrent is running."
+  },
+  "setupCertificateHint": {
+    "message": "If your server uses a certificate of its own, open this address in a tab and accept it first."
+  },
+  "setupDenied": {
+    "message": "The server refuses this computer"
+  },
+  "setupDeniedHint": {
+    "message": "qBittorrent refuses this computer, maybe after failed logins: wait, or check the ban settings of its Web UI."
+  },
+  "setupHostRefused": {
+    "message": "The server refuses this name"
+  },
+  "setupHostRefusedHint": {
+    "message": "Turn off Host header validation in the Web UI settings of qBittorrent, or add this name to its server domains."
+  },
+  "setupNotTransmission": {
+    "message": "これは qBittorrent ではありません"
+  },
+  "setupNotTransmissionHint": {
+    "message": "Something answers at this address, but it is not qBittorrent. Check the port and the path."
+  },
+  "setupWrongAccount": {
+    "message": "ユーザー名またはパスワードが違います"
+  },
+  "setupWrongAccountHint": {
+    "message": "Use the Web UI username and password set in qBittorrent, or an API key with an empty username."
+  },
+  "setupBackupFailed": {
+    "message": "The online backup could not be saved. You can try again in the settings."
+  },
+  "downloadSpeedLimitEnabled": {
+    "message": "ダウンロード速度を制限する"
+  },
+  "downloadSpeedLimit": {
+    "message": "ダウンロード制限"
+  },
+  "uploadSpeedLimitEnabled": {
+    "message": "アップロード速度を制限する"
+  },
+  "uploadSpeedLimit": {
+    "message": "アップロード制限"
+  },
+  "speedLimitHint": {
+    "message": "For all torrents together, while the alternative limits are off"
+  },
+  "globalSpeedLimits": {
+    "message": "グローバルの速度制限"
+  },
+  "globalSpeedLimitsHint": {
+    "message": "qBittorrent keeps its limits in KiB/s"
+  },
+  "altSpeedLimits": {
+    "message": "代替速度制限"
+  },
+  "altSpeedLimitsHint": {
+    "message": "A second pair of limits, switched on by hand or by the schedule below"
+  },
+  "altSpeedEnabled": {
+    "message": "Use the alternative limits now"
+  },
+  "altSpeedEnabledHint": {
+    "message": "Also the gauge button of the toolbar"
+  },
+  "altDownloadSpeedLimit": {
+    "message": "Alternative download limit"
+  },
+  "altUploadSpeedLimit": {
+    "message": "Alternative upload limit"
+  },
+  "altSpeedValueHint": {
+    "message": "0で無制限"
+  },
+  "sizeUnits": {
+    "message": "Units"
+  },
+  "sizeUnitsHint": {
+    "message": "Of sizes and speeds"
+  },
+  "sizeUnitsBinary": {
+    "message": "KiB, MiB, GiB (1024)"
+  },
+  "sizeUnitsDecimal": {
+    "message": "kB, MB, GB (1000)"
+  },
+  "badgeCount": {
+    "message": "Number shown"
+  },
+  "badgeCountDownloading": {
+    "message": "ダウンロード中"
+  },
+  "badgeCountSeeding": {
+    "message": "シード中"
+  },
+  "badgeCountAll": {
+    "message": "すべて"
+  },
+  "openSettings": {
+    "message": "設定"
+  },
+  "OV_CAT_STALLED": {
+    "message": "停滞中"
+  },
+  "OV_CAT_CHECKING": {
+    "message": "チェック中"
+  },
+  "OV_CAT_MOVING": {
+    "message": "移動中"
+  },
+  "OV_CAT_ERRORED": {
+    "message": "エラー"
+  },
+  "noCategory": {
+    "message": "カテゴリーなし"
+  },
+  "category": {
+    "message": "カテゴリー"
+  },
+  "qbForced": {
+    "message": "強制"
+  },
+  "qbMoving": {
+    "message": "移動中"
+  },
+  "qbAllocating": {
+    "message": "準備中"
+  },
+  "qbCheckingResumeData": {
+    "message": "再開データのチェック中"
+  },
+  "qbMissingFiles": {
+    "message": "ファイル不足"
+  },
+  "forceStart": {
+    "message": "強制開始"
+  },
+  "firstLastPiecePrio": {
+    "message": "最初と最後のピースを先にダウンロードする"
+  },
+  "superSeeding": {
+    "message": "スーパーシードモード"
+  },
+  "autoTMM": {
+    "message": "自動Torrent管理"
+  },
+  "contentLayout": {
+    "message": "コンテンツのレイアウト"
+  },
+  "contentLayoutOriginal": {
+    "message": "オリジナル"
+  },
+  "contentLayoutSubfolder": {
+    "message": "サブフォルダーを作成する"
+  },
+  "contentLayoutNoSubfolder": {
+    "message": "サブフォルダーを作成しない"
+  },
+  "skipChecking": {
+    "message": "ハッシュチェックを省略"
+  },
+  "addToTopOfQueue": {
+    "message": "キューの先頭に追加する"
+  },
+  "availability": {
+    "message": "可用性"
+  },
+  "timeActive": {
+    "message": "稼働時間"
+  },
+  "popularity": {
+    "message": "人気"
+  },
+  "seedingTimeLimit": {
+    "message": "シード時間の制限"
+  },
+  "limitNone": {
+    "message": "無制限"
+  },
+  "contentPath": {
+    "message": "Content path"
+  },
+  "seedingTimeLimitEnabled": {
+    "message": "合計シード時間に達したとき"
+  },
+  "seedingTimeHint": {
+    "message": "The total time the torrent has been seeding"
+  },
+  "shareLimitAction": {
+    "message": "次の処理を行う"
+  },
+  "shareLimitActionHint": {
+    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+  },
+  "shareActionStop": {
+    "message": "Torrentを停止する"
+  },
+  "shareActionRemove": {
+    "message": "Torrentを削除"
+  },
+  "shareActionRemoveFiles": {
+    "message": "Torrentとそのファイルを削除"
+  },
+  "addToTopOfQueueHint": {
+    "message": "New torrents go before the ones already waiting"
+  },
+  "autoTmmDefault": {
+    "message": "自動Torrent管理"
+  },
+  "autoTmmHint": {
+    "message": "Torrents follow their category's folder; changing the category moves the files"
+  },
+  "contentLayoutHint": {
+    "message": "How the files of a new torrent are laid out in its folder"
+  },
+  "queueingEnabled": {
+    "message": "Torrentキュー"
+  },
+  "queueingHint": {
+    "message": "Only so many torrents run at once; the others wait"
+  },
+  "maxActiveTorrents": {
+    "message": "稼働中Torrent数の上限"
+  },
+  "maxActiveTorrentsHint": {
+    "message": "Downloads and seeds together"
+  },
+  "ipFilter": {
+    "message": "Ipフィルタリング"
+  },
+  "ipFilterEnable": {
+    "message": "Ipフィルタリング"
+  },
+  "ipFilterHint": {
+    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+  },
+  "ipFilterPath": {
+    "message": "フィルターのパス(.dat, .p2p, .p2b)"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "トラッカーの問題"
+  },
+  "trackerError": {
+    "message": "トラッカーエラー"
+  },
+  "trackerWarning": {
+    "message": "トラッカーの警告"
+  },
+  "previewFiles": {
+    "message": "ファイルを選択…"
+  },
+  "previewLoading": {
+    "message": "ファイル一覧を取得中…"
+  },
+  "previewNoPeers": {
+    "message": "ファイル一覧を送信したピアがありません。後でもう一度試すか、このまま Torrent を追加してください"
+  },
+  "previewUnreadable": {
+    "message": "この Torrent のファイル一覧を読み取れません"
+  },
+  "categories": {
+    "message": "カテゴリ"
+  },
+  "categoriesHint": {
+    "message": "Changed on the server at once. Removing one keeps its torrents, but those on automatic management move when a category's folder changes or goes"
+  },
+  "categoryPath": {
+    "message": "フォルダー (空欄: 既定のフォルダー内)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "カテゴリーの削除"
+  },
+  "categoryDuplicate": {
+    "message": "同じ名前のカテゴリがすでにあります"
+  },
+  "noCategoriesYet": {
+    "message": "カテゴリはまだありません。"
+  },
+  "previewChosen": {
+    "message": "$total$ 個中 $chosen$ 個のファイル",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "マグネットリンク"
+  },
+  "magnetLinksHint": {
+    "message": "Firefox asks which application to use the first time a magnet is clicked: choose qBittorrent Easy Client. Later it can be changed in Firefox's own settings, under Applications"
+  },
+  "magnetClick": {
+    "message": "マグネットリンクをクリックしたとき"
+  },
+  "magnetClickHint": {
+    "message": "Added at once, it uses the server's default folder and options"
+  },
+  "magnetClickDialog": {
+    "message": "追加ウィンドウを開く"
+  },
+  "magnetClickAdd": {
+    "message": "すぐに追加"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/P"
+  }
+}

@@ -91,6 +91,12 @@ describe('transformManifest — Firefox', () => {
     expect(bss.gecko.strict_min_version).toBe('140.0');
   });
 
+  it('offers the add-on for magnet links, on a page of its own', () => {
+    const [handler] = firefox().protocol_handlers as Record<string, string>[];
+    expect(handler.protocol).toBe('magnet');
+    expect(handler.uriTemplate).toMatch(/^\/index\.html\?magnet=%s$/);
+  });
+
   it('is not offered on Firefox for Android, where it has never been tried', () => {
     expect((firefox().browser_specific_settings as Gecko).gecko_android).toBeUndefined();
   });

@@ -37,6 +37,7 @@ export interface ConfigValues {
   backgroundUpdateInterval: number;
   showActiveCountBadge: boolean;
   badgeCount: string;
+  magnetClick: string;
   sizeUnits: string;
   badgeColor: string;
   folders: FolderValue[];

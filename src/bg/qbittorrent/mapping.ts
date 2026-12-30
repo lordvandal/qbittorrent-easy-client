@@ -58,6 +58,16 @@ export interface QbTorrent {
   seeding_time?: number;
   seeding_time_limit: number;
   inactive_seeding_time_limit?: number;
+  /** Default, Stop, Remove, ...: from WebAPI 2.12 */
+  share_limit_action?: string;
+  /** Default, MatchAny, MatchAll: from WebAPI 2.15.3 */
+  share_limits_mode?: string;
+  /** From WebAPI 2.11.7, in sync/maindata only */
+  has_tracker_warning?: boolean;
+  has_tracker_error?: boolean;
+  has_other_announce_error?: boolean;
+  /** Why it failed: from WebAPI 2.17 */
+  error?: string;
   time_active?: number;
   tags: string;
   category: string;
@@ -123,9 +133,9 @@ export function stateToStatus(state: string): number {
   }
 }
 
-function errorOf(state: string): { error: number; errorString: string } {
+function errorOf(state: string, reason = ''): { error: number; errorString: string } {
   if (state === 'error')
-    return { error: TR_ERROR_LOCAL, errorString: 'qBittorrent reports an error' };
+    return { error: TR_ERROR_LOCAL, errorString: reason || 'qBittorrent reports an error' };
   if (state === 'missingFiles') return { error: TR_ERROR_LOCAL, errorString: 'Missing files' };
   return { error: 0, errorString: '' };
 }
@@ -180,7 +190,7 @@ export function toTransmissionTorrent(t: QbTorrent): Record<string, unknown> {
     editDate: 0,
     downloadDir: t.save_path,
     status,
-    ...errorOf(t.state),
+    ...errorOf(t.state, t.error),
     uploadRatio: t.ratio,
     isStalled: t.state === 'stalledDL' || t.state === 'stalledUP',
     isPrivate: t.isPrivate ?? t.private ?? false,
@@ -203,6 +213,12 @@ export function toTransmissionTorrent(t: QbTorrent): Record<string, unknown> {
     contentPath: t.content_path ?? '',
     reannounceIn: t.reannounce ?? 0,
     seedingTimeLimit: t.seeding_time_limit ?? -2,
+    trackerIssue:
+      t.has_tracker_error || t.has_other_announce_error
+        ? 'error'
+        : t.has_tracker_warning
+          ? 'warning'
+          : '',
     bandwidthPriority: 0,
     sequential_download: t.seq_dl,
     // The swarm counts the tracker scraped. Transmission gives one entry per
@@ -249,7 +265,8 @@ const ANNOUNCE_WAITING = 1;
 
 export function toTrackerStats(trackers: QbTracker[]): Record<string, unknown>[] {
   return trackers.filter(isRealTracker).map((tracker, index) => {
-    // qBittorrent: 0 disabled, 1 not contacted, 2 working, 3 updating, 4 not working
+    // qBittorrent: 0 disabled, 1 not contacted, 2 working, 3 updating, 4 not
+    // working, 5 tracker error, 6 unreachable
     const working = tracker.status === 2;
     const now = Math.trunc(Date.now() / 1000);
     return {
@@ -261,10 +278,15 @@ export function toTrackerStats(trackers: QbTracker[]): Record<string, unknown>[]
       downloadCount: tracker.num_downloaded,
       lastAnnounceResult: tracker.msg || (working ? 'Success' : ''),
       lastAnnounceSucceeded: working,
-      hasAnnounced: tracker.status === 2 || tracker.status === 4,
+      hasAnnounced: tracker.status === 2 || tracker.status >= 4,
       lastAnnounceTime: 0,
       announceState: tracker.next_announce ? ANNOUNCE_WAITING : 0,
-      nextAnnounceTime: tracker.next_announce ? now + tracker.next_announce : 0,
+      // A date, in seconds since 1970; a mere number of seconds would be tiny
+      nextAnnounceTime: !tracker.next_announce
+        ? 0
+        : tracker.next_announce > 1_000_000_000
+          ? tracker.next_announce
+          : now + tracker.next_announce,
       isBackup: false,
     };
   });
@@ -412,6 +434,14 @@ export function toSessionSettings(
     version: extra.version,
     'download-dir': str('save_path'),
     // Not Transmission's: read by SettingsService as serverFolders
+    // Every category with its own path, empty when it has none: the folders
+    // below leave out the ones that share a path
+    'qbt-categories': Object.entries(extra.categories ?? {})
+      .map(([key, category]) => ({
+        name: category.name || key,
+        savePath: category.savePath ?? '',
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name)),
     'qbt-folders': toServerFolders(str('save_path'), extra.categories ?? {}),
     'download-dir-free-space': extra.freeSpace,
     'speed-limit-down': dl > 0 ? Math.round(dl / SPEED_UNIT) : 0,
@@ -490,6 +520,8 @@ export function toPreferences(args: Record<string, unknown>): {
   const n = (key: string) => Number(args[key]);
   const b = (key: string) => Boolean(args[key]);
 
+  // The global share limits, too, are the transport's: value and switch go
+  // together (see sessionSet).
   // speed-limit-down/up and their switches are handled by the transport:
   // qBittorrent has no switch, only a value where 0 means unlimited, so the
   // value of a switched-off limit has to be remembered on this side
@@ -508,11 +540,6 @@ export function toPreferences(args: Record<string, unknown>): {
     const index = SCHEDULER_DAY_MASKS.indexOf(n('alt-speed-time-day'));
     if (index !== -1) prefs.scheduler_days = index;
   }
-  if (has('seedRatioLimit')) prefs.max_ratio = n('seedRatioLimit');
-  if (has('seedRatioLimited')) prefs.max_ratio_enabled = b('seedRatioLimited');
-  if (has('idle-seeding-limit')) prefs.max_inactive_seeding_time = n('idle-seeding-limit');
-  if (has('idle-seeding-limit-enabled'))
-    prefs.max_inactive_seeding_time_enabled = b('idle-seeding-limit-enabled');
   if (has('peer-limit-global')) prefs.max_connec = n('peer-limit-global');
   if (has('peer-limit-per-torrent')) prefs.max_connec_per_torrent = n('peer-limit-per-torrent');
   if (has('peer-port')) prefs.listen_port = n('peer-port');
@@ -556,9 +583,6 @@ export function toPreferences(args: Record<string, unknown>): {
     prefs.add_trackers = list;
     prefs.add_trackers_enabled = list.trim() !== '';
   }
-  if (has('qbt-seeding-time-limit')) prefs.max_seeding_time = n('qbt-seeding-time-limit');
-  if (has('qbt-seeding-time-limit-enabled'))
-    prefs.max_seeding_time_enabled = b('qbt-seeding-time-limit-enabled');
   if (has('qbt-share-limit-action')) {
     const index = SHARE_LIMIT_ACTIONS.indexOf(String(args['qbt-share-limit-action']));
     if (index !== -1) prefs.max_ratio_act = index;

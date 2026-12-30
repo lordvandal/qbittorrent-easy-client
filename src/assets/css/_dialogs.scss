@@ -182,6 +182,56 @@ $z-dialog: 2000;
   }
 }
 
+// The files of a torrent before it is added
+.file-picker {
+  > button {
+    @include dialog-button;
+  }
+
+  .problem {
+    margin: 6px 0 0;
+    color: var(--error-color);
+  }
+
+  ul {
+    max-height: 180px;
+    margin: 0;
+    padding: 4px 0;
+    overflow-y: auto;
+    list-style: none;
+    border: 1px solid var(--border-color);
+    border-radius: $radius-sm;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 8px;
+    cursor: pointer;
+
+    > span:not(.size) {
+      flex: 1;
+      min-width: 0;
+      @include text-ellipsis;
+    }
+
+    input {
+      flex: none;
+      margin: 0;
+    }
+  }
+
+  .size {
+    flex: none;
+    color: var(--text-secondary);
+  }
+
+  .file-picker-all {
+    font-weight: 600;
+  }
+}
+
 .add-options {
   summary {
     width: fit-content;
@@ -390,6 +440,10 @@ div.loading {
     }
 
     @include torrent-state-colors('.bar div', 'strong');
+
+    .tracker-issue {
+      color: var(--state-work-text);
+    }
   }
 
   .props-groups,

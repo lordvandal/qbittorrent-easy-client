@@ -3,7 +3,7 @@
     "message": "qBittorrent Easy Client"
   },
   "appDesc": {
-    "message": "Tarayıcınıza qBittorrent web arayüzü ekler"
+    "message": "qBittorrent sunucunuzdaki torrentleri tarayıcınızdan yönetin: liste, ayrıntılar, dosyalar, peer'ler, tracker'lar ve sınırlar"
   },
   "lang": {
     "message": "tr"
@@ -22,9 +22,6 @@
   },
   "OV_COL_ORDER": {
     "message": "Sıra"
-  },
-  "OV_COL_ORDER_SHORT": {
-    "message": "#"
   },
   "OV_COL_SIZE": {
     "message": "Boyut"
@@ -47,9 +44,6 @@
   "OV_COL_SEEDS_PEERS": {
     "message": "Seed/Peer"
   },
-  "OV_COL_SEEDS_PEERS_SHORT": {
-    "message": "S/P"
-  },
   "OV_COL_DOWNSPD": {
     "message": "İndirme"
   },
@@ -69,7 +63,7 @@
     "message": "Oran"
   },
   "OV_COL_LABEL": {
-    "message": "Etiket"
+    "message": "Etiketler"
   },
   "OV_COL_DATE_ADDED": {
     "message": "Eklendi"
@@ -93,7 +87,7 @@
     "message": "Paylaşılıyor"
   },
   "OV_CAT_ACTIVE": {
-    "message": "Aktif"
+    "message": "Etkin"
   },
   "OV_CAT_ALL": {
     "message": "Tümü"
@@ -108,7 +102,7 @@
     "message": "Pasif"
   },
   "OV_FL_CHECKED": {
-    "message": "Kontrol edildi"
+    "message": "Denetleniyor"
   },
   "OV_FL_DOWNLOADING": {
     "message": "İndiriliyor"
@@ -120,7 +114,7 @@
     "message": "Tamamlandı"
   },
   "OV_FL_PAUSED": {
-    "message": "Duraklatıldı"
+    "message": "Durduruldu"
   },
   "OV_FL_QUEUED": {
     "message": "Sırada"
@@ -153,7 +147,7 @@
     "message": "Durdur"
   },
   "ML_FORCE_RECHECK": {
-    "message": "Yeniden kontrol et"
+    "message": "Yeniden denetlemeye zorla"
   },
   "ML_REMOVE": {
     "message": "Kaldır"
@@ -198,7 +192,7 @@
     "message": "Kullanıcı adı"
   },
   "DLG_SETTINGS_4_CONN_18": {
-    "message": "Şifre"
+    "message": "Parola veya API anahtarı"
   },
   "PRS_COL_IP": {
     "message": "IP/Host"
@@ -369,7 +363,7 @@
     "message": "WebUI yolu"
   },
   "altSpeedEnable": {
-    "message": "Geçici hız limitleri"
+    "message": "Geçici hız sınırları"
   },
   "torrentFileIsExists": {
     "message": "Torrent daha önce eklendi"
@@ -452,14 +446,8 @@
   "blocklist": {
     "message": "Engel listesi"
   },
-  "blocklistEnable": {
-    "message": "Engel listesini etkinleştir"
-  },
   "blocklistUrl": {
     "message": "Engel listesi URL'si"
-  },
-  "blocklistRules": {
-    "message": "Kurallar"
   },
   "peerFlags": {
     "message": "Bayraklar"
@@ -474,13 +462,13 @@
     "message": "Torrent başına en fazla peer"
   },
   "seedRatioLimited": {
-    "message": "Şu oranda paylaşımı durdur"
+    "message": "Oran şu değere ulaştığında"
   },
   "seedRatioLimit": {
     "message": "Paylaşım oranı sınırı"
   },
   "idleSeedingLimitEnabled": {
-    "message": "Şu süre boşta kalınca paylaşımı durdur"
+    "message": "Etkin olmayan paylaşım süresi şuna ulaştığında"
   },
   "idleSeedingLimit": {
     "message": "Boşta kalma sınırı"
@@ -540,7 +528,7 @@
     "message": "Tamamlanmamışlar dizini"
   },
   "renamePartialFiles": {
-    "message": "Eksik dosyalara .part uzantısı ekle"
+    "message": "Eksik dosyalara .!qB uzantısı ekle"
   },
   "queueSettings": {
     "message": "Kuyruk"
@@ -612,10 +600,10 @@
     "message": "Portu test et"
   },
   "portOpen": {
-    "message": "Port açık"
+    "message": "Port erişilebilir"
   },
   "portClosed": {
-    "message": "Port kapalı"
+    "message": "Portu güvenlik duvarı engelliyor"
   },
   "portTesting": {
     "message": "Test ediliyor..."
@@ -720,7 +708,7 @@
     "message": "Boşta Kalma Süresi"
   },
   "sessionStats": {
-    "message": "$active$ etkin, $paused$ duraklatıldı",
+    "message": "$active$ etkin, $paused$ durduruldu",
     "placeholders": {
       "active": {
         "content": "$1"
@@ -805,7 +793,7 @@
     "message": "Varsayılan izleyiciler"
   },
   "DT_PEER_LIMIT": {
-    "message": "En fazla eş sayısı"
+    "message": "En fazla peer sayısı"
   },
   "optDiagnostic": {
     "message": "Tanılama"
@@ -835,16 +823,16 @@
     "message": "Torrentlerin kullandıkları"
   },
   "OV_CAT_PAUSED": {
-    "message": "Duraklatıldı"
+    "message": "Durdurulan"
   },
   "torrentErrorNoData": {
-    "message": "Veri bulunamadı. Dosyaların bulunduğu sürücünün bağlı olduğundan emin olun, ardından \"Yeniden kontrol et\" komutunu kullanın. Yeniden indirmek için denetimden sonra torrenti başlatın."
+    "message": "Veri bulunamadı. Dosyaların bulunduğu sürücünün bağlı olduğundan emin olun, ardından \"Yeniden denetlemeye zorla\" komutunu kullanın. Yeniden indirmek için denetimden sonra torrenti başlatın."
   },
   "torrentErrorNoDataPaused": {
-    "message": "Veri bulunamadığı için duraklatıldı. Dosyaların bulunduğu sürücünün bağlı olduğundan emin olun, ardından \"Yeniden kontrol et\" komutunu yeniden kullanın. Yeniden indirmek için torrenti başlatın."
+    "message": "Veri bulunamadığı için duraklatıldı. Dosyaların bulunduğu sürücünün bağlı olduğundan emin olun, ardından \"Yeniden denetlemeye zorla\" komutunu yeniden kullanın. Yeniden indirmek için torrenti başlatın."
   },
   "torrentErrorCorruptPiece": {
-    "message": "$piece$ numaralı parça bozuk: \"Yeniden kontrol et\" komutunu kullanın.",
+    "message": "$piece$ numaralı parça bozuk: \"Yeniden denetlemeye zorla\" komutunu kullanın.",
     "placeholders": {
       "piece": {
         "content": "$1"
@@ -960,7 +948,7 @@
     "message": "Paylaşım"
   },
   "seedTimeTitle": {
-    "message": "Belirli bir süre sonra paylaşımı durdur, izleyiciye göre"
+    "message": "Belirli bir süre sonra paylaşımı durdur, tracker'a göre"
   },
   "seedTimeHint": {
     "message": "Tamamlanan bir torrent bu kadar saat paylaşım yaptığında durdurulur. Her torrent yalnızca bir kez durdurulur: yeniden başlatırsanız ona dokunulmaz. Tarayıcı açıkken birkaç dakikada bir denetlenir. Yedekten geri yüklenen kurallar kapalı başlar."
@@ -1202,16 +1190,16 @@
     "message": "Hızları tam sayı olarak girin veya sınır olmaması için alanı boş bırakın."
   },
   "addressHint": {
-    "message": "IP veya ana bilgisayar adı. Varsayılan bağlantı noktası 9091."
+    "message": "IP veya ana bilgisayar adı. Varsayılan bağlantı noktası 8080."
   },
   "sslHint": {
     "message": "Sunucuyla iletişimi şifreler"
   },
   "authHint": {
-    "message": "Sunucu kullanıcı adı ve parola ister"
+    "message": "API anahtarı için (qBittorrent 5.2+) kullanıcı adını boş bırakın ve anahtarı parola olarak yapıştırın"
   },
   "rpcPathHint": {
-    "message": "Varsayılan: /transmission/rpc"
+    "message": "Varsayılan olarak boştur. qBittorrent bir ters proxy arkasında, alt klasördeyse doldurun"
   },
   "webPathHint": {
     "message": "Web arayüzünü uzantıdan açmak için"
@@ -1253,7 +1241,7 @@
     "message": "Her torrent eklendiğinde bu kategoriyi gösterir"
   },
   "startAddedHint": {
-    "message": "Aksi halde yeni torrentler duraklatılmış bekler"
+    "message": "Aksi hâlde yeni torrentler durdurulmuş olarak bekler"
   },
   "trashHint": {
     "message": "Torrent eklendikten sonra"
@@ -1305,9 +1293,6 @@
   },
   "lpdHint": {
     "message": "Yerel ağınızdaki peerleri bulur"
-  },
-  "blocklistHint": {
-    "message": "Listedeki adresleri reddeder"
   },
   "scheduleHint": {
     "message": "Geçici hız sınırını belirli saatlerde açar"
@@ -1448,7 +1433,7 @@
     "message": "Sınırı kaldır"
   },
   "altSpeedDisable": {
-    "message": "Geçici hız limitlerini kapat"
+    "message": "Geçici hız sınırlarını kapat"
   },
   "sessionShort": {
     "message": "Oturum"
@@ -1457,7 +1442,7 @@
     "message": "Disk alanı"
   },
   "diskSpaceHint": {
-    "message": "Altına düşüldüğünde uyarı verilecek boş alan oranı (qBittorrent 4.0+)"
+    "message": "Altına düşüldüğünde uyarı verilecek boş alan oranı"
   },
   "diskSpaceLow": {
     "message": "Disk alanı az"
@@ -1567,7 +1552,7 @@
     "message": "Sunucunuz nerede?"
   },
   "setupAddressIntro": {
-    "message": "qBittorrent çalışıyor ve uzaktan erişim açık olmalıdır."
+    "message": "qBittorrent çalışıyor ve web arayüzü açık olmalıdır."
   },
   "setupAddressLabel": {
     "message": "qBittorrent adresi"
@@ -1591,7 +1576,7 @@
     "message": "Sunucunuz korumalı"
   },
   "setupAccountHint": {
-    "message": "$server$, qBittorrent kullanıcı adını ve parolasını istiyor.",
+    "message": "$server$, qBittorrent web arayüzünün kullanıcı adını ve parolasını ya da bir API anahtarı istiyor.",
     "placeholders": {
       "server": {
         "content": "$1"
@@ -1631,16 +1616,16 @@
     "message": "Sunucu bu bilgisayarı reddediyor"
   },
   "setupDeniedHint": {
-    "message": "qBittorrent'da bu bilgisayarın IP adresini uzaktan erişim izin listesine ekleyin, sonra yeniden deneyin."
+    "message": "qBittorrent bu bilgisayarı reddediyor, belki de başarısız oturum açma denemelerinden sonra: bekleyin ya da web arayüzünün yasaklama ayarlarını kontrol edin."
   },
   "setupHostRefused": {
     "message": "Sunucu bu adı reddediyor"
   },
   "setupHostRefusedHint": {
-    "message": "Bunun yerine IP adresini kullanın ya da adı qBittorrent'ın ana bilgisayar izin listesine ekleyin."
+    "message": "qBittorrent'in web arayüzü ayarlarında Host üst bilgisi doğrulamasını kapatın ya da bu adı sunucu etki alanlarına ekleyin."
   },
   "setupNotTransmission": {
-    "message": "Bu, qBittorrent değil"
+    "message": "Bu qBittorrent değil"
   },
   "setupNotTransmissionHint": {
     "message": "Bu adreste bir şey yanıt veriyor ama qBittorrent değil. Bağlantı noktasını ve yolu kontrol edin."
@@ -1649,58 +1634,58 @@
     "message": "Kullanıcı adı veya parola yanlış"
   },
   "setupWrongAccountHint": {
-    "message": "qBittorrent'da uzaktan erişim için seçilenleri kullanın."
+    "message": "qBittorrent'te ayarlanan web arayüzü kullanıcı adını ve parolasını ya da boş kullanıcı adıyla bir API anahtarını kullanın."
   },
   "setupBackupFailed": {
     "message": "Çevrimiçi yedek kaydedilemedi. Ayarlardan yeniden deneyebilirsiniz."
   },
   "downloadSpeedLimitEnabled": {
-    "message": "Limit the download speed"
+    "message": "İndirme hızını sınırla"
   },
   "downloadSpeedLimit": {
-    "message": "Download limit"
+    "message": "İndirme Sınırı"
   },
   "uploadSpeedLimitEnabled": {
-    "message": "Limit the upload speed"
+    "message": "Yükleme hızını sınırla"
   },
   "uploadSpeedLimit": {
-    "message": "Upload limit"
+    "message": "Yükleme Sınırı"
   },
   "speedLimitHint": {
-    "message": "For all torrents together, while the alternative limits are off"
+    "message": "Alternatif sınırlar kapalıyken tüm torrentler için toplam"
   },
   "globalSpeedLimits": {
-    "message": "Global speed limits"
+    "message": "Genel hız sınırları"
   },
   "globalSpeedLimitsHint": {
-    "message": "qBittorrent keeps its limits in KiB/s"
+    "message": "qBittorrent sınırlarını KiB/s olarak saklar"
   },
   "altSpeedLimits": {
-    "message": "Alternative speed limits"
+    "message": "Alternatif hız sınırları"
   },
   "altSpeedLimitsHint": {
-    "message": "A second pair of limits, switched on by hand or by the schedule below"
+    "message": "Elle veya aşağıdaki zamanlamayla açılan ikinci bir sınır çifti"
   },
   "altSpeedEnabled": {
-    "message": "Use the alternative limits now"
+    "message": "Alternatif sınırları şimdi kullan"
   },
   "altSpeedEnabledHint": {
-    "message": "Also the gauge button of the toolbar"
+    "message": "Araç çubuğundaki hız göstergesi düğmesiyle de açılır"
   },
   "altDownloadSpeedLimit": {
-    "message": "Alternative download limit"
+    "message": "Alternatif indirme sınırı"
   },
   "altUploadSpeedLimit": {
-    "message": "Alternative upload limit"
+    "message": "Alternatif yükleme sınırı"
   },
   "altSpeedValueHint": {
-    "message": "0 means no limit"
+    "message": "0 sınırsız anlamına gelir"
   },
   "sizeUnits": {
-    "message": "Units"
+    "message": "Birimler"
   },
   "sizeUnitsHint": {
-    "message": "Of sizes and speeds"
+    "message": "Boyutlar ve hızlar için"
   },
   "sizeUnitsBinary": {
     "message": "KiB, MiB, GiB (1024)"
@@ -1709,168 +1694,230 @@
     "message": "kB, MB, GB (1000)"
   },
   "badgeCount": {
-    "message": "Number shown"
+    "message": "Gösterilen sayı"
   },
   "badgeCountDownloading": {
-    "message": "Downloading"
+    "message": "İndiriliyor"
   },
   "badgeCountSeeding": {
-    "message": "Seeding"
+    "message": "Paylaşılıyor"
   },
   "badgeCountAll": {
-    "message": "All torrents"
+    "message": "Tümü"
   },
   "openSettings": {
-    "message": "Settings"
+    "message": "Ayarlar"
   },
   "OV_CAT_STALLED": {
-    "message": "Stalled"
+    "message": "Askıda"
   },
   "OV_CAT_CHECKING": {
-    "message": "Checking"
+    "message": "Denetleniyor"
   },
   "OV_CAT_MOVING": {
-    "message": "Moving"
+    "message": "Taşınıyor"
   },
   "OV_CAT_ERRORED": {
-    "message": "Errored"
+    "message": "Hatalı"
   },
   "noCategory": {
-    "message": "Uncategorized"
+    "message": "Kategorisiz"
   },
   "category": {
-    "message": "Category"
+    "message": "Kategori"
   },
   "qbForced": {
-    "message": "forced"
+    "message": "zorlandı"
   },
   "qbMoving": {
-    "message": "Moving"
+    "message": "Taşınıyor"
   },
   "qbAllocating": {
-    "message": "Allocating"
+    "message": "Yer ayrılıyor"
   },
   "qbCheckingResumeData": {
-    "message": "Checking resume data"
+    "message": "Devam etme verisi denetleniyor"
   },
   "qbMissingFiles": {
-    "message": "Missing files"
+    "message": "Eksik dosyalar"
   },
   "forceStart": {
-    "message": "Force start"
+    "message": "Başlatmaya zorla"
   },
   "firstLastPiecePrio": {
-    "message": "Download first and last pieces first"
+    "message": "Önce ilk ve son parçaları indir"
   },
   "superSeeding": {
-    "message": "Super seeding mode"
+    "message": "Süper paylaşım kipi"
   },
   "autoTMM": {
-    "message": "Automatic torrent management"
+    "message": "Otomatik torrent yönetimi"
   },
   "contentLayout": {
-    "message": "Content layout"
+    "message": "İçerik düzeni"
   },
   "contentLayoutOriginal": {
-    "message": "Original"
+    "message": "Özgün"
   },
   "contentLayoutSubfolder": {
-    "message": "Create subfolder"
+    "message": "Alt klasör oluştur"
   },
   "contentLayoutNoSubfolder": {
-    "message": "Don't create subfolder"
+    "message": "Alt klasör oluşturma"
   },
   "skipChecking": {
-    "message": "Skip hash check"
+    "message": "Karma denetimini atla"
   },
   "addToTopOfQueue": {
-    "message": "Add to top of queue"
+    "message": "Kuyruğun en üstüne ekle"
   },
   "availability": {
-    "message": "Availability"
+    "message": "Bulunabilirlik"
   },
   "timeActive": {
-    "message": "Time active"
+    "message": "Etkin süre"
   },
   "popularity": {
-    "message": "Popularity"
+    "message": "Popülerlik"
   },
   "seedingTimeLimit": {
-    "message": "Seeding time limit"
-  },
-  "minutesUnit": {
-    "message": "min"
-  },
-  "limitGlobal": {
-    "message": "Global limit"
+    "message": "Paylaşım süresi sınırı"
   },
   "limitNone": {
-    "message": "No limit"
-  },
-  "limitCustom": {
-    "message": "Custom"
-  },
-  "nextAnnounce": {
-    "message": "Next announce"
+    "message": "Sınır yok"
   },
   "contentPath": {
-    "message": "Content path"
+    "message": "İçerik yolu"
   },
   "seedingTimeLimitEnabled": {
-    "message": "When seeding time reaches"
+    "message": "Toplam paylaşım süresi şuna ulaştığında"
   },
   "seedingTimeHint": {
-    "message": "The total time the torrent has been seeding"
+    "message": "Torrentin toplam paylaşım süresi"
   },
   "shareLimitAction": {
-    "message": "Then"
+    "message": "Ardından"
   },
   "shareLimitActionHint": {
-    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+    "message": "Bir torrent yukarıdaki sınırlardan birine ulaştığında qBittorrent'in yapacağı işlem"
   },
   "shareActionStop": {
-    "message": "Stop torrent"
+    "message": "Torrenti durdur"
   },
   "shareActionRemove": {
-    "message": "Remove torrent"
+    "message": "Torrenti kaldır"
   },
   "shareActionRemoveFiles": {
-    "message": "Remove torrent and its files"
+    "message": "Torrenti ve dosyalarını kaldır"
   },
   "addToTopOfQueueHint": {
-    "message": "New torrents go before the ones already waiting"
+    "message": "Yeni torrentler, bekleyenlerin önüne geçer"
   },
   "autoTmmDefault": {
-    "message": "Automatic torrent management by default"
+    "message": "Varsayılan olarak otomatik torrent yönetimi"
   },
   "autoTmmHint": {
-    "message": "Torrents follow their category's folder; changing the category moves the files"
+    "message": "Torrentler kategorilerinin klasörünü izler; kategoriyi değiştirmek dosyaları taşır"
   },
   "contentLayoutHint": {
-    "message": "How the files of a new torrent are laid out in its folder"
+    "message": "Yeni bir torrentin dosyalarının klasöründe nasıl yerleştirileceği"
   },
   "queueingEnabled": {
-    "message": "Torrent queueing"
+    "message": "Torrent kuyruğu"
   },
   "queueingHint": {
-    "message": "Only so many torrents run at once; the others wait"
+    "message": "Aynı anda yalnızca bu kadar torrent çalışır; diğerleri bekler"
   },
   "maxActiveTorrents": {
-    "message": "Max active torrents"
+    "message": "En fazla etkin torrent"
   },
   "maxActiveTorrentsHint": {
-    "message": "Downloads and seeds together"
+    "message": "İndirilenler ve paylaşılanlar birlikte"
   },
   "ipFilter": {
-    "message": "IP filter"
+    "message": "IP süzgeci"
   },
   "ipFilterEnable": {
-    "message": "Use an IP filter"
+    "message": "IP süzgeci kullan"
   },
   "ipFilterHint": {
-    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+    "message": "qBittorrent sunucusundaki bir dosya: .dat, .p2p veya .p2b"
   },
   "ipFilterPath": {
-    "message": "Filter file"
+    "message": "Süzgeç dosyası"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "Tracker sorunu"
+  },
+  "trackerError": {
+    "message": "Tracker hatası"
+  },
+  "trackerWarning": {
+    "message": "Tracker uyarısı"
+  },
+  "previewFiles": {
+    "message": "Dosyaları seç…"
+  },
+  "previewLoading": {
+    "message": "Dosya listesi alınıyor…"
+  },
+  "previewNoPeers": {
+    "message": "Hiçbir peer dosya listesini göndermedi. Daha sonra yeniden deneyin ya da torrenti olduğu gibi ekleyin"
+  },
+  "previewUnreadable": {
+    "message": "Bu torrentin dosya listesi okunamıyor"
+  },
+  "categories": {
+    "message": "Kategoriler"
+  },
+  "categoriesHint": {
+    "message": "Değişiklikler sunucuda hemen geçerli olur. Bir kategori kaldırıldığında torrentleri kalır; ancak kategorinin klasörü değişirse veya ortadan kalkarsa otomatik yönetilen torrentler taşınır"
+  },
+  "categoryPath": {
+    "message": "Klasör (boş: varsayılan klasörün içinde)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "Kategoriyi kaldır"
+  },
+  "categoryDuplicate": {
+    "message": "Bu adda bir kategori zaten var"
+  },
+  "noCategoriesYet": {
+    "message": "Henüz kategori yok."
+  },
+  "previewChosen": {
+    "message": "$total$ dosyadan $chosen$ tanesi",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "Magnet bağlantıları"
+  },
+  "magnetLinksHint": {
+    "message": "Bir magnet bağlantısına ilk tıkladığınızda Firefox hangi uygulamanın kullanılacağını sorar: qBittorrent Easy Client'ı seçin. Bu daha sonra Firefox ayarlarında, Uygulamalar bölümünden değiştirilebilir"
+  },
+  "magnetClick": {
+    "message": "Magnet bağlantısına tıklandığında"
+  },
+  "magnetClickHint": {
+    "message": "Hemen eklendiğinde sunucunun varsayılan klasörü ve seçenekleri kullanılır"
+  },
+  "magnetClickDialog": {
+    "message": "Ekleme penceresini aç"
+  },
+  "magnetClickAdd": {
+    "message": "Hemen ekle"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/P"
   }
 }

@@ -1,0 +1,1923 @@
+{
+  "appName": {
+    "message": "qBittorrent Easy Client"
+  },
+  "appDesc": {
+    "message": "Кіруйце торэнтамі свайго сервера qBittorrent з браўзера: спіс, падрабязнасці, файлы, піры, трэкеры і абмежаванні"
+  },
+  "lang": {
+    "message": "be"
+  },
+  "sizeList": {
+    "message": "[\"B\", \"kB\", \"MB\", \"GB\", \"TB\", \"PB\", \"EB\"]"
+  },
+  "sizePsList": {
+    "message": "[\"B/s\", \"kB/s\", \"MB/s\", \"GB/s\", \"TB/s\", \"PB/s\", \"EB/s\"]"
+  },
+  "timeOutList": {
+    "message": "[\"w\", \"d\", \"h\", \"m\", \"s\"]"
+  },
+  "OV_COL_NAME": {
+    "message": "Назва"
+  },
+  "OV_COL_ORDER": {
+    "message": "Чарга"
+  },
+  "OV_COL_SIZE": {
+    "message": "Памер"
+  },
+  "OV_COL_REMAINING": {
+    "message": "Засталося"
+  },
+  "OV_COL_DONE": {
+    "message": "%"
+  },
+  "OV_COL_STATUS": {
+    "message": "Стан"
+  },
+  "OV_COL_SEEDS": {
+    "message": "Сіды"
+  },
+  "OV_COL_PEERS": {
+    "message": "Піры"
+  },
+  "OV_COL_SEEDS_PEERS": {
+    "message": "Сіды/Піры"
+  },
+  "OV_COL_DOWNSPD": {
+    "message": "Спампоўванне"
+  },
+  "OV_COL_UPSPD": {
+    "message": "Раздача"
+  },
+  "OV_COL_ETA": {
+    "message": "Часу засталося"
+  },
+  "OV_COL_UPPED": {
+    "message": "Раздадзена"
+  },
+  "OV_COL_DOWNLOADED": {
+    "message": "Спампавана"
+  },
+  "OV_COL_SHARED": {
+    "message": "Рэйтынг"
+  },
+  "OV_COL_LABEL": {
+    "message": "Тэгі"
+  },
+  "OV_COL_DATE_ADDED": {
+    "message": "Дададзена"
+  },
+  "OV_COL_DATE_COMPLETED": {
+    "message": "Завершаны"
+  },
+  "Actions": {
+    "message": "Actions"
+  },
+  "FI_COL_NAME": {
+    "message": "Назва"
+  },
+  "FI_COL_SIZE": {
+    "message": "Памер"
+  },
+  "FI_COL_PRIO": {
+    "message": "Прыярытэт"
+  },
+  "OV_FL_SEEDING": {
+    "message": "Раздаецца"
+  },
+  "OV_CAT_ACTIVE": {
+    "message": "Актыўны"
+  },
+  "OV_CAT_ALL": {
+    "message": "Усе"
+  },
+  "OV_CAT_COMPL": {
+    "message": "Завершаны"
+  },
+  "OV_CAT_DL": {
+    "message": "Спампоўваецца"
+  },
+  "OV_CAT_INACTIVE": {
+    "message": "Неактыўныя"
+  },
+  "OV_FL_CHECKED": {
+    "message": "Правяраецца"
+  },
+  "OV_FL_DOWNLOADING": {
+    "message": "Спампоўваецца"
+  },
+  "OV_FL_ERROR": {
+    "message": "Памылка"
+  },
+  "OV_FL_FINISHED": {
+    "message": "Завершаны"
+  },
+  "OV_FL_PAUSED": {
+    "message": "Спынена"
+  },
+  "OV_FL_QUEUED": {
+    "message": "У чарзе"
+  },
+  "OV_FL_QUEUED_SEED": {
+    "message": "У чарзе на раздачу"
+  },
+  "OV_FL_STOPPED": {
+    "message": "Спынена"
+  },
+  "OV_FL_STALLED": {
+    "message": "Захрас"
+  },
+  "MF_DONT": {
+    "message": "Не спампоўваць"
+  },
+  "MF_HIGH": {
+    "message": "Высокі"
+  },
+  "MF_LOW": {
+    "message": "Нізкі"
+  },
+  "MF_NORMAL": {
+    "message": "Звычайны"
+  },
+  "ML_START": {
+    "message": "Запусціць"
+  },
+  "ML_STOP": {
+    "message": "Стоп"
+  },
+  "ML_FORCE_RECHECK": {
+    "message": "Пераправерыць прымусова"
+  },
+  "ML_REMOVE": {
+    "message": "Выдаліць"
+  },
+  "ML_REMOVE_AND": {
+    "message": "Remove And"
+  },
+  "ML_DELETE_TORRENT": {
+    "message": "Delete .torrent"
+  },
+  "ML_DELETE_DATATORRENT": {
+    "message": "Delete .torrent + Data"
+  },
+  "MENU_UNLIMITED": {
+    "message": "Неабмежавана"
+  },
+  "Open_file": {
+    "message": "Дадаць торэнт-файл..."
+  },
+  "ST_CAPT_WEBUI": {
+    "message": "Web UI"
+  },
+  "MM_FILE_ADD_URL": {
+    "message": "Дадаць спасылку на торэнт..."
+  },
+  "STM_TORRENTS_RESUMEALL": {
+    "message": "Аднавіць усе"
+  },
+  "STM_TORRENTS_PAUSEALL": {
+    "message": "Прыпыніць усе"
+  },
+  "DLG_BTN_CLOSE": {
+    "message": "Закрыць"
+  },
+  "DLG_BTN_CANCEL": {
+    "message": "Скасаваць"
+  },
+  "DLG_BTN_APPLY": {
+    "message": "Ужыць"
+  },
+  "DLG_SETTINGS_4_CONN_16": {
+    "message": "Імя карыстальніка"
+  },
+  "DLG_SETTINGS_4_CONN_18": {
+    "message": "Пароль або ключ API"
+  },
+  "PRS_COL_IP": {
+    "message": "IP/Host"
+  },
+  "PRS_COL_CLIENT": {
+    "message": "Кліент"
+  },
+  "PRS_COL_PORT": {
+    "message": "Порт"
+  },
+  "defaultPath": {
+    "message": "Прадвызначаная папка"
+  },
+  "add": {
+    "message": "Дадаць"
+  },
+  "up": {
+    "message": "Перамясціць вышэй"
+  },
+  "down": {
+    "message": "Перамясціць ніжэй"
+  },
+  "update": {
+    "message": "Абнавіць"
+  },
+  "torrentAdded": {
+    "message": "Торэнт дададзены!"
+  },
+  "unexpectedError": {
+    "message": "Нечаканая памылка!"
+  },
+  "fileSizeError": {
+    "message": "File is too large"
+  },
+  "privateRedirect": {
+    "message": "The link leads to an address on a private network, so it was not followed."
+  },
+  "backupTooBig": {
+    "message": "This backup is too large for the browser's online storage. The one already there was kept."
+  },
+  "addInTorrentClient": {
+    "message": "Дадаць у qBittorrent"
+  },
+  "currentDirectory": {
+    "message": "Current directory"
+  },
+  "openInTab": {
+    "message": "Адкрыць ва ўкладцы"
+  },
+  "optCtx": {
+    "message": "Кантэкстнае меню"
+  },
+  "backup": {
+    "message": "Backup"
+  },
+  "restore": {
+    "message": "Restore"
+  },
+  "restoreHint": {
+    "message": "Replaces all current settings."
+  },
+  "loadCurrentConfig": {
+    "message": "Load current config"
+  },
+  "configData": {
+    "message": "Configuration data"
+  },
+  "clickLoadConfig": {
+    "message": "Load the current config to see your settings."
+  },
+  "useSSL": {
+    "message": "Use SSL"
+  },
+  "path": {
+    "message": "Шлях"
+  },
+  "hideSeedStatusItem": {
+    "message": "Hide seeding torrents"
+  },
+  "hideFinishStatusItem": {
+    "message": "Hide finished torrents"
+  },
+  "showSpeedGraph": {
+    "message": "Show speed graph"
+  },
+  "popupUpdateInterval": {
+    "message": "List refresh interval"
+  },
+  "showNotificationOnDownloadComplete": {
+    "message": "Notify when a download completes"
+  },
+  "displayActiveTorrentCountIcon": {
+    "message": "Show a number on the icon"
+  },
+  "backgroundUpdateInterval": {
+    "message": "Background refresh interval"
+  },
+  "selectDownloadCategoryOnAddItemFromContextMenu": {
+    "message": "Open “Downloading” after adding a torrent"
+  },
+  "treeViewContextMenu": {
+    "message": "Group folders as tree"
+  },
+  "showDefaultFolderContextMenuItem": {
+    "message": "Show \"Default path\" option"
+  },
+  "dirList": {
+    "message": "Download directories"
+  },
+  "dirListHint": {
+    "message": "Right-click a torrent link to choose destination"
+  },
+  "options": {
+    "message": "Параметры"
+  },
+  "optSaveInCloud": {
+    "message": "Save to cloud"
+  },
+  "toRestore": {
+    "message": "Restore"
+  },
+  "optGetFromCloud": {
+    "message": "Get from cloud"
+  },
+  "optClearCloudStorage": {
+    "message": "Remove from cloud"
+  },
+  "confirmRestore": {
+    "message": "Are you sure you want to restore this configuration? This will overwrite all current settings."
+  },
+  "confirmClearCloud": {
+    "message": "Are you sure you want to clear the cloud backup?"
+  },
+  "showFileList": {
+    "message": "List of files"
+  },
+  "selectAll": {
+    "message": "Выбраць усе"
+  },
+  "refresh": {
+    "message": "Абнавіць"
+  },
+  "checkSettings": {
+    "message": "Check the settings"
+  },
+  "showFreeSpace": {
+    "message": "Паказваць вольную месца на дыску"
+  },
+  "freeSpace": {
+    "message": "Вольнае месца"
+  },
+  "startNow": {
+    "message": "Запусціць зараз"
+  },
+  "rename": {
+    "message": "Перайменаваць"
+  },
+  "renameText": {
+    "message": "Увядзіце назву файла"
+  },
+  "move": {
+    "message": "Перамясціць"
+  },
+  "moveNewPath": {
+    "message": "Увядзіце новы шлях"
+  },
+  "guiPath": {
+    "message": "Web interface path"
+  },
+  "altSpeedEnable": {
+    "message": "Часовыя абмежаванні хуткасці"
+  },
+  "torrentFileIsExists": {
+    "message": "Торэнт ужо быў дададзены"
+  },
+  "reannounce": {
+    "message": "Запытаць у трэкера болей вузлоў"
+  },
+  "extra": {
+    "message": "Extra"
+  },
+  "queueTop": {
+    "message": "У пачатак чаргі"
+  },
+  "queueBottom": {
+    "message": "У канец чаргі"
+  },
+  "requireAuthentication": {
+    "message": "Аўтэнтыфікацыя"
+  },
+  "badgeColor": {
+    "message": "Icon badge color"
+  },
+  "magnetUri": {
+    "message": "Magnet-спасылка"
+  },
+  "copy": {
+    "message": "Скапіяваць"
+  },
+  "shortName": {
+    "message": "Short name (optional)"
+  },
+  "search": {
+    "message": "Пошук"
+  },
+  "theme": {
+    "message": "Схема колераў"
+  },
+  "themeSystem": {
+    "message": "Сістэмны"
+  },
+  "themeLight": {
+    "message": "Светлая"
+  },
+  "themeDark": {
+    "message": "Цёмная"
+  },
+  "openOptions": {
+    "message": "Адкрыць налады"
+  },
+  "properties": {
+    "message": "Уласцівасці"
+  },
+  "copyName": {
+    "message": "Скапіяваць: Назва"
+  },
+  "copyHash": {
+    "message": "Скапіяваць: hash"
+  },
+  "sessionTotals": {
+    "message": "Бягучы сеанс"
+  },
+  "responseEmpty": {
+    "message": "Response is empty"
+  },
+  "clearSearch": {
+    "message": "Ачысціць пошук"
+  },
+  "errorRetry": {
+    "message": "Retry"
+  },
+  "errorDetails": {
+    "message": "Падрабязнасці"
+  },
+  "speedGraph": {
+    "message": "Speed graph"
+  },
+  "optServer": {
+    "message": "Server"
+  },
+  "blocklist": {
+    "message": "Чорны спіс"
+  },
+  "blocklistUrl": {
+    "message": "Blocklist URL"
+  },
+  "peerFlags": {
+    "message": "Сцяжкі"
+  },
+  "peerSettings": {
+    "message": "Піры"
+  },
+  "peerLimitGlobal": {
+    "message": "Максімальная колькасць злучэнняў"
+  },
+  "peerLimitPerTorrent": {
+    "message": "Максімальная колькасць злучэнняў на торэнт"
+  },
+  "seedRatioLimited": {
+    "message": "Калі рэйтынг раздачы дасягне паказчыка"
+  },
+  "seedRatioLimit": {
+    "message": "Seed ratio limit"
+  },
+  "idleSeedingLimitEnabled": {
+    "message": "Калі час бяздзейнасці раздачы дасягне"
+  },
+  "idleSeedingLimit": {
+    "message": "Idle limit"
+  },
+  "networkSettings": {
+    "message": "Сетка"
+  },
+  "peerPort": {
+    "message": "Порт які праслухоўваецца"
+  },
+  "portForwardingEnabled": {
+    "message": "Выкарыстоўваць UPnP / NAT-PMP пракід партоў майго маршрутызатара"
+  },
+  "encryption": {
+    "message": "Шыфраванне"
+  },
+  "encryptionRequired": {
+    "message": "Патрабаваць шыфраванне"
+  },
+  "encryptionPreferred": {
+    "message": "Аддаваць перавагу шыфраванню"
+  },
+  "encryptionTolerated": {
+    "message": "Дазволіць шыфраванне"
+  },
+  "dhtEnabled": {
+    "message": "Уключыць DHT (дэцэнтралізаваную сетку), каб знайсці больш піраў"
+  },
+  "pexEnabled": {
+    "message": "Уключыць абмен пірамі (PeX), каб знайсці больш піраў"
+  },
+  "lpdEnabled": {
+    "message": "Уключыць выяўленне лакальных піраў, каб знайсці больш піраў"
+  },
+  "utpEnabled": {
+    "message": "Enable uTP"
+  },
+  "minutes": {
+    "message": "хв"
+  },
+  "OV_CAT_NO_LABEL": {
+    "message": "Без тэгаў"
+  },
+  "startAddedTorrents": {
+    "message": "Запусціць пасля дадання"
+  },
+  "trashOriginalTorrentFiles": {
+    "message": "Выдаляць файлы .torrent адразу пасля дадавання"
+  },
+  "incompleteDirSettings": {
+    "message": "Incomplete Downloads"
+  },
+  "incompleteDirEnabled": {
+    "message": "Use a separate folder"
+  },
+  "incompleteDir": {
+    "message": "Incomplete directory"
+  },
+  "renamePartialFiles": {
+    "message": "Дадаваць пашырэнне .!qB да незавершаных файлаў"
+  },
+  "queueSettings": {
+    "message": "Чарга"
+  },
+  "downloadQueueEnabled": {
+    "message": "Limit download queue"
+  },
+  "downloadQueueSize": {
+    "message": "Максімальная колькасць актыўных спампоўванняў"
+  },
+  "seedQueueEnabled": {
+    "message": "Limit seed queue"
+  },
+  "seedQueueSize": {
+    "message": "Максімальная колькасць актыўных раздач"
+  },
+  "queueStalledEnabled": {
+    "message": "Consider idle after"
+  },
+  "queueStalledMinutes": {
+    "message": "Stalled timeout"
+  },
+  "altSpeedSchedule": {
+    "message": "Запланаваць выкарыстанне альтэрнатыўных абмежаванняў хуткасці"
+  },
+  "altSpeedTimeEnabled": {
+    "message": "Follow a schedule"
+  },
+  "altSpeedTimeBegin": {
+    "message": "З"
+  },
+  "altSpeedTimeEnd": {
+    "message": "Да"
+  },
+  "altSpeedTimeDays": {
+    "message": "Active days"
+  },
+  "daySunday": {
+    "message": "Sun"
+  },
+  "dayMonday": {
+    "message": "Mon"
+  },
+  "dayTuesday": {
+    "message": "Tue"
+  },
+  "dayWednesday": {
+    "message": "Wed"
+  },
+  "dayThursday": {
+    "message": "Thu"
+  },
+  "dayFriday": {
+    "message": "Fri"
+  },
+  "daySaturday": {
+    "message": "Sat"
+  },
+  "scriptSettings": {
+    "message": "Запуск знешняй праграмы"
+  },
+  "scriptTorrentDoneEnabled": {
+    "message": "Запускаць пры завяршэнні торэнта"
+  },
+  "scriptTorrentDoneFilename": {
+    "message": "Script path"
+  },
+  "portTest": {
+    "message": "Check"
+  },
+  "portOpen": {
+    "message": "Connectable"
+  },
+  "portClosed": {
+    "message": "Firewalled"
+  },
+  "portTesting": {
+    "message": "Testing..."
+  },
+  "DT_TAB_INFO": {
+    "message": "Інфармацыя"
+  },
+  "DT_TAB_TRACKERS": {
+    "message": "Трэкеры"
+  },
+  "DT_COMMENT": {
+    "message": "Каментарый"
+  },
+  "DT_CREATOR": {
+    "message": "Creator"
+  },
+  "DT_DATE_CREATED": {
+    "message": "Date Created"
+  },
+  "DT_PIECES": {
+    "message": "Часткі"
+  },
+  "DT_CORRUPT": {
+    "message": "Corrupt"
+  },
+  "DT_TIME_DOWNLOADING": {
+    "message": "Time Downloading"
+  },
+  "DT_TIME_SEEDING": {
+    "message": "Час раздачы"
+  },
+  "DT_WEBSEEDS": {
+    "message": "Вэб-сіды"
+  },
+  "DT_TRACKER_TIER": {
+    "message": "Узровень"
+  },
+  "DT_TRACKER_LIST": {
+    "message": "Трэкеры"
+  },
+  "DT_TRACKER_LIST_HELP": {
+    "message": "One URL per line, blank line between tiers"
+  },
+  "DT_USE_GLOBAL": {
+    "message": "Выкарыстоўваць агульнае абмежаванне раздачы"
+  },
+  "DT_CUSTOM": {
+    "message": "Custom"
+  },
+  "DT_UNLIMITED": {
+    "message": "Неабмежавана"
+  },
+  "OV_COL_ACTIVITY": {
+    "message": "Last Active"
+  },
+  "OV_COL_STARTED": {
+    "message": "Started"
+  },
+  "OV_COL_EDITED": {
+    "message": "Edited"
+  },
+  "OV_COL_SIZE_WHEN_DONE": {
+    "message": "Агульны памер"
+  },
+  "DT_METADATA": {
+    "message": "Metadata"
+  },
+  "DT_PRIVATE": {
+    "message": "Прыватны"
+  },
+  "DT_PEERS_FROM": {
+    "message": "Peer Sources"
+  },
+  "DT_PEERS_FROM_TRACKER": {
+    "message": "Трэкер"
+  },
+  "DT_PEERS_FROM_DHT": {
+    "message": "DHT"
+  },
+  "DT_PEERS_FROM_PEX": {
+    "message": "PEX"
+  },
+  "DT_PEERS_FROM_LPD": {
+    "message": "LPD"
+  },
+  "DT_PEERS_FROM_LTEP": {
+    "message": "LTEP"
+  },
+  "DT_PEERS_FROM_INCOMING": {
+    "message": "Incoming"
+  },
+  "DT_PEERS_FROM_CACHE": {
+    "message": "Кэш"
+  },
+  "DT_DOWNLOAD_LIMIT": {
+    "message": "Абмежаванне спампоўвання"
+  },
+  "DT_UPLOAD_LIMIT": {
+    "message": "Абмежаванне раздачы"
+  },
+  "DT_ETA_IDLE": {
+    "message": "Idle Timeout"
+  },
+  "sessionStats": {
+    "message": "$active$ актыўных, $paused$ спыненых",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "paused": {
+        "content": "$2"
+      }
+    }
+  },
+  "scriptTorrentAddedEnabled": {
+    "message": "Запускаць пры дадаванні торэнта"
+  },
+  "scriptTorrentAddedFilename": {
+    "message": "Script path (added)"
+  },
+  "scriptTorrentDoneSeedingEnabled": {
+    "message": "When seeding completes"
+  },
+  "scriptTorrentDoneSeedingFilename": {
+    "message": "Script path (done seeding)"
+  },
+  "sequentialDownload": {
+    "message": "Спампоўваць паслядоўна"
+  },
+  "fileCount": {
+    "message": "File count"
+  },
+  "primaryMimeType": {
+    "message": "Content type"
+  },
+  "warningBasicAuthNoSsl": {
+    "message": "Warning: without SSL, your login and password are sent unencrypted over the network."
+  },
+  "backupIncludesCredentials": {
+    "message": "The backup includes your server login and password."
+  },
+  "restoreConnectionChanged": {
+    "message": "This backup changes the server connection: $changes$. Continue?",
+    "placeholders": {
+      "changes": {
+        "content": "$1"
+      }
+    }
+  },
+  "folderAlreadyExists": {
+    "message": "This folder is already in the list"
+  },
+  "restoreSkippedKeys": {
+    "message": "Ignored invalid values"
+  },
+  "notATorrentFile": {
+    "message": "This link is not a torrent file (the server returned a web page)"
+  },
+  "noTorrentCaptured": {
+    "message": "No torrent file was produced by this element"
+  },
+  "bandwidthGroup": {
+    "message": "Bandwidth group"
+  },
+  "noBandwidthGroup": {
+    "message": "No group"
+  },
+  "loading": {
+    "message": "Загрузка…"
+  },
+  "bandwidthGroups": {
+    "message": "Bandwidth groups"
+  },
+  "honorsSessionLimits": {
+    "message": "Honour session limits"
+  },
+  "noGroupsYet": {
+    "message": "No bandwidth groups yet"
+  },
+  "downloadFile": {
+    "message": "Спампаваць"
+  },
+  "applyToShownFiles": {
+    "message": "Усе паказаныя файлы"
+  },
+  "defaultTrackers": {
+    "message": "Аўтаматычна дадаваць напісаныя ніжэй трэкеры ў новыя спампоўванні"
+  },
+  "DT_PEER_LIMIT": {
+    "message": "Максімальная колькасць злучэнняў на торэнт"
+  },
+  "optDiagnostic": {
+    "message": "Журнал"
+  },
+  "diagnosticIntro": {
+    "message": "Recent warnings and errors, kept so you can report a problem. The server address and credentials are removed, but please read the report before sharing it."
+  },
+  "diagnosticEmpty": {
+    "message": "Nothing recorded yet."
+  },
+  "diagnosticCopied": {
+    "message": "Скапіявана"
+  },
+  "diagnosticClear": {
+    "message": "Clear log"
+  },
+  "OV_FL_QUEUED_CHECK": {
+    "message": "У чарзе на праверку"
+  },
+  "addStartMode": {
+    "message": "Пры даданні"
+  },
+  "serverDefault": {
+    "message": "Прадвызначана на серверы"
+  },
+  "knownDirectories": {
+    "message": "Used by torrents"
+  },
+  "OV_CAT_PAUSED": {
+    "message": "Спынена"
+  },
+  "torrentErrorNoData": {
+    "message": "No data found. Make sure the drive holding the files is connected, then use \"Пераправерыць прымусова\". To download again, start the torrent after the check."
+  },
+  "torrentErrorNoDataPaused": {
+    "message": "Paused because no data was found. Make sure the drive holding the files is connected, then use \"Пераправерыць прымусова\" again. To download again, start the torrent."
+  },
+  "torrentErrorCorruptPiece": {
+    "message": "Piece #$piece$ is corrupt: use \"Пераправерыць прымусова\".",
+    "placeholders": {
+      "piece": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorSave": {
+    "message": "Couldn't save '$path$': $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      },
+      "code": {
+        "content": "$3"
+      }
+    }
+  },
+  "torrentErrorMove": {
+    "message": "Couldn't move '$from$' to '$to$': $error$ ($code$)",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorMetainfo": {
+    "message": "Couldn't use the metainfo from '$path$' for '$magnet$': $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "magnet": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorResume": {
+    "message": "Couldn't save the resume file: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorPermission": {
+    "message": "Permission denied"
+  },
+  "torrentErrorNoSuchFile": {
+    "message": "No such file or directory"
+  },
+  "torrentErrorNoSpace": {
+    "message": "На прыладзе не засталося месца"
+  },
+  "torrentErrorReadOnly": {
+    "message": "Read-only file system"
+  },
+  "torrentErrorIo": {
+    "message": "Input/output error"
+  },
+  "torrentErrorTooManyFiles": {
+    "message": "Too many open files"
+  },
+  "torrentErrorFileTooLarge": {
+    "message": "File too large"
+  },
+  "torrentErrorQuota": {
+    "message": "Disk quota exceeded"
+  },
+  "torrentErrorTrackerTimeout": {
+    "message": "Трэкер не адказаў"
+  },
+  "torrentErrorTrackerConnect": {
+    "message": "Немагчыма злучыцца з трэкерам"
+  },
+  "torrentErrorHttp": {
+    "message": "Tracker HTTP response $status$ ($text$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      },
+      "text": {
+        "content": "$2"
+      }
+    }
+  },
+  "torrentErrorUnregistered": {
+    "message": "Torrent not registered with the tracker: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "optSeeding": {
+    "message": "Раздаецца"
+  },
+  "seedTimeTitle": {
+    "message": "Stop seeding after a time, by tracker"
+  },
+  "seedTimeHint": {
+    "message": "A finished torrent is stopped once it has seeded this many hours. Each torrent is stopped only once: start it again and it is left alone. Checked every few minutes while the browser is open. Rules restored from a backup start switched off."
+  },
+  "seedTimeTracker": {
+    "message": "Tracker host or announce URL"
+  },
+  "seedTimeHours": {
+    "message": "Hours of seeding"
+  },
+  "seedTimeNone": {
+    "message": "No rule yet."
+  },
+  "seedTimeInvalidTracker": {
+    "message": "Enter a tracker host, such as tracker.example.org, or its announce URL."
+  },
+  "seedTimeInvalidHours": {
+    "message": "Enter a whole number of hours, from 1 to $max$.",
+    "placeholders": {
+      "max": {
+        "content": "$1",
+        "example": "8760"
+      }
+    }
+  },
+  "seedTimeDuplicate": {
+    "message": "There is already a rule for this tracker."
+  },
+  "seedTimeConfirmStop": {
+    "message": "Torrents that have already seeded this long will be stopped now: $count$. Continue?",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "seedTimeConfirmUnknown": {
+    "message": "The server could not be reached to count them, but torrents that have already seeded this long will be stopped. Continue?"
+  },
+  "seedTimeRuleHours": {
+    "message": "after $hours$ h",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "seedTimeLimitReached": {
+    "message": "Seeding stopped: time limit reached"
+  },
+  "andMore": {
+    "message": "and $count$ more",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "torrentErrorTrackerProtocol": {
+    "message": "Could not connect to the tracker over $protocol$",
+    "placeholders": {
+      "protocol": {
+        "content": "$1",
+        "example": "IPv4"
+      }
+    }
+  },
+  "torrentErrorUnknown": {
+    "message": "Невядомая памылка"
+  },
+  "navExtension": {
+    "message": "Агульныя звесткі"
+  },
+  "navTools": {
+    "message": "Інструменты"
+  },
+  "navConnection": {
+    "message": "Злучэнне"
+  },
+  "navDisplay": {
+    "message": "Інтэрфейс"
+  },
+  "navNotifications": {
+    "message": "Notifications"
+  },
+  "navDownloads": {
+    "message": "Спампоўванні"
+  },
+  "navSpeed": {
+    "message": "Хуткасць"
+  },
+  "settingsSearch": {
+    "message": "Пошук у наладах"
+  },
+  "settingsNoResult": {
+    "message": "No setting matches “$query$”.",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "theme"
+      }
+    }
+  },
+  "save": {
+    "message": "Захаваць"
+  },
+  "settingsSaved": {
+    "message": "Saved"
+  },
+  "settingsChangedCount": {
+    "message": "Changed settings: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "settingChanged": {
+    "message": "changed"
+  },
+  "saveFirst": {
+    "message": "Спачатку захавайце змены"
+  },
+  "numberRange": {
+    "message": "Enter a whole number from $min$ to $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "numberRangeDecimal": {
+    "message": "Enter a number from $min$ to $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "increase": {
+    "message": "Increase"
+  },
+  "decrease": {
+    "message": "Decrease"
+  },
+  "showPassword": {
+    "message": "Паказаць пароль"
+  },
+  "hidePassword": {
+    "message": "Схаваць пароль"
+  },
+  "removeItem": {
+    "message": "Remove $name$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "/data/films"
+      }
+    }
+  },
+  "seconds": {
+    "message": "с"
+  },
+  "panelAccount": {
+    "message": "Аўтэнтыфікацыя"
+  },
+  "panelPaths": {
+    "message": "Paths"
+  },
+  "panelWindow": {
+    "message": "Акно"
+  },
+  "panelTorrentList": {
+    "message": "Спіс торэнтаў"
+  },
+  "panelBackground": {
+    "message": "In the background"
+  },
+  "panelIcon": {
+    "message": "Extension icon"
+  },
+  "panelAdding": {
+    "message": "Adding torrents"
+  },
+  "panelLimits": {
+    "message": "Абмежаванні"
+  },
+  "panelPort": {
+    "message": "Злучэнне"
+  },
+  "panelDiscovery": {
+    "message": "Канфідэнцыйнасць"
+  },
+  "panelRunProgram": {
+    "message": "Запуск знешняй праграмы"
+  },
+  "panelLog": {
+    "message": "Журнал"
+  },
+  "addressAndPort": {
+    "message": "Address and port"
+  },
+  "addressMissing": {
+    "message": "Enter the address of the server."
+  },
+  "rpcPath": {
+    "message": "Base path"
+  },
+  "scheduleRange": {
+    "message": "Start and end"
+  },
+  "folderPath": {
+    "message": "Path on the server"
+  },
+  "foldersEmpty": {
+    "message": "No folder yet: the context menu adds to the default folder."
+  },
+  "restorePlaceholder": {
+    "message": "Paste a backup here."
+  },
+  "groupDuplicate": {
+    "message": "There is already a group with this name."
+  },
+  "groupSpeedInvalid": {
+    "message": "Enter speeds as whole numbers, or leave the field empty for no limit."
+  },
+  "addressHint": {
+    "message": "IP or host name. The port is 8080 by default."
+  },
+  "sslHint": {
+    "message": "Encrypts the exchanges with the server"
+  },
+  "authHint": {
+    "message": "For an API key (qBittorrent 5.2+), leave the username empty and paste the key as the password"
+  },
+  "rpcPathHint": {
+    "message": "Empty by default. Set it when qBittorrent is behind a reverse proxy, in a subfolder"
+  },
+  "webPathHint": {
+    "message": "To open the web interface from the extension. Empty opens the base path"
+  },
+  "themeHint": {
+    "message": "Light, dark, or the same as the system"
+  },
+  "speedGraphHint": {
+    "message": "At the top of the window"
+  },
+  "freeSpaceHint": {
+    "message": "At the bottom of the window"
+  },
+  "hideSeedingHint": {
+    "message": "They stay active, but are no longer in the list"
+  },
+  "hideFinishedHint": {
+    "message": "To see only what is in progress"
+  },
+  "uiIntervalHint": {
+    "message": "Shorter: a livelier list, but more work for the server"
+  },
+  "notifyDoneHint": {
+    "message": "A browser notification"
+  },
+  "bgIntervalHint": {
+    "message": "While the extension window is closed"
+  },
+  "badgeHint": {
+    "message": "On the icon, in the browser toolbar"
+  },
+  "treeViewHint": {
+    "message": "Submenus instead of a single list"
+  },
+  "defaultFolderHint": {
+    "message": "Adds the server's own folder to the list"
+  },
+  "openDownloadsHint": {
+    "message": "Shows this category each time a torrent is added"
+  },
+  "startAddedHint": {
+    "message": "Otherwise, new torrents wait stopped"
+  },
+  "trashHint": {
+    "message": "Once the torrent has been added"
+  },
+  "incompleteHint": {
+    "message": "Files are moved when the download is complete"
+  },
+  "partHint": {
+    "message": "To recognize unfinished files"
+  },
+  "downloadQueueHint": {
+    "message": "How many torrents download at the same time"
+  },
+  "seedQueueHint": {
+    "message": "How many torrents seed at the same time"
+  },
+  "stalledHint": {
+    "message": "An idle torrent gives up its place in the queue"
+  },
+  "ratioHint": {
+    "message": "At 2, you have uploaded twice the size of the torrent"
+  },
+  "idleHint": {
+    "message": "When nobody is downloading it anymore"
+  },
+  "peerPortHint": {
+    "message": "To be opened on your router"
+  },
+  "upnpHint": {
+    "message": "Opens the port on your router automatically"
+  },
+  "utpHint": {
+    "message": "Gives way to your other uses of the connection"
+  },
+  "peerGlobalHint": {
+    "message": "For all torrents together"
+  },
+  "peerTorrentHint": {
+    "message": "Connections for a single torrent"
+  },
+  "encryptionHint": {
+    "message": "For the exchanges with other peers"
+  },
+  "dhtHint": {
+    "message": "Finds peers without a tracker"
+  },
+  "pexHint": {
+    "message": "Peers pass on their contacts to each other"
+  },
+  "lpdHint": {
+    "message": "Finds peers on your local network"
+  },
+  "scheduleHint": {
+    "message": "Turns on the temporary speed limit at set times"
+  },
+  "scheduleRangeHint": {
+    "message": "Can run past midnight"
+  },
+  "groupsHint": {
+    "message": "One limit shared by several torrents"
+  },
+  "scriptHint": {
+    "message": "Path on the server's machine"
+  },
+  "language": {
+    "message": "Мова"
+  },
+  "languageBrowser": {
+    "message": "Browser language"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "layoutHint": {
+    "message": "A table, or two lines per torrent with its speeds"
+  },
+  "layoutClassic": {
+    "message": "Classic"
+  },
+  "layoutModern": {
+    "message": "Modern"
+  },
+  "sortBy": {
+    "message": "Сартаваць паводле"
+  },
+  "sortAscending": {
+    "message": "Па ўзрастанні"
+  },
+  "sortDescending": {
+    "message": "Па змяншэнні"
+  },
+  "sortProgress": {
+    "message": "Ход выканання"
+  },
+  "selectedCount": {
+    "message": "Выбрана: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noMatchingTorrents": {
+    "message": "Няма адпаведных торэнтаў"
+  },
+  "startListed": {
+    "message": "Узнавіць паказаныя торэнты: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopListed": {
+    "message": "Прыпыніць паказаныя торэнты: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sequentialDownloadHint": {
+    "message": "New torrents download in order, so a video can play before it is complete"
+  },
+  "optionYes": {
+    "message": "Так"
+  },
+  "optionNo": {
+    "message": "Не"
+  },
+  "portNotTested": {
+    "message": "Could not be tested"
+  },
+  "preferredTransports": {
+    "message": "Пратакол злучэння для піраў"
+  },
+  "preferredTransportsHint": {
+    "message": "uTP gives way to your other uses of the connection, TCP does not"
+  },
+  "transportUtpFirst": {
+    "message": "uTP first"
+  },
+  "transportTcpFirst": {
+    "message": "TCP first"
+  },
+  "transportUtpOnly": {
+    "message": "uTP only"
+  },
+  "transportTcpOnly": {
+    "message": "TCP only"
+  },
+  "DT_TRACKER_COMPLETED": {
+    "message": "Завершаны"
+  },
+  "DT_TRACKER_LAST": {
+    "message": "Last contact"
+  },
+  "DT_TRACKER_NEXT": {
+    "message": "Наступны анонс"
+  },
+  "peerPortRandomOnStart": {
+    "message": "Random port at startup"
+  },
+  "peerPortRandomHint": {
+    "message": "The port changes each time the server starts, so it cannot be opened by hand on your router"
+  },
+  "severalTorrents": {
+    "message": "This page offers several torrents. Open it and choose the right one"
+  },
+  "torrentLoginNeeded": {
+    "message": "This site seems to ask for a login. Sign in there, then try again"
+  },
+  "torrentRefused": {
+    "message": "The site refused to give the torrent (error $status$). Open the link once in a tab, then try again",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "403"
+      }
+    }
+  },
+  "reloadPageFirst": {
+    "message": "Reload the page, then try again"
+  },
+  "setSpeedLimit": {
+    "message": "Задаць абмежаванне хуткасці"
+  },
+  "removeSpeedLimit": {
+    "message": "Зняць абмежаванне"
+  },
+  "altSpeedDisable": {
+    "message": "Выключыць часовыя абмежаванні хуткасці"
+  },
+  "sessionShort": {
+    "message": "Сеанс"
+  },
+  "diskSpace": {
+    "message": "Вольнае месца"
+  },
+  "diskSpaceHint": {
+    "message": "The share of free space under which to warn"
+  },
+  "diskSpaceLow": {
+    "message": "Мала месца на дыску"
+  },
+  "diskSpaceCritical": {
+    "message": "Дыск амаль запоўнены"
+  },
+  "diskLowHint": {
+    "message": "In orange at the bottom of the window. 0: never"
+  },
+  "diskCriticalHint": {
+    "message": "In red at the bottom of the window. 0: never"
+  },
+  "diskSpaceNotification": {
+    "message": "Notify when space runs out"
+  },
+  "diskSpaceNotificationHint": {
+    "message": "Once for each limit"
+  },
+  "torrentAddress": {
+    "message": "Адрас торэнт-файла або magnet-спасылка"
+  },
+  "labelsHint": {
+    "message": "Праз коску"
+  },
+  "removeOne": {
+    "message": "Выдаліць торэнт?"
+  },
+  "removeMany": {
+    "message": "Выдаліць торэнты?"
+  },
+  "removeDataOne": {
+    "message": "Выдаліць торэнт і яго файлы?"
+  },
+  "removeDataMany": {
+    "message": "Выдаліць торэнты і іх файлы?"
+  },
+  "removeKeepsData": {
+    "message": "Спампаваныя файлы застануцца на серверы."
+  },
+  "removeErasesData": {
+    "message": "Усе спампаваныя даныя будуць выдалены з сервера."
+  },
+  "folder": {
+    "message": "Папка"
+  },
+  "groupTransfer": {
+    "message": "Перадача"
+  },
+  "groupDates": {
+    "message": "Даты"
+  },
+  "groupContent": {
+    "message": "Змесціва"
+  },
+  "groupSpeed": {
+    "message": "Хуткасць і злучэнні"
+  },
+  "partOf": {
+    "message": "$part$ of $whole$",
+    "placeholders": {
+      "part": {
+        "content": "$1"
+      },
+      "whole": {
+        "content": "$2"
+      }
+    }
+  },
+  "toDownload": {
+    "message": "To download"
+  },
+  "noMatchingFiles": {
+    "message": "Няма адпаведных файлаў"
+  },
+  "mixedPriority": {
+    "message": "Змяшаны"
+  },
+  "setupBackupTitle": {
+    "message": "Restore your settings?"
+  },
+  "setupBackupHint": {
+    "message": "Your browser holds an online backup of this extension. You can pick up right where you left off."
+  },
+  "setupBackupServer": {
+    "message": "Your server, with its username and password"
+  },
+  "setupBackupPrefs": {
+    "message": "Your preferences"
+  },
+  "setupBackupPrefsHint": {
+    "message": "Display, notifications, context menu and folders"
+  },
+  "setupManual": {
+    "message": "Set up by hand"
+  },
+  "setupStepBackup": {
+    "message": "Your backup"
+  },
+  "setupStepAddress": {
+    "message": "Адрас"
+  },
+  "setupStepReady": {
+    "message": "All set"
+  },
+  "setupAddressTitle": {
+    "message": "Дзе знаходзіцца ваш сервер?"
+  },
+  "setupAddressIntro": {
+    "message": "qBittorrent павінен працаваць, а яго вэб-інтэрфейс быць уключаным."
+  },
+  "setupAddressLabel": {
+    "message": "qBittorrent address"
+  },
+  "setupAddressHint": {
+    "message": "Paste the address you open in your browser to see the qBittorrent Web UI. The port and the path are worked out for you."
+  },
+  "setupContinue": {
+    "message": "Працягнуць"
+  },
+  "setupBack": {
+    "message": "Назад"
+  },
+  "setupConnecting": {
+    "message": "Connecting…"
+  },
+  "setupConnect": {
+    "message": "Злучыцца"
+  },
+  "setupAccountTitle": {
+    "message": "Your server is protected"
+  },
+  "setupAccountHint": {
+    "message": "$server$ asks for the username and password of the qBittorrent Web UI, or an API key.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupReadyTitle": {
+    "message": "Злучэнне ўстаноўлена"
+  },
+  "setupReadyHint": {
+    "message": "$server$ answers. Choose how to show your torrents; you can change it later.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupKeepBackup": {
+    "message": "Keep an online backup"
+  },
+  "setupKeepBackupHint": {
+    "message": "Your settings, password included, will be stored in your browser account for your other computers."
+  },
+  "setupOpenList": {
+    "message": "Паказаць торэнты"
+  },
+  "setupUnreachable": {
+    "message": "Няма адказу па гэтым адрасе"
+  },
+  "setupUnreachableHint": {
+    "message": "Check the address and the port, and that qBittorrent is running."
+  },
+  "setupCertificateHint": {
+    "message": "If your server uses a certificate of its own, open this address in a tab and accept it first."
+  },
+  "setupDenied": {
+    "message": "The server refuses this computer"
+  },
+  "setupDeniedHint": {
+    "message": "qBittorrent refuses this computer, maybe after failed logins: wait, or check the ban settings of its Web UI."
+  },
+  "setupHostRefused": {
+    "message": "The server refuses this name"
+  },
+  "setupHostRefusedHint": {
+    "message": "Turn off Host header validation in the Web UI settings of qBittorrent, or add this name to its server domains."
+  },
+  "setupNotTransmission": {
+    "message": "Гэта не qBittorrent"
+  },
+  "setupNotTransmissionHint": {
+    "message": "Something answers at this address, but it is not qBittorrent. Check the port and the path."
+  },
+  "setupWrongAccount": {
+    "message": "Няправільнае імя карыстальніка або пароль"
+  },
+  "setupWrongAccountHint": {
+    "message": "Use the Web UI username and password set in qBittorrent, or an API key with an empty username."
+  },
+  "setupBackupFailed": {
+    "message": "The online backup could not be saved. You can try again in the settings."
+  },
+  "downloadSpeedLimitEnabled": {
+    "message": "Абмежаваць хуткасць спампоўвання"
+  },
+  "downloadSpeedLimit": {
+    "message": "Абмежаванне спампоўвання"
+  },
+  "uploadSpeedLimitEnabled": {
+    "message": "Абмежаваць хуткасць раздачы"
+  },
+  "uploadSpeedLimit": {
+    "message": "Абмежаванне раздачы"
+  },
+  "speedLimitHint": {
+    "message": "For all torrents together, while the alternative limits are off"
+  },
+  "globalSpeedLimits": {
+    "message": "Агульныя абмежаванні хуткасці"
+  },
+  "globalSpeedLimitsHint": {
+    "message": "qBittorrent keeps its limits in KiB/s"
+  },
+  "altSpeedLimits": {
+    "message": "Альтэрнатыўныя абмежаванні хуткасці"
+  },
+  "altSpeedLimitsHint": {
+    "message": "A second pair of limits, switched on by hand or by the schedule below"
+  },
+  "altSpeedEnabled": {
+    "message": "Use the alternative limits now"
+  },
+  "altSpeedEnabledHint": {
+    "message": "Also the gauge button of the toolbar"
+  },
+  "altDownloadSpeedLimit": {
+    "message": "Alternative download limit"
+  },
+  "altUploadSpeedLimit": {
+    "message": "Alternative upload limit"
+  },
+  "altSpeedValueHint": {
+    "message": "0 азначае неабмежаваны"
+  },
+  "sizeUnits": {
+    "message": "Units"
+  },
+  "sizeUnitsHint": {
+    "message": "Of sizes and speeds"
+  },
+  "sizeUnitsBinary": {
+    "message": "KiB, MiB, GiB (1024)"
+  },
+  "sizeUnitsDecimal": {
+    "message": "kB, MB, GB (1000)"
+  },
+  "badgeCount": {
+    "message": "Number shown"
+  },
+  "badgeCountDownloading": {
+    "message": "Спампоўваецца"
+  },
+  "badgeCountSeeding": {
+    "message": "Раздаецца"
+  },
+  "badgeCountAll": {
+    "message": "Усе"
+  },
+  "openSettings": {
+    "message": "Налады"
+  },
+  "OV_CAT_STALLED": {
+    "message": "Захрас"
+  },
+  "OV_CAT_CHECKING": {
+    "message": "Правяраецца"
+  },
+  "OV_CAT_MOVING": {
+    "message": "Перамяшчаецца"
+  },
+  "OV_CAT_ERRORED": {
+    "message": "З памылкамі"
+  },
+  "noCategory": {
+    "message": "Без катэгорыі"
+  },
+  "category": {
+    "message": "Катэгорыя"
+  },
+  "qbForced": {
+    "message": "прымусова"
+  },
+  "qbMoving": {
+    "message": "Перамяшчаецца"
+  },
+  "qbAllocating": {
+    "message": "Выдзяленне"
+  },
+  "qbCheckingResumeData": {
+    "message": "Праверка даных узнаўлення"
+  },
+  "qbMissingFiles": {
+    "message": "Няма файлаў"
+  },
+  "forceStart": {
+    "message": "Запусціць прымусова"
+  },
+  "firstLastPiecePrio": {
+    "message": "Спачатку пампаваць першую і апошнюю часткі"
+  },
+  "superSeeding": {
+    "message": "Рэжым суперраздачы"
+  },
+  "autoTMM": {
+    "message": "Аўтаматычнае кіраванне"
+  },
+  "contentLayout": {
+    "message": "Макет кантэнту"
+  },
+  "contentLayoutOriginal": {
+    "message": "Арыгінал"
+  },
+  "contentLayoutSubfolder": {
+    "message": "Стварыць падпапку"
+  },
+  "contentLayoutNoSubfolder": {
+    "message": "Не ствараць падпапку"
+  },
+  "skipChecking": {
+    "message": "Прапусціць праверку хэша"
+  },
+  "addToTopOfQueue": {
+    "message": "Дадаць у пачатак чаргі"
+  },
+  "availability": {
+    "message": "Даступна"
+  },
+  "timeActive": {
+    "message": "Час актыўнасці"
+  },
+  "popularity": {
+    "message": "Папулярнасць"
+  },
+  "seedingTimeLimit": {
+    "message": "Абмежаванне часу раздачы"
+  },
+  "limitNone": {
+    "message": "Неабмежавана"
+  },
+  "contentPath": {
+    "message": "Шлях змесціва"
+  },
+  "seedingTimeLimitEnabled": {
+    "message": "Калі агульны час раздачы дасягне"
+  },
+  "seedingTimeHint": {
+    "message": "The total time the torrent has been seeding"
+  },
+  "shareLimitAction": {
+    "message": "Затым"
+  },
+  "shareLimitActionHint": {
+    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+  },
+  "shareActionStop": {
+    "message": "Спыніць торэнт"
+  },
+  "shareActionRemove": {
+    "message": "Выдаліць торэнт"
+  },
+  "shareActionRemoveFiles": {
+    "message": "Выдаліць торэнт і яго файлы"
+  },
+  "addToTopOfQueueHint": {
+    "message": "New torrents go before the ones already waiting"
+  },
+  "autoTmmDefault": {
+    "message": "Аўтаматычнае кіраванне"
+  },
+  "autoTmmHint": {
+    "message": "Torrents follow their category's folder; changing the category moves the files"
+  },
+  "contentLayoutHint": {
+    "message": "How the files of a new torrent are laid out in its folder"
+  },
+  "queueingEnabled": {
+    "message": "Чарговасць торэнтаў"
+  },
+  "queueingHint": {
+    "message": "Only so many torrents run at once; the others wait"
+  },
+  "maxActiveTorrents": {
+    "message": "Максімальная колькасць актыўных торэнтаў"
+  },
+  "maxActiveTorrentsHint": {
+    "message": "Downloads and seeds together"
+  },
+  "ipFilter": {
+    "message": "Фільтрацыя па IP"
+  },
+  "ipFilterEnable": {
+    "message": "Фільтрацыя па IP"
+  },
+  "ipFilterHint": {
+    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+  },
+  "ipFilterPath": {
+    "message": "Шлях да фільтраў (.dat, .p2p, .p2b)"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "Праблема з трэкерам"
+  },
+  "trackerError": {
+    "message": "Памылка трэкера"
+  },
+  "trackerWarning": {
+    "message": "Папярэджанне трэкера"
+  },
+  "previewFiles": {
+    "message": "Выбраць файлы…"
+  },
+  "previewLoading": {
+    "message": "Атрыманне спіса файлаў…"
+  },
+  "previewNoPeers": {
+    "message": "Ніводзін пір не даслаў спіс файлаў. Паспрабуйце пазней або дадайце торэнт як ёсць"
+  },
+  "previewUnreadable": {
+    "message": "Не ўдаецца прачытаць спіс файлаў гэтага торэнта"
+  },
+  "categories": {
+    "message": "Катэгорыі"
+  },
+  "categoriesHint": {
+    "message": "Changed on the server at once. Removing one keeps its torrents, but those on automatic management move when a category's folder changes or goes"
+  },
+  "categoryPath": {
+    "message": "Папка (пуста: у прадвызначанай папцы)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "Выдаліць катэгорыю"
+  },
+  "categoryDuplicate": {
+    "message": "Катэгорыя з такой назвай ужо ёсць"
+  },
+  "noCategoriesYet": {
+    "message": "Катэгорый пакуль няма."
+  },
+  "previewChosen": {
+    "message": "$chosen$ з $total$ файлаў",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "Magnet-спасылкі"
+  },
+  "magnetLinksHint": {
+    "message": "Firefox asks which application to use the first time a magnet is clicked: choose qBittorrent Easy Client. Later it can be changed in Firefox's own settings, under Applications"
+  },
+  "magnetClick": {
+    "message": "Пры націсканні на magnet-спасылку"
+  },
+  "magnetClickHint": {
+    "message": "Added at once, it uses the server's default folder and options"
+  },
+  "magnetClickDialog": {
+    "message": "Адкрыць акно дадання"
+  },
+  "magnetClickAdd": {
+    "message": "Дадаць адразу"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/P"
+  }
+}

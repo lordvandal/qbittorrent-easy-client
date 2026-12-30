@@ -1,0 +1,1923 @@
+{
+  "appName": {
+    "message": "qBittorrent Easy Client"
+  },
+  "appDesc": {
+    "message": "Upravljajte torentima na svom qBittorrent serveru iz pregledača: spisak, detalji, datoteke, učesnici, pratioci i ograničenja"
+  },
+  "lang": {
+    "message": "sr-Latn"
+  },
+  "sizeList": {
+    "message": "[\"B\", \"kB\", \"MB\", \"GB\", \"TB\", \"PB\", \"EB\"]"
+  },
+  "sizePsList": {
+    "message": "[\"B/s\", \"kB/s\", \"MB/s\", \"GB/s\", \"TB/s\", \"PB/s\", \"EB/s\"]"
+  },
+  "timeOutList": {
+    "message": "[\"w\", \"d\", \"h\", \"m\", \"s\"]"
+  },
+  "OV_COL_NAME": {
+    "message": "Ime"
+  },
+  "OV_COL_ORDER": {
+    "message": "U redosled"
+  },
+  "OV_COL_SIZE": {
+    "message": "Veličina"
+  },
+  "OV_COL_REMAINING": {
+    "message": "Preostalo"
+  },
+  "OV_COL_DONE": {
+    "message": "%"
+  },
+  "OV_COL_STATUS": {
+    "message": "Status"
+  },
+  "OV_COL_SEEDS": {
+    "message": "Donori (seeds)"
+  },
+  "OV_COL_PEERS": {
+    "message": "Peers (učesnici)"
+  },
+  "OV_COL_SEEDS_PEERS": {
+    "message": "Seeds/Peers"
+  },
+  "OV_COL_DOWNSPD": {
+    "message": "Brzina Preuz"
+  },
+  "OV_COL_UPSPD": {
+    "message": "Brzina Slanja"
+  },
+  "OV_COL_ETA": {
+    "message": "Vreme do kraja"
+  },
+  "OV_COL_UPPED": {
+    "message": "Poslato"
+  },
+  "OV_COL_DOWNLOADED": {
+    "message": "Preuzeto"
+  },
+  "OV_COL_SHARED": {
+    "message": "Odnos/Rata"
+  },
+  "OV_COL_LABEL": {
+    "message": "Tagovi"
+  },
+  "OV_COL_DATE_ADDED": {
+    "message": "Dodat"
+  },
+  "OV_COL_DATE_COMPLETED": {
+    "message": "Završeno dana"
+  },
+  "Actions": {
+    "message": "Actions"
+  },
+  "FI_COL_NAME": {
+    "message": "Ime"
+  },
+  "FI_COL_SIZE": {
+    "message": "Veličina"
+  },
+  "FI_COL_PRIO": {
+    "message": "Prioritet"
+  },
+  "OV_FL_SEEDING": {
+    "message": "Doniranje"
+  },
+  "OV_CAT_ACTIVE": {
+    "message": "Aktivan"
+  },
+  "OV_CAT_ALL": {
+    "message": "Sve"
+  },
+  "OV_CAT_COMPL": {
+    "message": "Kompletirani"
+  },
+  "OV_CAT_DL": {
+    "message": "Preuzimanje"
+  },
+  "OV_CAT_INACTIVE": {
+    "message": "Neaktivni"
+  },
+  "OV_FL_CHECKED": {
+    "message": "Provera"
+  },
+  "OV_FL_DOWNLOADING": {
+    "message": "Preuzimanje"
+  },
+  "OV_FL_ERROR": {
+    "message": "Greška"
+  },
+  "OV_FL_FINISHED": {
+    "message": "Završeno"
+  },
+  "OV_FL_PAUSED": {
+    "message": "Stopiran"
+  },
+  "OV_FL_QUEUED": {
+    "message": "Redosled"
+  },
+  "OV_FL_QUEUED_SEED": {
+    "message": "Stavljeni u red za sejanje"
+  },
+  "OV_FL_STOPPED": {
+    "message": "Stopiran"
+  },
+  "OV_FL_STALLED": {
+    "message": "Zastoj"
+  },
+  "MF_DONT": {
+    "message": "Ne preuzimaj"
+  },
+  "MF_HIGH": {
+    "message": "Visoko"
+  },
+  "MF_LOW": {
+    "message": "Nisko"
+  },
+  "MF_NORMAL": {
+    "message": "Normalno"
+  },
+  "ML_START": {
+    "message": "Pokreni"
+  },
+  "ML_STOP": {
+    "message": "Zaustavi"
+  },
+  "ML_FORCE_RECHECK": {
+    "message": "Prisilna ponovna provera"
+  },
+  "ML_REMOVE": {
+    "message": "Ukloni"
+  },
+  "ML_REMOVE_AND": {
+    "message": "Remove And"
+  },
+  "ML_DELETE_TORRENT": {
+    "message": "Delete .torrent"
+  },
+  "ML_DELETE_DATATORRENT": {
+    "message": "Delete .torrent + Data"
+  },
+  "MENU_UNLIMITED": {
+    "message": "Neograničeno"
+  },
+  "Open_file": {
+    "message": "Dodaj fajl torenta..."
+  },
+  "ST_CAPT_WEBUI": {
+    "message": "Web UI"
+  },
+  "MM_FILE_ADD_URL": {
+    "message": "Dodaj vezu za torent..."
+  },
+  "STM_TORRENTS_RESUMEALL": {
+    "message": "Nastavi sve"
+  },
+  "STM_TORRENTS_PAUSEALL": {
+    "message": "Pauziraj sve"
+  },
+  "DLG_BTN_CLOSE": {
+    "message": "Zatvori"
+  },
+  "DLG_BTN_CANCEL": {
+    "message": "Otkaži"
+  },
+  "DLG_BTN_APPLY": {
+    "message": "Primeni"
+  },
+  "DLG_SETTINGS_4_CONN_16": {
+    "message": "Korisničko ime"
+  },
+  "DLG_SETTINGS_4_CONN_18": {
+    "message": "Lozinka ili API ključ"
+  },
+  "PRS_COL_IP": {
+    "message": "IP/Host"
+  },
+  "PRS_COL_CLIENT": {
+    "message": "Klijent"
+  },
+  "PRS_COL_PORT": {
+    "message": "Port"
+  },
+  "defaultPath": {
+    "message": "Podrazumevana fascikla"
+  },
+  "add": {
+    "message": "Dodaj"
+  },
+  "up": {
+    "message": "Pomeri nagore"
+  },
+  "down": {
+    "message": "Pomeri nadole"
+  },
+  "update": {
+    "message": "Ažuriraj"
+  },
+  "torrentAdded": {
+    "message": "Torent je dodat!"
+  },
+  "unexpectedError": {
+    "message": "Neočekivana greška!"
+  },
+  "fileSizeError": {
+    "message": "File is too large"
+  },
+  "privateRedirect": {
+    "message": "The link leads to an address on a private network, so it was not followed."
+  },
+  "backupTooBig": {
+    "message": "This backup is too large for the browser's online storage. The one already there was kept."
+  },
+  "addInTorrentClient": {
+    "message": "Dodaj u qBittorrent"
+  },
+  "currentDirectory": {
+    "message": "Current directory"
+  },
+  "openInTab": {
+    "message": "Otvori u kartici"
+  },
+  "optCtx": {
+    "message": "Kontekstni meni"
+  },
+  "backup": {
+    "message": "Backup"
+  },
+  "restore": {
+    "message": "Restore"
+  },
+  "restoreHint": {
+    "message": "Replaces all current settings."
+  },
+  "loadCurrentConfig": {
+    "message": "Load current config"
+  },
+  "configData": {
+    "message": "Configuration data"
+  },
+  "clickLoadConfig": {
+    "message": "Load the current config to see your settings."
+  },
+  "useSSL": {
+    "message": "Koristi SSL"
+  },
+  "path": {
+    "message": "Putanja"
+  },
+  "hideSeedStatusItem": {
+    "message": "Hide seeding torrents"
+  },
+  "hideFinishStatusItem": {
+    "message": "Hide finished torrents"
+  },
+  "showSpeedGraph": {
+    "message": "Show speed graph"
+  },
+  "popupUpdateInterval": {
+    "message": "List refresh interval"
+  },
+  "showNotificationOnDownloadComplete": {
+    "message": "Notify when a download completes"
+  },
+  "displayActiveTorrentCountIcon": {
+    "message": "Show a number on the icon"
+  },
+  "backgroundUpdateInterval": {
+    "message": "Background refresh interval"
+  },
+  "selectDownloadCategoryOnAddItemFromContextMenu": {
+    "message": "Open “Downloading” after adding a torrent"
+  },
+  "treeViewContextMenu": {
+    "message": "Group folders as tree"
+  },
+  "showDefaultFolderContextMenuItem": {
+    "message": "Show \"Default path\" option"
+  },
+  "dirList": {
+    "message": "Download directories"
+  },
+  "dirListHint": {
+    "message": "Right-click a torrent link to choose destination"
+  },
+  "options": {
+    "message": "Podešavanja"
+  },
+  "optSaveInCloud": {
+    "message": "Save to cloud"
+  },
+  "toRestore": {
+    "message": "Restore"
+  },
+  "optGetFromCloud": {
+    "message": "Get from cloud"
+  },
+  "optClearCloudStorage": {
+    "message": "Remove from cloud"
+  },
+  "confirmRestore": {
+    "message": "Are you sure you want to restore this configuration? This will overwrite all current settings."
+  },
+  "confirmClearCloud": {
+    "message": "Are you sure you want to clear the cloud backup?"
+  },
+  "showFileList": {
+    "message": "List of files"
+  },
+  "selectAll": {
+    "message": "Selektuj sve"
+  },
+  "refresh": {
+    "message": "Osveži"
+  },
+  "checkSettings": {
+    "message": "Check the settings"
+  },
+  "showFreeSpace": {
+    "message": "Show free disk space"
+  },
+  "freeSpace": {
+    "message": "Slobodan prostor"
+  },
+  "startNow": {
+    "message": "Pokreni sada"
+  },
+  "rename": {
+    "message": "Preimenuj"
+  },
+  "renameText": {
+    "message": "Unesite ime datoteke"
+  },
+  "move": {
+    "message": "Podesi lokaciju"
+  },
+  "moveNewPath": {
+    "message": "Unesite novu putanju"
+  },
+  "guiPath": {
+    "message": "Web interface path"
+  },
+  "altSpeedEnable": {
+    "message": "Privremena ograničenja brzine"
+  },
+  "torrentFileIsExists": {
+    "message": "Torent je već ranije dodat"
+  },
+  "reannounce": {
+    "message": "Zatraži od tragača više parnjaka"
+  },
+  "extra": {
+    "message": "Extra"
+  },
+  "queueTop": {
+    "message": "Početak redosleda"
+  },
+  "queueBottom": {
+    "message": "Kraj redosleda"
+  },
+  "requireAuthentication": {
+    "message": "Autentikacija"
+  },
+  "badgeColor": {
+    "message": "Icon badge color"
+  },
+  "magnetUri": {
+    "message": "Magnet link"
+  },
+  "copy": {
+    "message": "Kopiraj"
+  },
+  "shortName": {
+    "message": "Short name (optional)"
+  },
+  "search": {
+    "message": "Pretraga"
+  },
+  "theme": {
+    "message": "Šema boja"
+  },
+  "themeSystem": {
+    "message": "Sistem"
+  },
+  "themeLight": {
+    "message": "Svetlo"
+  },
+  "themeDark": {
+    "message": "Tamno"
+  },
+  "openOptions": {
+    "message": "Otvori podešavanja"
+  },
+  "properties": {
+    "message": "Svojstva"
+  },
+  "copyName": {
+    "message": "Kopiraj: Ime"
+  },
+  "copyHash": {
+    "message": "Kopiraj: hash"
+  },
+  "sessionTotals": {
+    "message": "Tekuća sesija"
+  },
+  "responseEmpty": {
+    "message": "Response is empty"
+  },
+  "clearSearch": {
+    "message": "Obriši pretragu"
+  },
+  "errorRetry": {
+    "message": "Ponovni pokušaj"
+  },
+  "errorDetails": {
+    "message": "Detalji"
+  },
+  "speedGraph": {
+    "message": "Speed graph"
+  },
+  "optServer": {
+    "message": "Server"
+  },
+  "blocklist": {
+    "message": "Spisak zabrana"
+  },
+  "blocklistUrl": {
+    "message": "Blocklist URL"
+  },
+  "peerFlags": {
+    "message": "Zastave"
+  },
+  "peerSettings": {
+    "message": "Peers (učesnici)"
+  },
+  "peerLimitGlobal": {
+    "message": "Opšti maksimalni broj konekcija"
+  },
+  "peerLimitPerTorrent": {
+    "message": "Maksimalni broj konekcija po torentu"
+  },
+  "seedRatioLimited": {
+    "message": "Kada odnos dostigne"
+  },
+  "seedRatioLimit": {
+    "message": "Seed ratio limit"
+  },
+  "idleSeedingLimitEnabled": {
+    "message": "Kada dostigne vreme neaktivne setve"
+  },
+  "idleSeedingLimit": {
+    "message": "Idle limit"
+  },
+  "networkSettings": {
+    "message": "Mreža"
+  },
+  "peerPort": {
+    "message": "Prijemni port"
+  },
+  "portForwardingEnabled": {
+    "message": "Koristi UPnP / NAT-PMP preusmerenje porta sa mog rutera"
+  },
+  "encryption": {
+    "message": "Šifrovanje"
+  },
+  "encryptionRequired": {
+    "message": "Zahtevaj enkripciju"
+  },
+  "encryptionPreferred": {
+    "message": "Daj prednost šifrovanju"
+  },
+  "encryptionTolerated": {
+    "message": "Dozvoli enkripciju"
+  },
+  "dhtEnabled": {
+    "message": "Omogući DHT (decentalizovanu mrežu) za nalaženje dodatnih učesnika"
+  },
+  "pexEnabled": {
+    "message": "Omogući Peer Exchange (PeX) za nalaženje dodatnih učesnika"
+  },
+  "lpdEnabled": {
+    "message": "Omogući otkrivanje lokalnih veza za nalaženje dodatnih učesnika"
+  },
+  "utpEnabled": {
+    "message": "Enable uTP"
+  },
+  "minutes": {
+    "message": "min"
+  },
+  "OV_CAT_NO_LABEL": {
+    "message": "Bez oznake"
+  },
+  "startAddedTorrents": {
+    "message": "Pokreni pri dodavanju"
+  },
+  "trashOriginalTorrentFiles": {
+    "message": "Obrišite .torrent datoteke nakon toga"
+  },
+  "incompleteDirSettings": {
+    "message": "Nepotpuni torenti"
+  },
+  "incompleteDirEnabled": {
+    "message": "Use a separate folder"
+  },
+  "incompleteDir": {
+    "message": "Incomplete directory"
+  },
+  "renamePartialFiles": {
+    "message": "Dodaj .!qB ekstenziju nekompletnim fajlovima"
+  },
+  "queueSettings": {
+    "message": "U redosled"
+  },
+  "downloadQueueEnabled": {
+    "message": "Limit download queue"
+  },
+  "downloadQueueSize": {
+    "message": "Maksimum aktivnih preuzimanja"
+  },
+  "seedQueueEnabled": {
+    "message": "Limit seed queue"
+  },
+  "seedQueueSize": {
+    "message": "Maksimum aktivnih slanja"
+  },
+  "queueStalledEnabled": {
+    "message": "Consider idle after"
+  },
+  "queueStalledMinutes": {
+    "message": "Stalled timeout"
+  },
+  "altSpeedSchedule": {
+    "message": "Napravi raspored korišćenja alternativnih ograničenja brzine"
+  },
+  "altSpeedTimeEnabled": {
+    "message": "Follow a schedule"
+  },
+  "altSpeedTimeBegin": {
+    "message": "Od"
+  },
+  "altSpeedTimeEnd": {
+    "message": "Kome"
+  },
+  "altSpeedTimeDays": {
+    "message": "Active days"
+  },
+  "daySunday": {
+    "message": "Sun"
+  },
+  "dayMonday": {
+    "message": "Mon"
+  },
+  "dayTuesday": {
+    "message": "Tue"
+  },
+  "dayWednesday": {
+    "message": "Wed"
+  },
+  "dayThursday": {
+    "message": "Thu"
+  },
+  "dayFriday": {
+    "message": "Fri"
+  },
+  "daySaturday": {
+    "message": "Sat"
+  },
+  "scriptSettings": {
+    "message": "Pokreni eksterni program"
+  },
+  "scriptTorrentDoneEnabled": {
+    "message": "Pokretanje na torentu završeno"
+  },
+  "scriptTorrentDoneFilename": {
+    "message": "Script path"
+  },
+  "portTest": {
+    "message": "Check"
+  },
+  "portOpen": {
+    "message": "Connectable"
+  },
+  "portClosed": {
+    "message": "Pod vatrobranom"
+  },
+  "portTesting": {
+    "message": "Testing..."
+  },
+  "DT_TAB_INFO": {
+    "message": "Informacije"
+  },
+  "DT_TAB_TRACKERS": {
+    "message": "Pratioci"
+  },
+  "DT_COMMENT": {
+    "message": "Komentar"
+  },
+  "DT_CREATOR": {
+    "message": "Creator"
+  },
+  "DT_DATE_CREATED": {
+    "message": "Date Created"
+  },
+  "DT_PIECES": {
+    "message": "Delova"
+  },
+  "DT_CORRUPT": {
+    "message": "Corrupt"
+  },
+  "DT_TIME_DOWNLOADING": {
+    "message": "Time Downloading"
+  },
+  "DT_TIME_SEEDING": {
+    "message": "Vreme setve"
+  },
+  "DT_WEBSEEDS": {
+    "message": "Veb semena"
+  },
+  "DT_TRACKER_TIER": {
+    "message": "Rang"
+  },
+  "DT_TRACKER_LIST": {
+    "message": "Pratioci"
+  },
+  "DT_TRACKER_LIST_HELP": {
+    "message": "One URL per line, blank line between tiers"
+  },
+  "DT_USE_GLOBAL": {
+    "message": "Koristi globalni limit deljenja"
+  },
+  "DT_CUSTOM": {
+    "message": "Custom"
+  },
+  "DT_UNLIMITED": {
+    "message": "Neograničeno"
+  },
+  "OV_COL_ACTIVITY": {
+    "message": "Last Active"
+  },
+  "OV_COL_STARTED": {
+    "message": "Started"
+  },
+  "OV_COL_EDITED": {
+    "message": "Edited"
+  },
+  "OV_COL_SIZE_WHEN_DONE": {
+    "message": "Ukupna veličina"
+  },
+  "DT_METADATA": {
+    "message": "Metadata"
+  },
+  "DT_PRIVATE": {
+    "message": "Privatni"
+  },
+  "DT_PEERS_FROM": {
+    "message": "Izvori računara"
+  },
+  "DT_PEERS_FROM_TRACKER": {
+    "message": "Pratilac"
+  },
+  "DT_PEERS_FROM_DHT": {
+    "message": "DHT"
+  },
+  "DT_PEERS_FROM_PEX": {
+    "message": "PEX"
+  },
+  "DT_PEERS_FROM_LPD": {
+    "message": "LPD"
+  },
+  "DT_PEERS_FROM_LTEP": {
+    "message": "LTEP"
+  },
+  "DT_PEERS_FROM_INCOMING": {
+    "message": "Incoming"
+  },
+  "DT_PEERS_FROM_CACHE": {
+    "message": "Ostava"
+  },
+  "DT_DOWNLOAD_LIMIT": {
+    "message": "Ograničenje brzine preuzimanja"
+  },
+  "DT_UPLOAD_LIMIT": {
+    "message": "Ograničenje brzine slanja"
+  },
+  "DT_ETA_IDLE": {
+    "message": "Idle Timeout"
+  },
+  "sessionStats": {
+    "message": "$active$ aktivnih, $paused$ zaustavljenih",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "paused": {
+        "content": "$2"
+      }
+    }
+  },
+  "scriptTorrentAddedEnabled": {
+    "message": "Dodato pokretanje preko torenta"
+  },
+  "scriptTorrentAddedFilename": {
+    "message": "Script path (added)"
+  },
+  "scriptTorrentDoneSeedingEnabled": {
+    "message": "When seeding completes"
+  },
+  "scriptTorrentDoneSeedingFilename": {
+    "message": "Script path (done seeding)"
+  },
+  "sequentialDownload": {
+    "message": "Preuzmi u redosledu"
+  },
+  "fileCount": {
+    "message": "File count"
+  },
+  "primaryMimeType": {
+    "message": "Content type"
+  },
+  "warningBasicAuthNoSsl": {
+    "message": "Warning: without SSL, your login and password are sent unencrypted over the network."
+  },
+  "backupIncludesCredentials": {
+    "message": "The backup includes your server login and password."
+  },
+  "restoreConnectionChanged": {
+    "message": "This backup changes the server connection: $changes$. Continue?",
+    "placeholders": {
+      "changes": {
+        "content": "$1"
+      }
+    }
+  },
+  "folderAlreadyExists": {
+    "message": "This folder is already in the list"
+  },
+  "restoreSkippedKeys": {
+    "message": "Ignored invalid values"
+  },
+  "notATorrentFile": {
+    "message": "This link is not a torrent file (the server returned a web page)"
+  },
+  "noTorrentCaptured": {
+    "message": "No torrent file was produced by this element"
+  },
+  "bandwidthGroup": {
+    "message": "Bandwidth group"
+  },
+  "noBandwidthGroup": {
+    "message": "No group"
+  },
+  "loading": {
+    "message": "Učitavanje…"
+  },
+  "bandwidthGroups": {
+    "message": "Bandwidth groups"
+  },
+  "honorsSessionLimits": {
+    "message": "Honour session limits"
+  },
+  "noGroupsYet": {
+    "message": "No bandwidth groups yet"
+  },
+  "downloadFile": {
+    "message": "Preuzmi"
+  },
+  "applyToShownFiles": {
+    "message": "Sve prikazane datoteke"
+  },
+  "defaultTrackers": {
+    "message": "Automatski dodajte ove pratioce novim preuzimanjima"
+  },
+  "DT_PEER_LIMIT": {
+    "message": "Maksimalni broj konekcija po torentu"
+  },
+  "optDiagnostic": {
+    "message": "Zapis"
+  },
+  "diagnosticIntro": {
+    "message": "Recent warnings and errors, kept so you can report a problem. The server address and credentials are removed, but please read the report before sharing it."
+  },
+  "diagnosticEmpty": {
+    "message": "Nothing recorded yet."
+  },
+  "diagnosticCopied": {
+    "message": "Kopirano"
+  },
+  "diagnosticClear": {
+    "message": "Clear log"
+  },
+  "OV_FL_QUEUED_CHECK": {
+    "message": "Zakazano za proveru"
+  },
+  "addStartMode": {
+    "message": "Pri dodavanju"
+  },
+  "serverDefault": {
+    "message": "Podrazumevano na serveru"
+  },
+  "knownDirectories": {
+    "message": "Used by torrents"
+  },
+  "OV_CAT_PAUSED": {
+    "message": "Stopiran"
+  },
+  "torrentErrorNoData": {
+    "message": "No data found. Make sure the drive holding the files is connected, then use \"Prisilna ponovna provera\". To download again, start the torrent after the check."
+  },
+  "torrentErrorNoDataPaused": {
+    "message": "Paused because no data was found. Make sure the drive holding the files is connected, then use \"Prisilna ponovna provera\" again. To download again, start the torrent."
+  },
+  "torrentErrorCorruptPiece": {
+    "message": "Piece #$piece$ is corrupt: use \"Prisilna ponovna provera\".",
+    "placeholders": {
+      "piece": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorSave": {
+    "message": "Couldn't save '$path$': $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      },
+      "code": {
+        "content": "$3"
+      }
+    }
+  },
+  "torrentErrorMove": {
+    "message": "Couldn't move '$from$' to '$to$': $error$ ($code$)",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorMetainfo": {
+    "message": "Couldn't use the metainfo from '$path$' for '$magnet$': $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "magnet": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorResume": {
+    "message": "Couldn't save the resume file: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorPermission": {
+    "message": "Permission denied"
+  },
+  "torrentErrorNoSuchFile": {
+    "message": "No such file or directory"
+  },
+  "torrentErrorNoSpace": {
+    "message": "Na uređaju više nema prostora"
+  },
+  "torrentErrorReadOnly": {
+    "message": "Read-only file system"
+  },
+  "torrentErrorIo": {
+    "message": "Input/output error"
+  },
+  "torrentErrorTooManyFiles": {
+    "message": "Too many open files"
+  },
+  "torrentErrorFileTooLarge": {
+    "message": "File too large"
+  },
+  "torrentErrorQuota": {
+    "message": "Disk quota exceeded"
+  },
+  "torrentErrorTrackerTimeout": {
+    "message": "Pratilac nije odgovorio"
+  },
+  "torrentErrorTrackerConnect": {
+    "message": "Nisam mogao da se povežem na tragača"
+  },
+  "torrentErrorHttp": {
+    "message": "Tracker HTTP response $status$ ($text$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      },
+      "text": {
+        "content": "$2"
+      }
+    }
+  },
+  "torrentErrorUnregistered": {
+    "message": "Torrent not registered with the tracker: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "optSeeding": {
+    "message": "Doniranje"
+  },
+  "seedTimeTitle": {
+    "message": "Stop seeding after a time, by tracker"
+  },
+  "seedTimeHint": {
+    "message": "A finished torrent is stopped once it has seeded this many hours. Each torrent is stopped only once: start it again and it is left alone. Checked every few minutes while the browser is open. Rules restored from a backup start switched off."
+  },
+  "seedTimeTracker": {
+    "message": "Tracker host or announce URL"
+  },
+  "seedTimeHours": {
+    "message": "Hours of seeding"
+  },
+  "seedTimeNone": {
+    "message": "No rule yet."
+  },
+  "seedTimeInvalidTracker": {
+    "message": "Enter a tracker host, such as tracker.example.org, or its announce URL."
+  },
+  "seedTimeInvalidHours": {
+    "message": "Enter a whole number of hours, from 1 to $max$.",
+    "placeholders": {
+      "max": {
+        "content": "$1",
+        "example": "8760"
+      }
+    }
+  },
+  "seedTimeDuplicate": {
+    "message": "There is already a rule for this tracker."
+  },
+  "seedTimeConfirmStop": {
+    "message": "Torrents that have already seeded this long will be stopped now: $count$. Continue?",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "seedTimeConfirmUnknown": {
+    "message": "The server could not be reached to count them, but torrents that have already seeded this long will be stopped. Continue?"
+  },
+  "seedTimeRuleHours": {
+    "message": "after $hours$ h",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "seedTimeLimitReached": {
+    "message": "Seeding stopped: time limit reached"
+  },
+  "andMore": {
+    "message": "and $count$ more",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "torrentErrorTrackerProtocol": {
+    "message": "Could not connect to the tracker over $protocol$",
+    "placeholders": {
+      "protocol": {
+        "content": "$1",
+        "example": "IPv4"
+      }
+    }
+  },
+  "torrentErrorUnknown": {
+    "message": "Nepoznata greška"
+  },
+  "navExtension": {
+    "message": "Opšte"
+  },
+  "navTools": {
+    "message": "Alati"
+  },
+  "navConnection": {
+    "message": "Konekcija"
+  },
+  "navDisplay": {
+    "message": "Interfejs"
+  },
+  "navNotifications": {
+    "message": "Notifications"
+  },
+  "navDownloads": {
+    "message": "Preuzimanja"
+  },
+  "navSpeed": {
+    "message": "Brzina"
+  },
+  "settingsSearch": {
+    "message": "Pretraži podešavanja"
+  },
+  "settingsNoResult": {
+    "message": "No setting matches “$query$”.",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "theme"
+      }
+    }
+  },
+  "save": {
+    "message": "Sačuvaj"
+  },
+  "settingsSaved": {
+    "message": "Saved"
+  },
+  "settingsChangedCount": {
+    "message": "Changed settings: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "settingChanged": {
+    "message": "changed"
+  },
+  "saveFirst": {
+    "message": "Prvo sačuvajte izmene"
+  },
+  "numberRange": {
+    "message": "Enter a whole number from $min$ to $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "numberRangeDecimal": {
+    "message": "Enter a number from $min$ to $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "increase": {
+    "message": "Increase"
+  },
+  "decrease": {
+    "message": "Decrease"
+  },
+  "showPassword": {
+    "message": "Prikaži lozinku"
+  },
+  "hidePassword": {
+    "message": "Sakrij lozinku"
+  },
+  "removeItem": {
+    "message": "Remove $name$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "/data/films"
+      }
+    }
+  },
+  "seconds": {
+    "message": "s"
+  },
+  "panelAccount": {
+    "message": "Autentikacija"
+  },
+  "panelPaths": {
+    "message": "Paths"
+  },
+  "panelWindow": {
+    "message": "Prozor"
+  },
+  "panelTorrentList": {
+    "message": "Spisak transfera"
+  },
+  "panelBackground": {
+    "message": "In the background"
+  },
+  "panelIcon": {
+    "message": "Extension icon"
+  },
+  "panelAdding": {
+    "message": "Adding torrents"
+  },
+  "panelLimits": {
+    "message": "Ograničenja"
+  },
+  "panelPort": {
+    "message": "Konekcija"
+  },
+  "panelDiscovery": {
+    "message": "Privatnost"
+  },
+  "panelRunProgram": {
+    "message": "Pokreni eksterni program"
+  },
+  "panelLog": {
+    "message": "Zapis"
+  },
+  "addressAndPort": {
+    "message": "Address and port"
+  },
+  "addressMissing": {
+    "message": "Enter the address of the server."
+  },
+  "rpcPath": {
+    "message": "Base path"
+  },
+  "scheduleRange": {
+    "message": "Start and end"
+  },
+  "folderPath": {
+    "message": "Path on the server"
+  },
+  "foldersEmpty": {
+    "message": "No folder yet: the context menu adds to the default folder."
+  },
+  "restorePlaceholder": {
+    "message": "Paste a backup here."
+  },
+  "groupDuplicate": {
+    "message": "There is already a group with this name."
+  },
+  "groupSpeedInvalid": {
+    "message": "Enter speeds as whole numbers, or leave the field empty for no limit."
+  },
+  "addressHint": {
+    "message": "IP or host name. The port is 8080 by default."
+  },
+  "sslHint": {
+    "message": "Encrypts the exchanges with the server"
+  },
+  "authHint": {
+    "message": "For an API key (qBittorrent 5.2+), leave the username empty and paste the key as the password"
+  },
+  "rpcPathHint": {
+    "message": "Empty by default. Set it when qBittorrent is behind a reverse proxy, in a subfolder"
+  },
+  "webPathHint": {
+    "message": "To open the web interface from the extension. Empty opens the base path"
+  },
+  "themeHint": {
+    "message": "Light, dark, or the same as the system"
+  },
+  "speedGraphHint": {
+    "message": "At the top of the window"
+  },
+  "freeSpaceHint": {
+    "message": "At the bottom of the window"
+  },
+  "hideSeedingHint": {
+    "message": "They stay active, but are no longer in the list"
+  },
+  "hideFinishedHint": {
+    "message": "To see only what is in progress"
+  },
+  "uiIntervalHint": {
+    "message": "Shorter: a livelier list, but more work for the server"
+  },
+  "notifyDoneHint": {
+    "message": "A browser notification"
+  },
+  "bgIntervalHint": {
+    "message": "While the extension window is closed"
+  },
+  "badgeHint": {
+    "message": "On the icon, in the browser toolbar"
+  },
+  "treeViewHint": {
+    "message": "Submenus instead of a single list"
+  },
+  "defaultFolderHint": {
+    "message": "Adds the server's own folder to the list"
+  },
+  "openDownloadsHint": {
+    "message": "Shows this category each time a torrent is added"
+  },
+  "startAddedHint": {
+    "message": "Otherwise, new torrents wait stopped"
+  },
+  "trashHint": {
+    "message": "Once the torrent has been added"
+  },
+  "incompleteHint": {
+    "message": "Files are moved when the download is complete"
+  },
+  "partHint": {
+    "message": "To recognize unfinished files"
+  },
+  "downloadQueueHint": {
+    "message": "How many torrents download at the same time"
+  },
+  "seedQueueHint": {
+    "message": "How many torrents seed at the same time"
+  },
+  "stalledHint": {
+    "message": "An idle torrent gives up its place in the queue"
+  },
+  "ratioHint": {
+    "message": "At 2, you have uploaded twice the size of the torrent"
+  },
+  "idleHint": {
+    "message": "When nobody is downloading it anymore"
+  },
+  "peerPortHint": {
+    "message": "To be opened on your router"
+  },
+  "upnpHint": {
+    "message": "Opens the port on your router automatically"
+  },
+  "utpHint": {
+    "message": "Gives way to your other uses of the connection"
+  },
+  "peerGlobalHint": {
+    "message": "For all torrents together"
+  },
+  "peerTorrentHint": {
+    "message": "Connections for a single torrent"
+  },
+  "encryptionHint": {
+    "message": "For the exchanges with other peers"
+  },
+  "dhtHint": {
+    "message": "Finds peers without a tracker"
+  },
+  "pexHint": {
+    "message": "Peers pass on their contacts to each other"
+  },
+  "lpdHint": {
+    "message": "Finds peers on your local network"
+  },
+  "scheduleHint": {
+    "message": "Turns on the temporary speed limit at set times"
+  },
+  "scheduleRangeHint": {
+    "message": "Can run past midnight"
+  },
+  "groupsHint": {
+    "message": "One limit shared by several torrents"
+  },
+  "scriptHint": {
+    "message": "Path on the server's machine"
+  },
+  "language": {
+    "message": "Jezik"
+  },
+  "languageBrowser": {
+    "message": "Browser language"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "layoutHint": {
+    "message": "A table, or two lines per torrent with its speeds"
+  },
+  "layoutClassic": {
+    "message": "Classic"
+  },
+  "layoutModern": {
+    "message": "Modern"
+  },
+  "sortBy": {
+    "message": "Sortiraj po"
+  },
+  "sortAscending": {
+    "message": "Rastuće"
+  },
+  "sortDescending": {
+    "message": "Opadajuće"
+  },
+  "sortProgress": {
+    "message": "Napredak"
+  },
+  "selectedCount": {
+    "message": "Izabrano: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noMatchingTorrents": {
+    "message": "Nema odgovarajućih torenata"
+  },
+  "startListed": {
+    "message": "Nastavi prikazane torente: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopListed": {
+    "message": "Pauziraj prikazane torente: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sequentialDownloadHint": {
+    "message": "New torrents download in order, so a video can play before it is complete"
+  },
+  "optionYes": {
+    "message": "Da"
+  },
+  "optionNo": {
+    "message": "Ne"
+  },
+  "portNotTested": {
+    "message": "Could not be tested"
+  },
+  "preferredTransports": {
+    "message": "Protokol konekcije učesnika"
+  },
+  "preferredTransportsHint": {
+    "message": "uTP gives way to your other uses of the connection, TCP does not"
+  },
+  "transportUtpFirst": {
+    "message": "uTP first"
+  },
+  "transportTcpFirst": {
+    "message": "TCP first"
+  },
+  "transportUtpOnly": {
+    "message": "uTP only"
+  },
+  "transportTcpOnly": {
+    "message": "TCP only"
+  },
+  "DT_TRACKER_COMPLETED": {
+    "message": "Kompletirani"
+  },
+  "DT_TRACKER_LAST": {
+    "message": "Last contact"
+  },
+  "DT_TRACKER_NEXT": {
+    "message": "Sledeće obaveštenje"
+  },
+  "peerPortRandomOnStart": {
+    "message": "Random port at startup"
+  },
+  "peerPortRandomHint": {
+    "message": "The port changes each time the server starts, so it cannot be opened by hand on your router"
+  },
+  "severalTorrents": {
+    "message": "This page offers several torrents. Open it and choose the right one"
+  },
+  "torrentLoginNeeded": {
+    "message": "This site seems to ask for a login. Sign in there, then try again"
+  },
+  "torrentRefused": {
+    "message": "The site refused to give the torrent (error $status$). Open the link once in a tab, then try again",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "403"
+      }
+    }
+  },
+  "reloadPageFirst": {
+    "message": "Reload the page, then try again"
+  },
+  "setSpeedLimit": {
+    "message": "Postavi ograničenje brzine"
+  },
+  "removeSpeedLimit": {
+    "message": "Ukloni ograničenje"
+  },
+  "altSpeedDisable": {
+    "message": "Isključi privremena ograničenja brzine"
+  },
+  "sessionShort": {
+    "message": "Sesija"
+  },
+  "diskSpace": {
+    "message": "Slobodan prostor"
+  },
+  "diskSpaceHint": {
+    "message": "The share of free space under which to warn"
+  },
+  "diskSpaceLow": {
+    "message": "Malo prostora na disku"
+  },
+  "diskSpaceCritical": {
+    "message": "Disk je skoro pun"
+  },
+  "diskLowHint": {
+    "message": "In orange at the bottom of the window. 0: never"
+  },
+  "diskCriticalHint": {
+    "message": "In red at the bottom of the window. 0: never"
+  },
+  "diskSpaceNotification": {
+    "message": "Notify when space runs out"
+  },
+  "diskSpaceNotificationHint": {
+    "message": "Once for each limit"
+  },
+  "torrentAddress": {
+    "message": "Adresa torent datoteke ili magnet veza"
+  },
+  "labelsHint": {
+    "message": "Razdvojeno zarezima"
+  },
+  "removeOne": {
+    "message": "Ukloniti torent?"
+  },
+  "removeMany": {
+    "message": "Ukloniti torente?"
+  },
+  "removeDataOne": {
+    "message": "Ukloniti torent i njegove datoteke?"
+  },
+  "removeDataMany": {
+    "message": "Ukloniti torente i njihove datoteke?"
+  },
+  "removeKeepsData": {
+    "message": "Preuzete datoteke ostaju na serveru."
+  },
+  "removeErasesData": {
+    "message": "Svi preuzeti podaci biće obrisani sa servera."
+  },
+  "folder": {
+    "message": "Fascikla"
+  },
+  "groupTransfer": {
+    "message": "Transfer"
+  },
+  "groupDates": {
+    "message": "Datumi"
+  },
+  "groupContent": {
+    "message": "Sadržaj"
+  },
+  "groupSpeed": {
+    "message": "Brzina i veze"
+  },
+  "partOf": {
+    "message": "$part$ of $whole$",
+    "placeholders": {
+      "part": {
+        "content": "$1"
+      },
+      "whole": {
+        "content": "$2"
+      }
+    }
+  },
+  "toDownload": {
+    "message": "To download"
+  },
+  "noMatchingFiles": {
+    "message": "Nema odgovarajućih datoteka"
+  },
+  "mixedPriority": {
+    "message": "Kombinovano"
+  },
+  "setupBackupTitle": {
+    "message": "Restore your settings?"
+  },
+  "setupBackupHint": {
+    "message": "Your browser holds an online backup of this extension. You can pick up right where you left off."
+  },
+  "setupBackupServer": {
+    "message": "Your server, with its username and password"
+  },
+  "setupBackupPrefs": {
+    "message": "Your preferences"
+  },
+  "setupBackupPrefsHint": {
+    "message": "Display, notifications, context menu and folders"
+  },
+  "setupManual": {
+    "message": "Set up by hand"
+  },
+  "setupStepBackup": {
+    "message": "Your backup"
+  },
+  "setupStepAddress": {
+    "message": "Adresa"
+  },
+  "setupStepReady": {
+    "message": "All set"
+  },
+  "setupAddressTitle": {
+    "message": "Gde je vaš server?"
+  },
+  "setupAddressIntro": {
+    "message": "qBittorrent mora da bude pokrenut, sa uključenim veb interfejsom."
+  },
+  "setupAddressLabel": {
+    "message": "qBittorrent address"
+  },
+  "setupAddressHint": {
+    "message": "Paste the address you open in your browser to see the qBittorrent Web UI. The port and the path are worked out for you."
+  },
+  "setupContinue": {
+    "message": "Sledeći"
+  },
+  "setupBack": {
+    "message": "Back"
+  },
+  "setupConnecting": {
+    "message": "Povezivanje"
+  },
+  "setupConnect": {
+    "message": "Poveži se"
+  },
+  "setupAccountTitle": {
+    "message": "Your server is protected"
+  },
+  "setupAccountHint": {
+    "message": "$server$ asks for the username and password of the qBittorrent Web UI, or an API key.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupReadyTitle": {
+    "message": "Povezani ste"
+  },
+  "setupReadyHint": {
+    "message": "$server$ answers. Choose how to show your torrents; you can change it later.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupKeepBackup": {
+    "message": "Keep an online backup"
+  },
+  "setupKeepBackupHint": {
+    "message": "Your settings, password included, will be stored in your browser account for your other computers."
+  },
+  "setupOpenList": {
+    "message": "Prikaži torente"
+  },
+  "setupUnreachable": {
+    "message": "Nema odgovora na ovoj adresi"
+  },
+  "setupUnreachableHint": {
+    "message": "Check the address and the port, and that qBittorrent is running."
+  },
+  "setupCertificateHint": {
+    "message": "If your server uses a certificate of its own, open this address in a tab and accept it first."
+  },
+  "setupDenied": {
+    "message": "The server refuses this computer"
+  },
+  "setupDeniedHint": {
+    "message": "qBittorrent refuses this computer, maybe after failed logins: wait, or check the ban settings of its Web UI."
+  },
+  "setupHostRefused": {
+    "message": "The server refuses this name"
+  },
+  "setupHostRefusedHint": {
+    "message": "Turn off Host header validation in the Web UI settings of qBittorrent, or add this name to its server domains."
+  },
+  "setupNotTransmission": {
+    "message": "Ovo nije qBittorrent"
+  },
+  "setupNotTransmissionHint": {
+    "message": "Something answers at this address, but it is not qBittorrent. Check the port and the path."
+  },
+  "setupWrongAccount": {
+    "message": "Pogrešno korisničko ime ili lozinka"
+  },
+  "setupWrongAccountHint": {
+    "message": "Use the Web UI username and password set in qBittorrent, or an API key with an empty username."
+  },
+  "setupBackupFailed": {
+    "message": "The online backup could not be saved. You can try again in the settings."
+  },
+  "downloadSpeedLimitEnabled": {
+    "message": "Ograniči brzinu preuzimanja"
+  },
+  "downloadSpeedLimit": {
+    "message": "Ograničenje brzine preuzimanja"
+  },
+  "uploadSpeedLimitEnabled": {
+    "message": "Ograniči brzinu slanja"
+  },
+  "uploadSpeedLimit": {
+    "message": "Ograničenje brzine slanja"
+  },
+  "speedLimitHint": {
+    "message": "For all torrents together, while the alternative limits are off"
+  },
+  "globalSpeedLimits": {
+    "message": "Opšta vrednost ograničenja"
+  },
+  "globalSpeedLimitsHint": {
+    "message": "qBittorrent keeps its limits in KiB/s"
+  },
+  "altSpeedLimits": {
+    "message": "Alternativna ograničenja brzine"
+  },
+  "altSpeedLimitsHint": {
+    "message": "A second pair of limits, switched on by hand or by the schedule below"
+  },
+  "altSpeedEnabled": {
+    "message": "Use the alternative limits now"
+  },
+  "altSpeedEnabledHint": {
+    "message": "Also the gauge button of the toolbar"
+  },
+  "altDownloadSpeedLimit": {
+    "message": "Alternative download limit"
+  },
+  "altUploadSpeedLimit": {
+    "message": "Alternative upload limit"
+  },
+  "altSpeedValueHint": {
+    "message": "0 znači neograničeno"
+  },
+  "sizeUnits": {
+    "message": "Units"
+  },
+  "sizeUnitsHint": {
+    "message": "Of sizes and speeds"
+  },
+  "sizeUnitsBinary": {
+    "message": "KiB, MiB, GiB (1024)"
+  },
+  "sizeUnitsDecimal": {
+    "message": "kB, MB, GB (1000)"
+  },
+  "badgeCount": {
+    "message": "Number shown"
+  },
+  "badgeCountDownloading": {
+    "message": "Preuzimanje"
+  },
+  "badgeCountSeeding": {
+    "message": "Doniranje"
+  },
+  "badgeCountAll": {
+    "message": "Sve"
+  },
+  "openSettings": {
+    "message": "Podešavanja"
+  },
+  "OV_CAT_STALLED": {
+    "message": "Zastoj"
+  },
+  "OV_CAT_CHECKING": {
+    "message": "Provera"
+  },
+  "OV_CAT_MOVING": {
+    "message": "Premeštanje"
+  },
+  "OV_CAT_ERRORED": {
+    "message": "Greška"
+  },
+  "noCategory": {
+    "message": "Nesvrstano"
+  },
+  "category": {
+    "message": "Kategorija"
+  },
+  "qbForced": {
+    "message": "prisilno"
+  },
+  "qbMoving": {
+    "message": "Premeštanje"
+  },
+  "qbAllocating": {
+    "message": "Smeštanje"
+  },
+  "qbCheckingResumeData": {
+    "message": "Provera podataka za nastavljanje"
+  },
+  "qbMissingFiles": {
+    "message": "Nedostaju fajlovi"
+  },
+  "forceStart": {
+    "message": "Prisilno pokretanje"
+  },
+  "firstLastPiecePrio": {
+    "message": "Prvo preuzmi početne i krajnje delove"
+  },
+  "superSeeding": {
+    "message": "Super seeding (donirajući) režim"
+  },
+  "autoTMM": {
+    "message": "Automatski menedžment torenata"
+  },
+  "contentLayout": {
+    "message": "Raspored sadržaja"
+  },
+  "contentLayoutOriginal": {
+    "message": "Original"
+  },
+  "contentLayoutSubfolder": {
+    "message": "Kreiraj potfasciklu"
+  },
+  "contentLayoutNoSubfolder": {
+    "message": "Ne kreiraj potfasciklu"
+  },
+  "skipChecking": {
+    "message": "Preskoči proveru heša"
+  },
+  "addToTopOfQueue": {
+    "message": "Dodaj na vrh redosleda"
+  },
+  "availability": {
+    "message": "Dostupnost"
+  },
+  "timeActive": {
+    "message": "Proteklo vreme"
+  },
+  "popularity": {
+    "message": "Popularnost"
+  },
+  "seedingTimeLimit": {
+    "message": "Ograničenje vremena deljenja"
+  },
+  "limitNone": {
+    "message": "Neograničena"
+  },
+  "contentPath": {
+    "message": "Content path"
+  },
+  "seedingTimeLimitEnabled": {
+    "message": "Kada ukupno vreme setve dostigne"
+  },
+  "seedingTimeHint": {
+    "message": "The total time the torrent has been seeding"
+  },
+  "shareLimitAction": {
+    "message": "Zatim"
+  },
+  "shareLimitActionHint": {
+    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+  },
+  "shareActionStop": {
+    "message": "Zaustavi torent"
+  },
+  "shareActionRemove": {
+    "message": "Ukloni torent"
+  },
+  "shareActionRemoveFiles": {
+    "message": "Ukloni torent i njegove fajlove"
+  },
+  "addToTopOfQueueHint": {
+    "message": "New torrents go before the ones already waiting"
+  },
+  "autoTmmDefault": {
+    "message": "Automatski menedžment torenata"
+  },
+  "autoTmmHint": {
+    "message": "Torrents follow their category's folder; changing the category moves the files"
+  },
+  "contentLayoutHint": {
+    "message": "How the files of a new torrent are laid out in its folder"
+  },
+  "queueingEnabled": {
+    "message": "Ređanje torenata"
+  },
+  "queueingHint": {
+    "message": "Only so many torrents run at once; the others wait"
+  },
+  "maxActiveTorrents": {
+    "message": "Maksimalno aktivnih torenata"
+  },
+  "maxActiveTorrentsHint": {
+    "message": "Downloads and seeds together"
+  },
+  "ipFilter": {
+    "message": "Filtriranje IP adresa"
+  },
+  "ipFilterEnable": {
+    "message": "Filtriranje IP adresa"
+  },
+  "ipFilterHint": {
+    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+  },
+  "ipFilterPath": {
+    "message": "Putanje fajla sa filterima (.dat, .p2p, .p2b)"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "Problem s pratiocem"
+  },
+  "trackerError": {
+    "message": "Greška pratioca"
+  },
+  "trackerWarning": {
+    "message": "Upozorenje pratioca"
+  },
+  "previewFiles": {
+    "message": "Izaberi datoteke…"
+  },
+  "previewLoading": {
+    "message": "Preuzimanje spiska datoteka…"
+  },
+  "previewNoPeers": {
+    "message": "Nijedan učesnik nije poslao spisak datoteka. Pokušajte kasnije ili dodajte torent takav kakav je"
+  },
+  "previewUnreadable": {
+    "message": "Spisak datoteka ovog torenta ne može da se pročita"
+  },
+  "categories": {
+    "message": "Kategorije"
+  },
+  "categoriesHint": {
+    "message": "Changed on the server at once. Removing one keeps its torrents, but those on automatic management move when a category's folder changes or goes"
+  },
+  "categoryPath": {
+    "message": "Fascikla (prazno: u podrazumevanoj)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "Ukloni kategoriju"
+  },
+  "categoryDuplicate": {
+    "message": "Već postoji kategorija s ovim imenom"
+  },
+  "noCategoriesYet": {
+    "message": "Još nema kategorija."
+  },
+  "previewChosen": {
+    "message": "$chosen$ od $total$ datoteka",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "Magnet veze"
+  },
+  "magnetLinksHint": {
+    "message": "Firefox asks which application to use the first time a magnet is clicked: choose qBittorrent Easy Client. Later it can be changed in Firefox's own settings, under Applications"
+  },
+  "magnetClick": {
+    "message": "Pri kliku na magnet vezu"
+  },
+  "magnetClickHint": {
+    "message": "Added at once, it uses the server's default folder and options"
+  },
+  "magnetClickDialog": {
+    "message": "Otvori prozor za dodavanje"
+  },
+  "magnetClickAdd": {
+    "message": "Dodaj odmah"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/P"
+  }
+}

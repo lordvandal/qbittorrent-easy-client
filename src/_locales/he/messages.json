@@ -3,7 +3,7 @@
     "message": "qBittorrent Easy Client"
   },
   "appDesc": {
-    "message": "התוסף מוסיף את ממשק האינטרנט של qBittorrent לדפדפן שלך"
+    "message": "ניהול הטורנטים של שרת qBittorrent מתוך הדפדפן: רשימה, פרטים, קבצים, עמיתים, עוקבנים ומגבלות"
   },
   "lang": {
     "message": "he"
@@ -22,9 +22,6 @@
   },
   "OV_COL_ORDER": {
     "message": "תור"
-  },
-  "OV_COL_ORDER_SHORT": {
-    "message": "#"
   },
   "OV_COL_SIZE": {
     "message": "גודל"
@@ -47,9 +44,6 @@
   "OV_COL_SEEDS_PEERS": {
     "message": "זורעים/עמיתים"
   },
-  "OV_COL_SEEDS_PEERS_SHORT": {
-    "message": "ז/ע"
-  },
   "OV_COL_DOWNSPD": {
     "message": "הורדה"
   },
@@ -69,7 +63,7 @@
     "message": "יחס"
   },
   "OV_COL_LABEL": {
-    "message": "תווית"
+    "message": "תגיות"
   },
   "OV_COL_DATE_ADDED": {
     "message": "נוסף"
@@ -93,22 +87,22 @@
     "message": "זורע"
   },
   "OV_CAT_ACTIVE": {
-    "message": "פעיל"
+    "message": "פעילים"
   },
   "OV_CAT_ALL": {
     "message": "הכל"
   },
   "OV_CAT_COMPL": {
-    "message": "הושלם"
+    "message": "הושלמו"
   },
   "OV_CAT_DL": {
-    "message": "מוריד"
+    "message": "בהורדה"
   },
   "OV_CAT_INACTIVE": {
     "message": "לא פעיל"
   },
   "OV_FL_CHECKED": {
-    "message": "נבדק"
+    "message": "בבדיקה"
   },
   "OV_FL_DOWNLOADING": {
     "message": "מוריד"
@@ -120,7 +114,7 @@
     "message": "הסתיים"
   },
   "OV_FL_PAUSED": {
-    "message": "מושהה"
+    "message": "נעצר"
   },
   "OV_FL_QUEUED": {
     "message": "בתור"
@@ -153,7 +147,7 @@
     "message": "עצור"
   },
   "ML_FORCE_RECHECK": {
-    "message": "בדיקה מחדש מאולצת"
+    "message": "אלץ בדיקה מחדש"
   },
   "ML_REMOVE": {
     "message": "הסר"
@@ -198,7 +192,7 @@
     "message": "שם משתמש"
   },
   "DLG_SETTINGS_4_CONN_18": {
-    "message": "סיסמה"
+    "message": "סיסמה או מפתח API"
   },
   "PRS_COL_IP": {
     "message": "IP/Host"
@@ -210,7 +204,7 @@
     "message": "פורט"
   },
   "defaultPath": {
-    "message": "תיקייה ברירת מחדל"
+    "message": "תיקיית ברירת מחדל"
   },
   "add": {
     "message": "הוסף"
@@ -452,14 +446,8 @@
   "blocklist": {
     "message": "רשימת חסימה"
   },
-  "blocklistEnable": {
-    "message": "הפעל רשימת חסימה"
-  },
   "blocklistUrl": {
     "message": "כתובת רשימת החסימה"
-  },
-  "blocklistRules": {
-    "message": "כללים"
   },
   "peerFlags": {
     "message": "דגלים"
@@ -474,13 +462,13 @@
     "message": "מספר עמיתים מרבי לטורנט"
   },
   "seedRatioLimited": {
-    "message": "הפסק זריעה ביחס שיתוף"
+    "message": "כאשר היחס מגיע ל"
   },
   "seedRatioLimit": {
-    "message": "מגבלת יחס שיתוף"
+    "message": "מגבלת יחס זריעה"
   },
   "idleSeedingLimitEnabled": {
-    "message": "הפסק זריעה לאחר חוסר פעילות של"
+    "message": "כאשר זמן הזריעה הלא פעילה מגיע ל"
   },
   "idleSeedingLimit": {
     "message": "מגבלת חוסר פעילות"
@@ -522,7 +510,7 @@
     "message": "דק׳"
   },
   "OV_CAT_NO_LABEL": {
-    "message": "ללא תווית"
+    "message": "ללא תגיות"
   },
   "startAddedTorrents": {
     "message": "התחל טורנטים שנוספו"
@@ -540,7 +528,7 @@
     "message": "תיקיית הורדות לא גמורות"
   },
   "renamePartialFiles": {
-    "message": "שנה שם לקבצים חלקיים עם סיומת .part"
+    "message": "שנה שם לקבצים חלקיים עם סיומת .!qB"
   },
   "queueSettings": {
     "message": "תור"
@@ -612,10 +600,10 @@
     "message": "בדוק פורט"
   },
   "portOpen": {
-    "message": "הפורט פתוח"
+    "message": "הפורט נגיש"
   },
   "portClosed": {
-    "message": "הפורט סגור"
+    "message": "הפורט חסום על ידי חומת אש"
   },
   "portTesting": {
     "message": "בודק..."
@@ -720,7 +708,7 @@
     "message": "פסק זמן בחוסר פעילות"
   },
   "sessionStats": {
-    "message": "$active$ פעילים, $paused$ מושהים",
+    "message": "$active$ פעילים, $paused$ עצורים",
     "placeholders": {
       "active": {
         "content": "$1"
@@ -835,16 +823,16 @@
     "message": "בשימוש טורנטים"
   },
   "OV_CAT_PAUSED": {
-    "message": "מושהה"
+    "message": "עצורים"
   },
   "torrentErrorNoData": {
-    "message": "לא נמצאו נתונים. ודא שהכונן עם הקבצים מחובר, ולאחר מכן השתמש ב\"בדיקה מחדש מאולצת\". כדי להוריד מחדש, הפעל את הטורנט לאחר הבדיקה."
+    "message": "לא נמצאו נתונים. ודא שהכונן עם הקבצים מחובר, ולאחר מכן השתמש ב\"אלץ בדיקה מחדש\". כדי להוריד מחדש, הפעל את הטורנט לאחר הבדיקה."
   },
   "torrentErrorNoDataPaused": {
-    "message": "הושהה כי לא נמצאו נתונים. ודא שהכונן עם הקבצים מחובר, ולאחר מכן השתמש שוב ב\"בדיקה מחדש מאולצת\". כדי להוריד מחדש, הפעל את הטורנט."
+    "message": "הושהה כי לא נמצאו נתונים. ודא שהכונן עם הקבצים מחובר, ולאחר מכן השתמש שוב ב\"אלץ בדיקה מחדש\". כדי להוריד מחדש, הפעל את הטורנט."
   },
   "torrentErrorCorruptPiece": {
-    "message": "החלק מס' $piece$ פגום: השתמש ב\"בדיקה מחדש מאולצת\".",
+    "message": "החלק מס' $piece$ פגום: השתמש ב\"אלץ בדיקה מחדש\".",
     "placeholders": {
       "piece": {
         "content": "$1"
@@ -957,10 +945,10 @@
     }
   },
   "optSeeding": {
-    "message": "שיתוף"
+    "message": "זריעה"
   },
   "seedTimeTitle": {
-    "message": "עצירת שיתוף לאחר זמן, לפי טרקר"
+    "message": "עצירת זריעה לאחר זמן, לפי עוקבן"
   },
   "seedTimeHint": {
     "message": "טורנט שהסתיים נעצר לאחר ששיתף מספר שעות זה. כל טורנט נעצר פעם אחת בלבד: הפעילו אותו שוב והוא יישאר כך. נבדק כל כמה דקות כל עוד הדפדפן פתוח. כללים ששוחזרו מגיבוי מתחילים כבויים."
@@ -1202,16 +1190,16 @@
     "message": "יש להזין מהירויות כמספרים שלמים, או להשאיר את השדה ריק ללא הגבלה."
   },
   "addressHint": {
-    "message": "כתובת IP או שם מארח. פורט ברירת המחדל הוא 9091."
+    "message": "כתובת IP או שם מארח. פורט ברירת המחדל הוא 8080."
   },
   "sslHint": {
     "message": "מצפין את התקשורת עם השרת"
   },
   "authHint": {
-    "message": "השרת מבקש שם משתמש וסיסמה"
+    "message": "עבור מפתח API‏ (qBittorrent 5.2+), יש להשאיר את שם המשתמש ריק ולהדביק את המפתח כסיסמה"
   },
   "rpcPathHint": {
-    "message": "ברירת המחדל היא ‎/transmission/rpc"
+    "message": "ריק כברירת מחדל. יש למלא כאשר qBittorrent נמצא מאחורי פרוקסי הפוך, בתת־תיקייה"
   },
   "webPathHint": {
     "message": "לפתיחת ממשק הרשת מתוך התוסף"
@@ -1253,7 +1241,7 @@
     "message": "מציג את הקטגוריה הזו בכל הוספה של טורנט"
   },
   "startAddedHint": {
-    "message": "אחרת, טורנטים חדשים ממתינים במצב מושהה"
+    "message": "אחרת, טורנטים חדשים ממתינים במצב עצור"
   },
   "trashHint": {
     "message": "לאחר הוספת הטורנט"
@@ -1305,9 +1293,6 @@
   },
   "lpdHint": {
     "message": "מוצא עמיתים ברשת המקומית"
-  },
-  "blocklistHint": {
-    "message": "דוחה את הכתובות שברשימה"
   },
   "scheduleHint": {
     "message": "מפעיל את מגבלת המהירות הזמנית בשעות קבועות"
@@ -1457,7 +1442,7 @@
     "message": "שטח דיסק"
   },
   "diskSpaceHint": {
-    "message": "שיעור המקום הפנוי שמתחתיו תוצג אזהרה (qBittorrent 4.0+)"
+    "message": "שיעור המקום הפנוי שמתחתיו תוצג אזהרה"
   },
   "diskSpaceLow": {
     "message": "מעט מקום פנוי בדיסק"
@@ -1567,7 +1552,7 @@
     "message": "איפה השרת שלך?"
   },
   "setupAddressIntro": {
-    "message": "qBittorrent צריך לפעול, עם גישה מרחוק מופעלת."
+    "message": "qBittorrent חייב לפעול, כשממשק הרשת שלו מופעל."
   },
   "setupAddressLabel": {
     "message": "הכתובת של qBittorrent"
@@ -1591,7 +1576,7 @@
     "message": "השרת שלך מוגן"
   },
   "setupAccountHint": {
-    "message": "$server$ מבקש את שם המשתמש והסיסמה של qBittorrent.",
+    "message": "$server$ מבקש את שם המשתמש והסיסמה של ממשק הרשת של qBittorrent, או מפתח API.",
     "placeholders": {
       "server": {
         "content": "$1"
@@ -1631,13 +1616,13 @@
     "message": "השרת מסרב למחשב הזה"
   },
   "setupDeniedHint": {
-    "message": "ב-qBittorrent, יש להוסיף את כתובת ה-IP של המחשב לרשימה הלבנה של הגישה מרחוק ולנסות שוב."
+    "message": "qBittorrent דוחה את המחשב הזה, אולי בעקבות כניסות כושלות: יש להמתין, או לבדוק את הגדרות החסימה של ממשק הרשת."
   },
   "setupHostRefused": {
     "message": "השרת מסרב לשם הזה"
   },
   "setupHostRefusedHint": {
-    "message": "יש להשתמש בכתובת ה-IP שלו, או להוסיף את השם לרשימת המארחים המותרים של qBittorrent."
+    "message": "יש לכבות את אימות כותרת Host בהגדרות ממשק הרשת של qBittorrent, או להוסיף את השם הזה לתחומי השרת."
   },
   "setupNotTransmission": {
     "message": "זה לא qBittorrent"
@@ -1649,58 +1634,58 @@
     "message": "שם המשתמש או הסיסמה שגויים"
   },
   "setupWrongAccountHint": {
-    "message": "יש להשתמש באלה שנבחרו ב-qBittorrent עבור הגישה מרחוק."
+    "message": "יש להשתמש בשם המשתמש ובסיסמה של ממשק הרשת שהוגדרו ב־qBittorrent, או במפתח API עם שם משתמש ריק."
   },
   "setupBackupFailed": {
     "message": "לא ניתן היה לשמור את הגיבוי המקוון. אפשר לנסות שוב בהגדרות."
   },
   "downloadSpeedLimitEnabled": {
-    "message": "Limit the download speed"
+    "message": "הגבלת מהירות ההורדה"
   },
   "downloadSpeedLimit": {
-    "message": "Download limit"
+    "message": "מגבלת הורדה"
   },
   "uploadSpeedLimitEnabled": {
-    "message": "Limit the upload speed"
+    "message": "הגבלת מהירות ההעלאה"
   },
   "uploadSpeedLimit": {
-    "message": "Upload limit"
+    "message": "מגבלת העלאה"
   },
   "speedLimitHint": {
-    "message": "For all torrents together, while the alternative limits are off"
+    "message": "לכל הטורנטים יחד, כל עוד המגבלות החלופיות כבויות"
   },
   "globalSpeedLimits": {
-    "message": "Global speed limits"
+    "message": "מגבלות מהירות כלליות"
   },
   "globalSpeedLimitsHint": {
-    "message": "qBittorrent keeps its limits in KiB/s"
+    "message": "qBittorrent שומר את המגבלות שלו ב־KiB/s"
   },
   "altSpeedLimits": {
-    "message": "Alternative speed limits"
+    "message": "מגבלות מהירות חלופיות"
   },
   "altSpeedLimitsHint": {
-    "message": "A second pair of limits, switched on by hand or by the schedule below"
+    "message": "זוג מגבלות נוסף, המופעל ידנית או לפי התזמון שלהלן"
   },
   "altSpeedEnabled": {
-    "message": "Use the alternative limits now"
+    "message": "להשתמש כעת במגבלות החלופיות"
   },
   "altSpeedEnabledHint": {
-    "message": "Also the gauge button of the toolbar"
+    "message": "גם באמצעות כפתור מד המהירות בסרגל הכלים"
   },
   "altDownloadSpeedLimit": {
-    "message": "Alternative download limit"
+    "message": "מגבלת הורדה חלופית"
   },
   "altUploadSpeedLimit": {
-    "message": "Alternative upload limit"
+    "message": "מגבלת העלאה חלופית"
   },
   "altSpeedValueHint": {
-    "message": "0 means no limit"
+    "message": "0 פירושו ללא הגבלה"
   },
   "sizeUnits": {
-    "message": "Units"
+    "message": "יחידות"
   },
   "sizeUnitsHint": {
-    "message": "Of sizes and speeds"
+    "message": "עבור גדלים ומהירויות"
   },
   "sizeUnitsBinary": {
     "message": "KiB, MiB, GiB (1024)"
@@ -1709,168 +1694,230 @@
     "message": "kB, MB, GB (1000)"
   },
   "badgeCount": {
-    "message": "Number shown"
+    "message": "המספר המוצג"
   },
   "badgeCountDownloading": {
-    "message": "Downloading"
+    "message": "מוריד"
   },
   "badgeCountSeeding": {
-    "message": "Seeding"
+    "message": "זורע"
   },
   "badgeCountAll": {
-    "message": "All torrents"
+    "message": "הכל"
   },
   "openSettings": {
-    "message": "Settings"
+    "message": "הגדרות"
   },
   "OV_CAT_STALLED": {
-    "message": "Stalled"
+    "message": "תקועים"
   },
   "OV_CAT_CHECKING": {
-    "message": "Checking"
+    "message": "בבדיקה"
   },
   "OV_CAT_MOVING": {
-    "message": "Moving"
+    "message": "מעביר"
   },
   "OV_CAT_ERRORED": {
-    "message": "Errored"
+    "message": "עם שגיאות"
   },
   "noCategory": {
-    "message": "Uncategorized"
+    "message": "ללא קטגוריה"
   },
   "category": {
-    "message": "Category"
+    "message": "קטגוריה"
   },
   "qbForced": {
-    "message": "forced"
+    "message": "מאולץ"
   },
   "qbMoving": {
-    "message": "Moving"
+    "message": "מעביר"
   },
   "qbAllocating": {
-    "message": "Allocating"
+    "message": "מקצה מקום"
   },
   "qbCheckingResumeData": {
-    "message": "Checking resume data"
+    "message": "בודק נתוני המשכה"
   },
   "qbMissingFiles": {
-    "message": "Missing files"
+    "message": "קבצים חסרים"
   },
   "forceStart": {
-    "message": "Force start"
+    "message": "אלץ התחלה"
   },
   "firstLastPiecePrio": {
-    "message": "Download first and last pieces first"
+    "message": "הורדת החתיכה הראשונה והאחרונה תחילה"
   },
   "superSeeding": {
-    "message": "Super seeding mode"
+    "message": "מצב זריעת־על"
   },
   "autoTMM": {
-    "message": "Automatic torrent management"
+    "message": "ניהול טורנט אוטומטי"
   },
   "contentLayout": {
-    "message": "Content layout"
+    "message": "סידור תוכן"
   },
   "contentLayoutOriginal": {
-    "message": "Original"
+    "message": "מקורי"
   },
   "contentLayoutSubfolder": {
-    "message": "Create subfolder"
+    "message": "יצירת תת־תיקייה"
   },
   "contentLayoutNoSubfolder": {
-    "message": "Don't create subfolder"
+    "message": "ללא תת־תיקייה"
   },
   "skipChecking": {
-    "message": "Skip hash check"
+    "message": "דילוג על בדיקת גיבוב"
   },
   "addToTopOfQueue": {
-    "message": "Add to top of queue"
+    "message": "הוספה לראש התור"
   },
   "availability": {
-    "message": "Availability"
+    "message": "זמינות"
   },
   "timeActive": {
-    "message": "Time active"
+    "message": "זמן פעילות"
   },
   "popularity": {
-    "message": "Popularity"
+    "message": "פופולריות"
   },
   "seedingTimeLimit": {
-    "message": "Seeding time limit"
-  },
-  "minutesUnit": {
-    "message": "min"
-  },
-  "limitGlobal": {
-    "message": "Global limit"
+    "message": "מגבלת זמן זריעה"
   },
   "limitNone": {
-    "message": "No limit"
-  },
-  "limitCustom": {
-    "message": "Custom"
-  },
-  "nextAnnounce": {
-    "message": "Next announce"
+    "message": "ללא הגבלה"
   },
   "contentPath": {
-    "message": "Content path"
+    "message": "נתיב התוכן"
   },
   "seedingTimeLimitEnabled": {
-    "message": "When seeding time reaches"
+    "message": "כאשר זמן הזריעה הכולל מגיע ל"
   },
   "seedingTimeHint": {
-    "message": "The total time the torrent has been seeding"
+    "message": "הזמן הכולל שבו הטורנט נזרע"
   },
   "shareLimitAction": {
-    "message": "Then"
+    "message": "ואז"
   },
   "shareLimitActionHint": {
-    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+    "message": "מה qBittorrent עושה כשטורנט מגיע לאחת המגבלות שלמעלה"
   },
   "shareActionStop": {
-    "message": "Stop torrent"
+    "message": "עצור טורנט"
   },
   "shareActionRemove": {
-    "message": "Remove torrent"
+    "message": "הסר טורנט"
   },
   "shareActionRemoveFiles": {
-    "message": "Remove torrent and its files"
+    "message": "הסר טורנט ואת קבציו"
   },
   "addToTopOfQueueHint": {
-    "message": "New torrents go before the ones already waiting"
+    "message": "טורנטים חדשים נכנסים לפני אלה שכבר ממתינים"
   },
   "autoTmmDefault": {
-    "message": "Automatic torrent management by default"
+    "message": "ניהול טורנטים אוטומטי כברירת מחדל"
   },
   "autoTmmHint": {
-    "message": "Torrents follow their category's folder; changing the category moves the files"
+    "message": "הטורנטים נשמרים בתיקיית הקטגוריה שלהם; שינוי הקטגוריה מעביר את הקבצים"
   },
   "contentLayoutHint": {
-    "message": "How the files of a new torrent are laid out in its folder"
+    "message": "כיצד מסודרים הקבצים של טורנט חדש בתיקייה שלו"
   },
   "queueingEnabled": {
-    "message": "Torrent queueing"
+    "message": "תור טורנטים"
   },
   "queueingHint": {
-    "message": "Only so many torrents run at once; the others wait"
+    "message": "רק מספר זה של טורנטים פועל בו־זמנית; השאר ממתינים"
   },
   "maxActiveTorrents": {
-    "message": "Max active torrents"
+    "message": "מספר מרבי של טורנטים פעילים"
   },
   "maxActiveTorrentsHint": {
-    "message": "Downloads and seeds together"
+    "message": "הורדות וזריעות יחד"
   },
   "ipFilter": {
-    "message": "IP filter"
+    "message": "מסנן IP"
   },
   "ipFilterEnable": {
-    "message": "Use an IP filter"
+    "message": "שימוש במסנן IP"
   },
   "ipFilterHint": {
-    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+    "message": "קובץ בשרת qBittorrent:‏ .dat,‏ .p2p או .p2b"
   },
   "ipFilterPath": {
-    "message": "Filter file"
+    "message": "קובץ מסנן"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "בעיית עוקבן"
+  },
+  "trackerError": {
+    "message": "שגיאת עוקבן"
+  },
+  "trackerWarning": {
+    "message": "אזהרת עוקבן"
+  },
+  "previewFiles": {
+    "message": "בחירת קבצים…"
+  },
+  "previewLoading": {
+    "message": "מאחזר את רשימת הקבצים…"
+  },
+  "previewNoPeers": {
+    "message": "אף עמית לא שלח את רשימת הקבצים. אפשר לנסות שוב מאוחר יותר, או להוסיף את הטורנט כמות שהוא"
+  },
+  "previewUnreadable": {
+    "message": "לא ניתן לקרוא את רשימת הקבצים של טורנט זה"
+  },
+  "categories": {
+    "message": "קטגוריות"
+  },
+  "categoriesHint": {
+    "message": "השינויים חלים מיד בשרת. הסרת קטגוריה משאירה את הטורנטים שלה, אך טורנטים בניהול אוטומטי מועברים כשהתיקייה שלה משתנה או נעלמת"
+  },
+  "categoryPath": {
+    "message": "תיקייה (ריק: בתוך תיקיית ברירת המחדל)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "הסר קטגוריה"
+  },
+  "categoryDuplicate": {
+    "message": "כבר קיימת קטגוריה בשם זה"
+  },
+  "noCategoriesYet": {
+    "message": "אין עדיין קטגוריות."
+  },
+  "previewChosen": {
+    "message": "$chosen$ מתוך $total$ קבצים",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "קישורי מגנט"
+  },
+  "magnetLinksHint": {
+    "message": "בלחיצה הראשונה על קישור מגנט, Firefox שואל באיזה יישום להשתמש: יש לבחור ב־qBittorrent Easy Client. אפשר לשנות זאת אחר כך בהגדרות של Firefox, תחת ״יישומים״"
+  },
+  "magnetClick": {
+    "message": "בלחיצה על קישור מגנט"
+  },
+  "magnetClickHint": {
+    "message": "הוספה מיידית משתמשת בתיקייה ובאפשרויות ברירת המחדל של השרת"
+  },
+  "magnetClickDialog": {
+    "message": "פתיחת חלון ההוספה"
+  },
+  "magnetClickAdd": {
+    "message": "הוספה מיידית"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "ז/ע"
   }
 }

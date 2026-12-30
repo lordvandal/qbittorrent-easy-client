@@ -4,6 +4,7 @@ import useRootStore from '../../hooks/useRootStore';
 import parseLabels from '../../tools/parseLabels';
 import type { SendFilesOptions } from '../../types/messages';
 import { getMessage } from '../../tools/i18n';
+import { kilobytesPerSecond } from '../../tools/format';
 
 /**
  * Read the add options off the form. Only a choice the user actually made is
@@ -40,7 +41,14 @@ export function readAddOptions(form: HTMLFormElement): SendFilesOptions | undefi
   }
   if (checked('skipChecking')) options.skipChecking = true;
   if (checked('firstLastPiecePrio')) options.firstLastPiecePrio = true;
-  if (checked('addToTopOfQueue')) options.addToTopOfQueue = true;
+  // Shown as the server has it: only a change from that is sent
+  const top = form.elements.namedItem('addToTopOfQueue') as HTMLInputElement | null;
+  if (top && top.checked !== top.defaultChecked) options.addToTopOfQueue = top.checked;
+
+  const downloadLimit = Math.trunc(Number(value('downloadLimit')));
+  if (downloadLimit > 0) options.downloadLimit = downloadLimit;
+  const uploadLimit = Math.trunc(Number(value('uploadLimit')));
+  if (uploadLimit > 0) options.uploadLimit = uploadLimit;
 
   return Object.keys(options).length ? options : undefined;
 }
@@ -50,20 +58,20 @@ export function readAddOptions(form: HTMLFormElement): SendFilesOptions | undefi
  * (category, content layout, hash check, piece order, queue position) where
  * the server is qBittorrent, Transmission's otherwise.
  */
-const AddOptions = observer(() => {
+const AddOptions = observer(({ open = false }: { open?: boolean }) => {
   const rootStore = useRootStore();
   const client = rootStore?.client;
   const features = client?.settings?.features;
   const isQb = Boolean(features?.categories);
+  const settings = client?.settings;
+  // What "default" means on this server, so there is something to compare with
+  const byDefault = (key: string) => `${getMessage('serverDefault')}: ${getMessage(key)}`;
   const canAddLabels = Boolean(features?.addLabels);
   const canDownloadInOrder = Boolean(features?.sequentialDownload);
-  const categories = ((client?.settings?.serverFolders ?? []) as { name?: string }[])
-    .map((folder) => folder.name ?? '')
-    .filter(Boolean)
-    .sort((a, b) => a.localeCompare(b));
+  const categories = (client?.settings?.categories ?? []).map((category) => category.name);
 
   return (
-    <details className="add-options">
+    <details className="add-options" open={open}>
       <summary>{getMessage('options')}</summary>
       <div className="add-options-grid">
         {isQb && (
@@ -82,7 +90,9 @@ const AddOptions = observer(() => {
         <label className="dialog-field">
           <span>{getMessage('addStartMode')}</span>
           <select name="startMode" defaultValue="">
-            <option value="">{getMessage('serverDefault')}</option>
+            <option value="">
+              {byDefault(settings?.startAddedTorrents === false ? 'OV_FL_PAUSED' : 'startNow')}
+            </option>
             <option value="start">{getMessage('startNow')}</option>
             <option value="paused">{getMessage('OV_FL_PAUSED')}</option>
           </select>
@@ -91,7 +101,9 @@ const AddOptions = observer(() => {
           <label className="dialog-field">
             <span>{getMessage('contentLayout')}</span>
             <select name="contentLayout" defaultValue="">
-              <option value="">{getMessage('serverDefault')}</option>
+              <option value="">
+                {byDefault(`contentLayout${settings?.contentLayoutDefault ?? 'Original'}`)}
+              </option>
               <option value="Original">{getMessage('contentLayoutOriginal')}</option>
               <option value="Subfolder">{getMessage('contentLayoutSubfolder')}</option>
               <option value="NoSubfolder">{getMessage('contentLayoutNoSubfolder')}</option>
@@ -112,7 +124,9 @@ const AddOptions = observer(() => {
           <label className="dialog-field">
             <span>{getMessage('sequentialDownload')}</span>
             <select name="sequentialDownload" defaultValue="">
-              <option value="">{getMessage('serverDefault')}</option>
+              <option value="">
+                {byDefault(settings?.sequentialDownloadDefault ? 'optionYes' : 'optionNo')}
+              </option>
               <option value="yes">{getMessage('optionYes')}</option>
               <option value="no">{getMessage('optionNo')}</option>
             </select>
@@ -124,6 +138,24 @@ const AddOptions = observer(() => {
             <input type="text" name="labels" />
           </label>
         )}
+        {isQb &&
+          (
+            [
+              ['downloadLimit', 'DT_DOWNLOAD_LIMIT'],
+              ['uploadLimit', 'DT_UPLOAD_LIMIT'],
+            ] as const
+          ).map(([name, label]) => (
+            <label key={name} className="dialog-field">
+              <span>{`${getMessage(label)} (${kilobytesPerSecond()})`}</span>
+              <input
+                type="number"
+                name={name}
+                min="0"
+                step="1"
+                placeholder={getMessage('limitNone')}
+              />
+            </label>
+          ))}
         {isQb && (
           <>
             <label className="dialog-check">
@@ -135,7 +167,11 @@ const AddOptions = observer(() => {
               <span>{getMessage('firstLastPiecePrio')}</span>
             </label>
             <label className="dialog-check">
-              <input type="checkbox" name="addToTopOfQueue" />
+              <input
+                type="checkbox"
+                name="addToTopOfQueue"
+                defaultChecked={settings?.addToTopOfQueue ?? false}
+              />
               <span>{getMessage('addToTopOfQueue')}</span>
             </label>
           </>

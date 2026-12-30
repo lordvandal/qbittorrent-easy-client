@@ -1,0 +1,1923 @@
+{
+  "appName": {
+    "message": "qBittorrent Easy Client"
+  },
+  "appDesc": {
+    "message": "अपने ब्राउज़र से qBittorrent सर्वर के टॉरेंट प्रबंधित करें: सूची, विवरण, फ़ाइलें, सहकर्मी, ट्रैकर और सीमाएँ"
+  },
+  "lang": {
+    "message": "hi"
+  },
+  "sizeList": {
+    "message": "[\"B\", \"kB\", \"MB\", \"GB\", \"TB\", \"PB\", \"EB\"]"
+  },
+  "sizePsList": {
+    "message": "[\"B/s\", \"kB/s\", \"MB/s\", \"GB/s\", \"TB/s\", \"PB/s\", \"EB/s\"]"
+  },
+  "timeOutList": {
+    "message": "[\"w\", \"d\", \"h\", \"m\", \"s\"]"
+  },
+  "OV_COL_NAME": {
+    "message": "नाम"
+  },
+  "OV_COL_ORDER": {
+    "message": "पंक्ति"
+  },
+  "OV_COL_SIZE": {
+    "message": "आकार"
+  },
+  "OV_COL_REMAINING": {
+    "message": "बचा हुआ"
+  },
+  "OV_COL_DONE": {
+    "message": "%"
+  },
+  "OV_COL_STATUS": {
+    "message": "स्थिति"
+  },
+  "OV_COL_SEEDS": {
+    "message": "स्रोत"
+  },
+  "OV_COL_PEERS": {
+    "message": "सहकर्मीं"
+  },
+  "OV_COL_SEEDS_PEERS": {
+    "message": "Seeds/Peers"
+  },
+  "OV_COL_DOWNSPD": {
+    "message": "डाउनलोड गति"
+  },
+  "OV_COL_UPSPD": {
+    "message": "अपलोड गति"
+  },
+  "OV_COL_ETA": {
+    "message": "बचा हुआ समय"
+  },
+  "OV_COL_UPPED": {
+    "message": "अपलोड"
+  },
+  "OV_COL_DOWNLOADED": {
+    "message": "डाउनलोडेड"
+  },
+  "OV_COL_SHARED": {
+    "message": "अनुपात"
+  },
+  "OV_COL_LABEL": {
+    "message": "उपनाम"
+  },
+  "OV_COL_DATE_ADDED": {
+    "message": "जोड़ा गया"
+  },
+  "OV_COL_DATE_COMPLETED": {
+    "message": "पूर्ण होने का समय"
+  },
+  "Actions": {
+    "message": "Actions"
+  },
+  "FI_COL_NAME": {
+    "message": "नाम"
+  },
+  "FI_COL_SIZE": {
+    "message": "आकार"
+  },
+  "FI_COL_PRIO": {
+    "message": "प्राथमिकता"
+  },
+  "OV_FL_SEEDING": {
+    "message": "स्रोत बना हुआ है"
+  },
+  "OV_CAT_ACTIVE": {
+    "message": "सक्रिय"
+  },
+  "OV_CAT_ALL": {
+    "message": "सभी"
+  },
+  "OV_CAT_COMPL": {
+    "message": "पूर्ण"
+  },
+  "OV_CAT_DL": {
+    "message": "डाउनलोड हो रहा है"
+  },
+  "OV_CAT_INACTIVE": {
+    "message": "निष्क्रिय"
+  },
+  "OV_FL_CHECKED": {
+    "message": "जाँच कर रहे हैं"
+  },
+  "OV_FL_DOWNLOADING": {
+    "message": "डाउनलोड हो रहा है"
+  },
+  "OV_FL_ERROR": {
+    "message": "त्रुटि"
+  },
+  "OV_FL_FINISHED": {
+    "message": "पूर्ण"
+  },
+  "OV_FL_PAUSED": {
+    "message": "रुका हुआ"
+  },
+  "OV_FL_QUEUED": {
+    "message": "कतारबद्ध"
+  },
+  "OV_FL_QUEUED_SEED": {
+    "message": "सीड हेतु पंक्तिबद्ध"
+  },
+  "OV_FL_STOPPED": {
+    "message": "रुका हुआ"
+  },
+  "OV_FL_STALLED": {
+    "message": "अवरुद्ध"
+  },
+  "MF_DONT": {
+    "message": "डाउनलोड न करें"
+  },
+  "MF_HIGH": {
+    "message": "उच्च"
+  },
+  "MF_LOW": {
+    "message": "कम"
+  },
+  "MF_NORMAL": {
+    "message": "सामान्य"
+  },
+  "ML_START": {
+    "message": "आरंभ"
+  },
+  "ML_STOP": {
+    "message": "रोकें"
+  },
+  "ML_FORCE_RECHECK": {
+    "message": "बलपूर्वक पुनर्जांच करें"
+  },
+  "ML_REMOVE": {
+    "message": "हटायें"
+  },
+  "ML_REMOVE_AND": {
+    "message": "Remove And"
+  },
+  "ML_DELETE_TORRENT": {
+    "message": "Delete .torrent"
+  },
+  "ML_DELETE_DATATORRENT": {
+    "message": "Delete .torrent + Data"
+  },
+  "MENU_UNLIMITED": {
+    "message": "असीमित"
+  },
+  "Open_file": {
+    "message": "टॉरेंट फाइल जोड़ें..."
+  },
+  "ST_CAPT_WEBUI": {
+    "message": "Web UI"
+  },
+  "MM_FILE_ADD_URL": {
+    "message": "टॉरेंट लिंक जोड़ें..."
+  },
+  "STM_TORRENTS_RESUMEALL": {
+    "message": "Resume All"
+  },
+  "STM_TORRENTS_PAUSEALL": {
+    "message": "सभी रोकें"
+  },
+  "DLG_BTN_CLOSE": {
+    "message": "बंद करें"
+  },
+  "DLG_BTN_CANCEL": {
+    "message": "रद्द करें"
+  },
+  "DLG_BTN_APPLY": {
+    "message": "लागू करें"
+  },
+  "DLG_SETTINGS_4_CONN_16": {
+    "message": "यूजरनेम"
+  },
+  "DLG_SETTINGS_4_CONN_18": {
+    "message": "पासवर्ड या API कुंजी"
+  },
+  "PRS_COL_IP": {
+    "message": "IP/Host"
+  },
+  "PRS_COL_CLIENT": {
+    "message": "क्लाइंट"
+  },
+  "PRS_COL_PORT": {
+    "message": "पोर्ट"
+  },
+  "defaultPath": {
+    "message": "डिफ़ॉल्ट फ़ोल्डर"
+  },
+  "add": {
+    "message": "जोड़ें"
+  },
+  "up": {
+    "message": "ऊपर करें"
+  },
+  "down": {
+    "message": "नीचे लाएँ"
+  },
+  "update": {
+    "message": "अद्यतन"
+  },
+  "torrentAdded": {
+    "message": "टॉरेंट जोड़ा गया!"
+  },
+  "unexpectedError": {
+    "message": "अनपेक्षित त्रुटि!"
+  },
+  "fileSizeError": {
+    "message": "File is too large"
+  },
+  "privateRedirect": {
+    "message": "The link leads to an address on a private network, so it was not followed."
+  },
+  "backupTooBig": {
+    "message": "This backup is too large for the browser's online storage. The one already there was kept."
+  },
+  "addInTorrentClient": {
+    "message": "qBittorrent में जोड़ें"
+  },
+  "currentDirectory": {
+    "message": "Current directory"
+  },
+  "openInTab": {
+    "message": "टैब में खोलें"
+  },
+  "optCtx": {
+    "message": "संदर्भ मेनू"
+  },
+  "backup": {
+    "message": "Backup"
+  },
+  "restore": {
+    "message": "Restore"
+  },
+  "restoreHint": {
+    "message": "Replaces all current settings."
+  },
+  "loadCurrentConfig": {
+    "message": "Load current config"
+  },
+  "configData": {
+    "message": "Configuration data"
+  },
+  "clickLoadConfig": {
+    "message": "Load the current config to see your settings."
+  },
+  "useSSL": {
+    "message": "Use SSL"
+  },
+  "path": {
+    "message": "पथ"
+  },
+  "hideSeedStatusItem": {
+    "message": "Hide seeding torrents"
+  },
+  "hideFinishStatusItem": {
+    "message": "Hide finished torrents"
+  },
+  "showSpeedGraph": {
+    "message": "Show speed graph"
+  },
+  "popupUpdateInterval": {
+    "message": "List refresh interval"
+  },
+  "showNotificationOnDownloadComplete": {
+    "message": "Notify when a download completes"
+  },
+  "displayActiveTorrentCountIcon": {
+    "message": "Show a number on the icon"
+  },
+  "backgroundUpdateInterval": {
+    "message": "Background refresh interval"
+  },
+  "selectDownloadCategoryOnAddItemFromContextMenu": {
+    "message": "Open “Downloading” after adding a torrent"
+  },
+  "treeViewContextMenu": {
+    "message": "Group folders as tree"
+  },
+  "showDefaultFolderContextMenuItem": {
+    "message": "Show \"Default path\" option"
+  },
+  "dirList": {
+    "message": "Download directories"
+  },
+  "dirListHint": {
+    "message": "Right-click a torrent link to choose destination"
+  },
+  "options": {
+    "message": "विकल्प"
+  },
+  "optSaveInCloud": {
+    "message": "Save to cloud"
+  },
+  "toRestore": {
+    "message": "Restore"
+  },
+  "optGetFromCloud": {
+    "message": "Get from cloud"
+  },
+  "optClearCloudStorage": {
+    "message": "Remove from cloud"
+  },
+  "confirmRestore": {
+    "message": "Are you sure you want to restore this configuration? This will overwrite all current settings."
+  },
+  "confirmClearCloud": {
+    "message": "Are you sure you want to clear the cloud backup?"
+  },
+  "showFileList": {
+    "message": "List of files"
+  },
+  "selectAll": {
+    "message": "सभी चुनें"
+  },
+  "refresh": {
+    "message": "ताज़ा करें"
+  },
+  "checkSettings": {
+    "message": "Check the settings"
+  },
+  "showFreeSpace": {
+    "message": "Show free disk space"
+  },
+  "freeSpace": {
+    "message": "Free space"
+  },
+  "startNow": {
+    "message": "अभी आरंभ करें"
+  },
+  "rename": {
+    "message": "नाम बदलें"
+  },
+  "renameText": {
+    "message": "फ़ाइल का नाम दर्ज करें"
+  },
+  "move": {
+    "message": "स्थान चुनें"
+  },
+  "moveNewPath": {
+    "message": "नया पथ दर्ज करें"
+  },
+  "guiPath": {
+    "message": "Web interface path"
+  },
+  "altSpeedEnable": {
+    "message": "अस्थायी गति सीमाएँ"
+  },
+  "torrentFileIsExists": {
+    "message": "टॉरेंट पहले से जोड़ा जा चुका है"
+  },
+  "reannounce": {
+    "message": "ट्रैकर से अधिक पीयर हेतु अनुरोध"
+  },
+  "extra": {
+    "message": "Extra"
+  },
+  "queueTop": {
+    "message": "पंक्ति में प्रथम"
+  },
+  "queueBottom": {
+    "message": "पंक्ति में अन्तिम"
+  },
+  "requireAuthentication": {
+    "message": "प्रमाणीकरण"
+  },
+  "badgeColor": {
+    "message": "Icon badge color"
+  },
+  "magnetUri": {
+    "message": "चुम्बकीय लिंक"
+  },
+  "copy": {
+    "message": "प्रतिलिपि बनाए"
+  },
+  "shortName": {
+    "message": "Short name (optional)"
+  },
+  "search": {
+    "message": "खोंजे"
+  },
+  "theme": {
+    "message": "Theme"
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "openOptions": {
+    "message": "सेटिंग्स खोलें"
+  },
+  "properties": {
+    "message": "सूचना"
+  },
+  "copyName": {
+    "message": "प्रतिलिपि बनाए: नाम"
+  },
+  "copyHash": {
+    "message": "प्रतिलिपि बनाए: hash"
+  },
+  "sessionTotals": {
+    "message": "वर्तमान सत्र"
+  },
+  "responseEmpty": {
+    "message": "Response is empty"
+  },
+  "clearSearch": {
+    "message": "खोज साफ़ करें"
+  },
+  "errorRetry": {
+    "message": "Retry"
+  },
+  "errorDetails": {
+    "message": "विवरण"
+  },
+  "speedGraph": {
+    "message": "Speed graph"
+  },
+  "optServer": {
+    "message": "Server"
+  },
+  "blocklist": {
+    "message": "अवरुद्ध सूची"
+  },
+  "blocklistUrl": {
+    "message": "Blocklist URL"
+  },
+  "peerFlags": {
+    "message": "फ्लैग"
+  },
+  "peerSettings": {
+    "message": "सहकर्मीं"
+  },
+  "peerLimitGlobal": {
+    "message": "सार्वभौम अधिकतम संपर्कों की संख्या"
+  },
+  "peerLimitPerTorrent": {
+    "message": "प्रति टॉरेंट अधिकतम संपर्कों की संख्या"
+  },
+  "seedRatioLimited": {
+    "message": "जब अनुपात तक पहुँचे"
+  },
+  "seedRatioLimit": {
+    "message": "Seed ratio limit"
+  },
+  "idleSeedingLimitEnabled": {
+    "message": "When inactive seeding time reaches"
+  },
+  "idleSeedingLimit": {
+    "message": "Idle limit"
+  },
+  "networkSettings": {
+    "message": "नेटवर्क"
+  },
+  "peerPort": {
+    "message": "श्रवण पोर्ट"
+  },
+  "portForwardingEnabled": {
+    "message": "मेरे रूटर से UPnP / NAT-PMP पोर्ट अग्रेषण का प्रयोग करो"
+  },
+  "encryption": {
+    "message": "एनक्रिप्शन"
+  },
+  "encryptionRequired": {
+    "message": "गोपनीयकरण आवश्यक है"
+  },
+  "encryptionPreferred": {
+    "message": "एन्क्रिप्शन को प्राथमिकता"
+  },
+  "encryptionTolerated": {
+    "message": "गोपनीयता का प्रयोग करें"
+  },
+  "dhtEnabled": {
+    "message": "ज्यादा सहकर्मियों को ढूँढने के लिए dht (विकेन्द्रित नेटवर्क) सक्षम करें"
+  },
+  "pexEnabled": {
+    "message": "ज्यादा सहकर्मियों को ढूँढने के लिए सहकर्मी आदान-प्रदान (PeX) सक्षम करें"
+  },
+  "lpdEnabled": {
+    "message": "ज्यादा सहकर्मियों को ढूँढने के लिए स्थानीय सहकर्मी खोज सक्षम करें"
+  },
+  "utpEnabled": {
+    "message": "Enable uTP"
+  },
+  "minutes": {
+    "message": "न्यूनतम"
+  },
+  "OV_CAT_NO_LABEL": {
+    "message": "उपनाम रहित"
+  },
+  "startAddedTorrents": {
+    "message": "जोड़ते ही आरंभ करें"
+  },
+  "trashOriginalTorrentFiles": {
+    "message": "बाद में .torrent फाइलें मिटा दें"
+  },
+  "incompleteDirSettings": {
+    "message": "Incomplete Downloads"
+  },
+  "incompleteDirEnabled": {
+    "message": "Use a separate folder"
+  },
+  "incompleteDir": {
+    "message": "Incomplete directory"
+  },
+  "renamePartialFiles": {
+    "message": "अपूर्ण फाइलों में .!qB एक्सटेंशन जोड़े"
+  },
+  "queueSettings": {
+    "message": "पंक्ति"
+  },
+  "downloadQueueEnabled": {
+    "message": "Limit download queue"
+  },
+  "downloadQueueSize": {
+    "message": "अधिकतम सक्रिय डाउनलोड"
+  },
+  "seedQueueEnabled": {
+    "message": "Limit seed queue"
+  },
+  "seedQueueSize": {
+    "message": "अधिकतम सक्रिय अपलोड"
+  },
+  "queueStalledEnabled": {
+    "message": "Consider idle after"
+  },
+  "queueStalledMinutes": {
+    "message": "Stalled timeout"
+  },
+  "altSpeedSchedule": {
+    "message": "दर की वैकल्पिक सीमाओं के लागू होने का समय निर्धारित करें"
+  },
+  "altSpeedTimeEnabled": {
+    "message": "Follow a schedule"
+  },
+  "altSpeedTimeBegin": {
+    "message": "से"
+  },
+  "altSpeedTimeEnd": {
+    "message": "को"
+  },
+  "altSpeedTimeDays": {
+    "message": "Active days"
+  },
+  "daySunday": {
+    "message": "Sun"
+  },
+  "dayMonday": {
+    "message": "Mon"
+  },
+  "dayTuesday": {
+    "message": "Tue"
+  },
+  "dayWednesday": {
+    "message": "Wed"
+  },
+  "dayThursday": {
+    "message": "Thu"
+  },
+  "dayFriday": {
+    "message": "Fri"
+  },
+  "daySaturday": {
+    "message": "Sat"
+  },
+  "scriptSettings": {
+    "message": "Scripts"
+  },
+  "scriptTorrentDoneEnabled": {
+    "message": "When a download completes"
+  },
+  "scriptTorrentDoneFilename": {
+    "message": "Script path"
+  },
+  "portTest": {
+    "message": "Check"
+  },
+  "portOpen": {
+    "message": "Connectable"
+  },
+  "portClosed": {
+    "message": "Firewalled"
+  },
+  "portTesting": {
+    "message": "Testing..."
+  },
+  "DT_TAB_INFO": {
+    "message": "जानकारी"
+  },
+  "DT_TAB_TRACKERS": {
+    "message": "ट्रैकर"
+  },
+  "DT_COMMENT": {
+    "message": "टिप्पणी"
+  },
+  "DT_CREATOR": {
+    "message": "Creator"
+  },
+  "DT_DATE_CREATED": {
+    "message": "Date Created"
+  },
+  "DT_PIECES": {
+    "message": "टुकड़े"
+  },
+  "DT_CORRUPT": {
+    "message": "Corrupt"
+  },
+  "DT_TIME_DOWNLOADING": {
+    "message": "Time Downloading"
+  },
+  "DT_TIME_SEEDING": {
+    "message": "Time Seeding"
+  },
+  "DT_WEBSEEDS": {
+    "message": "वेब सीड"
+  },
+  "DT_TRACKER_TIER": {
+    "message": "परत"
+  },
+  "DT_TRACKER_LIST": {
+    "message": "ट्रैकर"
+  },
+  "DT_TRACKER_LIST_HELP": {
+    "message": "One URL per line, blank line between tiers"
+  },
+  "DT_USE_GLOBAL": {
+    "message": "सीमाओं की सार्वभौम दर का प्रयोग करें"
+  },
+  "DT_CUSTOM": {
+    "message": "Custom"
+  },
+  "DT_UNLIMITED": {
+    "message": "असीमित"
+  },
+  "OV_COL_ACTIVITY": {
+    "message": "Last Active"
+  },
+  "OV_COL_STARTED": {
+    "message": "Started"
+  },
+  "OV_COL_EDITED": {
+    "message": "Edited"
+  },
+  "OV_COL_SIZE_WHEN_DONE": {
+    "message": "कुल आकर"
+  },
+  "DT_METADATA": {
+    "message": "Metadata"
+  },
+  "DT_PRIVATE": {
+    "message": "निजी"
+  },
+  "DT_PEERS_FROM": {
+    "message": "Peer Sources"
+  },
+  "DT_PEERS_FROM_TRACKER": {
+    "message": "ट्रैकर"
+  },
+  "DT_PEERS_FROM_DHT": {
+    "message": "डी एच टी"
+  },
+  "DT_PEERS_FROM_PEX": {
+    "message": "PEX"
+  },
+  "DT_PEERS_FROM_LPD": {
+    "message": "LPD"
+  },
+  "DT_PEERS_FROM_LTEP": {
+    "message": "LTEP"
+  },
+  "DT_PEERS_FROM_INCOMING": {
+    "message": "Incoming"
+  },
+  "DT_PEERS_FROM_CACHE": {
+    "message": "कैश"
+  },
+  "DT_DOWNLOAD_LIMIT": {
+    "message": "डाउनलोड सीमा"
+  },
+  "DT_UPLOAD_LIMIT": {
+    "message": "अपलोड सीमा"
+  },
+  "DT_ETA_IDLE": {
+    "message": "Idle Timeout"
+  },
+  "sessionStats": {
+    "message": "$active$ सक्रिय, $paused$ रुके हुए",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "paused": {
+        "content": "$2"
+      }
+    }
+  },
+  "scriptTorrentAddedEnabled": {
+    "message": "When a torrent is added"
+  },
+  "scriptTorrentAddedFilename": {
+    "message": "Script path (added)"
+  },
+  "scriptTorrentDoneSeedingEnabled": {
+    "message": "When seeding completes"
+  },
+  "scriptTorrentDoneSeedingFilename": {
+    "message": "Script path (done seeding)"
+  },
+  "sequentialDownload": {
+    "message": "क्रमबद्ध डाउनलोड करें"
+  },
+  "fileCount": {
+    "message": "File count"
+  },
+  "primaryMimeType": {
+    "message": "Content type"
+  },
+  "warningBasicAuthNoSsl": {
+    "message": "Warning: without SSL, your login and password are sent unencrypted over the network."
+  },
+  "backupIncludesCredentials": {
+    "message": "The backup includes your server login and password."
+  },
+  "restoreConnectionChanged": {
+    "message": "This backup changes the server connection: $changes$. Continue?",
+    "placeholders": {
+      "changes": {
+        "content": "$1"
+      }
+    }
+  },
+  "folderAlreadyExists": {
+    "message": "This folder is already in the list"
+  },
+  "restoreSkippedKeys": {
+    "message": "Ignored invalid values"
+  },
+  "notATorrentFile": {
+    "message": "This link is not a torrent file (the server returned a web page)"
+  },
+  "noTorrentCaptured": {
+    "message": "No torrent file was produced by this element"
+  },
+  "bandwidthGroup": {
+    "message": "Bandwidth group"
+  },
+  "noBandwidthGroup": {
+    "message": "No group"
+  },
+  "loading": {
+    "message": "लोड हो रहा है…"
+  },
+  "bandwidthGroups": {
+    "message": "Bandwidth groups"
+  },
+  "honorsSessionLimits": {
+    "message": "Honour session limits"
+  },
+  "noGroupsYet": {
+    "message": "No bandwidth groups yet"
+  },
+  "downloadFile": {
+    "message": "डाउनलोड"
+  },
+  "applyToShownFiles": {
+    "message": "दिखाई गई सभी फ़ाइलें"
+  },
+  "defaultTrackers": {
+    "message": "Default trackers"
+  },
+  "DT_PEER_LIMIT": {
+    "message": "प्रति टॉरेंट अधिकतम संपर्कों की संख्या"
+  },
+  "optDiagnostic": {
+    "message": "लॉग"
+  },
+  "diagnosticIntro": {
+    "message": "Recent warnings and errors, kept so you can report a problem. The server address and credentials are removed, but please read the report before sharing it."
+  },
+  "diagnosticEmpty": {
+    "message": "Nothing recorded yet."
+  },
+  "diagnosticCopied": {
+    "message": "Copied"
+  },
+  "diagnosticClear": {
+    "message": "Clear log"
+  },
+  "OV_FL_QUEUED_CHECK": {
+    "message": "प्रमाणीकरण हेतु पंक्तिबद्ध"
+  },
+  "addStartMode": {
+    "message": "जोड़ने पर"
+  },
+  "serverDefault": {
+    "message": "सर्वर का डिफ़ॉल्ट"
+  },
+  "knownDirectories": {
+    "message": "Used by torrents"
+  },
+  "OV_CAT_PAUSED": {
+    "message": "रुका हुआ"
+  },
+  "torrentErrorNoData": {
+    "message": "No data found. Make sure the drive holding the files is connected, then use \"बलपूर्वक पुनर्जांच करें\". To download again, start the torrent after the check."
+  },
+  "torrentErrorNoDataPaused": {
+    "message": "Paused because no data was found. Make sure the drive holding the files is connected, then use \"बलपूर्वक पुनर्जांच करें\" again. To download again, start the torrent."
+  },
+  "torrentErrorCorruptPiece": {
+    "message": "Piece #$piece$ is corrupt: use \"बलपूर्वक पुनर्जांच करें\".",
+    "placeholders": {
+      "piece": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorSave": {
+    "message": "Couldn't save '$path$': $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      },
+      "code": {
+        "content": "$3"
+      }
+    }
+  },
+  "torrentErrorMove": {
+    "message": "Couldn't move '$from$' to '$to$': $error$ ($code$)",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorMetainfo": {
+    "message": "Couldn't use the metainfo from '$path$' for '$magnet$': $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "magnet": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorResume": {
+    "message": "Couldn't save the resume file: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorPermission": {
+    "message": "Permission denied"
+  },
+  "torrentErrorNoSuchFile": {
+    "message": "No such file or directory"
+  },
+  "torrentErrorNoSpace": {
+    "message": "डिवाइस पर जगह नहीं बची"
+  },
+  "torrentErrorReadOnly": {
+    "message": "Read-only file system"
+  },
+  "torrentErrorIo": {
+    "message": "Input/output error"
+  },
+  "torrentErrorTooManyFiles": {
+    "message": "Too many open files"
+  },
+  "torrentErrorFileTooLarge": {
+    "message": "File too large"
+  },
+  "torrentErrorQuota": {
+    "message": "Disk quota exceeded"
+  },
+  "torrentErrorTrackerTimeout": {
+    "message": "ट्रैकर ने उत्तर नहीं दिया"
+  },
+  "torrentErrorTrackerConnect": {
+    "message": "ट्रैकर से कनेक्ट होना विफल"
+  },
+  "torrentErrorHttp": {
+    "message": "Tracker HTTP response $status$ ($text$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      },
+      "text": {
+        "content": "$2"
+      }
+    }
+  },
+  "torrentErrorUnregistered": {
+    "message": "Torrent not registered with the tracker: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "optSeeding": {
+    "message": "स्रोत बना हुआ है"
+  },
+  "seedTimeTitle": {
+    "message": "Stop seeding after a time, by tracker"
+  },
+  "seedTimeHint": {
+    "message": "A finished torrent is stopped once it has seeded this many hours. Each torrent is stopped only once: start it again and it is left alone. Checked every few minutes while the browser is open. Rules restored from a backup start switched off."
+  },
+  "seedTimeTracker": {
+    "message": "Tracker host or announce URL"
+  },
+  "seedTimeHours": {
+    "message": "Hours of seeding"
+  },
+  "seedTimeNone": {
+    "message": "No rule yet."
+  },
+  "seedTimeInvalidTracker": {
+    "message": "Enter a tracker host, such as tracker.example.org, or its announce URL."
+  },
+  "seedTimeInvalidHours": {
+    "message": "Enter a whole number of hours, from 1 to $max$.",
+    "placeholders": {
+      "max": {
+        "content": "$1",
+        "example": "8760"
+      }
+    }
+  },
+  "seedTimeDuplicate": {
+    "message": "There is already a rule for this tracker."
+  },
+  "seedTimeConfirmStop": {
+    "message": "Torrents that have already seeded this long will be stopped now: $count$. Continue?",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "seedTimeConfirmUnknown": {
+    "message": "The server could not be reached to count them, but torrents that have already seeded this long will be stopped. Continue?"
+  },
+  "seedTimeRuleHours": {
+    "message": "after $hours$ h",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "seedTimeLimitReached": {
+    "message": "Seeding stopped: time limit reached"
+  },
+  "andMore": {
+    "message": "and $count$ more",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "torrentErrorTrackerProtocol": {
+    "message": "Could not connect to the tracker over $protocol$",
+    "placeholders": {
+      "protocol": {
+        "content": "$1",
+        "example": "IPv4"
+      }
+    }
+  },
+  "torrentErrorUnknown": {
+    "message": "अज्ञात त्रुटि"
+  },
+  "navExtension": {
+    "message": "सामान्य"
+  },
+  "navTools": {
+    "message": "साधन"
+  },
+  "navConnection": {
+    "message": "कनेक्शन"
+  },
+  "navDisplay": {
+    "message": "पद्धति"
+  },
+  "navNotifications": {
+    "message": "Notifications"
+  },
+  "navDownloads": {
+    "message": "डाउनलोड"
+  },
+  "navSpeed": {
+    "message": "गति"
+  },
+  "settingsSearch": {
+    "message": "सेटिंग्स में खोजें"
+  },
+  "settingsNoResult": {
+    "message": "No setting matches “$query$”.",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "theme"
+      }
+    }
+  },
+  "save": {
+    "message": "सहेंजें"
+  },
+  "settingsSaved": {
+    "message": "Saved"
+  },
+  "settingsChangedCount": {
+    "message": "Changed settings: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "settingChanged": {
+    "message": "changed"
+  },
+  "saveFirst": {
+    "message": "पहले अपने बदलाव सहेजें"
+  },
+  "numberRange": {
+    "message": "Enter a whole number from $min$ to $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "numberRangeDecimal": {
+    "message": "Enter a number from $min$ to $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "increase": {
+    "message": "Increase"
+  },
+  "decrease": {
+    "message": "Decrease"
+  },
+  "showPassword": {
+    "message": "पासवर्ड दिखाएँ"
+  },
+  "hidePassword": {
+    "message": "पासवर्ड छिपाएँ"
+  },
+  "removeItem": {
+    "message": "Remove $name$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "/data/films"
+      }
+    }
+  },
+  "seconds": {
+    "message": "से०"
+  },
+  "panelAccount": {
+    "message": "प्रमाणीकरण"
+  },
+  "panelPaths": {
+    "message": "Paths"
+  },
+  "panelWindow": {
+    "message": "Window"
+  },
+  "panelTorrentList": {
+    "message": "स्थानांतरण सूची"
+  },
+  "panelBackground": {
+    "message": "In the background"
+  },
+  "panelIcon": {
+    "message": "Extension icon"
+  },
+  "panelAdding": {
+    "message": "Adding torrents"
+  },
+  "panelLimits": {
+    "message": "सीमाएँ"
+  },
+  "panelPort": {
+    "message": "कनेक्शन"
+  },
+  "panelDiscovery": {
+    "message": "निजता"
+  },
+  "panelRunProgram": {
+    "message": "Run a program"
+  },
+  "panelLog": {
+    "message": "लॉग"
+  },
+  "addressAndPort": {
+    "message": "Address and port"
+  },
+  "addressMissing": {
+    "message": "Enter the address of the server."
+  },
+  "rpcPath": {
+    "message": "Base path"
+  },
+  "scheduleRange": {
+    "message": "Start and end"
+  },
+  "folderPath": {
+    "message": "Path on the server"
+  },
+  "foldersEmpty": {
+    "message": "No folder yet: the context menu adds to the default folder."
+  },
+  "restorePlaceholder": {
+    "message": "Paste a backup here."
+  },
+  "groupDuplicate": {
+    "message": "There is already a group with this name."
+  },
+  "groupSpeedInvalid": {
+    "message": "Enter speeds as whole numbers, or leave the field empty for no limit."
+  },
+  "addressHint": {
+    "message": "IP or host name. The port is 8080 by default."
+  },
+  "sslHint": {
+    "message": "Encrypts the exchanges with the server"
+  },
+  "authHint": {
+    "message": "For an API key (qBittorrent 5.2+), leave the username empty and paste the key as the password"
+  },
+  "rpcPathHint": {
+    "message": "Empty by default. Set it when qBittorrent is behind a reverse proxy, in a subfolder"
+  },
+  "webPathHint": {
+    "message": "To open the web interface from the extension. Empty opens the base path"
+  },
+  "themeHint": {
+    "message": "Light, dark, or the same as the system"
+  },
+  "speedGraphHint": {
+    "message": "At the top of the window"
+  },
+  "freeSpaceHint": {
+    "message": "At the bottom of the window"
+  },
+  "hideSeedingHint": {
+    "message": "They stay active, but are no longer in the list"
+  },
+  "hideFinishedHint": {
+    "message": "To see only what is in progress"
+  },
+  "uiIntervalHint": {
+    "message": "Shorter: a livelier list, but more work for the server"
+  },
+  "notifyDoneHint": {
+    "message": "A browser notification"
+  },
+  "bgIntervalHint": {
+    "message": "While the extension window is closed"
+  },
+  "badgeHint": {
+    "message": "On the icon, in the browser toolbar"
+  },
+  "treeViewHint": {
+    "message": "Submenus instead of a single list"
+  },
+  "defaultFolderHint": {
+    "message": "Adds the server's own folder to the list"
+  },
+  "openDownloadsHint": {
+    "message": "Shows this category each time a torrent is added"
+  },
+  "startAddedHint": {
+    "message": "Otherwise, new torrents wait stopped"
+  },
+  "trashHint": {
+    "message": "Once the torrent has been added"
+  },
+  "incompleteHint": {
+    "message": "Files are moved when the download is complete"
+  },
+  "partHint": {
+    "message": "To recognize unfinished files"
+  },
+  "downloadQueueHint": {
+    "message": "How many torrents download at the same time"
+  },
+  "seedQueueHint": {
+    "message": "How many torrents seed at the same time"
+  },
+  "stalledHint": {
+    "message": "An idle torrent gives up its place in the queue"
+  },
+  "ratioHint": {
+    "message": "At 2, you have uploaded twice the size of the torrent"
+  },
+  "idleHint": {
+    "message": "When nobody is downloading it anymore"
+  },
+  "peerPortHint": {
+    "message": "To be opened on your router"
+  },
+  "upnpHint": {
+    "message": "Opens the port on your router automatically"
+  },
+  "utpHint": {
+    "message": "Gives way to your other uses of the connection"
+  },
+  "peerGlobalHint": {
+    "message": "For all torrents together"
+  },
+  "peerTorrentHint": {
+    "message": "Connections for a single torrent"
+  },
+  "encryptionHint": {
+    "message": "For the exchanges with other peers"
+  },
+  "dhtHint": {
+    "message": "Finds peers without a tracker"
+  },
+  "pexHint": {
+    "message": "Peers pass on their contacts to each other"
+  },
+  "lpdHint": {
+    "message": "Finds peers on your local network"
+  },
+  "scheduleHint": {
+    "message": "Turns on the temporary speed limit at set times"
+  },
+  "scheduleRangeHint": {
+    "message": "Can run past midnight"
+  },
+  "groupsHint": {
+    "message": "One limit shared by several torrents"
+  },
+  "scriptHint": {
+    "message": "Path on the server's machine"
+  },
+  "language": {
+    "message": "भाषा"
+  },
+  "languageBrowser": {
+    "message": "Browser language"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "layoutHint": {
+    "message": "A table, or two lines per torrent with its speeds"
+  },
+  "layoutClassic": {
+    "message": "Classic"
+  },
+  "layoutModern": {
+    "message": "Modern"
+  },
+  "sortBy": {
+    "message": "क्रमबद्ध करें"
+  },
+  "sortAscending": {
+    "message": "आरोही"
+  },
+  "sortDescending": {
+    "message": "अवरोही"
+  },
+  "sortProgress": {
+    "message": "प्रगति"
+  },
+  "selectedCount": {
+    "message": "चयनित: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noMatchingTorrents": {
+    "message": "कोई टॉरेंट मेल नहीं खाता"
+  },
+  "startListed": {
+    "message": "दिखाए गए टॉरेंट फिर शुरू करें: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopListed": {
+    "message": "दिखाए गए टॉरेंट विराम करें: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sequentialDownloadHint": {
+    "message": "New torrents download in order, so a video can play before it is complete"
+  },
+  "optionYes": {
+    "message": "हाँ"
+  },
+  "optionNo": {
+    "message": "नहीं"
+  },
+  "portNotTested": {
+    "message": "Could not be tested"
+  },
+  "preferredTransports": {
+    "message": "सहकर्मी कनेक्शन की पद्धति"
+  },
+  "preferredTransportsHint": {
+    "message": "uTP gives way to your other uses of the connection, TCP does not"
+  },
+  "transportUtpFirst": {
+    "message": "uTP first"
+  },
+  "transportTcpFirst": {
+    "message": "TCP first"
+  },
+  "transportUtpOnly": {
+    "message": "uTP only"
+  },
+  "transportTcpOnly": {
+    "message": "TCP only"
+  },
+  "DT_TRACKER_COMPLETED": {
+    "message": "पूर्ण"
+  },
+  "DT_TRACKER_LAST": {
+    "message": "Last contact"
+  },
+  "DT_TRACKER_NEXT": {
+    "message": "Next contact"
+  },
+  "peerPortRandomOnStart": {
+    "message": "Random port at startup"
+  },
+  "peerPortRandomHint": {
+    "message": "The port changes each time the server starts, so it cannot be opened by hand on your router"
+  },
+  "severalTorrents": {
+    "message": "This page offers several torrents. Open it and choose the right one"
+  },
+  "torrentLoginNeeded": {
+    "message": "This site seems to ask for a login. Sign in there, then try again"
+  },
+  "torrentRefused": {
+    "message": "The site refused to give the torrent (error $status$). Open the link once in a tab, then try again",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "403"
+      }
+    }
+  },
+  "reloadPageFirst": {
+    "message": "Reload the page, then try again"
+  },
+  "setSpeedLimit": {
+    "message": "गति सीमा निर्धारित करें"
+  },
+  "removeSpeedLimit": {
+    "message": "सीमा हटाएँ"
+  },
+  "altSpeedDisable": {
+    "message": "अस्थायी गति सीमाएँ बंद करें"
+  },
+  "sessionShort": {
+    "message": "सत्र"
+  },
+  "diskSpace": {
+    "message": "Disk space"
+  },
+  "diskSpaceHint": {
+    "message": "The share of free space under which to warn"
+  },
+  "diskSpaceLow": {
+    "message": "डिस्क में जगह कम है"
+  },
+  "diskSpaceCritical": {
+    "message": "डिस्क लगभग भर गई है"
+  },
+  "diskLowHint": {
+    "message": "In orange at the bottom of the window. 0: never"
+  },
+  "diskCriticalHint": {
+    "message": "In red at the bottom of the window. 0: never"
+  },
+  "diskSpaceNotification": {
+    "message": "Notify when space runs out"
+  },
+  "diskSpaceNotificationHint": {
+    "message": "Once for each limit"
+  },
+  "torrentAddress": {
+    "message": "टॉरेंट फ़ाइल का पता या मैगनेट लिंक"
+  },
+  "labelsHint": {
+    "message": "अल्पविराम से अलग करें"
+  },
+  "removeOne": {
+    "message": "टॉरेंट हटाएँ?"
+  },
+  "removeMany": {
+    "message": "टॉरेंट हटाएँ?"
+  },
+  "removeDataOne": {
+    "message": "टॉरेंट और उसकी फ़ाइलें हटाएँ?"
+  },
+  "removeDataMany": {
+    "message": "टॉरेंट और उनकी फ़ाइलें हटाएँ?"
+  },
+  "removeKeepsData": {
+    "message": "डाउनलोड की गई फ़ाइलें सर्वर पर रहेंगी।"
+  },
+  "removeErasesData": {
+    "message": "डाउनलोड किया गया सारा डेटा सर्वर से मिटा दिया जाएगा।"
+  },
+  "folder": {
+    "message": "फोल्डर"
+  },
+  "groupTransfer": {
+    "message": "अंतरण"
+  },
+  "groupDates": {
+    "message": "तिथियाँ"
+  },
+  "groupContent": {
+    "message": "सामग्री"
+  },
+  "groupSpeed": {
+    "message": "गति और कनेक्शन"
+  },
+  "partOf": {
+    "message": "$part$ of $whole$",
+    "placeholders": {
+      "part": {
+        "content": "$1"
+      },
+      "whole": {
+        "content": "$2"
+      }
+    }
+  },
+  "toDownload": {
+    "message": "To download"
+  },
+  "noMatchingFiles": {
+    "message": "कोई फ़ाइल मेल नहीं खाती"
+  },
+  "mixedPriority": {
+    "message": "मिश्रित"
+  },
+  "setupBackupTitle": {
+    "message": "Restore your settings?"
+  },
+  "setupBackupHint": {
+    "message": "Your browser holds an online backup of this extension. You can pick up right where you left off."
+  },
+  "setupBackupServer": {
+    "message": "Your server, with its username and password"
+  },
+  "setupBackupPrefs": {
+    "message": "Your preferences"
+  },
+  "setupBackupPrefsHint": {
+    "message": "Display, notifications, context menu and folders"
+  },
+  "setupManual": {
+    "message": "Set up by hand"
+  },
+  "setupStepBackup": {
+    "message": "Your backup"
+  },
+  "setupStepAddress": {
+    "message": "पता"
+  },
+  "setupStepReady": {
+    "message": "All set"
+  },
+  "setupAddressTitle": {
+    "message": "आपका सर्वर कहाँ है?"
+  },
+  "setupAddressIntro": {
+    "message": "qBittorrent चल रहा होना चाहिए और उसका वेब इंटरफ़ेस चालू होना चाहिए।"
+  },
+  "setupAddressLabel": {
+    "message": "qBittorrent address"
+  },
+  "setupAddressHint": {
+    "message": "Paste the address you open in your browser to see the qBittorrent Web UI. The port and the path are worked out for you."
+  },
+  "setupContinue": {
+    "message": "Continue"
+  },
+  "setupBack": {
+    "message": "Back"
+  },
+  "setupConnecting": {
+    "message": "Connecting…"
+  },
+  "setupConnect": {
+    "message": "कनेक्ट करें"
+  },
+  "setupAccountTitle": {
+    "message": "Your server is protected"
+  },
+  "setupAccountHint": {
+    "message": "$server$ asks for the username and password of the qBittorrent Web UI, or an API key.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupReadyTitle": {
+    "message": "कनेक्ट हो गया"
+  },
+  "setupReadyHint": {
+    "message": "$server$ answers. Choose how to show your torrents; you can change it later.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupKeepBackup": {
+    "message": "Keep an online backup"
+  },
+  "setupKeepBackupHint": {
+    "message": "Your settings, password included, will be stored in your browser account for your other computers."
+  },
+  "setupOpenList": {
+    "message": "टॉरेंट देखें"
+  },
+  "setupUnreachable": {
+    "message": "इस पते से कोई उत्तर नहीं मिला"
+  },
+  "setupUnreachableHint": {
+    "message": "Check the address and the port, and that qBittorrent is running."
+  },
+  "setupCertificateHint": {
+    "message": "If your server uses a certificate of its own, open this address in a tab and accept it first."
+  },
+  "setupDenied": {
+    "message": "The server refuses this computer"
+  },
+  "setupDeniedHint": {
+    "message": "qBittorrent refuses this computer, maybe after failed logins: wait, or check the ban settings of its Web UI."
+  },
+  "setupHostRefused": {
+    "message": "The server refuses this name"
+  },
+  "setupHostRefusedHint": {
+    "message": "Turn off Host header validation in the Web UI settings of qBittorrent, or add this name to its server domains."
+  },
+  "setupNotTransmission": {
+    "message": "यह qBittorrent नहीं है"
+  },
+  "setupNotTransmissionHint": {
+    "message": "Something answers at this address, but it is not qBittorrent. Check the port and the path."
+  },
+  "setupWrongAccount": {
+    "message": "उपयोगकर्ता नाम या पासवर्ड गलत है"
+  },
+  "setupWrongAccountHint": {
+    "message": "Use the Web UI username and password set in qBittorrent, or an API key with an empty username."
+  },
+  "setupBackupFailed": {
+    "message": "The online backup could not be saved. You can try again in the settings."
+  },
+  "downloadSpeedLimitEnabled": {
+    "message": "डाउनलोड गति सीमित करें"
+  },
+  "downloadSpeedLimit": {
+    "message": "डाउनलोड सीमा"
+  },
+  "uploadSpeedLimitEnabled": {
+    "message": "अपलोड गति सीमित करें"
+  },
+  "uploadSpeedLimit": {
+    "message": "अपलोड सीमा"
+  },
+  "speedLimitHint": {
+    "message": "For all torrents together, while the alternative limits are off"
+  },
+  "globalSpeedLimits": {
+    "message": "सार्वभौम गति सीमा"
+  },
+  "globalSpeedLimitsHint": {
+    "message": "qBittorrent keeps its limits in KiB/s"
+  },
+  "altSpeedLimits": {
+    "message": "गति की वैकल्पिक सीमायें"
+  },
+  "altSpeedLimitsHint": {
+    "message": "A second pair of limits, switched on by hand or by the schedule below"
+  },
+  "altSpeedEnabled": {
+    "message": "Use the alternative limits now"
+  },
+  "altSpeedEnabledHint": {
+    "message": "Also the gauge button of the toolbar"
+  },
+  "altDownloadSpeedLimit": {
+    "message": "Alternative download limit"
+  },
+  "altUploadSpeedLimit": {
+    "message": "Alternative upload limit"
+  },
+  "altSpeedValueHint": {
+    "message": "0 का अर्थ असीमित हो"
+  },
+  "sizeUnits": {
+    "message": "Units"
+  },
+  "sizeUnitsHint": {
+    "message": "Of sizes and speeds"
+  },
+  "sizeUnitsBinary": {
+    "message": "KiB, MiB, GiB (1024)"
+  },
+  "sizeUnitsDecimal": {
+    "message": "kB, MB, GB (1000)"
+  },
+  "badgeCount": {
+    "message": "Number shown"
+  },
+  "badgeCountDownloading": {
+    "message": "डाउनलोड हो रहा है"
+  },
+  "badgeCountSeeding": {
+    "message": "स्रोत बना हुआ है"
+  },
+  "badgeCountAll": {
+    "message": "सभी"
+  },
+  "openSettings": {
+    "message": "सेटिंग"
+  },
+  "OV_CAT_STALLED": {
+    "message": "अवरुद्ध"
+  },
+  "OV_CAT_CHECKING": {
+    "message": "जाँच कर रहे हैं"
+  },
+  "OV_CAT_MOVING": {
+    "message": "स्थानांतरित कर रहा है"
+  },
+  "OV_CAT_ERRORED": {
+    "message": "त्रुटिपूर्ण"
+  },
+  "noCategory": {
+    "message": "अश्रेणित"
+  },
+  "category": {
+    "message": "श्रेणी"
+  },
+  "qbForced": {
+    "message": "बलपूर्वक"
+  },
+  "qbMoving": {
+    "message": "स्थानांतरित कर रहा है"
+  },
+  "qbAllocating": {
+    "message": "Allocating"
+  },
+  "qbCheckingResumeData": {
+    "message": "प्रारम्भ करनें की जानकारी को जांचा जा रहा है"
+  },
+  "qbMissingFiles": {
+    "message": "अनुपस्थित फाइलें"
+  },
+  "forceStart": {
+    "message": "Force start"
+  },
+  "firstLastPiecePrio": {
+    "message": "प्रथम व अंतिम खण्ड सबसे पहले डाउनलोड करें"
+  },
+  "superSeeding": {
+    "message": "महास्रोत रीति"
+  },
+  "autoTMM": {
+    "message": "स्वतः टाॅरेंट प्रबन्धन"
+  },
+  "contentLayout": {
+    "message": "सामग्री का अभिविन्यास"
+  },
+  "contentLayoutOriginal": {
+    "message": "मूल"
+  },
+  "contentLayoutSubfolder": {
+    "message": "उपफोल्डर बनायें"
+  },
+  "contentLayoutNoSubfolder": {
+    "message": "उपफोल्डर न बनायें"
+  },
+  "skipChecking": {
+    "message": "हैश जाँच छोड़ें"
+  },
+  "addToTopOfQueue": {
+    "message": "कतार में सबसे ऊपर रखा"
+  },
+  "availability": {
+    "message": "उपलब्धता"
+  },
+  "timeActive": {
+    "message": "सक्रिय काल"
+  },
+  "popularity": {
+    "message": "Popularity"
+  },
+  "seedingTimeLimit": {
+    "message": "सीडिंग समय सीमा"
+  },
+  "limitNone": {
+    "message": "असीमित"
+  },
+  "contentPath": {
+    "message": "Content path"
+  },
+  "seedingTimeLimitEnabled": {
+    "message": "When seeding time reaches"
+  },
+  "seedingTimeHint": {
+    "message": "The total time the torrent has been seeding"
+  },
+  "shareLimitAction": {
+    "message": "फिर"
+  },
+  "shareLimitActionHint": {
+    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+  },
+  "shareActionStop": {
+    "message": "Stop torrent"
+  },
+  "shareActionRemove": {
+    "message": "टॉरेंट को हटायें"
+  },
+  "shareActionRemoveFiles": {
+    "message": "टॉरेंट और उसकी फाइलों को हटायें"
+  },
+  "addToTopOfQueueHint": {
+    "message": "New torrents go before the ones already waiting"
+  },
+  "autoTmmDefault": {
+    "message": "स्वतः टाॅरेंट प्रबन्धन"
+  },
+  "autoTmmHint": {
+    "message": "Torrents follow their category's folder; changing the category moves the files"
+  },
+  "contentLayoutHint": {
+    "message": "How the files of a new torrent are laid out in its folder"
+  },
+  "queueingEnabled": {
+    "message": "टॉरेंट पंक्तिबद्धीकरण"
+  },
+  "queueingHint": {
+    "message": "Only so many torrents run at once; the others wait"
+  },
+  "maxActiveTorrents": {
+    "message": "अधिकतम सक्रिय टॉरेंट"
+  },
+  "maxActiveTorrentsHint": {
+    "message": "Downloads and seeds together"
+  },
+  "ipFilter": {
+    "message": "Ip फिल्टर करना"
+  },
+  "ipFilterEnable": {
+    "message": "Ip फिल्टर करना"
+  },
+  "ipFilterHint": {
+    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+  },
+  "ipFilterPath": {
+    "message": "फिल्टर पथ (.dat, .p2p, .p2b)"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "ट्रैकर में समस्या"
+  },
+  "trackerError": {
+    "message": "ट्रैकर त्रुटि"
+  },
+  "trackerWarning": {
+    "message": "ट्रैकर चेतावनी"
+  },
+  "previewFiles": {
+    "message": "फ़ाइलें चुनें…"
+  },
+  "previewLoading": {
+    "message": "फ़ाइल सूची लाई जा रही है…"
+  },
+  "previewNoPeers": {
+    "message": "किसी सहकर्मी ने फ़ाइल सूची नहीं भेजी। बाद में फिर कोशिश करें, या टॉरेंट को ऐसे ही जोड़ें"
+  },
+  "previewUnreadable": {
+    "message": "इस टॉरेंट की फ़ाइल सूची पढ़ी नहीं जा सकती"
+  },
+  "categories": {
+    "message": "श्रेणियाँ"
+  },
+  "categoriesHint": {
+    "message": "Changed on the server at once. Removing one keeps its torrents, but those on automatic management move when a category's folder changes or goes"
+  },
+  "categoryPath": {
+    "message": "फ़ोल्डर (खाली: डिफ़ॉल्ट फ़ोल्डर के अंदर)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "श्रेणी हटायें"
+  },
+  "categoryDuplicate": {
+    "message": "इस नाम की श्रेणी पहले से मौजूद है"
+  },
+  "noCategoriesYet": {
+    "message": "अभी कोई श्रेणी नहीं है।"
+  },
+  "previewChosen": {
+    "message": "$total$ में से $chosen$ फ़ाइलें",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "मैगनेट लिंक"
+  },
+  "magnetLinksHint": {
+    "message": "Firefox asks which application to use the first time a magnet is clicked: choose qBittorrent Easy Client. Later it can be changed in Firefox's own settings, under Applications"
+  },
+  "magnetClick": {
+    "message": "मैगनेट लिंक पर क्लिक करने पर"
+  },
+  "magnetClickHint": {
+    "message": "Added at once, it uses the server's default folder and options"
+  },
+  "magnetClickDialog": {
+    "message": "जोड़ने की विंडो खोलें"
+  },
+  "magnetClickAdd": {
+    "message": "तुरंत जोड़ें"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/P"
+  }
+}

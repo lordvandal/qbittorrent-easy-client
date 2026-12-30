@@ -72,6 +72,17 @@ function transformManifest(manifest, browser, env = process.env) {
   // its own (its CSRF guard), and every request of an add-on carries the
   // add-on's origin. The add-on rewrites the Origin and Referer of its own
   // requests to the server's API, and of nothing else (src/bg/qbittorrent/originFix.ts)
+  // Clicking a magnet link anywhere: Firefox offers the add-on among the
+  // applications for it. The page opens the add window with the link in it,
+  // and adds nothing by itself. Chrome has no such key
+  result.protocol_handlers = [
+    {
+      protocol: 'magnet',
+      name: 'qBittorrent Easy Client',
+      uriTemplate: '/index.html?magnet=%s',
+    },
+  ];
+
   result.permissions = [...manifest.permissions, 'clipboardWrite', 'webRequestBlocking'];
 
   return result;

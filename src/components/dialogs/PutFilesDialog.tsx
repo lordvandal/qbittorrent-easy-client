@@ -12,6 +12,8 @@ import { MAX_FETCH_SIZE, TORRENT_ADD_FAILED } from '../../constants';
 import type { Folder } from '../../types/bg';
 import withoutEllipsis from '../../tools/withoutEllipsis';
 import { getMessage } from '../../tools/i18n';
+import FilePicker from './FilePicker';
+import { listTorrentFiles } from '../../tools/infoHash';
 import AddOptions, { readAddOptions } from './AddOptions';
 import type { SendFilesOptions } from '../../types/messages';
 
@@ -42,6 +44,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
   const hasDirectorySelect = folders.length > 0;
   const autoSubmittedRef = useRef(false);
   const [sending, setSending] = useState(false);
+  const choice = useRef<Pick<SendFilesOptions, 'filesUnwanted' | 'fileCount'> | null>(null);
   const handleClose = useDialogClose(dialogStore);
 
   const handleSubmit = useCallback(
@@ -58,6 +61,9 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
           if (choice.kind === 'path') directory = choice.path;
         }
         options = readAddOptions(form);
+        if (choice.current && dialogStore.files.length === 1) {
+          options = { ...options, ...choice.current };
+        }
       }
 
       // Same size cap as the tab-fetch path: oversized files would be read
@@ -157,6 +163,19 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
           <p className="dialog-subject" title={subject}>
             {subject}
           </p>
+          {hasDirectorySelect && files.length === 1 && (
+            <FilePicker
+              source={files[0].name}
+              load={async () => {
+                const listed = listTorrentFiles(new Uint8Array(await files[0].arrayBuffer()));
+                if (!listed) throw new Error(getMessage('previewUnreadable'));
+                return listed;
+              }}
+              onChange={(value) => {
+                choice.current = value;
+              }}
+            />
+          )}
           {directorySelect}
           {hasDirectorySelect && <AddOptions />}
         </div>

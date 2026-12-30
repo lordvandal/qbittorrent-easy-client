@@ -1,0 +1,1923 @@
+{
+  "appName": {
+    "message": "qBittorrent Easy Client"
+  },
+  "appDesc": {
+    "message": "Gestioneu els torrents del vostre servidor qBittorrent des del navegador: llista, detalls, fitxers, clients, rastrejadors i límits"
+  },
+  "lang": {
+    "message": "ca"
+  },
+  "sizeList": {
+    "message": "[\"B\", \"kB\", \"MB\", \"GB\", \"TB\", \"PB\", \"EB\"]"
+  },
+  "sizePsList": {
+    "message": "[\"B/s\", \"kB/s\", \"MB/s\", \"GB/s\", \"TB/s\", \"PB/s\", \"EB/s\"]"
+  },
+  "timeOutList": {
+    "message": "[\"w\", \"d\", \"h\", \"m\", \"s\"]"
+  },
+  "OV_COL_NAME": {
+    "message": "Nom"
+  },
+  "OV_COL_ORDER": {
+    "message": "Posa a la cua"
+  },
+  "OV_COL_SIZE": {
+    "message": "Mida"
+  },
+  "OV_COL_REMAINING": {
+    "message": "Restant"
+  },
+  "OV_COL_DONE": {
+    "message": "%"
+  },
+  "OV_COL_STATUS": {
+    "message": "Estat"
+  },
+  "OV_COL_SEEDS": {
+    "message": "Llavors"
+  },
+  "OV_COL_PEERS": {
+    "message": "Clients"
+  },
+  "OV_COL_SEEDS_PEERS": {
+    "message": "Llavors/Clients"
+  },
+  "OV_COL_DOWNSPD": {
+    "message": "Velocitat de baixada"
+  },
+  "OV_COL_UPSPD": {
+    "message": "Velocitat de pujada"
+  },
+  "OV_COL_ETA": {
+    "message": "Temps estimat"
+  },
+  "OV_COL_UPPED": {
+    "message": "Pujat"
+  },
+  "OV_COL_DOWNLOADED": {
+    "message": "Baixat"
+  },
+  "OV_COL_SHARED": {
+    "message": "Ràtio"
+  },
+  "OV_COL_LABEL": {
+    "message": "Etiquetes"
+  },
+  "OV_COL_DATE_ADDED": {
+    "message": "Afegit"
+  },
+  "OV_COL_DATE_COMPLETED": {
+    "message": "Completat el"
+  },
+  "Actions": {
+    "message": "Accions"
+  },
+  "FI_COL_NAME": {
+    "message": "Nom"
+  },
+  "FI_COL_SIZE": {
+    "message": "Mida"
+  },
+  "FI_COL_PRIO": {
+    "message": "Prioritat"
+  },
+  "OV_FL_SEEDING": {
+    "message": "Sembra"
+  },
+  "OV_CAT_ACTIVE": {
+    "message": "Actiu"
+  },
+  "OV_CAT_ALL": {
+    "message": "Tot"
+  },
+  "OV_CAT_COMPL": {
+    "message": "Completat"
+  },
+  "OV_CAT_DL": {
+    "message": "Baixant"
+  },
+  "OV_CAT_INACTIVE": {
+    "message": "Inactius"
+  },
+  "OV_FL_CHECKED": {
+    "message": "Comprovant"
+  },
+  "OV_FL_DOWNLOADING": {
+    "message": "Baixant"
+  },
+  "OV_FL_ERROR": {
+    "message": "Error"
+  },
+  "OV_FL_FINISHED": {
+    "message": "Ha acabat"
+  },
+  "OV_FL_PAUSED": {
+    "message": "Aturat"
+  },
+  "OV_FL_QUEUED": {
+    "message": "A la cua"
+  },
+  "OV_FL_QUEUED_SEED": {
+    "message": "S'ha enviat a la cua per a la compartició"
+  },
+  "OV_FL_STOPPED": {
+    "message": "Aturat"
+  },
+  "OV_FL_STALLED": {
+    "message": "Interromput"
+  },
+  "MF_DONT": {
+    "message": "No ho baixis"
+  },
+  "MF_HIGH": {
+    "message": "Alta"
+  },
+  "MF_LOW": {
+    "message": "Baix"
+  },
+  "MF_NORMAL": {
+    "message": "Normal"
+  },
+  "ML_START": {
+    "message": "Inicia"
+  },
+  "ML_STOP": {
+    "message": "Atura't"
+  },
+  "ML_FORCE_RECHECK": {
+    "message": "Força'n la verificació"
+  },
+  "ML_REMOVE": {
+    "message": "Suprimeix"
+  },
+  "ML_REMOVE_AND": {
+    "message": "Remove And"
+  },
+  "ML_DELETE_TORRENT": {
+    "message": "Delete .torrent"
+  },
+  "ML_DELETE_DATATORRENT": {
+    "message": "Delete .torrent + Data"
+  },
+  "MENU_UNLIMITED": {
+    "message": "Sense límit"
+  },
+  "Open_file": {
+    "message": "Afegeix un fitxer torrent..."
+  },
+  "ST_CAPT_WEBUI": {
+    "message": "Web UI"
+  },
+  "MM_FILE_ADD_URL": {
+    "message": "Afegeix un enllaç torrent..."
+  },
+  "STM_TORRENTS_RESUMEALL": {
+    "message": "Continuar Tots"
+  },
+  "STM_TORRENTS_PAUSEALL": {
+    "message": "Fes una pausa a tot"
+  },
+  "DLG_BTN_CLOSE": {
+    "message": "Tanca"
+  },
+  "DLG_BTN_CANCEL": {
+    "message": "Cancel·la"
+  },
+  "DLG_BTN_APPLY": {
+    "message": "Aplica"
+  },
+  "DLG_SETTINGS_4_CONN_16": {
+    "message": "Nom d'usuari"
+  },
+  "DLG_SETTINGS_4_CONN_18": {
+    "message": "Contrasenya o clau d'API"
+  },
+  "PRS_COL_IP": {
+    "message": "IP/Host"
+  },
+  "PRS_COL_CLIENT": {
+    "message": "Client"
+  },
+  "PRS_COL_PORT": {
+    "message": "Port"
+  },
+  "defaultPath": {
+    "message": "Carpeta predeterminada"
+  },
+  "add": {
+    "message": "Afegeix"
+  },
+  "up": {
+    "message": "Mou amunt"
+  },
+  "down": {
+    "message": "Mou avall"
+  },
+  "update": {
+    "message": "Actualitza"
+  },
+  "torrentAdded": {
+    "message": "S'ha afegit el torrent!"
+  },
+  "unexpectedError": {
+    "message": "Error inesperat!"
+  },
+  "fileSizeError": {
+    "message": "File is too large"
+  },
+  "privateRedirect": {
+    "message": "The link leads to an address on a private network, so it was not followed."
+  },
+  "backupTooBig": {
+    "message": "This backup is too large for the browser's online storage. The one already there was kept."
+  },
+  "addInTorrentClient": {
+    "message": "Afegeix al qBittorrent"
+  },
+  "currentDirectory": {
+    "message": "Current directory"
+  },
+  "openInTab": {
+    "message": "Obre en una pestanya"
+  },
+  "optCtx": {
+    "message": "Menú contextual"
+  },
+  "backup": {
+    "message": "Fes una còpia de seguretat"
+  },
+  "restore": {
+    "message": "Restaura"
+  },
+  "restoreHint": {
+    "message": "Replaces all current settings."
+  },
+  "loadCurrentConfig": {
+    "message": "Load current config"
+  },
+  "configData": {
+    "message": "Configuration data"
+  },
+  "clickLoadConfig": {
+    "message": "Load the current config to see your settings."
+  },
+  "useSSL": {
+    "message": "Fes servir SSL"
+  },
+  "path": {
+    "message": "Camí"
+  },
+  "hideSeedStatusItem": {
+    "message": "Hide seeding torrents"
+  },
+  "hideFinishStatusItem": {
+    "message": "Hide finished torrents"
+  },
+  "showSpeedGraph": {
+    "message": "Show speed graph"
+  },
+  "popupUpdateInterval": {
+    "message": "List refresh interval"
+  },
+  "showNotificationOnDownloadComplete": {
+    "message": "Notify when a download completes"
+  },
+  "displayActiveTorrentCountIcon": {
+    "message": "Show a number on the icon"
+  },
+  "backgroundUpdateInterval": {
+    "message": "Background refresh interval"
+  },
+  "selectDownloadCategoryOnAddItemFromContextMenu": {
+    "message": "Open “Downloading” after adding a torrent"
+  },
+  "treeViewContextMenu": {
+    "message": "Group folders as tree"
+  },
+  "showDefaultFolderContextMenuItem": {
+    "message": "Show \"Default path\" option"
+  },
+  "dirList": {
+    "message": "Download directories"
+  },
+  "dirListHint": {
+    "message": "Right-click a torrent link to choose destination"
+  },
+  "options": {
+    "message": "Opcions"
+  },
+  "optSaveInCloud": {
+    "message": "Save to cloud"
+  },
+  "toRestore": {
+    "message": "Restaura"
+  },
+  "optGetFromCloud": {
+    "message": "Get from cloud"
+  },
+  "optClearCloudStorage": {
+    "message": "Remove from cloud"
+  },
+  "confirmRestore": {
+    "message": "Are you sure you want to restore this configuration? This will overwrite all current settings."
+  },
+  "confirmClearCloud": {
+    "message": "Are you sure you want to clear the cloud backup?"
+  },
+  "showFileList": {
+    "message": "List of files"
+  },
+  "selectAll": {
+    "message": "Selecciona-ho tot"
+  },
+  "refresh": {
+    "message": "Refresca"
+  },
+  "checkSettings": {
+    "message": "Check the settings"
+  },
+  "showFreeSpace": {
+    "message": "Mostra l'espai lliure al disc"
+  },
+  "freeSpace": {
+    "message": "Espai lliure"
+  },
+  "startNow": {
+    "message": "Inicia ara"
+  },
+  "rename": {
+    "message": "Canvia'n el nom"
+  },
+  "renameText": {
+    "message": "Introduïu el nom del fitxer"
+  },
+  "move": {
+    "message": "Estableix la ubicació"
+  },
+  "moveNewPath": {
+    "message": "Introduïu el camí nou"
+  },
+  "guiPath": {
+    "message": "Web interface path"
+  },
+  "altSpeedEnable": {
+    "message": "Límits de velocitat temporals"
+  },
+  "torrentFileIsExists": {
+    "message": "El torrent ja s'havia afegit"
+  },
+  "reannounce": {
+    "message": "Demana més clients al rastrejador"
+  },
+  "extra": {
+    "message": "Extra"
+  },
+  "queueTop": {
+    "message": "Al capdamunt de la cua"
+  },
+  "queueBottom": {
+    "message": "Al capdavall de la cua"
+  },
+  "requireAuthentication": {
+    "message": "Autentificació"
+  },
+  "badgeColor": {
+    "message": "Icon badge color"
+  },
+  "magnetUri": {
+    "message": "Enllaç magnètic"
+  },
+  "copy": {
+    "message": "Copia"
+  },
+  "shortName": {
+    "message": "Short name (optional)"
+  },
+  "search": {
+    "message": "Cerca"
+  },
+  "theme": {
+    "message": "Esquema de color"
+  },
+  "themeSystem": {
+    "message": "Sistema"
+  },
+  "themeLight": {
+    "message": "Clar"
+  },
+  "themeDark": {
+    "message": "Fosc"
+  },
+  "openOptions": {
+    "message": "Obre la configuració"
+  },
+  "properties": {
+    "message": "Propietats"
+  },
+  "copyName": {
+    "message": "Copia: Nom"
+  },
+  "copyHash": {
+    "message": "Copia: hash"
+  },
+  "sessionTotals": {
+    "message": "Sessió actual"
+  },
+  "responseEmpty": {
+    "message": "Response is empty"
+  },
+  "clearSearch": {
+    "message": "Esborra la cerca"
+  },
+  "errorRetry": {
+    "message": "Torna-ho a intentar"
+  },
+  "errorDetails": {
+    "message": "Detalls"
+  },
+  "speedGraph": {
+    "message": "Speed graph"
+  },
+  "optServer": {
+    "message": "Server"
+  },
+  "blocklist": {
+    "message": "Llista de bloqueigs"
+  },
+  "blocklistUrl": {
+    "message": "Blocklist URL"
+  },
+  "peerFlags": {
+    "message": "Marques"
+  },
+  "peerSettings": {
+    "message": "Clients"
+  },
+  "peerLimitGlobal": {
+    "message": "Nombre global màxim de connexions"
+  },
+  "peerLimitPerTorrent": {
+    "message": "Nombre màxim de connexions per torrent"
+  },
+  "seedRatioLimited": {
+    "message": "Quan la ràtio assoleixi"
+  },
+  "seedRatioLimit": {
+    "message": "Seed ratio limit"
+  },
+  "idleSeedingLimitEnabled": {
+    "message": "Quan s'arriba al temps de sembra inactiva"
+  },
+  "idleSeedingLimit": {
+    "message": "Idle limit"
+  },
+  "networkSettings": {
+    "message": "Xarxa"
+  },
+  "peerPort": {
+    "message": "Port d'escolta"
+  },
+  "portForwardingEnabled": {
+    "message": "Utilitza UPnP / NAT-PMP reenviament de ports del router"
+  },
+  "encryption": {
+    "message": "Xifratge"
+  },
+  "encryptionRequired": {
+    "message": "Requereix l'encriptació"
+  },
+  "encryptionPreferred": {
+    "message": "Prefereix el xifratge"
+  },
+  "encryptionTolerated": {
+    "message": "Permet l'encriptació"
+  },
+  "dhtEnabled": {
+    "message": "Habilita DHT (xarxa descentralitzada) per a trobar més clients"
+  },
+  "pexEnabled": {
+    "message": "Habilita l'intercanvi de clients (PeX) per a trobar-ne més."
+  },
+  "lpdEnabled": {
+    "message": "Habilita el descobriment de clients locals per a trobar-ne més."
+  },
+  "utpEnabled": {
+    "message": "Enable uTP"
+  },
+  "minutes": {
+    "message": "min."
+  },
+  "OV_CAT_NO_LABEL": {
+    "message": "Sense etiquetar"
+  },
+  "startAddedTorrents": {
+    "message": "Inicia quan s'afegeixi"
+  },
+  "trashOriginalTorrentFiles": {
+    "message": "Suprimeix els fitxers .torrent després"
+  },
+  "incompleteDirSettings": {
+    "message": "Torrents incomplets"
+  },
+  "incompleteDirEnabled": {
+    "message": "Use a separate folder"
+  },
+  "incompleteDir": {
+    "message": "Incomplete directory"
+  },
+  "renamePartialFiles": {
+    "message": "Afegeix l'extensió .!qB a fitxers incomplets"
+  },
+  "queueSettings": {
+    "message": "Posa a la cua"
+  },
+  "downloadQueueEnabled": {
+    "message": "Limit download queue"
+  },
+  "downloadQueueSize": {
+    "message": "Màxim de baixades actives"
+  },
+  "seedQueueEnabled": {
+    "message": "Limit seed queue"
+  },
+  "seedQueueSize": {
+    "message": "Màxim de pujades actives"
+  },
+  "queueStalledEnabled": {
+    "message": "Consider idle after"
+  },
+  "queueStalledMinutes": {
+    "message": "Stalled timeout"
+  },
+  "altSpeedSchedule": {
+    "message": "Programació de l'ús de límits de velocitat alternatius"
+  },
+  "altSpeedTimeEnabled": {
+    "message": "Follow a schedule"
+  },
+  "altSpeedTimeBegin": {
+    "message": "Des de"
+  },
+  "altSpeedTimeEnd": {
+    "message": "A"
+  },
+  "altSpeedTimeDays": {
+    "message": "Active days"
+  },
+  "daySunday": {
+    "message": "Sun"
+  },
+  "dayMonday": {
+    "message": "Mon"
+  },
+  "dayTuesday": {
+    "message": "Tue"
+  },
+  "dayWednesday": {
+    "message": "Wed"
+  },
+  "dayThursday": {
+    "message": "Thu"
+  },
+  "dayFriday": {
+    "message": "Fri"
+  },
+  "daySaturday": {
+    "message": "Sat"
+  },
+  "scriptSettings": {
+    "message": "Executa un programa extern"
+  },
+  "scriptTorrentDoneEnabled": {
+    "message": "Executa en acabar un torrent"
+  },
+  "scriptTorrentDoneFilename": {
+    "message": "Script path"
+  },
+  "portTest": {
+    "message": "Check"
+  },
+  "portOpen": {
+    "message": "Connectable"
+  },
+  "portClosed": {
+    "message": "Tallafocs"
+  },
+  "portTesting": {
+    "message": "Testing..."
+  },
+  "DT_TAB_INFO": {
+    "message": "Informació"
+  },
+  "DT_TAB_TRACKERS": {
+    "message": "Rastrejadors"
+  },
+  "DT_COMMENT": {
+    "message": "Comentari"
+  },
+  "DT_CREATOR": {
+    "message": "Creator"
+  },
+  "DT_DATE_CREATED": {
+    "message": "Date Created"
+  },
+  "DT_PIECES": {
+    "message": "Trossos"
+  },
+  "DT_CORRUPT": {
+    "message": "Corrupt"
+  },
+  "DT_TIME_DOWNLOADING": {
+    "message": "Time Downloading"
+  },
+  "DT_TIME_SEEDING": {
+    "message": "Temps de sembra"
+  },
+  "DT_WEBSEEDS": {
+    "message": "Llavors web"
+  },
+  "DT_TRACKER_TIER": {
+    "message": "Nivell"
+  },
+  "DT_TRACKER_LIST": {
+    "message": "Rastrejadors"
+  },
+  "DT_TRACKER_LIST_HELP": {
+    "message": "One URL per line, blank line between tiers"
+  },
+  "DT_USE_GLOBAL": {
+    "message": "Usa el límit de compartició global"
+  },
+  "DT_CUSTOM": {
+    "message": "Custom"
+  },
+  "DT_UNLIMITED": {
+    "message": "Sense límit"
+  },
+  "OV_COL_ACTIVITY": {
+    "message": "Last Active"
+  },
+  "OV_COL_STARTED": {
+    "message": "Started"
+  },
+  "OV_COL_EDITED": {
+    "message": "Edited"
+  },
+  "OV_COL_SIZE_WHEN_DONE": {
+    "message": "Mida total"
+  },
+  "DT_METADATA": {
+    "message": "Metadata"
+  },
+  "DT_PRIVATE": {
+    "message": "Privat"
+  },
+  "DT_PEERS_FROM": {
+    "message": "Origen dels iguals"
+  },
+  "DT_PEERS_FROM_TRACKER": {
+    "message": "Rastrejador"
+  },
+  "DT_PEERS_FROM_DHT": {
+    "message": "DHT"
+  },
+  "DT_PEERS_FROM_PEX": {
+    "message": "PEX"
+  },
+  "DT_PEERS_FROM_LPD": {
+    "message": "LPD"
+  },
+  "DT_PEERS_FROM_LTEP": {
+    "message": "LTEP"
+  },
+  "DT_PEERS_FROM_INCOMING": {
+    "message": "Entrant"
+  },
+  "DT_PEERS_FROM_CACHE": {
+    "message": "Memòria cau"
+  },
+  "DT_DOWNLOAD_LIMIT": {
+    "message": "Límit de baixada"
+  },
+  "DT_UPLOAD_LIMIT": {
+    "message": "Límit de pujada"
+  },
+  "DT_ETA_IDLE": {
+    "message": "Idle Timeout"
+  },
+  "sessionStats": {
+    "message": "$active$ actius, $paused$ aturats",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "paused": {
+        "content": "$2"
+      }
+    }
+  },
+  "scriptTorrentAddedEnabled": {
+    "message": "Executa en afegir un torrent"
+  },
+  "scriptTorrentAddedFilename": {
+    "message": "Script path (added)"
+  },
+  "scriptTorrentDoneSeedingEnabled": {
+    "message": "When seeding completes"
+  },
+  "scriptTorrentDoneSeedingFilename": {
+    "message": "Script path (done seeding)"
+  },
+  "sequentialDownload": {
+    "message": "Baixa en ordre seqüencial"
+  },
+  "fileCount": {
+    "message": "File count"
+  },
+  "primaryMimeType": {
+    "message": "Content type"
+  },
+  "warningBasicAuthNoSsl": {
+    "message": "Warning: without SSL, your login and password are sent unencrypted over the network."
+  },
+  "backupIncludesCredentials": {
+    "message": "The backup includes your server login and password."
+  },
+  "restoreConnectionChanged": {
+    "message": "This backup changes the server connection: $changes$. Continue?",
+    "placeholders": {
+      "changes": {
+        "content": "$1"
+      }
+    }
+  },
+  "folderAlreadyExists": {
+    "message": "This folder is already in the list"
+  },
+  "restoreSkippedKeys": {
+    "message": "Ignored invalid values"
+  },
+  "notATorrentFile": {
+    "message": "This link is not a torrent file (the server returned a web page)"
+  },
+  "noTorrentCaptured": {
+    "message": "No torrent file was produced by this element"
+  },
+  "bandwidthGroup": {
+    "message": "Bandwidth group"
+  },
+  "noBandwidthGroup": {
+    "message": "No group"
+  },
+  "loading": {
+    "message": "S'està carregant…"
+  },
+  "bandwidthGroups": {
+    "message": "Bandwidth groups"
+  },
+  "honorsSessionLimits": {
+    "message": "Honour session limits"
+  },
+  "noGroupsYet": {
+    "message": "No bandwidth groups yet"
+  },
+  "downloadFile": {
+    "message": "Baixa"
+  },
+  "applyToShownFiles": {
+    "message": "Tots els fitxers mostrats"
+  },
+  "defaultTrackers": {
+    "message": "Afegeix automàticament aquests rastrejadors a les baixades noves"
+  },
+  "DT_PEER_LIMIT": {
+    "message": "Nombre màxim de connexions per torrent"
+  },
+  "optDiagnostic": {
+    "message": "Registre"
+  },
+  "diagnosticIntro": {
+    "message": "Recent warnings and errors, kept so you can report a problem. The server address and credentials are removed, but please read the report before sharing it."
+  },
+  "diagnosticEmpty": {
+    "message": "Nothing recorded yet."
+  },
+  "diagnosticCopied": {
+    "message": "Copiat"
+  },
+  "diagnosticClear": {
+    "message": "Clear log"
+  },
+  "OV_FL_QUEUED_CHECK": {
+    "message": "S'ha enviat a la cua per a la verificació"
+  },
+  "addStartMode": {
+    "message": "En afegir"
+  },
+  "serverDefault": {
+    "message": "Valor predeterminat del servidor"
+  },
+  "knownDirectories": {
+    "message": "Used by torrents"
+  },
+  "OV_CAT_PAUSED": {
+    "message": "Aturat"
+  },
+  "torrentErrorNoData": {
+    "message": "No data found. Make sure the drive holding the files is connected, then use \"Força'n la verificació\". To download again, start the torrent after the check."
+  },
+  "torrentErrorNoDataPaused": {
+    "message": "Paused because no data was found. Make sure the drive holding the files is connected, then use \"Força'n la verificació\" again. To download again, start the torrent."
+  },
+  "torrentErrorCorruptPiece": {
+    "message": "Piece #$piece$ is corrupt: use \"Força'n la verificació\".",
+    "placeholders": {
+      "piece": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorSave": {
+    "message": "Couldn't save '$path$': $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      },
+      "code": {
+        "content": "$3"
+      }
+    }
+  },
+  "torrentErrorMove": {
+    "message": "Couldn't move '$from$' to '$to$': $error$ ($code$)",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorMetainfo": {
+    "message": "Couldn't use the metainfo from '$path$' for '$magnet$': $error$ ($code$)",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      },
+      "magnet": {
+        "content": "$2"
+      },
+      "error": {
+        "content": "$3"
+      },
+      "code": {
+        "content": "$4"
+      }
+    }
+  },
+  "torrentErrorResume": {
+    "message": "Couldn't save the resume file: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "torrentErrorPermission": {
+    "message": "Permission denied"
+  },
+  "torrentErrorNoSuchFile": {
+    "message": "No such file or directory"
+  },
+  "torrentErrorNoSpace": {
+    "message": "No queda espai al dispositiu"
+  },
+  "torrentErrorReadOnly": {
+    "message": "Read-only file system"
+  },
+  "torrentErrorIo": {
+    "message": "Input/output error"
+  },
+  "torrentErrorTooManyFiles": {
+    "message": "Too many open files"
+  },
+  "torrentErrorFileTooLarge": {
+    "message": "File too large"
+  },
+  "torrentErrorQuota": {
+    "message": "Disk quota exceeded"
+  },
+  "torrentErrorTrackerTimeout": {
+    "message": "El rastrejador no ha respost"
+  },
+  "torrentErrorTrackerConnect": {
+    "message": "No s'ha pogut contactar amb el rastrejador"
+  },
+  "torrentErrorHttp": {
+    "message": "Tracker HTTP response $status$ ($text$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      },
+      "text": {
+        "content": "$2"
+      }
+    }
+  },
+  "torrentErrorUnregistered": {
+    "message": "Torrent not registered with the tracker: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "optSeeding": {
+    "message": "Sembra"
+  },
+  "seedTimeTitle": {
+    "message": "Stop seeding after a time, by tracker"
+  },
+  "seedTimeHint": {
+    "message": "A finished torrent is stopped once it has seeded this many hours. Each torrent is stopped only once: start it again and it is left alone. Checked every few minutes while the browser is open. Rules restored from a backup start switched off."
+  },
+  "seedTimeTracker": {
+    "message": "Tracker host or announce URL"
+  },
+  "seedTimeHours": {
+    "message": "Hours of seeding"
+  },
+  "seedTimeNone": {
+    "message": "No rule yet."
+  },
+  "seedTimeInvalidTracker": {
+    "message": "Enter a tracker host, such as tracker.example.org, or its announce URL."
+  },
+  "seedTimeInvalidHours": {
+    "message": "Enter a whole number of hours, from 1 to $max$.",
+    "placeholders": {
+      "max": {
+        "content": "$1",
+        "example": "8760"
+      }
+    }
+  },
+  "seedTimeDuplicate": {
+    "message": "There is already a rule for this tracker."
+  },
+  "seedTimeConfirmStop": {
+    "message": "Torrents that have already seeded this long will be stopped now: $count$. Continue?",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "seedTimeConfirmUnknown": {
+    "message": "The server could not be reached to count them, but torrents that have already seeded this long will be stopped. Continue?"
+  },
+  "seedTimeRuleHours": {
+    "message": "after $hours$ h",
+    "placeholders": {
+      "hours": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "seedTimeLimitReached": {
+    "message": "Seeding stopped: time limit reached"
+  },
+  "andMore": {
+    "message": "and $count$ more",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "torrentErrorTrackerProtocol": {
+    "message": "Could not connect to the tracker over $protocol$",
+    "placeholders": {
+      "protocol": {
+        "content": "$1",
+        "example": "IPv4"
+      }
+    }
+  },
+  "torrentErrorUnknown": {
+    "message": "Error desconegut"
+  },
+  "navExtension": {
+    "message": "General"
+  },
+  "navTools": {
+    "message": "Eines"
+  },
+  "navConnection": {
+    "message": "Connexió"
+  },
+  "navDisplay": {
+    "message": "Interfície"
+  },
+  "navNotifications": {
+    "message": "Notifications"
+  },
+  "navDownloads": {
+    "message": "Baixades"
+  },
+  "navSpeed": {
+    "message": "Velocitat"
+  },
+  "settingsSearch": {
+    "message": "Cerca a la configuració"
+  },
+  "settingsNoResult": {
+    "message": "No setting matches “$query$”.",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "theme"
+      }
+    }
+  },
+  "save": {
+    "message": "Desa"
+  },
+  "settingsSaved": {
+    "message": "Saved"
+  },
+  "settingsChangedCount": {
+    "message": "Changed settings: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "settingChanged": {
+    "message": "changed"
+  },
+  "saveFirst": {
+    "message": "Primer deseu els canvis"
+  },
+  "numberRange": {
+    "message": "Enter a whole number from $min$ to $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "numberRangeDecimal": {
+    "message": "Enter a number from $min$ to $max$.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1"
+      },
+      "max": {
+        "content": "$2",
+        "example": "9999"
+      }
+    }
+  },
+  "increase": {
+    "message": "Increase"
+  },
+  "decrease": {
+    "message": "Decrease"
+  },
+  "showPassword": {
+    "message": "Mostra la contrasenya"
+  },
+  "hidePassword": {
+    "message": "Amaga la contrasenya"
+  },
+  "removeItem": {
+    "message": "Remove $name$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "/data/films"
+      }
+    }
+  },
+  "seconds": {
+    "message": "s"
+  },
+  "panelAccount": {
+    "message": "Autentificació"
+  },
+  "panelPaths": {
+    "message": "Paths"
+  },
+  "panelWindow": {
+    "message": "Finestra"
+  },
+  "panelTorrentList": {
+    "message": "Llista de transferència"
+  },
+  "panelBackground": {
+    "message": "In the background"
+  },
+  "panelIcon": {
+    "message": "Extension icon"
+  },
+  "panelAdding": {
+    "message": "Adding torrents"
+  },
+  "panelLimits": {
+    "message": "Límits"
+  },
+  "panelPort": {
+    "message": "Connexió"
+  },
+  "panelDiscovery": {
+    "message": "Privacitat"
+  },
+  "panelRunProgram": {
+    "message": "Executa un programa extern"
+  },
+  "panelLog": {
+    "message": "Registre"
+  },
+  "addressAndPort": {
+    "message": "Address and port"
+  },
+  "addressMissing": {
+    "message": "Enter the address of the server."
+  },
+  "rpcPath": {
+    "message": "Base path"
+  },
+  "scheduleRange": {
+    "message": "Start and end"
+  },
+  "folderPath": {
+    "message": "Path on the server"
+  },
+  "foldersEmpty": {
+    "message": "No folder yet: the context menu adds to the default folder."
+  },
+  "restorePlaceholder": {
+    "message": "Paste a backup here."
+  },
+  "groupDuplicate": {
+    "message": "There is already a group with this name."
+  },
+  "groupSpeedInvalid": {
+    "message": "Enter speeds as whole numbers, or leave the field empty for no limit."
+  },
+  "addressHint": {
+    "message": "IP or host name. The port is 8080 by default."
+  },
+  "sslHint": {
+    "message": "Encrypts the exchanges with the server"
+  },
+  "authHint": {
+    "message": "For an API key (qBittorrent 5.2+), leave the username empty and paste the key as the password"
+  },
+  "rpcPathHint": {
+    "message": "Empty by default. Set it when qBittorrent is behind a reverse proxy, in a subfolder"
+  },
+  "webPathHint": {
+    "message": "To open the web interface from the extension. Empty opens the base path"
+  },
+  "themeHint": {
+    "message": "Light, dark, or the same as the system"
+  },
+  "speedGraphHint": {
+    "message": "At the top of the window"
+  },
+  "freeSpaceHint": {
+    "message": "At the bottom of the window"
+  },
+  "hideSeedingHint": {
+    "message": "They stay active, but are no longer in the list"
+  },
+  "hideFinishedHint": {
+    "message": "To see only what is in progress"
+  },
+  "uiIntervalHint": {
+    "message": "Shorter: a livelier list, but more work for the server"
+  },
+  "notifyDoneHint": {
+    "message": "A browser notification"
+  },
+  "bgIntervalHint": {
+    "message": "While the extension window is closed"
+  },
+  "badgeHint": {
+    "message": "On the icon, in the browser toolbar"
+  },
+  "treeViewHint": {
+    "message": "Submenus instead of a single list"
+  },
+  "defaultFolderHint": {
+    "message": "Adds the server's own folder to the list"
+  },
+  "openDownloadsHint": {
+    "message": "Shows this category each time a torrent is added"
+  },
+  "startAddedHint": {
+    "message": "Otherwise, new torrents wait stopped"
+  },
+  "trashHint": {
+    "message": "Once the torrent has been added"
+  },
+  "incompleteHint": {
+    "message": "Files are moved when the download is complete"
+  },
+  "partHint": {
+    "message": "To recognize unfinished files"
+  },
+  "downloadQueueHint": {
+    "message": "How many torrents download at the same time"
+  },
+  "seedQueueHint": {
+    "message": "How many torrents seed at the same time"
+  },
+  "stalledHint": {
+    "message": "An idle torrent gives up its place in the queue"
+  },
+  "ratioHint": {
+    "message": "At 2, you have uploaded twice the size of the torrent"
+  },
+  "idleHint": {
+    "message": "When nobody is downloading it anymore"
+  },
+  "peerPortHint": {
+    "message": "To be opened on your router"
+  },
+  "upnpHint": {
+    "message": "Opens the port on your router automatically"
+  },
+  "utpHint": {
+    "message": "Gives way to your other uses of the connection"
+  },
+  "peerGlobalHint": {
+    "message": "For all torrents together"
+  },
+  "peerTorrentHint": {
+    "message": "Connections for a single torrent"
+  },
+  "encryptionHint": {
+    "message": "For the exchanges with other peers"
+  },
+  "dhtHint": {
+    "message": "Finds peers without a tracker"
+  },
+  "pexHint": {
+    "message": "Peers pass on their contacts to each other"
+  },
+  "lpdHint": {
+    "message": "Finds peers on your local network"
+  },
+  "scheduleHint": {
+    "message": "Turns on the temporary speed limit at set times"
+  },
+  "scheduleRangeHint": {
+    "message": "Can run past midnight"
+  },
+  "groupsHint": {
+    "message": "One limit shared by several torrents"
+  },
+  "scriptHint": {
+    "message": "Path on the server's machine"
+  },
+  "language": {
+    "message": "Llengua"
+  },
+  "languageBrowser": {
+    "message": "Browser language"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "layoutHint": {
+    "message": "A table, or two lines per torrent with its speeds"
+  },
+  "layoutClassic": {
+    "message": "Classic"
+  },
+  "layoutModern": {
+    "message": "Modern"
+  },
+  "sortBy": {
+    "message": "Ordena per"
+  },
+  "sortAscending": {
+    "message": "Ascendent"
+  },
+  "sortDescending": {
+    "message": "Descendent"
+  },
+  "sortProgress": {
+    "message": "Progrés"
+  },
+  "selectedCount": {
+    "message": "Seleccionats: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noMatchingTorrents": {
+    "message": "No coincideix cap torrent"
+  },
+  "startListed": {
+    "message": "Reprèn els torrents mostrats: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "stopListed": {
+    "message": "Posa en pausa els torrents mostrats: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sequentialDownloadHint": {
+    "message": "New torrents download in order, so a video can play before it is complete"
+  },
+  "optionYes": {
+    "message": "Sí"
+  },
+  "optionNo": {
+    "message": "No"
+  },
+  "portNotTested": {
+    "message": "Could not be tested"
+  },
+  "preferredTransports": {
+    "message": "Protocol de connexió de clients"
+  },
+  "preferredTransportsHint": {
+    "message": "uTP gives way to your other uses of the connection, TCP does not"
+  },
+  "transportUtpFirst": {
+    "message": "uTP first"
+  },
+  "transportTcpFirst": {
+    "message": "TCP first"
+  },
+  "transportUtpOnly": {
+    "message": "uTP only"
+  },
+  "transportTcpOnly": {
+    "message": "TCP only"
+  },
+  "DT_TRACKER_COMPLETED": {
+    "message": "Completat"
+  },
+  "DT_TRACKER_LAST": {
+    "message": "Last contact"
+  },
+  "DT_TRACKER_NEXT": {
+    "message": "Anunci següent"
+  },
+  "peerPortRandomOnStart": {
+    "message": "Random port at startup"
+  },
+  "peerPortRandomHint": {
+    "message": "The port changes each time the server starts, so it cannot be opened by hand on your router"
+  },
+  "severalTorrents": {
+    "message": "This page offers several torrents. Open it and choose the right one"
+  },
+  "torrentLoginNeeded": {
+    "message": "This site seems to ask for a login. Sign in there, then try again"
+  },
+  "torrentRefused": {
+    "message": "The site refused to give the torrent (error $status$). Open the link once in a tab, then try again",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "403"
+      }
+    }
+  },
+  "reloadPageFirst": {
+    "message": "Reload the page, then try again"
+  },
+  "setSpeedLimit": {
+    "message": "Estableix el límit de velocitat"
+  },
+  "removeSpeedLimit": {
+    "message": "Treu el límit"
+  },
+  "altSpeedDisable": {
+    "message": "Desactiva els límits de velocitat temporals"
+  },
+  "sessionShort": {
+    "message": "Sessió"
+  },
+  "diskSpace": {
+    "message": "Espai lliure"
+  },
+  "diskSpaceHint": {
+    "message": "The share of free space under which to warn"
+  },
+  "diskSpaceLow": {
+    "message": "Queda poc espai al disc"
+  },
+  "diskSpaceCritical": {
+    "message": "El disc és gairebé ple"
+  },
+  "diskLowHint": {
+    "message": "In orange at the bottom of the window. 0: never"
+  },
+  "diskCriticalHint": {
+    "message": "In red at the bottom of the window. 0: never"
+  },
+  "diskSpaceNotification": {
+    "message": "Notify when space runs out"
+  },
+  "diskSpaceNotificationHint": {
+    "message": "Once for each limit"
+  },
+  "torrentAddress": {
+    "message": "Adreça del fitxer torrent o enllaç magnètic"
+  },
+  "labelsHint": {
+    "message": "Separades per comes"
+  },
+  "removeOne": {
+    "message": "Voleu suprimir el torrent?"
+  },
+  "removeMany": {
+    "message": "Voleu suprimir els torrents?"
+  },
+  "removeDataOne": {
+    "message": "Voleu suprimir el torrent i els seus fitxers?"
+  },
+  "removeDataMany": {
+    "message": "Voleu suprimir els torrents i els seus fitxers?"
+  },
+  "removeKeepsData": {
+    "message": "Els fitxers baixats es queden al servidor."
+  },
+  "removeErasesData": {
+    "message": "S'esborraran del servidor totes les dades baixades."
+  },
+  "folder": {
+    "message": "Carpeta"
+  },
+  "groupTransfer": {
+    "message": "Transferència"
+  },
+  "groupDates": {
+    "message": "Dates"
+  },
+  "groupContent": {
+    "message": "Contingut"
+  },
+  "groupSpeed": {
+    "message": "Velocitat i connexions"
+  },
+  "partOf": {
+    "message": "$part$ of $whole$",
+    "placeholders": {
+      "part": {
+        "content": "$1"
+      },
+      "whole": {
+        "content": "$2"
+      }
+    }
+  },
+  "toDownload": {
+    "message": "To download"
+  },
+  "noMatchingFiles": {
+    "message": "No coincideix cap fitxer"
+  },
+  "mixedPriority": {
+    "message": "Mesclada"
+  },
+  "setupBackupTitle": {
+    "message": "Restore your settings?"
+  },
+  "setupBackupHint": {
+    "message": "Your browser holds an online backup of this extension. You can pick up right where you left off."
+  },
+  "setupBackupServer": {
+    "message": "Your server, with its username and password"
+  },
+  "setupBackupPrefs": {
+    "message": "Your preferences"
+  },
+  "setupBackupPrefsHint": {
+    "message": "Display, notifications, context menu and folders"
+  },
+  "setupManual": {
+    "message": "Set up by hand"
+  },
+  "setupStepBackup": {
+    "message": "Your backup"
+  },
+  "setupStepAddress": {
+    "message": "Adreça"
+  },
+  "setupStepReady": {
+    "message": "All set"
+  },
+  "setupAddressTitle": {
+    "message": "On és el vostre servidor?"
+  },
+  "setupAddressIntro": {
+    "message": "El qBittorrent ha d'estar en marxa, amb la interfície web activada."
+  },
+  "setupAddressLabel": {
+    "message": "qBittorrent address"
+  },
+  "setupAddressHint": {
+    "message": "Paste the address you open in your browser to see the qBittorrent Web UI. The port and the path are worked out for you."
+  },
+  "setupContinue": {
+    "message": "Següent"
+  },
+  "setupBack": {
+    "message": "Enrere"
+  },
+  "setupConnecting": {
+    "message": "Connectant"
+  },
+  "setupConnect": {
+    "message": "Connecta"
+  },
+  "setupAccountTitle": {
+    "message": "Your server is protected"
+  },
+  "setupAccountHint": {
+    "message": "$server$ asks for the username and password of the qBittorrent Web UI, or an API key.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupReadyTitle": {
+    "message": "Connexió establerta"
+  },
+  "setupReadyHint": {
+    "message": "$server$ answers. Choose how to show your torrents; you can change it later.",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "setupKeepBackup": {
+    "message": "Keep an online backup"
+  },
+  "setupKeepBackupHint": {
+    "message": "Your settings, password included, will be stored in your browser account for your other computers."
+  },
+  "setupOpenList": {
+    "message": "Mostra els torrents"
+  },
+  "setupUnreachable": {
+    "message": "No respon ningú en aquesta adreça"
+  },
+  "setupUnreachableHint": {
+    "message": "Check the address and the port, and that qBittorrent is running."
+  },
+  "setupCertificateHint": {
+    "message": "If your server uses a certificate of its own, open this address in a tab and accept it first."
+  },
+  "setupDenied": {
+    "message": "The server refuses this computer"
+  },
+  "setupDeniedHint": {
+    "message": "qBittorrent refuses this computer, maybe after failed logins: wait, or check the ban settings of its Web UI."
+  },
+  "setupHostRefused": {
+    "message": "The server refuses this name"
+  },
+  "setupHostRefusedHint": {
+    "message": "Turn off Host header validation in the Web UI settings of qBittorrent, or add this name to its server domains."
+  },
+  "setupNotTransmission": {
+    "message": "Això no és el qBittorrent"
+  },
+  "setupNotTransmissionHint": {
+    "message": "Something answers at this address, but it is not qBittorrent. Check the port and the path."
+  },
+  "setupWrongAccount": {
+    "message": "El nom d'usuari o la contrasenya no són correctes"
+  },
+  "setupWrongAccountHint": {
+    "message": "Use the Web UI username and password set in qBittorrent, or an API key with an empty username."
+  },
+  "setupBackupFailed": {
+    "message": "The online backup could not be saved. You can try again in the settings."
+  },
+  "downloadSpeedLimitEnabled": {
+    "message": "Limita la velocitat de baixada"
+  },
+  "downloadSpeedLimit": {
+    "message": "Límit de baixada"
+  },
+  "uploadSpeedLimitEnabled": {
+    "message": "Limita la velocitat de pujada"
+  },
+  "uploadSpeedLimit": {
+    "message": "Límit de pujada"
+  },
+  "speedLimitHint": {
+    "message": "For all torrents together, while the alternative limits are off"
+  },
+  "globalSpeedLimits": {
+    "message": "Límits de velocitat globals"
+  },
+  "globalSpeedLimitsHint": {
+    "message": "qBittorrent keeps its limits in KiB/s"
+  },
+  "altSpeedLimits": {
+    "message": "Límits de velocitat alternatius"
+  },
+  "altSpeedLimitsHint": {
+    "message": "A second pair of limits, switched on by hand or by the schedule below"
+  },
+  "altSpeedEnabled": {
+    "message": "Use the alternative limits now"
+  },
+  "altSpeedEnabledHint": {
+    "message": "Also the gauge button of the toolbar"
+  },
+  "altDownloadSpeedLimit": {
+    "message": "Alternative download limit"
+  },
+  "altUploadSpeedLimit": {
+    "message": "Alternative upload limit"
+  },
+  "altSpeedValueHint": {
+    "message": "0 significa 'sense límit'"
+  },
+  "sizeUnits": {
+    "message": "Units"
+  },
+  "sizeUnitsHint": {
+    "message": "Of sizes and speeds"
+  },
+  "sizeUnitsBinary": {
+    "message": "KiB, MiB, GiB (1024)"
+  },
+  "sizeUnitsDecimal": {
+    "message": "kB, MB, GB (1000)"
+  },
+  "badgeCount": {
+    "message": "Number shown"
+  },
+  "badgeCountDownloading": {
+    "message": "Baixant"
+  },
+  "badgeCountSeeding": {
+    "message": "Sembra"
+  },
+  "badgeCountAll": {
+    "message": "Tot"
+  },
+  "openSettings": {
+    "message": "Configuració"
+  },
+  "OV_CAT_STALLED": {
+    "message": "Interromput"
+  },
+  "OV_CAT_CHECKING": {
+    "message": "Comprovant"
+  },
+  "OV_CAT_MOVING": {
+    "message": "Movent"
+  },
+  "OV_CAT_ERRORED": {
+    "message": "Amb errors"
+  },
+  "noCategory": {
+    "message": "Sense categoria"
+  },
+  "category": {
+    "message": "Categoria"
+  },
+  "qbForced": {
+    "message": "forçat"
+  },
+  "qbMoving": {
+    "message": "Movent"
+  },
+  "qbAllocating": {
+    "message": "Assignant"
+  },
+  "qbCheckingResumeData": {
+    "message": "Comprovant les dades de represa"
+  },
+  "qbMissingFiles": {
+    "message": "Fitxers absents"
+  },
+  "forceStart": {
+    "message": "Força'n l'inici"
+  },
+  "firstLastPiecePrio": {
+    "message": "Baixa primer els trossos del principi i del final"
+  },
+  "superSeeding": {
+    "message": "Mode de supersembra"
+  },
+  "autoTMM": {
+    "message": "Gestió automàtica del torrents"
+  },
+  "contentLayout": {
+    "message": "Disposició del contingut"
+  },
+  "contentLayoutOriginal": {
+    "message": "Original"
+  },
+  "contentLayoutSubfolder": {
+    "message": "Crea una subcarpeta"
+  },
+  "contentLayoutNoSubfolder": {
+    "message": "No creïs una subcarpeta"
+  },
+  "skipChecking": {
+    "message": "Omet la comprovació del resum"
+  },
+  "addToTopOfQueue": {
+    "message": "Afegeix al capdamunt de la cua"
+  },
+  "availability": {
+    "message": "Disponibilitat"
+  },
+  "timeActive": {
+    "message": "Temps actiu"
+  },
+  "popularity": {
+    "message": "Popularitat"
+  },
+  "seedingTimeLimit": {
+    "message": "Límit de temps de sembra"
+  },
+  "limitNone": {
+    "message": "No limitis"
+  },
+  "contentPath": {
+    "message": "Camí del contingut"
+  },
+  "seedingTimeLimitEnabled": {
+    "message": "Quan s'arriba al temps total de sembra"
+  },
+  "seedingTimeHint": {
+    "message": "The total time the torrent has been seeding"
+  },
+  "shareLimitAction": {
+    "message": "Després"
+  },
+  "shareLimitActionHint": {
+    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+  },
+  "shareActionStop": {
+    "message": "Interromp el torrent"
+  },
+  "shareActionRemove": {
+    "message": "Suprimeix el torrent"
+  },
+  "shareActionRemoveFiles": {
+    "message": "Suprimeix el torrent i els fitxers"
+  },
+  "addToTopOfQueueHint": {
+    "message": "New torrents go before the ones already waiting"
+  },
+  "autoTmmDefault": {
+    "message": "Gestió automàtica del torrents"
+  },
+  "autoTmmHint": {
+    "message": "Torrents follow their category's folder; changing the category moves the files"
+  },
+  "contentLayoutHint": {
+    "message": "How the files of a new torrent are laid out in its folder"
+  },
+  "queueingEnabled": {
+    "message": "Cua de torrents"
+  },
+  "queueingHint": {
+    "message": "Only so many torrents run at once; the others wait"
+  },
+  "maxActiveTorrents": {
+    "message": "Màxim de torrent actius"
+  },
+  "maxActiveTorrentsHint": {
+    "message": "Downloads and seeds together"
+  },
+  "ipFilter": {
+    "message": "Filtratge d'IP"
+  },
+  "ipFilterEnable": {
+    "message": "Filtratge d'IP"
+  },
+  "ipFilterHint": {
+    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+  },
+  "ipFilterPath": {
+    "message": "Camí del filtre (.dat, .p2p, .p2b)"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "Problema amb el rastrejador"
+  },
+  "trackerError": {
+    "message": "Error del rastrejador"
+  },
+  "trackerWarning": {
+    "message": "Advertiment del rastrejador"
+  },
+  "previewFiles": {
+    "message": "Tria els fitxers…"
+  },
+  "previewLoading": {
+    "message": "S'està obtenint la llista de fitxers…"
+  },
+  "previewNoPeers": {
+    "message": "Cap client no ha enviat la llista de fitxers. Torneu-ho a provar més tard o afegiu el torrent tal com és"
+  },
+  "previewUnreadable": {
+    "message": "No es pot llegir la llista de fitxers d'aquest torrent"
+  },
+  "categories": {
+    "message": "Categories"
+  },
+  "categoriesHint": {
+    "message": "Changed on the server at once. Removing one keeps its torrents, but those on automatic management move when a category's folder changes or goes"
+  },
+  "categoryPath": {
+    "message": "Carpeta (buida: dins de la predeterminada)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "Suprimeix la categoria"
+  },
+  "categoryDuplicate": {
+    "message": "Ja hi ha una categoria amb aquest nom"
+  },
+  "noCategoriesYet": {
+    "message": "Encara no hi ha cap categoria."
+  },
+  "previewChosen": {
+    "message": "$chosen$ de $total$ fitxers",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "Enllaços magnètics"
+  },
+  "magnetLinksHint": {
+    "message": "Firefox asks which application to use the first time a magnet is clicked: choose qBittorrent Easy Client. Later it can be changed in Firefox's own settings, under Applications"
+  },
+  "magnetClick": {
+    "message": "En fer clic en un enllaç magnètic"
+  },
+  "magnetClickHint": {
+    "message": "Added at once, it uses the server's default folder and options"
+  },
+  "magnetClickDialog": {
+    "message": "Obre la finestra per afegir"
+  },
+  "magnetClickAdd": {
+    "message": "Afegeix a l'instant"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "S/P"
+  }
+}

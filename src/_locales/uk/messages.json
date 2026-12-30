@@ -3,7 +3,7 @@
     "message": "qBittorrent Easy Client"
   },
   "appDesc": {
-    "message": "Розширення додає веб-інтерфейс qBittorrent до вашого браузера"
+    "message": "Керуйте торентами свого сервера qBittorrent із браузера: список, подробиці, файли, піри, трекери та обмеження"
   },
   "lang": {
     "message": "uk"
@@ -22,9 +22,6 @@
   },
   "OV_COL_ORDER": {
     "message": "Черга"
-  },
-  "OV_COL_ORDER_SHORT": {
-    "message": "#"
   },
   "OV_COL_SIZE": {
     "message": "Розмір"
@@ -47,9 +44,6 @@
   "OV_COL_SEEDS_PEERS": {
     "message": "Сіди/Піри"
   },
-  "OV_COL_SEEDS_PEERS_SHORT": {
-    "message": "С/П"
-  },
   "OV_COL_DOWNSPD": {
     "message": "Завантаження"
   },
@@ -69,7 +63,7 @@
     "message": "Рейтинг"
   },
   "OV_COL_LABEL": {
-    "message": "Мітка"
+    "message": "Мітки"
   },
   "OV_COL_DATE_ADDED": {
     "message": "Додано"
@@ -90,7 +84,7 @@
     "message": "Пріоритет"
   },
   "OV_FL_SEEDING": {
-    "message": "Роздача"
+    "message": "Роздається"
   },
   "OV_CAT_ACTIVE": {
     "message": "Активні"
@@ -108,7 +102,7 @@
     "message": "Неактивні"
   },
   "OV_FL_CHECKED": {
-    "message": "Перевірено"
+    "message": "Перевіряється"
   },
   "OV_FL_DOWNLOADING": {
     "message": "Завантажується"
@@ -120,7 +114,7 @@
     "message": "Завершено"
   },
   "OV_FL_PAUSED": {
-    "message": "Призупинено"
+    "message": "Зупинено"
   },
   "OV_FL_QUEUED": {
     "message": "В черзі"
@@ -153,7 +147,7 @@
     "message": "Зупинити"
   },
   "ML_FORCE_RECHECK": {
-    "message": "Перевірити знову"
+    "message": "Примусово перевірити знову"
   },
   "ML_REMOVE": {
     "message": "Видалити"
@@ -198,7 +192,7 @@
     "message": "Ім'я користувача"
   },
   "DLG_SETTINGS_4_CONN_18": {
-    "message": "Пароль"
+    "message": "Пароль або ключ API"
   },
   "PRS_COL_IP": {
     "message": "IP/Host"
@@ -210,7 +204,7 @@
     "message": "Порт"
   },
   "defaultPath": {
-    "message": "Типова тека"
+    "message": "Типова папка"
   },
   "add": {
     "message": "Додати"
@@ -452,14 +446,8 @@
   "blocklist": {
     "message": "Список блокування"
   },
-  "blocklistEnable": {
-    "message": "Увімкнути список блокування"
-  },
   "blocklistUrl": {
     "message": "URL списку блокування"
-  },
-  "blocklistRules": {
-    "message": "Правила"
   },
   "peerFlags": {
     "message": "Прапорці"
@@ -474,13 +462,13 @@
     "message": "Макс. пірів на торент"
   },
   "seedRatioLimited": {
-    "message": "Припиняти роздачу при рейтингу"
+    "message": "Коли рейтинг досягне"
   },
   "seedRatioLimit": {
     "message": "Ліміт рейтингу роздачі"
   },
   "idleSeedingLimitEnabled": {
-    "message": "Припиняти роздачу при бездіяльності протягом"
+    "message": "Коли час неактивної роздачі досягне"
   },
   "idleSeedingLimit": {
     "message": "Ліміт бездіяльності"
@@ -522,7 +510,7 @@
     "message": "хв"
   },
   "OV_CAT_NO_LABEL": {
-    "message": "Без мітки"
+    "message": "Без міток"
   },
   "startAddedTorrents": {
     "message": "Запускати додані торенти"
@@ -540,7 +528,7 @@
     "message": "Тека незавершених"
   },
   "renamePartialFiles": {
-    "message": "Додавати розширення .part до незавершених файлів"
+    "message": "Додавати розширення .!qB до незавершених файлів"
   },
   "queueSettings": {
     "message": "Черга"
@@ -612,10 +600,10 @@
     "message": "Перевірити порт"
   },
   "portOpen": {
-    "message": "Порт відкритий"
+    "message": "Порт доступний"
   },
   "portClosed": {
-    "message": "Порт закритий"
+    "message": "Порт закритий брандмауером"
   },
   "portTesting": {
     "message": "Перевірка..."
@@ -720,7 +708,7 @@
     "message": "Тайм-аут бездіяльності"
   },
   "sessionStats": {
-    "message": "$active$ активних, $paused$ призупинених",
+    "message": "$active$ активних, $paused$ зупинених",
     "placeholders": {
       "active": {
         "content": "$1"
@@ -805,7 +793,7 @@
     "message": "Трекери за замовчуванням"
   },
   "DT_PEER_LIMIT": {
-    "message": "Максимум учасників"
+    "message": "Максимум пірів"
   },
   "optDiagnostic": {
     "message": "Діагностика"
@@ -835,16 +823,16 @@
     "message": "Використовуються торентами"
   },
   "OV_CAT_PAUSED": {
-    "message": "Призупинено"
+    "message": "Зупинені"
   },
   "torrentErrorNoData": {
-    "message": "Дані не знайдено. Переконайтеся, що диск із файлами підключено, потім виберіть «Перевірити знову». Щоб завантажити знову, запустіть торент після перевірки."
+    "message": "Дані не знайдено. Переконайтеся, що диск із файлами підключено, потім виберіть «Примусово перевірити знову». Щоб завантажити знову, запустіть торент після перевірки."
   },
   "torrentErrorNoDataPaused": {
-    "message": "Призупинено: дані не знайдено. Переконайтеся, що диск із файлами підключено, потім знову виберіть «Перевірити знову». Щоб завантажити знову, запустіть торент."
+    "message": "Призупинено: дані не знайдено. Переконайтеся, що диск із файлами підключено, потім знову виберіть «Примусово перевірити знову». Щоб завантажити знову, запустіть торент."
   },
   "torrentErrorCorruptPiece": {
-    "message": "Частина № $piece$ пошкоджена: виберіть «Перевірити знову».",
+    "message": "Частина № $piece$ пошкоджена: виберіть «Примусово перевірити знову».",
     "placeholders": {
       "piece": {
         "content": "$1"
@@ -1202,16 +1190,16 @@
     "message": "Введіть швидкості цілими числами або залиште поле порожнім, щоб не обмежувати."
   },
   "addressHint": {
-    "message": "IP або ім'я хоста. Типовий порт — 9091."
+    "message": "IP або ім'я хоста. Типовий порт — 8080."
   },
   "sslHint": {
     "message": "Шифрує обмін даними із сервером"
   },
   "authHint": {
-    "message": "Сервер запитує ім'я користувача та пароль"
+    "message": "Для ключа API (qBittorrent 5.2+) залиште ім'я користувача порожнім і вставте ключ замість пароля"
   },
   "rpcPathHint": {
-    "message": "Типово /transmission/rpc"
+    "message": "Типово порожньо. Заповніть, якщо qBittorrent розташований за зворотним проксі у підкаталозі"
   },
   "webPathHint": {
     "message": "Щоб відкривати вебінтерфейс із розширення"
@@ -1253,7 +1241,7 @@
     "message": "Показує цю категорію після кожного додавання торента"
   },
   "startAddedHint": {
-    "message": "Інакше нові торенти чекають на паузі"
+    "message": "Інакше нові торенти чекають зупиненими"
   },
   "trashHint": {
     "message": "Після додавання торента"
@@ -1305,9 +1293,6 @@
   },
   "lpdHint": {
     "message": "Знаходить пірів у локальній мережі"
-  },
-  "blocklistHint": {
-    "message": "Відхиляє адреси зі списку"
   },
   "scheduleHint": {
     "message": "Вмикає тимчасове обмеження швидкості у визначений час"
@@ -1457,7 +1442,7 @@
     "message": "Місце на диску"
   },
   "diskSpaceHint": {
-    "message": "Частка вільного місця, нижче якої з’являється попередження (qBittorrent 4.0+)"
+    "message": "Частка вільного місця, нижче якої з’являється попередження"
   },
   "diskSpaceLow": {
     "message": "Мало місця на диску"
@@ -1567,7 +1552,7 @@
     "message": "Де ваш сервер?"
   },
   "setupAddressIntro": {
-    "message": "qBittorrent має бути запущений, а віддалений доступ увімкнений."
+    "message": "qBittorrent має бути запущений, а його вебінтерфейс увімкнений."
   },
   "setupAddressLabel": {
     "message": "Адреса qBittorrent"
@@ -1591,7 +1576,7 @@
     "message": "Ваш сервер захищений"
   },
   "setupAccountHint": {
-    "message": "$server$ запитує ім'я користувача та пароль qBittorrent.",
+    "message": "$server$ запитує ім'я користувача та пароль вебінтерфейсу qBittorrent або ключ API.",
     "placeholders": {
       "server": {
         "content": "$1"
@@ -1631,13 +1616,13 @@
     "message": "Сервер відхиляє цей комп'ютер"
   },
   "setupDeniedHint": {
-    "message": "У qBittorrent додайте IP-адресу цього комп'ютера до білого списку віддаленого доступу та спробуйте ще раз."
+    "message": "qBittorrent відхиляє цей комп'ютер — можливо, після невдалих спроб входу. Зачекайте або перевірте параметри блокування у вебінтерфейсі."
   },
   "setupHostRefused": {
     "message": "Сервер відхиляє це ім'я"
   },
   "setupHostRefusedHint": {
-    "message": "Використайте IP-адресу сервера або додайте ім'я до білого списку хостів qBittorrent."
+    "message": "Вимкніть перевірку заголовка Host у налаштуваннях вебінтерфейсу qBittorrent або додайте це ім'я до доменів сервера."
   },
   "setupNotTransmission": {
     "message": "Це не qBittorrent"
@@ -1649,58 +1634,58 @@
     "message": "Неправильне ім'я користувача або пароль"
   },
   "setupWrongAccountHint": {
-    "message": "Використайте дані, задані в qBittorrent для віддаленого доступу."
+    "message": "Використайте ім'я користувача та пароль вебінтерфейсу, задані в qBittorrent, або ключ API з порожнім іменем користувача."
   },
   "setupBackupFailed": {
     "message": "Не вдалося зберегти онлайн-копію. Ви можете спробувати ще раз у налаштуваннях."
   },
   "downloadSpeedLimitEnabled": {
-    "message": "Limit the download speed"
+    "message": "Обмежити швидкість завантаження"
   },
   "downloadSpeedLimit": {
-    "message": "Download limit"
+    "message": "Ліміт завантаження"
   },
   "uploadSpeedLimitEnabled": {
-    "message": "Limit the upload speed"
+    "message": "Обмежити швидкість віддачі"
   },
   "uploadSpeedLimit": {
-    "message": "Upload limit"
+    "message": "Ліміт віддачі"
   },
   "speedLimitHint": {
-    "message": "For all torrents together, while the alternative limits are off"
+    "message": "Для всіх торентів разом, доки вимкнені альтернативні обмеження"
   },
   "globalSpeedLimits": {
-    "message": "Global speed limits"
+    "message": "Глобальні обмеження швидкості"
   },
   "globalSpeedLimitsHint": {
-    "message": "qBittorrent keeps its limits in KiB/s"
+    "message": "qBittorrent зберігає обмеження в КіБ/с"
   },
   "altSpeedLimits": {
-    "message": "Alternative speed limits"
+    "message": "Альтернативні обмеження швидкості"
   },
   "altSpeedLimitsHint": {
-    "message": "A second pair of limits, switched on by hand or by the schedule below"
+    "message": "Друга пара обмежень, вмикається вручну або за розкладом нижче"
   },
   "altSpeedEnabled": {
-    "message": "Use the alternative limits now"
+    "message": "Використовувати альтернативні обмеження зараз"
   },
   "altSpeedEnabledHint": {
-    "message": "Also the gauge button of the toolbar"
+    "message": "Також кнопкою зі спідометром на панелі інструментів"
   },
   "altDownloadSpeedLimit": {
-    "message": "Alternative download limit"
+    "message": "Альтернативне обмеження завантаження"
   },
   "altUploadSpeedLimit": {
-    "message": "Alternative upload limit"
+    "message": "Альтернативне обмеження віддачі"
   },
   "altSpeedValueHint": {
-    "message": "0 means no limit"
+    "message": "0 означає без обмеження"
   },
   "sizeUnits": {
-    "message": "Units"
+    "message": "Одиниці вимірювання"
   },
   "sizeUnitsHint": {
-    "message": "Of sizes and speeds"
+    "message": "Для розмірів і швидкостей"
   },
   "sizeUnitsBinary": {
     "message": "KiB, MiB, GiB (1024)"
@@ -1709,168 +1694,230 @@
     "message": "kB, MB, GB (1000)"
   },
   "badgeCount": {
-    "message": "Number shown"
+    "message": "Показуване число"
   },
   "badgeCountDownloading": {
-    "message": "Downloading"
+    "message": "Завантажується"
   },
   "badgeCountSeeding": {
-    "message": "Seeding"
+    "message": "Роздається"
   },
   "badgeCountAll": {
-    "message": "All torrents"
+    "message": "Всі"
   },
   "openSettings": {
-    "message": "Settings"
+    "message": "Налаштування"
   },
   "OV_CAT_STALLED": {
-    "message": "Stalled"
+    "message": "Простоюють"
   },
   "OV_CAT_CHECKING": {
-    "message": "Checking"
+    "message": "Перевіряється"
   },
   "OV_CAT_MOVING": {
-    "message": "Moving"
+    "message": "Переміщується"
   },
   "OV_CAT_ERRORED": {
-    "message": "Errored"
+    "message": "З помилкою"
   },
   "noCategory": {
-    "message": "Uncategorized"
+    "message": "Без категорії"
   },
   "category": {
-    "message": "Category"
+    "message": "Категорія"
   },
   "qbForced": {
-    "message": "forced"
+    "message": "примусово"
   },
   "qbMoving": {
-    "message": "Moving"
+    "message": "Переміщується"
   },
   "qbAllocating": {
-    "message": "Allocating"
+    "message": "Виділення місця"
   },
   "qbCheckingResumeData": {
-    "message": "Checking resume data"
+    "message": "Перевірка даних відновлення"
   },
   "qbMissingFiles": {
-    "message": "Missing files"
+    "message": "Відсутні файли"
   },
   "forceStart": {
-    "message": "Force start"
+    "message": "Примусовий запуск"
   },
   "firstLastPiecePrio": {
-    "message": "Download first and last pieces first"
+    "message": "Спершу завантажити першу й останню частини"
   },
   "superSeeding": {
-    "message": "Super seeding mode"
+    "message": "Режим супер-сід"
   },
   "autoTMM": {
-    "message": "Automatic torrent management"
+    "message": "Автоматичне керування торентом"
   },
   "contentLayout": {
-    "message": "Content layout"
+    "message": "Розміщення вмісту"
   },
   "contentLayoutOriginal": {
-    "message": "Original"
+    "message": "Початкове"
   },
   "contentLayoutSubfolder": {
-    "message": "Create subfolder"
+    "message": "Створити підпапку"
   },
   "contentLayoutNoSubfolder": {
-    "message": "Don't create subfolder"
+    "message": "Не створювати підпапку"
   },
   "skipChecking": {
-    "message": "Skip hash check"
+    "message": "Пропустити перевірку хешу"
   },
   "addToTopOfQueue": {
-    "message": "Add to top of queue"
+    "message": "Додати на початок черги"
   },
   "availability": {
-    "message": "Availability"
+    "message": "Доступність"
   },
   "timeActive": {
-    "message": "Time active"
+    "message": "Час активності"
   },
   "popularity": {
-    "message": "Popularity"
+    "message": "Популярність"
   },
   "seedingTimeLimit": {
-    "message": "Seeding time limit"
-  },
-  "minutesUnit": {
-    "message": "min"
-  },
-  "limitGlobal": {
-    "message": "Global limit"
+    "message": "Обмеження часу роздачі"
   },
   "limitNone": {
-    "message": "No limit"
-  },
-  "limitCustom": {
-    "message": "Custom"
-  },
-  "nextAnnounce": {
-    "message": "Next announce"
+    "message": "Без обмеження"
   },
   "contentPath": {
-    "message": "Content path"
+    "message": "Шлях до вмісту"
   },
   "seedingTimeLimitEnabled": {
-    "message": "When seeding time reaches"
+    "message": "Коли загальний час роздачі досягне"
   },
   "seedingTimeHint": {
-    "message": "The total time the torrent has been seeding"
+    "message": "Загальний час роздачі торента"
   },
   "shareLimitAction": {
-    "message": "Then"
+    "message": "Потім"
   },
   "shareLimitActionHint": {
-    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+    "message": "Що робить qBittorrent, коли торент досягає одного з обмежень вище"
   },
   "shareActionStop": {
-    "message": "Stop torrent"
+    "message": "Зупинити торент"
   },
   "shareActionRemove": {
-    "message": "Remove torrent"
+    "message": "Видалити торент"
   },
   "shareActionRemoveFiles": {
-    "message": "Remove torrent and its files"
+    "message": "Видалити торент і його файли"
   },
   "addToTopOfQueueHint": {
-    "message": "New torrents go before the ones already waiting"
+    "message": "Нові торенти стають перед тими, що вже чекають"
   },
   "autoTmmDefault": {
-    "message": "Automatic torrent management by default"
+    "message": "Типово керувати торентами автоматично"
   },
   "autoTmmHint": {
-    "message": "Torrents follow their category's folder; changing the category moves the files"
+    "message": "Торенти зберігаються в папці своєї категорії; зміна категорії переміщує файли"
   },
   "contentLayoutHint": {
-    "message": "How the files of a new torrent are laid out in its folder"
+    "message": "Як файли нового торента розташовуються в його папці"
   },
   "queueingEnabled": {
-    "message": "Torrent queueing"
+    "message": "Черга торентів"
   },
   "queueingHint": {
-    "message": "Only so many torrents run at once; the others wait"
+    "message": "Одночасно працює не більше ніж стільки торентів, решта чекає"
   },
   "maxActiveTorrents": {
-    "message": "Max active torrents"
+    "message": "Максимум активних торентів"
   },
   "maxActiveTorrentsHint": {
-    "message": "Downloads and seeds together"
+    "message": "Завантаження й роздачі разом"
   },
   "ipFilter": {
-    "message": "IP filter"
+    "message": "IP-фільтр"
   },
   "ipFilterEnable": {
-    "message": "Use an IP filter"
+    "message": "Використовувати IP-фільтр"
   },
   "ipFilterHint": {
-    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+    "message": "Файл на сервері qBittorrent: .dat, .p2p або .p2b"
   },
   "ipFilterPath": {
-    "message": "Filter file"
+    "message": "Файл фільтра"
+  },
+  "OV_CAT_TRACKER": {
+    "message": "Проблема з трекером"
+  },
+  "trackerError": {
+    "message": "Помилка трекера"
+  },
+  "trackerWarning": {
+    "message": "Попередження трекера"
+  },
+  "previewFiles": {
+    "message": "Вибрати файли…"
+  },
+  "previewLoading": {
+    "message": "Отримання списку файлів…"
+  },
+  "previewNoPeers": {
+    "message": "Жоден пір не надіслав список файлів. Спробуйте пізніше або додайте торент як є"
+  },
+  "previewUnreadable": {
+    "message": "Не вдається прочитати список файлів цього торента"
+  },
+  "categories": {
+    "message": "Категорії"
+  },
+  "categoriesHint": {
+    "message": "Зміни відразу застосовуються на сервері. Після видалення категорії її торенти залишаються, але торенти з автоматичним керуванням переміщуються, якщо папка категорії змінюється або зникає"
+  },
+  "categoryPath": {
+    "message": "Папка (порожньо: у типовій папці)"
+  },
+  "categoryRemoveConfirm": {
+    "message": "Видалити категорію"
+  },
+  "categoryDuplicate": {
+    "message": "Категорія з такою назвою вже є"
+  },
+  "noCategoriesYet": {
+    "message": "Категорій поки немає."
+  },
+  "previewChosen": {
+    "message": "$chosen$ із $total$ файлів",
+    "placeholders": {
+      "chosen": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "magnetLinks": {
+    "message": "Magnet-посилання"
+  },
+  "magnetLinksHint": {
+    "message": "Після першого натискання magnet-посилання Firefox запитає, яку програму використати: виберіть qBittorrent Easy Client. Згодом це можна змінити в налаштуваннях Firefox, у розділі «Програми»"
+  },
+  "magnetClick": {
+    "message": "Після натискання magnet-посилання"
+  },
+  "magnetClickHint": {
+    "message": "Під час негайного додавання використовуються типові папка й параметри сервера"
+  },
+  "magnetClickDialog": {
+    "message": "Відкрити вікно додавання"
+  },
+  "magnetClickAdd": {
+    "message": "Додати відразу"
+  },
+  "OV_COL_ORDER_SHORT": {
+    "message": "#"
+  },
+  "OV_COL_SEEDS_PEERS_SHORT": {
+    "message": "С/П"
   }
 }

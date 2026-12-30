@@ -60,6 +60,8 @@ export type BgMessage =
   | SetSeedLimitsMessage
   | SetSequentialDownloadMessage
   | SetTorrentOptionMessage
+  | PreviewTorrentMessage
+  | ChangeCategoryMessage
   | SetTorrentSeedingTimeLimitMessage
   | GetSeedTimeTrackersMessage
   | PreviewSeedTimeRuleMessage;
@@ -244,6 +246,10 @@ export type SendFilesOptions = Pick<
   | 'skipChecking'
   | 'firstLastPiecePrio'
   | 'addToTopOfQueue'
+  | 'filesUnwanted'
+  | 'downloadLimit'
+  | 'uploadLimit'
+  | 'fileCount'
 >;
 
 export interface GetFreeSpaceMessage {
@@ -393,6 +399,26 @@ export interface SetTorrentGroupMessage {
   ids: TorrentId[];
   /** The empty string removes the torrent from its group */
   group: string;
+}
+
+/** The files of a torrent before it is added; `pending` while a magnet's are fetched */
+export interface PreviewTorrentMessage {
+  action: 'previewTorrent';
+  url: string;
+}
+
+export interface TorrentPreview {
+  pending?: boolean;
+  name?: string;
+  files?: { name: string; size: number; excluded?: boolean }[];
+}
+
+/** qBittorrent's categories: made, given another folder, or removed (never their torrents) */
+export interface ChangeCategoryMessage {
+  action: 'changeCategory';
+  change: 'create' | 'edit' | 'remove';
+  name: string;
+  savePath?: string;
 }
 
 // qBittorrent's per-torrent switches
