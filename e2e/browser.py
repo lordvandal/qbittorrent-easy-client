@@ -64,7 +64,6 @@ options.accept_insecure_certs = False
 if os.environ.get('FIREFOX'):
     # Fetched by Selenium when it is not the one installed
     options.browser_version = os.environ['FIREFOX']
-options.set_preference('network.dns.localDomains', 'qbt.e2e.test')
 driver = webdriver.Firefox(options=options, service=service)
 print('Firefox', driver.capabilities['browserVersion'])
 
@@ -965,7 +964,7 @@ def through_https():
     with driver.context('chrome'):
         driver.execute_script('Cc["@mozilla.org/security/x509certdb;1"].getService(Ci.nsIX509CertDB).addCertFromBase64(arguments[0], "CT,,")', body)
     https = 'https://qbt.e2e.test'
-    print('  curl:', subprocess.run(['curl', '-sS', '-m', '5', '--cacert', str(ROOT / 'tls/ca.crt'), '--resolve', 'qbt.e2e.test:443:127.0.0.1',
+    print('  curl:', subprocess.run(['curl', '-sS', '-m', '5', '--cacert', str(ROOT / 'tls/ca.crt'),
                                      https + '/api/v2/app/version', '-w', ' %{http_code}'], capture_output=True, text=True))
     driver.get(https)
     print('  opened in Firefox:', driver.title)

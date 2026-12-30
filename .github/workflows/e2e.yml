@@ -44,6 +44,7 @@ jobs:
         run: npm run build:firefox && cd dist/firefox/src && zip -qr /tmp/addon.zip .
 
       - name: Start qBittorrent
+        id: servers
         run: mkdir -p /tmp/e2e && python3 e2e/servers.py
 
       - name: The transport against qBittorrent
@@ -54,7 +55,7 @@ jobs:
           QBT_SAVE: /data
 
       - name: The add-on in Firefox
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.servers.outcome == 'success' }}
         run: |
           python3 -m venv /tmp/venv && /tmp/venv/bin/pip -q install selenium
           /tmp/venv/bin/python e2e/browser.py /tmp/addon.zip

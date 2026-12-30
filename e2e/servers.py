@@ -133,8 +133,12 @@ def https_proxy():
     openssl('x509', '-req', '-in', 'site.csr', '-CA', 'ca.crt', '-CAkey', 'ca.key', '-CAcreateserial', '-days', '30',
             '-extfile', 'site.ext', '-out', 'site.crt')
     (tls / 'default.conf').write_text(PROXY)
-    docker('run', '-d', '--name', 'proxy', '--restart', 'on-failure:5', '--network', 'e2e', '-p', '443:443', '-v', f'{tls}:/tls:ro',
+    docker('run', '-d', '--name', 'proxy', '--restart', 'on-failure:5', '--network', 'e2e', '-v', f'{tls}:/tls:ro',
            '-v', f'{tls}/default.conf:/etc/nginx/conf.d/default.conf:ro', 'nginx:alpine')
+    # By its own address: a machine of GitHub's can have its port 443 taken
+    address = subprocess.run(['docker', 'inspect', '-f', '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}', 'proxy'],
+                             check=True, capture_output=True, text=True).stdout.strip()
+    subprocess.run(['sudo', 'tee', '-a', '/etc/hosts'], input=f'{address} qbt.e2e.test\n', text=True, check=True)
 
 
 def main():
