@@ -436,9 +436,13 @@ def sidebar():
     assert driver.find_elements(By.CSS_SELECTOR, '.torrent-card') and find('.btn.page_torrents').is_displayed()
     driver.save_screenshot(str(SHOTS / 'sidebar.png'))
     driver.set_window_size(1280, 900)
-    # And Firefox's own sidebar, opened by its shortcut
+    # And in Firefox's own sidebar
     with driver.context('chrome'):
-        driver.execute_script('WebExtensionPolicy.getByID(arguments[0]).extension.shortcuts.onCommand("_execute_sidebar_action")', ADDON)
+        print('  opened:', driver.execute_script('''
+          const {SidebarController} = Services.wm.getMostRecentWindow("navigator:browser");
+          const id = [...SidebarController.sidebars.keys()].find(key => key.includes("qbittorrent"));
+          if (id) SidebarController.show(id);
+          return id || [...SidebarController.sidebars.keys()].join()'''))
         address = until('the sidebar', lambda: driver.execute_script('''
           const win = Services.wm.getMostRecentWindow("navigator:browser"), doc = win.document.getElementById("sidebar").contentDocument;
           const inner = doc && doc.querySelector("browser");
