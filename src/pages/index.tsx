@@ -15,6 +15,7 @@ import Interval from '../components/Interval';
 import report from '../tools/reportAction';
 import isTextEntry from '../tools/isTextEntry';
 import clickedMagnet from '../tools/clickedMagnet';
+import askedDialog from '../tools/askedDialog';
 
 /** How often the popup refreshes session settings (totals, alt-speed state) */
 const SETTINGS_REFRESH_INTERVAL = 30_000;
@@ -40,13 +41,18 @@ const Index = observer(() => {
   // Until its last screen is left: the server is saved before that
   const [settingUp, setSettingUp] = useState(false);
   const unconfigured = rootStore.config?.hostname === '';
-  if (unconfigured && rootStore.isPopup && !settingUp) setSettingUp(true);
+  // The popup and the sidebar set up in place; a tab goes to the settings
+  const isPanel = rootStore.isPopup || rootStore.isSidebar;
+  if (unconfigured && isPanel && !settingUp) setSettingUp(true);
 
   useEffect(() => {
     rootStore.init();
 
     if (rootStore.isPopup) {
       document.body.classList.add('popup');
+    }
+    if (rootStore.isSidebar) {
+      document.body.classList.add('sidebar');
     }
   }, [rootStore]);
 
@@ -66,12 +72,20 @@ const Index = observer(() => {
 
   // A tab has room for the settings themselves
   useEffect(() => {
-    if (unconfigured && !rootStore.isPopup) location.href = '/options.html#/#redirect';
-  }, [unconfigured, rootStore]);
+    if (unconfigured && !isPanel) location.href = '/options.html#/#redirect';
+  }, [unconfigured, isPanel]);
 
   // Opened by a click on a magnet link: the add window, with the link in it.
   // Out of the address first, or a reload would ask again
   const ready = rootStore.state === 'done' && Boolean(rootStore.client) && !unconfigured;
+  // Opened from the context menu or a keyboard shortcut, for one thing
+  useEffect(() => {
+    const dialog = ready ? askedDialog(location.search) : null;
+    if (!dialog) return;
+    history.replaceState(null, '', location.pathname + location.hash);
+    rootStore.createDialog(dialog);
+  }, [ready, rootStore]);
+
   useEffect(() => {
     const url = ready ? clickedMagnet(location.search) : null;
     if (!url) return;
@@ -81,9 +95,9 @@ const Index = observer(() => {
       ask();
       return;
     }
-    // Added with the server's defaults, then back to the page it was clicked
+    // Added as its rule says, or with the server's defaults, then back to the page it was clicked
     // on. When it fails the window opens instead, to try again from there
-    rootStore.client.sendFiles([url]).then(
+    rootStore.client.sendFiles([url], undefined, { useRules: true }).then(
       () => {
         if (history.length > 1) history.back();
         else window.close();
@@ -342,7 +356,8 @@ const Index = observer(() => {
         <Interval onFire={onIntervalFire} interval={uiUpdateInterval} />
       </VisiblePage>
       <Menu />
-      {config.layout === 'modern' ? <TorrentCards /> : <TorrentListTable />}
+      {/* A table has no room in a sidebar */}
+      {config.layout === 'modern' || rootStore.isSidebar ? <TorrentCards /> : <TorrentListTable />}
       <Footer />
       {fileList}
       <Dialogs />

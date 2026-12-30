@@ -86,6 +86,7 @@ class Bg {
     chrome.alarms.onAlarm.addListener(this.handleAlarm);
     // Clicking a notification used to do nothing at all
     chrome.notifications.onClicked.addListener(this.handleNotificationClick);
+    chrome.commands?.onCommand.addListener(this.handleCommand);
     // Nothing else wakes the worker when the browser starts. Alarms are not
     // guaranteed to survive a browser restart, and without this the background
     // poll (badge, completion notifications) waited for the popup to be opened.
@@ -119,6 +120,8 @@ class Bg {
           config.hostname,
           config.pathname,
           config.authenticationRequired,
+          // Two accounts of one server differ in nothing above
+          config.serverId,
         ];
 
         if (dep.length) {
@@ -214,7 +217,7 @@ class Bg {
 
         const settings = this.bgStore.client.settings;
         const dep = [
-          config.folders.length,
+          config.folders.map((folder) => `${folder.name} ${folder.path}`).join('\n'),
           // qBittorrent's categories and default folder are in the menu too
           settings?.downloadDir,
           settings?.serverFolders.map((folder) => folder.path).join('\n'),
@@ -490,6 +493,10 @@ class Bg {
         );
         break;
       }
+      case 'qbRequest': {
+        promise = this.whenReady().then(() => this.requireClient().qbRequest(message.request));
+        break;
+      }
       case 'getSeedTimeTrackers': {
         promise = this.whenReady().then(() => this.requireClient().getSeedTimeTrackers());
         break;
@@ -550,6 +557,37 @@ class Bg {
       openPage();
     }
   };
+
+  /** Keyboard shortcuts; the browser itself opens the list and the sidebar */
+  handleCommand = (command: string) => {
+    if (command === 'add-clipboard') {
+      // Read there: only a page can, and only with the permission for it
+      chrome.tabs.create({ url: '/index.html?paste' });
+    } else if (command === 'toggle-alt-speed') {
+      this.whenReady()
+        .then(() => this.toggleAltSpeed())
+        .catch((err: Error) => {
+          logger.error('toggleAltSpeed error', err);
+          this.torrentErrorNotify(err.message);
+        });
+    }
+  };
+
+  private async toggleAltSpeed(): Promise<void> {
+    const client = this.requireClient();
+    // As it is now: it may have been switched from elsewhere, or by a schedule
+    await client.updateSettings();
+    const enabled = !this.bgStore.client.settings?.altSpeedEnabled;
+    await client.applySetting('setAltSpeedEnabled', enabled);
+    // Nothing else shows it: the list may not be open. One id, so that the
+    // next press replaces it
+    showNotification(
+      'alt-speed',
+      notificationIcons.complete,
+      getMessage('altSpeedEnable'),
+      getMessage(enabled ? 'optionYes' : 'optionNo')
+    );
+  }
 
   handleAlarm = (alarm: chrome.alarms.Alarm) => {
     if (alarm.name !== ALARM_NAME) return;

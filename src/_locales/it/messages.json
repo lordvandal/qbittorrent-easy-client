@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Sconosciuto al tracker"
+  },
+  "noTracker": {
+    "message": "Senza server traccia"
+  },
+  "pageTorrents": {
+    "message": "Torrent di questa pagina"
+  },
+  "pageTorrentsNone": {
+    "message": "Questa pagina non contiene collegamenti a torrent."
+  },
+  "pageTorrentsAdded": {
+    "message": "Aggiunti: $added$, non riusciti: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Filtra torrent..."
+  },
+  "searchTorrents": {
+    "message": "Cerca torrent"
+  },
+  "searchTorrentsFor": {
+    "message": "Cerca torrent: “$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Tutte le categorie"
+  },
+  "searchAllPlugins": {
+    "message": "Tutte le estensioni"
+  },
+  "searchOnlyEnabled": {
+    "message": "Solo abilitati"
+  },
+  "searchStop": {
+    "message": "Ferma ricerca"
+  },
+  "searchSearching": {
+    "message": "Ricerca..."
+  },
+  "searchFound": {
+    "message": "Risultati: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "La ricerca non ha prodotto risultati"
+  },
+  "searchEngine": {
+    "message": "Engine"
+  },
+  "searchLeeches": {
+    "message": "Sorgenti parziali"
+  },
+  "searchPlugins": {
+    "message": "Plugin ricerca"
+  },
+  "searchNoPlugins": {
+    "message": "Non c'è nessun plugin di ricerca installato."
+  },
+  "searchPluginUrl": {
+    "message": "URL nuovo plugin motore di ricerca"
+  },
+  "searchInstall": {
+    "message": "Installa"
+  },
+  "searchUninstall": {
+    "message": "Disinstalla"
+  },
+  "rssFeeds": {
+    "message": "Fonti RSS"
+  },
+  "rssRules": {
+    "message": "Regole download"
+  },
+  "rssFeedUrl": {
+    "message": "URL feed"
+  },
+  "rssMarkRead": {
+    "message": "Marca oggetti come letti"
+  },
+  "rssMakeRule": {
+    "message": "Crea regola"
+  },
+  "rssNewRule": {
+    "message": "Aggiungi nuova regola..."
+  },
+  "rssRuleExists": {
+    "message": "Una regola con questo nome esiste già, scegli un nome differente."
+  },
+  "rssMustContain": {
+    "message": "Deve contenere"
+  },
+  "rssMustNotContain": {
+    "message": "Non deve contenere"
+  },
+  "rssEpisodeFilter": {
+    "message": "Filtro episodi"
+  },
+  "rssSmartFilter": {
+    "message": "Usa filtro veloce episodi"
+  },
+  "rssRegex": {
+    "message": "Usa espressioni regolari"
+  },
+  "rssApplyTo": {
+    "message": "Applica regola alle fonti"
+  },
+  "rssEnableReading": {
+    "message": "Abilita recupero fonti RSS"
+  },
+  "rssEnableDownloading": {
+    "message": "Abilita download automatico di torrent RSS"
+  },
+  "ruleEnabled": {
+    "message": "Abilitati"
+  },
+  "ruleEdit": {
+    "message": "Modifica"
+  },
+  "confirmRemove": {
+    "message": "Rimuovere davvero?"
+  },
+  "exportTorrent": {
+    "message": "Salva come file .torrent..."
+  },
+  "addPeers": {
+    "message": "Aggiungi peers..."
+  },
+  "addPeersHint": {
+    "message": "Elenco dei nodi da aggiungere (un IP per riga)"
+  },
+  "peersAdded": {
+    "message": "Peer aggiunti: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Metti nodo permanentemente al bando"
+  },
+  "peerBanned": {
+    "message": "Bandito: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Verifica se altri torrent usano questi file…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Impossibile verificare se altri torrent usano questi file."
+  },
+  "sharedFilesWarning": {
+    "message": "Altri torrent usano gli stessi file e li perderebbero:"
+  },
+  "removeKeepFiles": {
+    "message": "Mantieni i file"
+  },
+  "addRules": {
+    "message": "Regole per sito o tracker"
+  },
+  "addRulesHint": {
+    "message": "Con cosa viene aggiunto un torrent, in base alla pagina o al tracker da cui proviene. La finestra di aggiunta parte da questi valori; valgono anche per i torrent aggiunti senza."
+  },
+  "addRuleSite": {
+    "message": "Sito o tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "Inserisci un nome host, ad esempio example.org, o l’indirizzo di una pagina."
+  },
+  "addRuleDuplicate": {
+    "message": "Esiste già una regola per questo sito."
+  },
+  "addRuleApplied": {
+    "message": "Compilato secondo la tua regola per $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "Ciò che non imposti segue le tue regole, per ogni torrent."
+  },
+  "servers": {
+    "message": "Server"
+  },
+  "serversHint": {
+    "message": "Aggiungi un altro qBittorrent per passare dall’uno all’altro dalla barra degli strumenti. Ognuno ha connessione, cartelle e regole proprie. L’icona e le notifiche seguono quello in uso."
+  },
+  "serverName": {
+    "message": "Nome di un nuovo server"
+  },
+  "serverUse": {
+    "message": "Usa"
+  },
+  "serverInUse": {
+    "message": "In uso"
+  },
+  "shortcuts": {
+    "message": "Scorciatoie da tastiera"
+  },
+  "shortcutsHint": {
+    "message": "Funzionano in qualsiasi pagina."
+  },
+  "shortcutOpen": {
+    "message": "Apri l’elenco dei torrent"
+  },
+  "shortcutSidebar": {
+    "message": "Apri o chiudi la barra laterale"
+  },
+  "shortcutPaste": {
+    "message": "Aggiungi un torrent dagli appunti"
+  },
+  "shortcutSpeed": {
+    "message": "Attiva o disattiva i limiti di velocità alternativi"
+  },
+  "shortcutsChange": {
+    "message": "Modifica scorciatoie"
+  },
+  "shortcutNone": {
+    "message": "Non impostata"
+  },
+  "clipboardAllow": {
+    "message": "Leggi gli appunti"
+  },
+  "clipboardAllowHint": {
+    "message": "La finestra di aggiunta si compila da sola dagli appunti. Senza, si apre vuota e incolli tu il collegamento."
   }
 }

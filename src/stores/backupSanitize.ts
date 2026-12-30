@@ -1,6 +1,9 @@
 import ConfigStore, { configKeys } from './ConfigStore';
 import { destroy, getSnapshot } from 'mobx-state-tree';
 import { isSeedTimeRule } from '../tools/seedTimeRules';
+import { isAddRule } from '../tools/addRules';
+import { NEW_SERVER, SERVER_KEYS } from '../tools/servers';
+import type { SavedServer } from '../types/servers';
 import { numberSpec, type SettingKey } from '../pages/Options/settings/settingKeys';
 
 /**
@@ -93,7 +96,10 @@ export function sanitizeRestoreConfig(config: Record<string, unknown>): {
       droppedKeys.push(key);
       continue;
     }
-    result[key] = key === 'seedTimeLimits' ? restoreSeedTimeRules(value as unknown[]) : value;
+    result[key] = value;
+    if (key === 'seedTimeLimits') result[key] = restoreSeedTimeRules(value as unknown[]);
+    if (key === 'addRules') result[key] = (value as unknown[]).filter(isAddRule);
+    if (key === 'servers') result[key] = restoreServers(value as unknown[]);
     if (typeof value === 'number') result[key] = withinLimits(key, value);
   }
   return { config: result, droppedKeys };
@@ -123,6 +129,25 @@ function restoreSeedTimeRules(rules: unknown[]): unknown[] {
   return rules.filter(isSeedTimeRule).map((rule) => ({ ...rule, enabled: false }));
 }
 
+/** Each server's own settings go through the same checks as the ones at work */
+function restoreServers(servers: unknown[]): SavedServer[] {
+  return servers.flatMap((value) => {
+    const server = (value ?? {}) as Partial<Record<keyof SavedServer, unknown>>;
+    const { id, name, profile } = server;
+    if (typeof id !== 'string' || typeof name !== 'string') return [];
+    if (typeof profile !== 'object' || profile === null) return [];
+    const own = Object.fromEntries(
+      Object.entries(profile).filter(([key]) => (SERVER_KEYS as readonly string[]).includes(key))
+    );
+    return [{ id, name, profile: { ...NEW_SERVER, ...sanitizeRestoreConfig(own).config } }];
+  });
+}
+
+const serverHosts = (servers: unknown): string =>
+  Array.isArray(servers)
+    ? servers.map((server: SavedServer) => server.profile?.hostname ?? '').join(', ')
+    : '';
+
 /**
  * List human-readable connection changes ("hostname: a → b") between the
  * restored blob and the current values, so the user can confirm a restore
@@ -137,6 +162,9 @@ export function getConnectionChanges(
     if (next[key] !== undefined && next[key] !== current[key]) {
       changes.push(`${key}: ${String(current[key])} → ${String(next[key])}`);
     }
+  }
+  if (next.servers !== undefined && serverHosts(next.servers) !== serverHosts(current.servers)) {
+    changes.push(`servers: ${serverHosts(current.servers)} → ${serverHosts(next.servers)}`);
   }
   return changes;
 }

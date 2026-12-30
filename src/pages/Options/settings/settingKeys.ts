@@ -1,3 +1,4 @@
+import type { AddRule } from '../../../types/addRule';
 import type { SeedTimeRule } from '../../../types/seedTimeLimit';
 
 export interface FolderValue {
@@ -45,6 +46,7 @@ export interface ConfigValues {
   putDefaultPathInContextMenu: boolean;
   selectDownloadCategoryAfterPutTorrentFromContextMenu: boolean;
   seedTimeLimits: SeedTimeRule[];
+  addRules: AddRule[];
 }
 
 /** Settings of the Transmission daemon */

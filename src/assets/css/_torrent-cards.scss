@@ -202,3 +202,29 @@
     }
   }
 }
+
+// Little room: the speeds are what moves, the size and the ratio can wait
+body.sidebar .torrent-card {
+  gap: 8px;
+  padding: 0 8px;
+
+  .facts {
+    gap: 8px;
+    font-size: 12px;
+    overflow: hidden;
+  }
+
+  .details {
+    flex: 1 1 0;
+  }
+
+  .state {
+    flex: 0 1 auto;
+    @include text-ellipsis;
+  }
+
+  .tracker-issue {
+    flex: 0 4 auto;
+    @include text-ellipsis;
+  }
+}

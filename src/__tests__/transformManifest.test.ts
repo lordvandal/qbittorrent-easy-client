@@ -114,10 +114,20 @@ describe('transformManifest — Firefox', () => {
     for (const permission of source) expect(out.permissions).toContain(permission);
   });
 
+  it('adds the sidebar, closed until asked for, and its shortcut', () => {
+    const out = firefox();
+    expect(out.sidebar_action).toMatchObject({
+      default_panel: 'index.html#sidebar',
+      open_at_install: false,
+    });
+    expect(out.commands).toMatchObject(SOURCE.commands as object);
+    expect(out.commands).toHaveProperty('_execute_sidebar_action');
+  });
+
   it('changes nothing else', () => {
     const out = firefox();
     const untouched = Object.keys(SOURCE).filter(
-      (key) => !['background', 'permissions', 'minimum_chrome_version'].includes(key)
+      (key) => !['background', 'permissions', 'minimum_chrome_version', 'commands'].includes(key)
     );
     for (const key of untouched) {
       expect(out[key], `${key} was modified`).toEqual(SOURCE[key]);

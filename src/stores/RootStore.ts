@@ -18,6 +18,10 @@ import MoveDialogStore from './MoveDialogStore';
 import SetLabelsDialogStore from './SetLabelsDialogStore';
 import SpeedLimitDialogStore from './SpeedLimitDialogStore';
 import TorrentDetailsDialogStore from './TorrentDetailsDialogStore';
+import PageLinksDialogStore from './PageLinksDialogStore';
+import SearchDialogStore from './SearchDialogStore';
+import RssDialogStore from './RssDialogStore';
+import CommentDialogStore from './CommentDialogStore';
 import mobxApplyPatchLine from '../tools/mobxApplyPatchLine';
 
 const promiseLimit = require('promise-limit');
@@ -64,7 +68,11 @@ const RootStore = types
         MoveDialogStore,
         SetLabelsDialogStore,
         SpeedLimitDialogStore,
-        TorrentDetailsDialogStore
+        TorrentDetailsDialogStore,
+        PageLinksDialogStore,
+        SearchDialogStore,
+        RssDialogStore,
+        CommentDialogStore
       )
     ),
   })
@@ -160,6 +168,9 @@ const RootStore = types
     return {
       get isPopup(): boolean {
         return location.hash === '#popup';
+      },
+      get isSidebar(): boolean {
+        return location.hash === '#sidebar';
       },
     };
   });

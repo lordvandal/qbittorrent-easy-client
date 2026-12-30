@@ -16,12 +16,16 @@ import {
   TextField,
 } from './fields';
 import {
+  AddRulesEditor,
   CategoriesEditor,
   FoldersEditor,
   GroupsEditor,
   SeedRulesEditor,
   TrackersEditor,
 } from './listEditors';
+import ServersEditor from './ServersEditor';
+import { PanelFrame } from './Panel';
+import ShortcutsPanel from './ShortcutsPanel';
 import { BlocklistField, PeerPortField } from './serverActions';
 import { getMessage } from '../../../tools/i18n';
 import { kilobytesPerSecond } from '../../../tools/format';
@@ -226,6 +230,12 @@ export const SECTIONS: SectionDef[] = [
             },
           ],
         },
+        {
+          title: 'servers',
+          hint: 'serversHint',
+          icon: 'stack',
+          body: <ServersEditor />,
+        },
       ];
     },
   },
@@ -365,6 +375,19 @@ export const SECTIONS: SectionDef[] = [
     ],
   },
   {
+    path: '/shortcuts',
+    group: 'navExtension',
+    title: 'shortcuts',
+    content: {
+      node: (
+        <PanelFrame title="shortcuts" hint="shortcutsHint" icon="cursor">
+          <ShortcutsPanel />
+        </PanelFrame>
+      ),
+      keywords: ['shortcutOpen', 'shortcutSidebar', 'shortcutPaste', 'shortcutSpeed'],
+    },
+  },
+  {
     path: '/ctx',
     group: 'navExtension',
     title: 'optCtx',
@@ -375,6 +398,13 @@ export const SECTIONS: SectionDef[] = [
         icon: 'folder',
         keys: ['folders'],
         body: <FoldersEditor />,
+      },
+      {
+        title: 'addRules',
+        hint: 'addRulesHint',
+        icon: 'route',
+        keys: ['addRules'],
+        body: <AddRulesEditor />,
       },
       {
         title: 'magnetLinks',

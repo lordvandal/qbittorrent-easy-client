@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Tidak dikenal pelacaknya"
+  },
+  "noTracker": {
+    "message": "Nirpelacak"
+  },
+  "pageTorrents": {
+    "message": "Torrent di halaman ini"
+  },
+  "pageTorrentsNone": {
+    "message": "Halaman ini tidak memiliki tautan ke torrent."
+  },
+  "pageTorrentsAdded": {
+    "message": "Ditambahkan: $added$, gagal: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Saring torrent..."
+  },
+  "searchTorrents": {
+    "message": "Cari torrent"
+  },
+  "searchTorrentsFor": {
+    "message": "Cari torrent: “$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Semua kategori"
+  },
+  "searchAllPlugins": {
+    "message": "Semua plugin"
+  },
+  "searchOnlyEnabled": {
+    "message": "Hanya izinkan"
+  },
+  "searchStop": {
+    "message": "Hentikan pencarian"
+  },
+  "searchSearching": {
+    "message": "Mencari..."
+  },
+  "searchFound": {
+    "message": "Hasil: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Pencarian kembali tanpa hasil"
+  },
+  "searchEngine": {
+    "message": "Mesin"
+  },
+  "searchLeeches": {
+    "message": "Lintah"
+  },
+  "searchPlugins": {
+    "message": "Plugin pencarian"
+  },
+  "searchNoPlugins": {
+    "message": "Tidak ada plugin pencarian yang terpasang."
+  },
+  "searchPluginUrl": {
+    "message": "URL pengaya mesin pencarian baru"
+  },
+  "searchInstall": {
+    "message": "Pasang"
+  },
+  "searchUninstall": {
+    "message": "Bongkar"
+  },
+  "rssFeeds": {
+    "message": "Umpan RSS"
+  },
+  "rssRules": {
+    "message": "Aturan Unduhan"
+  },
+  "rssFeedUrl": {
+    "message": "URL Umpan"
+  },
+  "rssMarkRead": {
+    "message": "Tandai item sudah dibaca"
+  },
+  "rssMakeRule": {
+    "message": "Buat aturan"
+  },
+  "rssNewRule": {
+    "message": "Tambah aturan baru..."
+  },
+  "rssRuleExists": {
+    "message": "Aturan dengan nama ini telah ada, mohon pilih nama lain."
+  },
+  "rssMustContain": {
+    "message": "Harus Memuat"
+  },
+  "rssMustNotContain": {
+    "message": "Tidak Boleh Memuat"
+  },
+  "rssEpisodeFilter": {
+    "message": "Filter Episode"
+  },
+  "rssSmartFilter": {
+    "message": "Gunakan Smart Episode Filter"
+  },
+  "rssRegex": {
+    "message": "Gunakan ekspresi reguler"
+  },
+  "rssApplyTo": {
+    "message": "Terapkan Aturan ke Umpan"
+  },
+  "rssEnableReading": {
+    "message": "Aktifkan pengambilan umpan RSS"
+  },
+  "rssEnableDownloading": {
+    "message": "Aktifkan pengunduhan otomatis RSS torrent"
+  },
+  "ruleEnabled": {
+    "message": "Diaktifkan"
+  },
+  "ruleEdit": {
+    "message": "Sunting"
+  },
+  "confirmRemove": {
+    "message": "Yakin hapus?"
+  },
+  "exportTorrent": {
+    "message": "Simpan sebagai berkas .torrent..."
+  },
+  "addPeers": {
+    "message": "Tambah peers..."
+  },
+  "addPeersHint": {
+    "message": "Daftar sejawat ditambahkan (satu per baris)"
+  },
+  "peersAdded": {
+    "message": "Rekan ditambahkan: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Blokir rekanan secara permanen"
+  },
+  "peerBanned": {
+    "message": "Diblokir: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Memeriksa apakah torrent lain memakai berkas ini…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Tidak dapat memeriksa apakah torrent lain memakai berkas ini."
+  },
+  "sharedFilesWarning": {
+    "message": "Torrent lain memakai berkas yang sama dan akan kehilangannya:"
+  },
+  "removeKeepFiles": {
+    "message": "Simpan berkasnya"
+  },
+  "addRules": {
+    "message": "Aturan menurut situs atau pelacak"
+  },
+  "addRulesHint": {
+    "message": "Dengan apa torrent ditambahkan, menurut halaman atau pelacak asalnya. Jendela penambahan dimulai dengan nilai ini; torrent yang ditambahkan tanpanya juga mengikutinya."
+  },
+  "addRuleSite": {
+    "message": "Situs atau pelacak"
+  },
+  "addRuleInvalidSite": {
+    "message": "Masukkan nama host, misalnya example.org, atau alamat halaman."
+  },
+  "addRuleDuplicate": {
+    "message": "Sudah ada aturan untuk situs ini."
+  },
+  "addRuleApplied": {
+    "message": "Diisi menurut aturan Anda untuk $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "Yang tidak Anda tentukan mengikuti aturan Anda, untuk setiap torrent."
+  },
+  "servers": {
+    "message": "Server"
+  },
+  "serversHint": {
+    "message": "Tambahkan qBittorrent lain untuk berpindah di antaranya dari bilah alat. Masing-masing memiliki koneksi, folder, dan aturannya sendiri. Ikon dan notifikasi mengikuti yang sedang dipakai."
+  },
+  "serverName": {
+    "message": "Nama server baru"
+  },
+  "serverUse": {
+    "message": "Gunakan"
+  },
+  "serverInUse": {
+    "message": "Sedang dipakai"
+  },
+  "shortcuts": {
+    "message": "Pintasan papan ketik"
+  },
+  "shortcutsHint": {
+    "message": "Berfungsi di halaman mana pun."
+  },
+  "shortcutOpen": {
+    "message": "Buka daftar torrent"
+  },
+  "shortcutSidebar": {
+    "message": "Buka atau tutup bilah samping"
+  },
+  "shortcutPaste": {
+    "message": "Tambahkan torrent dari papan klip"
+  },
+  "shortcutSpeed": {
+    "message": "Alihkan batas kecepatan alternatif"
+  },
+  "shortcutsChange": {
+    "message": "Ubah pintasan"
+  },
+  "shortcutNone": {
+    "message": "Belum diatur"
+  },
+  "clipboardAllow": {
+    "message": "Baca papan klip"
+  },
+  "clipboardAllowHint": {
+    "message": "Jendela penambahan terisi sendiri dari papan klip. Tanpa ini, jendela terbuka kosong dan Anda menempelkan tautannya."
   }
 }

@@ -34,6 +34,9 @@ const CONFIG = {
   treeViewContextMenu: true,
   putDefaultPathInContextMenu: true,
   selectDownloadCategoryAfterPutTorrentFromContextMenu: false,
+  addRules: [],
+  servers: [],
+  serverId: '',
   seedTimeLimits: [{ tracker: 'example.org', hours: 48, enabled: true }],
 };
 
@@ -47,6 +50,7 @@ const SETTINGS = {
     portTestIpProtocol: true,
     preferredTransports: true,
   },
+  categories: [],
   blocklistSize: 12,
   startAddedTorrents: true,
   sequentialDownloadDefault: false,

@@ -12,6 +12,8 @@ import { setBinaryUnits } from '../tools/format';
 import { storageSet } from '../tools/chromeStorage';
 import getLogger from '../tools/getLogger';
 import { buildServerUrl } from '../tools/serverUrl';
+import type { AddRuleStart } from '../types/addRule';
+import type { ServerProfile } from '../types/servers';
 import { BG_UPDATE_INTERVAL, UI_UPDATE_INTERVAL } from '../constants';
 
 const logger = getLogger('ConfigStore');
@@ -128,6 +130,15 @@ const SeedTimeRuleStore = types.model('SeedTimeRuleStore', {
   enabled: types.boolean,
 });
 
+/** What a torrent from a site or on a tracker is added with */
+const AddRuleStore = types.model('AddRuleStore', {
+  site: types.string,
+  category: types.string,
+  labels: types.string,
+  folder: types.string,
+  start: types.enumeration<AddRuleStart>('AddRuleStart', ['', 'start', 'paused']),
+});
+
 const SelectedLabelStore = types
   .model('SelectedLabelStore', {
     label: types.string,
@@ -195,6 +206,21 @@ const ConfigStore = types
     folders: types.array(FolderStore),
 
     seedTimeLimits: types.array(SeedTimeRuleStore),
+
+    addRules: types.array(AddRuleStore),
+
+    /**
+     * Every server, once there are several; empty with a single one. The one
+     * at work has its settings in the fields above (see tools/servers.ts).
+     */
+    servers: types.array(
+      types.model('SavedServer', {
+        id: types.string,
+        name: types.string,
+        profile: types.frozen<ServerProfile>(),
+      })
+    ),
+    serverId: types.optional(types.string, ''),
 
     isPopupMode: types.optional(types.boolean, false),
 

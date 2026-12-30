@@ -1,19 +1,22 @@
 import type { FormEvent } from 'react';
-import allFolders from '../../tools/allFolders';
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import allFolders, { withFolder } from '../../tools/allFolders';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
-import DirectorySelect, { readDirectoryChoice } from '../DirectorySelect';
+import DirectorySelect, { pathOption, readDirectoryChoice } from '../DirectorySelect';
 import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
 import FilePicker from './FilePicker';
 import AddOptions, { readAddOptions } from './AddOptions';
+import AddRuleNote from './AddRuleNote';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import { TORRENT_ADD_FAILED } from '../../constants';
 import type { SendFilesOptions } from '../../types/messages';
 import withoutEllipsis from '../../tools/withoutEllipsis';
 import { getMessage } from '../../tools/i18n';
 import { findTorrentLinksInText } from '../../tools/magnet';
+import { findAddRule, originHosts } from '../../tools/addRules';
+import readClipboard from '../../tools/readClipboard';
 
 interface Folder {
   name?: string;
@@ -24,6 +27,9 @@ interface PutUrlDialogStore {
   close: () => void;
   /** A link to start with: a magnet clicked on a page */
   url?: string;
+  pageUrl?: string;
+  downloader?: string;
+  paste?: boolean;
 }
 
 interface PutUrlDialogProps {
@@ -44,9 +50,20 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
   );
 
   const [address, setAddress] = useState(dialogStore.url ?? '');
+  const { paste, pageUrl, downloader } = dialogStore;
+  useEffect(() => {
+    if (!paste) return;
+    // Only where the browser allows it; otherwise the field waits for Ctrl+V
+    readClipboard().then((text) => {
+      if (text) setAddress((typed) => typed || text.trim());
+    });
+  }, [paste]);
   // Files can be chosen for one torrent at a time
   const links = findTorrentLinksInText(address.trim());
   const single = links.length > 1 ? '' : (links[0] ?? address.trim());
+  const rule = findAddRule(config?.addRules ?? [], originHosts({ pageUrl, url: single }));
+  // Several links can fall under different rules: each follows its own then
+  const byRules = links.length > 1 && (config?.addRules.length ?? 0) > 0;
   const choice = useRef<Pick<SendFilesOptions, 'filesUnwanted' | 'fileCount'> | null>(null);
 
   const handleSubmit = useCallback(
@@ -80,9 +97,14 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
       }
 
       const options = readAddOptions(form);
-      const withFiles =
-        choice.current && urls.length === 1 ? { ...options, ...choice.current } : options;
-      client?.sendFiles(urls, directory, withFiles).catch((err) => {
+      const extras = {
+        ...(choice.current && urls.length === 1 && choice.current),
+        ...(pageUrl && { pageUrl }),
+        ...(downloader && { downloader }),
+        ...(byRules && { useRules: true }),
+      };
+      const all = Object.keys(extras).length ? { ...options, ...extras } : options;
+      client?.sendFiles(urls, directory, all).catch((err) => {
         // The background already notified this one
         if (err?.code === TORRENT_ADD_FAILED) return;
         showError(getMessage('OV_FL_ERROR') || 'Failed to add torrent', err);
@@ -90,7 +112,7 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
 
       dialogStore.close();
     },
-    [client, folders, dialogStore]
+    [client, folders, dialogStore, pageUrl, downloader, byRules]
   );
 
   return (
@@ -103,6 +125,7 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
               type="text"
               name="url"
               required
+              autoFocus
               value={address}
               onChange={(e) => {
                 setAddress(e.target.value);
@@ -110,7 +133,7 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
               }}
             />
           </label>
-          {client && (
+          {client && !downloader && (
             // Keyed: another link has other files
             <FilePicker
               key={single}
@@ -121,13 +144,17 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
               }}
             />
           )}
+          <AddRuleNote rule={rule} several={byRules} />
           <DirectorySelect
-            folders={folders}
+            // Keyed: another rule, other values to start with
+            key={`folder ${rule?.site}`}
+            folders={withFolder(folders, rule?.folder)}
+            defaultValue={rule?.folder ? pathOption(rule.folder) : undefined}
             knownDirectories={client?.knownDirectories}
             defaultDirectory={client?.settings?.downloadDir}
           />
           {/* Folded, so the dialog stays as small as a field and two buttons */}
-          <AddOptions open={Boolean(dialogStore.url)} />
+          <AddOptions key={rule?.site} open={Boolean(dialogStore.url)} rule={rule} />
         </div>
         <div className="dialog-foot">
           <button type="button" onClick={handleClose}>

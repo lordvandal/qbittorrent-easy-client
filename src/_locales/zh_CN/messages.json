@@ -1938,5 +1938,254 @@
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "种/用",
     "originalKey": "OV_COL_SEEDS_PEERS"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Tracker 上未注册"
+  },
+  "noTracker": {
+    "message": "缺少 Tracker"
+  },
+  "pageTorrents": {
+    "message": "此页面上的 Torrent"
+  },
+  "pageTorrentsNone": {
+    "message": "此页面没有指向 Torrent 的链接。"
+  },
+  "pageTorrentsAdded": {
+    "message": "已添加：$added$，失败：$failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "筛选种子..."
+  },
+  "searchTorrents": {
+    "message": "搜索 Torrent"
+  },
+  "searchTorrentsFor": {
+    "message": "搜索 Torrent：“$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "所有分类"
+  },
+  "searchAllPlugins": {
+    "message": "所有插件"
+  },
+  "searchOnlyEnabled": {
+    "message": "仅启用的"
+  },
+  "searchStop": {
+    "message": "停止搜索"
+  },
+  "searchSearching": {
+    "message": "搜索..."
+  },
+  "searchFound": {
+    "message": "结果：$count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "搜索未返回任何结果"
+  },
+  "searchEngine": {
+    "message": "引擎"
+  },
+  "searchLeeches": {
+    "message": "下载"
+  },
+  "searchPlugins": {
+    "message": "搜索插件"
+  },
+  "searchNoPlugins": {
+    "message": "未安装任何搜索插件."
+  },
+  "searchPluginUrl": {
+    "message": "新搜索引擎插件 URL"
+  },
+  "searchInstall": {
+    "message": "安装"
+  },
+  "searchUninstall": {
+    "message": "卸载"
+  },
+  "rssFeeds": {
+    "message": "RSS 订阅列表"
+  },
+  "rssRules": {
+    "message": "下载规则"
+  },
+  "rssFeedUrl": {
+    "message": "订阅源 URL"
+  },
+  "rssMarkRead": {
+    "message": "标记为已读"
+  },
+  "rssMakeRule": {
+    "message": "创建规则"
+  },
+  "rssNewRule": {
+    "message": "添加新规则..."
+  },
+  "rssRuleExists": {
+    "message": "该名称已被另一规则使用，请重新命名。."
+  },
+  "rssMustContain": {
+    "message": "必须包含"
+  },
+  "rssMustNotContain": {
+    "message": "必须不含"
+  },
+  "rssEpisodeFilter": {
+    "message": "剧集过滤器"
+  },
+  "rssSmartFilter": {
+    "message": "使用智能剧集过滤器"
+  },
+  "rssRegex": {
+    "message": "使用正则表达式"
+  },
+  "rssApplyTo": {
+    "message": "对以下订阅源应用规则"
+  },
+  "rssEnableReading": {
+    "message": "启用获取 RSS 订阅"
+  },
+  "rssEnableDownloading": {
+    "message": "启用 RSS Torrent 自动下载"
+  },
+  "ruleEnabled": {
+    "message": "启用"
+  },
+  "ruleEdit": {
+    "message": "编辑"
+  },
+  "confirmRemove": {
+    "message": "确定移除？"
+  },
+  "exportTorrent": {
+    "message": "保存为 .torrent 文件..."
+  },
+  "addPeers": {
+    "message": "添加对等节点..."
+  },
+  "addPeersHint": {
+    "message": "要添加的用户列表（每行一个 IP）"
+  },
+  "peersAdded": {
+    "message": "已添加的用户：$count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "永久禁止用户"
+  },
+  "peerBanned": {
+    "message": "已封禁：$ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "正在检查其他 Torrent 是否使用这些文件…"
+  },
+  "sharedFilesUnknown": {
+    "message": "无法检查其他 Torrent 是否使用这些文件。"
+  },
+  "sharedFilesWarning": {
+    "message": "其他 Torrent 使用相同的文件，删除后它们将丢失文件："
+  },
+  "removeKeepFiles": {
+    "message": "保留文件"
+  },
+  "addRules": {
+    "message": "按网站或 Tracker 的规则"
+  },
+  "addRulesHint": {
+    "message": "根据 Torrent 来源的页面或 Tracker 决定添加时使用的值。添加窗口会预先填入这些值；不经窗口添加的 Torrent 也适用。"
+  },
+  "addRuleSite": {
+    "message": "网站或 Tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "请输入主机名（例如 example.org）或页面地址。"
+  },
+  "addRuleDuplicate": {
+    "message": "此网站已有规则。"
+  },
+  "addRuleApplied": {
+    "message": "已按您为 $site$ 设定的规则填写",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "未设置的项目将按您的规则逐个 Torrent 决定。"
+  },
+  "servers": {
+    "message": "服务器"
+  },
+  "serversHint": {
+    "message": "添加另一个 qBittorrent，即可从工具栏在它们之间切换。每个都有自己的连接、文件夹和规则。图标和通知对应正在使用的那个。"
+  },
+  "serverName": {
+    "message": "新服务器的名称"
+  },
+  "serverUse": {
+    "message": "使用"
+  },
+  "serverInUse": {
+    "message": "使用中"
+  },
+  "shortcuts": {
+    "message": "键盘快捷键"
+  },
+  "shortcutsHint": {
+    "message": "在任何页面上都有效。"
+  },
+  "shortcutOpen": {
+    "message": "打开 Torrent 列表"
+  },
+  "shortcutSidebar": {
+    "message": "打开或关闭侧栏"
+  },
+  "shortcutPaste": {
+    "message": "从剪贴板添加 Torrent"
+  },
+  "shortcutSpeed": {
+    "message": "切换备用速度限制"
+  },
+  "shortcutsChange": {
+    "message": "更改快捷键"
+  },
+  "shortcutNone": {
+    "message": "未设置"
+  },
+  "clipboardAllow": {
+    "message": "读取剪贴板"
+  },
+  "clipboardAllowHint": {
+    "message": "添加窗口会自动从剪贴板填入。否则窗口打开时为空，由您粘贴链接。"
   }
 }

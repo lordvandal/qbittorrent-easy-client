@@ -10,6 +10,7 @@ import TorrentDetailsInfoTab from './tabs/TorrentDetailsInfoTab';
 import TorrentDetailsPeersTab from './tabs/TorrentDetailsPeersTab';
 import TorrentDetailsTrackersTab from './tabs/TorrentDetailsTrackersTab';
 import TorrentDetailsLimitsTab, { type TorrentLimits } from './tabs/TorrentDetailsLimitsTab';
+import qbRequest from '../../tools/qbRequest';
 import showError from '../../tools/showError';
 import stripBidiControls from '../../tools/stripBidiControls';
 import type { TorrentId } from '../../types';
@@ -144,7 +145,7 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
     [openedHash, torrentId]
   );
 
-  useEffect(() => {
+  const fetchPeers = useCallback(() => {
     if (torrentId == null) return;
     setPeersLoading(true);
     rootStore.client?.getPeers(torrentId).then(
@@ -159,6 +160,19 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
       }
     );
   }, [torrentId, rootStore.client]);
+  useEffect(() => fetchPeers(), [fetchPeers]);
+
+  const handleAddPeers = async (list: string[]) => {
+    const added = await qbRequest('addPeers', { id: writeIds[0], peers: list });
+    fetchPeers();
+    return added;
+  };
+  const handleBanPeer = async (peer: PeerData) => {
+    // The port plays no part in the ban, but the server asks for one
+    const host = peer.address.includes(':') ? `[${peer.address}]` : peer.address;
+    await qbRequest('banPeer', { peer: `${host}:${peer.port || 1}` });
+    setPeers((current) => current.filter(({ address }) => address !== peer.address));
+  };
 
   const fetchDetails = useCallback(
     (initFields: boolean) => {
@@ -372,6 +386,7 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
             peersFrom={details?.peersFrom ?? null}
             widths={peerResize.widths}
             getResizeProps={peerResize.getResizeProps}
+            {...(hasSeedTime && { onAddPeers: handleAddPeers, onBanPeer: handleBanPeer })}
           />
         )}
 

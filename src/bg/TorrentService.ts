@@ -6,6 +6,8 @@ import type { TorrentId } from '../types';
 import readBlobAsArrayBuffer from '../tools/readBlobAsArrayBuffer';
 import { arrayBufferToBase64 } from '../tools/binaryConversion';
 import downloadFileFromUrl from '../tools/downloadFileFromUrl';
+import { applyAddRule, findAddRule, originHosts } from '../tools/addRules';
+import type { AddRule } from '../types/addRule';
 import { findTorrentLinksInText } from '../tools/magnet';
 import resolveTorrent, {
   describeTorrentError,
@@ -55,6 +57,8 @@ export interface TorrentLimits {
 export interface PeerData {
   address: string;
   client: string;
+  /** 0 when the daemon did not say */
+  port: number;
   progress: number;
   downloadSpeed: number;
   uploadSpeed: number;
@@ -86,7 +90,22 @@ export interface TorrentAddOptions {
   uploadLimit?: number;
   /** How many files the preview showed: a magnet's choice needs all of them */
   fileCount?: number;
+  /** The page it was found on: its Referer, and what a rule goes by */
+  pageUrl?: string;
+  /** Nobody chose anything: the settings' rule for its site or tracker applies */
+  useRules?: boolean;
+  /** The server's search plugin that found it, and knows how to fetch it */
+  downloader?: string;
+  /** One of many: the page that adds them says how it went */
+  quiet?: boolean;
 }
+
+const SILENT: TorrentNotifier = {
+  torrentCompleteNotify: () => {},
+  torrentAddedNotify: () => {},
+  torrentIsExistsNotify: () => {},
+  torrentErrorNotify: () => {},
+};
 
 /**
  * Whether a torrent of an answer is the one asked for. The pages ask by hash
@@ -232,8 +251,10 @@ export type QbTorrentFields = {
   reannounceIn?: number;
   /** Minutes; -2 the global limit, -1 none */
   seedingTimeLimit?: number;
-  /** What its trackers answer: 'error', 'warning' or '' */
+  /** What its trackers answer: 'unregistered', 'error', 'warning' or '' */
   trackerIssue?: string;
+  /** The hosts it announces to */
+  trackerHosts?: string[];
 };
 
 /** The qBittorrent switches a torrent has, set one at a time */
@@ -313,6 +334,8 @@ interface TorrentServiceOptions {
   clientStore: TorrentStore;
   notifier: TorrentNotifier;
   getShowNotifications: () => boolean;
+  /** What torrents of certain sites or trackers are added with */
+  getAddRules?: () => readonly AddRule[];
   /** Whether any visible column needs the (very heavy) trackerStats field */
   getNeedsTrackerStats?: () => boolean;
   /** True once another server took over: its list must not land in that one's store */
@@ -325,6 +348,7 @@ class TorrentService {
   private notifier: TorrentNotifier;
   private getShowNotifications: () => boolean;
   private getNeedsTrackerStats: () => boolean;
+  private getAddRules: () => readonly AddRule[];
   private isRetired: () => boolean;
   private torrentsResponseTime: number;
   /**
@@ -351,6 +375,7 @@ class TorrentService {
     this.notifier = options.notifier;
     this.getShowNotifications = options.getShowNotifications;
     this.getNeedsTrackerStats = options.getNeedsTrackerStats ?? (() => false);
+    this.getAddRules = options.getAddRules ?? (() => []);
     this.isRetired = options.isRetired ?? (() => false);
     this.torrentsResponseTime = 0;
 
@@ -738,6 +763,7 @@ class TorrentService {
     options?: TorrentAddOptions
   ): Promise<TransmissionResponse> {
     const transport = this.transport;
+    const notifier = options?.quiet ? SILENT : this.notifier;
     return Promise.resolve()
       .then(() => {
         if (data.url) {
@@ -766,9 +792,9 @@ class TorrentService {
       })
       .catch((err) => {
         if (err.code === 'TRANSMISSION_ERROR') {
-          this.notifier.torrentErrorNotify(err.message);
+          notifier.torrentErrorNotify(err.message);
         } else {
-          this.notifier.torrentErrorNotify(getMessage('unexpectedError'));
+          notifier.torrentErrorNotify(getMessage('unexpectedError'));
         }
         throw err;
       });
@@ -801,6 +827,7 @@ class TorrentService {
         if (options.sequentialDownload !== undefined && transport.rpcVersion >= RPC_VERSION_4_1) {
           query.arguments['sequential_download'] = options.sequentialDownload;
         }
+        if (options.downloader) query.arguments['qbt-downloader'] = options.downloader;
         if (options.category !== undefined) query.arguments['qbt-category'] = options.category;
         if (options.contentLayout) query.arguments['qbt-contentLayout'] = options.contentLayout;
         if (options.skipChecking) query.arguments['qbt-skipChecking'] = true;
@@ -815,11 +842,29 @@ class TorrentService {
     }
   }
 
-  putTorrent(
+  /** An add nobody was asked about: the rule for where it comes from decides */
+  private async withRule(
     data: { blob?: Blob; url?: string },
-    directory?: string,
-    options?: TorrentAddOptions
+    directory: string | undefined,
+    options: TorrentAddOptions
+  ): Promise<{ directory?: string; options: TorrentAddOptions }> {
+    const rules = this.getAddRules();
+    if (!rules.length) return { directory, options };
+    const file = data.blob ? new Uint8Array(await readBlobAsArrayBuffer(data.blob)) : undefined;
+    const hosts = originHosts({ pageUrl: options.pageUrl, url: data.url, file });
+    const rule = findAddRule(rules, hosts);
+    return rule ? applyAddRule(rule, directory, options) : { directory, options };
+  }
+
+  async putTorrent(
+    data: { blob?: Blob; url?: string },
+    chosenDirectory?: string,
+    chosenOptions?: TorrentAddOptions
   ): Promise<void> {
+    const { directory, options } = chosenOptions?.useRules
+      ? await this.withRule(data, chosenDirectory, chosenOptions)
+      : { directory: chosenDirectory, options: chosenOptions };
+    const notifier = chosenOptions?.quiet ? SILENT : this.notifier;
     // Failure notification is owned by sendFile's catch — no handler here,
     // or every failed add would notify twice
     return this.sendFile(data, directory, options).then((response) => {
@@ -827,10 +872,10 @@ class TorrentService {
       const torrentAdded = args['torrent_added'] ?? args['torrent-added'];
       const torrentDuplicate = args['torrent_duplicate'] ?? args['torrent-duplicate'];
       if (torrentAdded) {
-        this.notifier.torrentAddedNotify(torrentAdded);
+        notifier.torrentAddedNotify(torrentAdded);
       }
       if (torrentDuplicate) {
-        this.notifier.torrentIsExistsNotify(torrentDuplicate);
+        notifier.torrentIsExistsNotify(torrentDuplicate);
       }
     });
   }
@@ -874,12 +919,23 @@ class TorrentService {
     directory?: string,
     options?: TorrentAddOptions
   ): Promise<TransmissionResponse> {
+    const notifier = options?.quiet ? SILENT : this.notifier;
+    const added = (): { error?: Error } => ({});
+    const failed = (url: string) => (err: Error) => {
+      logger.error('sendFile error', url, err);
+      // Told in the page, where a code means nothing
+      return { error: options?.quiet ? new Error(describeTorrentError(err)) : err };
+    };
     return Promise.all(
       urls.map((url) => {
+        // Found by a search plugin of the server, which also fetches it
+        if (options?.downloader && !/^magnet:/i.test(url)) {
+          return this.putTorrent({ url }, directory, options).then(added, failed(url));
+        }
         // A hash alone is enough to find a torrent
         const [link = url] = /^[0-9a-f]{40}$/i.test(url) ? findTorrentLinksInText(url) : [];
         return resolveTorrent({ url: link }, (request, foundOn) =>
-          downloadFileFromUrl(request, { pageUrl: foundOn })
+          downloadFileFromUrl(request, { pageUrl: foundOn ?? options?.pageUrl })
         )
           .catch((err): TorrentSource => {
             const { code } = err as { code?: string };
@@ -890,11 +946,11 @@ class TorrentService {
               code === 'PRIVATE_REDIRECT' ||
               isNotTorrentAnswer(err)
             ) {
-              this.notifier.torrentErrorNotify(describeTorrentError(err));
+              notifier.torrentErrorNotify(describeTorrentError(err));
               throw err;
             }
             if (!/^https?:/i.test(url)) {
-              this.notifier.torrentErrorNotify(getMessage('unexpectedError'));
+              notifier.torrentErrorNotify(getMessage('unexpectedError'));
               throw err;
             }
             // The daemon may reach what this browser cannot
@@ -904,13 +960,7 @@ class TorrentService {
           .then((data) => {
             return this.putTorrent(data, directory, options);
           })
-          .then(
-            (): { error?: Error } => ({}),
-            (err: Error) => {
-              logger.error('sendFile error', url, err);
-              return { error: err };
-            }
-          );
+          .then(added, failed(url));
       })
     ).then(async (results) => {
       // Refresh first: the links that did go through must still appear
@@ -918,9 +968,9 @@ class TorrentService {
       // Every failure was already notified above. Resolving anyway told the
       // caller the add succeeded and cleared the footer's error state, so the
       // failure is reported with a code that says "shown, do not notify again"
-      const failed = results.filter((result) => result.error);
-      if (failed.length) {
-        const first = failed[0].error;
+      const failures = results.filter((result) => result.error);
+      if (failures.length) {
+        const first = failures[0].error;
         throw new ErrorWithCode(
           first?.message || getMessage('unexpectedError'),
           TORRENT_ADD_FAILED
@@ -945,6 +995,7 @@ class TorrentService {
       .then((response) => {
         type RawPeer = {
           address: string;
+          port?: number;
           clientName: string;
           progress: number;
           rateToClient: number;
@@ -960,6 +1011,7 @@ class TorrentService {
         if (!torrent) return [];
         return torrent.peers.map((peer): PeerData => ({
           address: peer.address,
+          port: peer.port ?? 0,
           client: peer.clientName,
           progress: peer.progress,
           downloadSpeed: peer.rateToClient,

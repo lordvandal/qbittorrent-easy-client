@@ -85,6 +85,8 @@ export interface QbTorrent {
   availability?: number;
   popularity?: number;
   content_path?: string;
+  /** Where it lies until it is complete, when that is elsewhere */
+  download_path?: string;
   /** Seconds to the next announce */
   reannounce?: number;
   dl_limit: number;
@@ -92,6 +94,9 @@ export interface QbTorrent {
   amount_left?: number;
   comment?: string;
   magnet_uri?: string;
+  /** Not qBittorrent's: the hosts it announces to, and whether they know it */
+  tracker_hosts?: string[];
+  unregistered?: boolean;
 }
 
 /**
@@ -213,8 +218,10 @@ export function toTransmissionTorrent(t: QbTorrent): Record<string, unknown> {
     contentPath: t.content_path ?? '',
     reannounceIn: t.reannounce ?? 0,
     seedingTimeLimit: t.seeding_time_limit ?? -2,
-    trackerIssue:
-      t.has_tracker_error || t.has_other_announce_error
+    trackerHosts: t.tracker_hosts,
+    trackerIssue: t.unregistered
+      ? 'unregistered'
+      : t.has_tracker_error || t.has_other_announce_error
         ? 'error'
         : t.has_tracker_warning
           ? 'warning'
@@ -258,6 +265,19 @@ export interface QbTracker {
 /** DHT, PeX and LSD appear in the list as pseudo-trackers named "** [DHT] **" */
 export function isRealTracker(tracker: QbTracker): boolean {
   return !/^\*\*/.test(tracker.url);
+}
+
+/** How trackers say that a torrent is not theirs, or not any more */
+const UNREGISTERED =
+  /unregistered|not registered|unknown torrent|torrent (?:is )?not found|infohash not found|not exist|torrent has been (?:deleted|nuked)/i;
+
+/** True when a tracker disowned the torrent and no other one works */
+export function isUnregistered(trackers: QbTracker[]): boolean {
+  const real = trackers.filter(isRealTracker);
+  return (
+    !real.some((tracker) => tracker.status === 2) &&
+    real.some((tracker) => UNREGISTERED.test(tracker.msg ?? ''))
+  );
 }
 
 /** Transmission's tr_tracker_state: 1 is "waiting for the next announce" */

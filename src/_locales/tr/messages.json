@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "İzleyicisi tanımıyor"
+  },
+  "noTracker": {
+    "message": "İzleyicisiz"
+  },
+  "pageTorrents": {
+    "message": "Bu sayfadaki torrentler"
+  },
+  "pageTorrentsNone": {
+    "message": "Bu sayfada torrent bağlantısı yok."
+  },
+  "pageTorrentsAdded": {
+    "message": "Eklenen: $added$, başarısız: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Torrent'leri süzün..."
+  },
+  "searchTorrents": {
+    "message": "Torrent ara"
+  },
+  "searchTorrentsFor": {
+    "message": "Torrent ara: “$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Tüm kategoriler"
+  },
+  "searchAllPlugins": {
+    "message": "Tüm eklentiler"
+  },
+  "searchOnlyEnabled": {
+    "message": "Sadece etkinleştirilenler"
+  },
+  "searchStop": {
+    "message": "Aramayı durdur"
+  },
+  "searchSearching": {
+    "message": "Aranıyor..."
+  },
+  "searchFound": {
+    "message": "Sonuçlar: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Arama hiç sonuç bulamadı"
+  },
+  "searchEngine": {
+    "message": "Motor"
+  },
+  "searchLeeches": {
+    "message": "Çeken"
+  },
+  "searchPlugins": {
+    "message": "Arama eklentileri"
+  },
+  "searchNoPlugins": {
+    "message": "Yüklü herhangi bir arama eklentisi yok."
+  },
+  "searchPluginUrl": {
+    "message": "Yeni arama motoru eklenti URL'si"
+  },
+  "searchInstall": {
+    "message": "Yükle"
+  },
+  "searchUninstall": {
+    "message": "Kaldır"
+  },
+  "rssFeeds": {
+    "message": "RSS bildirimleri"
+  },
+  "rssRules": {
+    "message": "İndirme Kuralları"
+  },
+  "rssFeedUrl": {
+    "message": "Bildirim URL'si"
+  },
+  "rssMarkRead": {
+    "message": "Öğeleri okundu olarak işaretle"
+  },
+  "rssMakeRule": {
+    "message": "Kural oluştur"
+  },
+  "rssNewRule": {
+    "message": "Yeni kural ekle..."
+  },
+  "rssRuleExists": {
+    "message": "Bu isimde bir kural zaten var, lütfen başka bir isim seçin."
+  },
+  "rssMustContain": {
+    "message": "İçermeli"
+  },
+  "rssMustNotContain": {
+    "message": "İçermemeli"
+  },
+  "rssEpisodeFilter": {
+    "message": "Bölüm Süzgeci"
+  },
+  "rssSmartFilter": {
+    "message": "Akıllı Bölüm Süzgeci kullan"
+  },
+  "rssRegex": {
+    "message": "Düzenli ifadeleri kullan"
+  },
+  "rssApplyTo": {
+    "message": "Kuralı Bildirimlere Uygula"
+  },
+  "rssEnableReading": {
+    "message": "RSS bildirimlerini getirmeyi etkinleştir"
+  },
+  "rssEnableDownloading": {
+    "message": "RSS torrent'lerini otomatik indirmeyi etkinleştir"
+  },
+  "ruleEnabled": {
+    "message": "Etkinleştirildi"
+  },
+  "ruleEdit": {
+    "message": "Düzen"
+  },
+  "confirmRemove": {
+    "message": "Gerçekten kaldırılsın mı?"
+  },
+  "exportTorrent": {
+    "message": ".torrent dosyası olarak kaydet..."
+  },
+  "addPeers": {
+    "message": "Kişileri ekle..."
+  },
+  "addPeersHint": {
+    "message": "Eklenecek kişilerin listesi (her satıra bir IP)"
+  },
+  "peersAdded": {
+    "message": "Eklenen kişiler: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Kişiyi kalıcı olarak yasakla"
+  },
+  "peerBanned": {
+    "message": "Yasaklandı: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Başka torrentlerin bu dosyaları kullanıp kullanmadığı denetleniyor…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Başka torrentlerin bu dosyaları kullanıp kullanmadığı denetlenemedi."
+  },
+  "sharedFilesWarning": {
+    "message": "Aynı dosyaları başka torrentler de kullanıyor ve onları kaybeder:"
+  },
+  "removeKeepFiles": {
+    "message": "Dosyaları koru"
+  },
+  "addRules": {
+    "message": "Siteye veya izleyiciye göre kurallar"
+  },
+  "addRulesHint": {
+    "message": "Geldiği sayfaya veya izleyiciye göre torrentin nasıl ekleneceği. Ekleme penceresi bu değerlerle açılır; pencere olmadan eklenen torrentler için de geçerlidir."
+  },
+  "addRuleSite": {
+    "message": "Site veya izleyici"
+  },
+  "addRuleInvalidSite": {
+    "message": "example.org gibi bir anamakine adı veya bir sayfanın adresini girin."
+  },
+  "addRuleDuplicate": {
+    "message": "Bu site için zaten bir kural var."
+  },
+  "addRuleApplied": {
+    "message": "$site$ için olan kuralınıza göre dolduruldu",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "Belirlemedikleriniz, her torrent için kurallarınıza uyar."
+  },
+  "servers": {
+    "message": "Sunucular"
+  },
+  "serversHint": {
+    "message": "Araç çubuğundan aralarında geçiş yapmak için başka bir qBittorrent ekleyin. Her birinin kendi bağlantısı, klasörleri ve kuralları vardır. Simge ve bildirimler kullanılana aittir."
+  },
+  "serverName": {
+    "message": "Yeni sunucunun adı"
+  },
+  "serverUse": {
+    "message": "Kullan"
+  },
+  "serverInUse": {
+    "message": "Kullanımda"
+  },
+  "shortcuts": {
+    "message": "Klavye kısayolları"
+  },
+  "shortcutsHint": {
+    "message": "Her sayfada çalışırlar."
+  },
+  "shortcutOpen": {
+    "message": "Torrent listesini aç"
+  },
+  "shortcutSidebar": {
+    "message": "Kenar çubuğunu aç veya kapat"
+  },
+  "shortcutPaste": {
+    "message": "Panodan torrent ekle"
+  },
+  "shortcutSpeed": {
+    "message": "Alternatif hız sınırlarını aç veya kapat"
+  },
+  "shortcutsChange": {
+    "message": "Kısayolları değiştir"
+  },
+  "shortcutNone": {
+    "message": "Ayarlanmadı"
+  },
+  "clipboardAllow": {
+    "message": "Panoyu oku"
+  },
+  "clipboardAllowHint": {
+    "message": "Ekleme penceresi panodan kendiliğinden doldurulur. Bu olmadan boş açılır ve bağlantıyı siz yapıştırırsınız."
   }
 }

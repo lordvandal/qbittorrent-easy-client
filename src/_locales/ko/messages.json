@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Not on its tracker"
+  },
+  "noTracker": {
+    "message": "트래커 없음"
+  },
+  "pageTorrents": {
+    "message": "Torrents on this page"
+  },
+  "pageTorrentsNone": {
+    "message": "This page links to no torrents."
+  },
+  "pageTorrentsAdded": {
+    "message": "Added: $added$, failed: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "토렌트 필터링..."
+  },
+  "searchTorrents": {
+    "message": "Search torrents"
+  },
+  "searchTorrentsFor": {
+    "message": "Search torrents: “$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "모든 범주"
+  },
+  "searchAllPlugins": {
+    "message": "모든 플러그인"
+  },
+  "searchOnlyEnabled": {
+    "message": "활성화된 경우만"
+  },
+  "searchStop": {
+    "message": "검색 중지"
+  },
+  "searchSearching": {
+    "message": "검색 중..."
+  },
+  "searchFound": {
+    "message": "Results: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "검색 결과가 없습니다"
+  },
+  "searchEngine": {
+    "message": "엔진"
+  },
+  "searchLeeches": {
+    "message": "공유자"
+  },
+  "searchPlugins": {
+    "message": "검색 플러그인"
+  },
+  "searchNoPlugins": {
+    "message": "설치된 검색 플러그인이 없습니다."
+  },
+  "searchPluginUrl": {
+    "message": "새로운 검색 엔진 플러그인 URL"
+  },
+  "searchInstall": {
+    "message": "Install"
+  },
+  "searchUninstall": {
+    "message": "설치 삭제"
+  },
+  "rssFeeds": {
+    "message": "RSS 피드"
+  },
+  "rssRules": {
+    "message": "다운로드 규칙"
+  },
+  "rssFeedUrl": {
+    "message": "피드 URL"
+  },
+  "rssMarkRead": {
+    "message": "읽은 항목들 표시"
+  },
+  "rssMakeRule": {
+    "message": "Create rule"
+  },
+  "rssNewRule": {
+    "message": "새로운 규칙 추가..."
+  },
+  "rssRuleExists": {
+    "message": "같은 이름의 규칙이 있습니다. 다른 이름을 선정하십시오."
+  },
+  "rssMustContain": {
+    "message": "무조건 포함"
+  },
+  "rssMustNotContain": {
+    "message": "무조건 제외"
+  },
+  "rssEpisodeFilter": {
+    "message": "에피소드 필터"
+  },
+  "rssSmartFilter": {
+    "message": "스마트 에피소드 필터 사용"
+  },
+  "rssRegex": {
+    "message": "정규표현식 사용"
+  },
+  "rssApplyTo": {
+    "message": "규칙을 적용할 피드"
+  },
+  "rssEnableReading": {
+    "message": "RSS 피드 가져오기 활성화"
+  },
+  "rssEnableDownloading": {
+    "message": "RSS 자동 다운로드 활성화"
+  },
+  "ruleEnabled": {
+    "message": "활성화됨"
+  },
+  "ruleEdit": {
+    "message": "편집"
+  },
+  "confirmRemove": {
+    "message": "Really remove?"
+  },
+  "exportTorrent": {
+    "message": ".torrent 파일로 저장..."
+  },
+  "addPeers": {
+    "message": "피어 추가..."
+  },
+  "addPeersHint": {
+    "message": "추가할 피어 목록 (줄 당 IP 하나)"
+  },
+  "peersAdded": {
+    "message": "Peers added: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "영구적으로 피어 차단"
+  },
+  "peerBanned": {
+    "message": "Banned: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Checking whether other torrents use these files…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Could not check whether other torrents use these files."
+  },
+  "sharedFilesWarning": {
+    "message": "Other torrents use the same files and would lose them:"
+  },
+  "removeKeepFiles": {
+    "message": "Keep the files"
+  },
+  "addRules": {
+    "message": "Rules by site or tracker"
+  },
+  "addRulesHint": {
+    "message": "What a torrent is added with, by the page or the tracker it comes from. The add window starts with these values; torrents added without it follow them too."
+  },
+  "addRuleSite": {
+    "message": "Site or tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "Enter a host, such as example.org, or the address of a page."
+  },
+  "addRuleDuplicate": {
+    "message": "There is already a rule for this site."
+  },
+  "addRuleApplied": {
+    "message": "Filled in by your rule for $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "What you leave unset follows your rules, for each torrent."
+  },
+  "servers": {
+    "message": "Servers"
+  },
+  "serversHint": {
+    "message": "Add another qBittorrent to switch between them from the toolbar. Each keeps its own connection, folders and rules. The icon and the notifications follow the one in use."
+  },
+  "serverName": {
+    "message": "Name of a new server"
+  },
+  "serverUse": {
+    "message": "Use"
+  },
+  "serverInUse": {
+    "message": "In use"
+  },
+  "shortcuts": {
+    "message": "Keyboard shortcuts"
+  },
+  "shortcutsHint": {
+    "message": "They work on any page, whatever is on screen."
+  },
+  "shortcutOpen": {
+    "message": "Open the torrent list"
+  },
+  "shortcutSidebar": {
+    "message": "Open or close the sidebar"
+  },
+  "shortcutPaste": {
+    "message": "Add a torrent from the clipboard"
+  },
+  "shortcutSpeed": {
+    "message": "Switch the alternative speed limits"
+  },
+  "shortcutsChange": {
+    "message": "Change shortcuts"
+  },
+  "shortcutNone": {
+    "message": "Not set"
+  },
+  "clipboardAllow": {
+    "message": "Read the clipboard"
+  },
+  "clipboardAllowHint": {
+    "message": "The add window fills itself in from the clipboard. Without this, it opens empty and you paste the link."
   }
 }

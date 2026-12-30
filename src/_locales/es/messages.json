@@ -1938,5 +1938,254 @@
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P",
     "originalKey": "OV_COL_SEEDS_PEERS"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Desconocido para su tracker"
+  },
+  "noTracker": {
+    "message": "Sin tracker"
+  },
+  "pageTorrents": {
+    "message": "Torrents de esta página"
+  },
+  "pageTorrentsNone": {
+    "message": "Esta página no enlaza ningún torrent."
+  },
+  "pageTorrentsAdded": {
+    "message": "Añadidos: $added$, fallidos: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Filtrar torrents..."
+  },
+  "searchTorrents": {
+    "message": "Buscar torrents"
+  },
+  "searchTorrentsFor": {
+    "message": "Buscar torrents: «$text$»",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Todas"
+  },
+  "searchAllPlugins": {
+    "message": "Todos los motores"
+  },
+  "searchOnlyEnabled": {
+    "message": "Solo habilitados"
+  },
+  "searchStop": {
+    "message": "Detener la búsqueda"
+  },
+  "searchSearching": {
+    "message": "Buscando..."
+  },
+  "searchFound": {
+    "message": "Resultados: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "La búsqueda no ha devuelto resultados"
+  },
+  "searchEngine": {
+    "message": "Motor"
+  },
+  "searchLeeches": {
+    "message": "Pares"
+  },
+  "searchPlugins": {
+    "message": "Plugins de búsqueda"
+  },
+  "searchNoPlugins": {
+    "message": "No hay complementos de búsqueda instalados."
+  },
+  "searchPluginUrl": {
+    "message": "URL del nuevo plugin de motor de búsqueda"
+  },
+  "searchInstall": {
+    "message": "Instalar"
+  },
+  "searchUninstall": {
+    "message": "Desinstalar"
+  },
+  "rssFeeds": {
+    "message": "Canales RSS"
+  },
+  "rssRules": {
+    "message": "Reglas de descarga"
+  },
+  "rssFeedUrl": {
+    "message": "URL Feed"
+  },
+  "rssMarkRead": {
+    "message": "Marcar como leídos"
+  },
+  "rssMakeRule": {
+    "message": "Crear regla"
+  },
+  "rssNewRule": {
+    "message": "Agregar nueva regla..."
+  },
+  "rssRuleExists": {
+    "message": "Ya existena una regla con este nombre, por favor, elija otro nombre."
+  },
+  "rssMustContain": {
+    "message": "Debe contener"
+  },
+  "rssMustNotContain": {
+    "message": "No debe contener"
+  },
+  "rssEpisodeFilter": {
+    "message": "Filtro de episodios"
+  },
+  "rssSmartFilter": {
+    "message": "Usar Filtro Inteligente de Episodios"
+  },
+  "rssRegex": {
+    "message": "Usar expresiones regulares"
+  },
+  "rssApplyTo": {
+    "message": "Aplicar regla a los canales"
+  },
+  "rssEnableReading": {
+    "message": "Habilitar búsqueda por canales RSS"
+  },
+  "rssEnableDownloading": {
+    "message": "Habilitar auto descarga de torrents RSS"
+  },
+  "ruleEnabled": {
+    "message": "Habilitado"
+  },
+  "ruleEdit": {
+    "message": "Editar"
+  },
+  "confirmRemove": {
+    "message": "¿Eliminar de verdad?"
+  },
+  "exportTorrent": {
+    "message": "Guardar como archivo .torrent..."
+  },
+  "addPeers": {
+    "message": "Añadir pares..."
+  },
+  "addPeersHint": {
+    "message": "Lista de pares a agregar (una IP por línea)"
+  },
+  "peersAdded": {
+    "message": "Pares añadidos: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Prohibir este par permanentemente"
+  },
+  "peerBanned": {
+    "message": "Vetado: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Comprobando si otros torrents usan estos archivos…"
+  },
+  "sharedFilesUnknown": {
+    "message": "No se pudo comprobar si otros torrents usan estos archivos."
+  },
+  "sharedFilesWarning": {
+    "message": "Otros torrents usan los mismos archivos y los perderían:"
+  },
+  "removeKeepFiles": {
+    "message": "Conservar los archivos"
+  },
+  "addRules": {
+    "message": "Reglas por sitio o tracker"
+  },
+  "addRulesHint": {
+    "message": "Con qué se añade un torrent, según la página o el tracker del que procede. La ventana de añadir empieza con estos valores; también se aplican a los torrents añadidos sin ella."
+  },
+  "addRuleSite": {
+    "message": "Sitio o tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "Introduce un nombre de host, como example.org, o la dirección de una página."
+  },
+  "addRuleDuplicate": {
+    "message": "Ya hay una regla para este sitio."
+  },
+  "addRuleApplied": {
+    "message": "Rellenado según tu regla para $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "Lo que no indiques sigue tus reglas, para cada torrent."
+  },
+  "servers": {
+    "message": "Servidores"
+  },
+  "serversHint": {
+    "message": "Añade otro qBittorrent para cambiar entre ellos desde la barra de herramientas. Cada uno tiene su propia conexión, carpetas y reglas. El icono y las notificaciones siguen al que está en uso."
+  },
+  "serverName": {
+    "message": "Nombre de un servidor nuevo"
+  },
+  "serverUse": {
+    "message": "Usar"
+  },
+  "serverInUse": {
+    "message": "En uso"
+  },
+  "shortcuts": {
+    "message": "Atajos de teclado"
+  },
+  "shortcutsHint": {
+    "message": "Funcionan en cualquier página."
+  },
+  "shortcutOpen": {
+    "message": "Abrir la lista de torrents"
+  },
+  "shortcutSidebar": {
+    "message": "Abrir o cerrar la barra lateral"
+  },
+  "shortcutPaste": {
+    "message": "Añadir un torrent desde el portapapeles"
+  },
+  "shortcutSpeed": {
+    "message": "Cambiar los límites de velocidad alternativos"
+  },
+  "shortcutsChange": {
+    "message": "Cambiar los atajos"
+  },
+  "shortcutNone": {
+    "message": "Sin definir"
+  },
+  "clipboardAllow": {
+    "message": "Leer el portapapeles"
+  },
+  "clipboardAllowHint": {
+    "message": "La ventana de añadir se rellena sola desde el portapapeles. Sin esto se abre vacía y pegas tú el enlace."
   }
 }

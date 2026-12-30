@@ -287,6 +287,14 @@
       background-image: url('../img/c_error.svg');
     }
 
+    &[data-image='UNREGISTERED'] {
+      background-image: url('../img/c_error.svg');
+    }
+
+    &[data-image='HOST'] {
+      background-image: url('../img/c_host.svg');
+    }
+
     &[data-image='CATEGORY'] {
       background-image: url('../img/c_category.svg');
     }

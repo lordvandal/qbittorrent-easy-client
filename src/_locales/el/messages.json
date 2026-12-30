@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Άγνωστο στον tracker"
+  },
+  "noTracker": {
+    "message": "Χωρίς Tracker"
+  },
+  "pageTorrents": {
+    "message": "Τα torrents αυτής της σελίδας"
+  },
+  "pageTorrentsNone": {
+    "message": "Η σελίδα δεν έχει συνδέσμους προς torrents."
+  },
+  "pageTorrentsAdded": {
+    "message": "Προστέθηκαν: $added$, απέτυχαν: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Φίλτρο torrent..."
+  },
+  "searchTorrents": {
+    "message": "Αναζήτηση torrents"
+  },
+  "searchTorrentsFor": {
+    "message": "Αναζήτηση torrents: «$text$»",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Όλες οι κατηγορίες"
+  },
+  "searchAllPlugins": {
+    "message": "Όλες οι προσθήκες"
+  },
+  "searchOnlyEnabled": {
+    "message": "Μόνο ενεργοποιημένο"
+  },
+  "searchStop": {
+    "message": "Διακοπή αναζήτησης"
+  },
+  "searchSearching": {
+    "message": "Αναζήτηση..."
+  },
+  "searchFound": {
+    "message": "Αποτελέσματα: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Η αναζήτηση δεν επέστρεψε κάποιο αποτέλεσμα"
+  },
+  "searchEngine": {
+    "message": "Engine"
+  },
+  "searchLeeches": {
+    "message": "Leechers"
+  },
+  "searchPlugins": {
+    "message": "Προσθήκες αναζήτησης"
+  },
+  "searchNoPlugins": {
+    "message": "Δεν υπάρχουν εγκατεστημένες προσθήκες."
+  },
+  "searchPluginUrl": {
+    "message": "URL νέας προσθήκης μηχανής αναζήτησης"
+  },
+  "searchInstall": {
+    "message": "Εγκατάσταση"
+  },
+  "searchUninstall": {
+    "message": "Απεγκατάσταση"
+  },
+  "rssFeeds": {
+    "message": "Ροές RSS"
+  },
+  "rssRules": {
+    "message": "Κανόνες Λήψης"
+  },
+  "rssFeedUrl": {
+    "message": "URL ροής"
+  },
+  "rssMarkRead": {
+    "message": "Επισήμανση αντικειμένων ως αναγνωσμένα"
+  },
+  "rssMakeRule": {
+    "message": "Δημιουργία κανόνα"
+  },
+  "rssNewRule": {
+    "message": "Προσθήκη νέου κανόνα..."
+  },
+  "rssRuleExists": {
+    "message": "Ένας κανόνας με αυτό το όνομα υπάρχει ήδη, παρακαλώ επιλέξτε ένα άλλο όνομα."
+  },
+  "rssMustContain": {
+    "message": "Να Περιέχει"
+  },
+  "rssMustNotContain": {
+    "message": "Να Μην Περιέχει"
+  },
+  "rssEpisodeFilter": {
+    "message": "Φίλτρο Επεισοδίου"
+  },
+  "rssSmartFilter": {
+    "message": "Χρήση Έξυπνου Φίλτρου Επεισοδίου"
+  },
+  "rssRegex": {
+    "message": "Χρήση Κανονικών Εκφράσεων"
+  },
+  "rssApplyTo": {
+    "message": "Εφαρμογή Κανόνα στις Ροές"
+  },
+  "rssEnableReading": {
+    "message": "Ενεργοποίηση ανάκτησης ροών RSS"
+  },
+  "rssEnableDownloading": {
+    "message": "Ενεργοποίηση αυτόματης λήψης των torrents μέσω RSS"
+  },
+  "ruleEnabled": {
+    "message": "Ενεργοποιημένο"
+  },
+  "ruleEdit": {
+    "message": "Επεξεργασία"
+  },
+  "confirmRemove": {
+    "message": "Σίγουρα αφαίρεση;"
+  },
+  "exportTorrent": {
+    "message": "Αποθήκευση ως αρχείο .torrent..."
+  },
+  "addPeers": {
+    "message": "Προσθήκη peers..."
+  },
+  "addPeersHint": {
+    "message": "Λίστα peers για προσθήκη (μία IP ανά γραμμή)"
+  },
+  "peersAdded": {
+    "message": "Peers που προστέθηκαν: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Μόνιμος αποκλεισμός peer"
+  },
+  "peerBanned": {
+    "message": "Αποκλείστηκε: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Γίνεται έλεγχος αν άλλα torrents χρησιμοποιούν αυτά τα αρχεία…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Δεν ήταν δυνατό να ελεγχθεί αν άλλα torrents χρησιμοποιούν αυτά τα αρχεία."
+  },
+  "sharedFilesWarning": {
+    "message": "Άλλα torrents χρησιμοποιούν τα ίδια αρχεία και θα τα έχαναν:"
+  },
+  "removeKeepFiles": {
+    "message": "Διατήρηση των αρχείων"
+  },
+  "addRules": {
+    "message": "Κανόνες ανά ιστότοπο ή tracker"
+  },
+  "addRulesHint": {
+    "message": "Με τι προστίθεται ένα torrent, ανάλογα με τη σελίδα ή τον tracker από όπου προέρχεται. Το παράθυρο προσθήκης ξεκινά με αυτές τις τιμές· ισχύουν και για τα torrents που προστίθενται χωρίς αυτό."
+  },
+  "addRuleSite": {
+    "message": "Ιστότοπος ή tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "Εισαγάγετε έναν κεντρικό υπολογιστή, όπως example.org, ή τη διεύθυνση μιας σελίδας."
+  },
+  "addRuleDuplicate": {
+    "message": "Υπάρχει ήδη κανόνας για αυτόν τον ιστότοπο."
+  },
+  "addRuleApplied": {
+    "message": "Συμπληρώθηκε από τον κανόνα σας για $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "Ό,τι δεν ορίσετε ακολουθεί τους κανόνες σας, για κάθε torrent."
+  },
+  "servers": {
+    "message": "Διακομιστές"
+  },
+  "serversHint": {
+    "message": "Προσθέστε κι άλλο qBittorrent για να εναλλάσσεστε μεταξύ τους από τη γραμμή εργαλείων. Το καθένα έχει δική του σύνδεση, φακέλους και κανόνες. Το εικονίδιο και οι ειδοποιήσεις ακολουθούν αυτό που χρησιμοποιείται."
+  },
+  "serverName": {
+    "message": "Όνομα νέου διακομιστή"
+  },
+  "serverUse": {
+    "message": "Χρήση"
+  },
+  "serverInUse": {
+    "message": "Σε χρήση"
+  },
+  "shortcuts": {
+    "message": "Συντομεύσεις πληκτρολογίου"
+  },
+  "shortcutsHint": {
+    "message": "Λειτουργούν σε κάθε σελίδα."
+  },
+  "shortcutOpen": {
+    "message": "Άνοιγμα της λίστας torrents"
+  },
+  "shortcutSidebar": {
+    "message": "Άνοιγμα ή κλείσιμο της πλαϊνής στήλης"
+  },
+  "shortcutPaste": {
+    "message": "Προσθήκη torrent από το πρόχειρο"
+  },
+  "shortcutSpeed": {
+    "message": "Εναλλαγή των εναλλακτικών ορίων ταχύτητας"
+  },
+  "shortcutsChange": {
+    "message": "Αλλαγή συντομεύσεων"
+  },
+  "shortcutNone": {
+    "message": "Δεν έχει οριστεί"
+  },
+  "clipboardAllow": {
+    "message": "Ανάγνωση του προχείρου"
+  },
+  "clipboardAllowHint": {
+    "message": "Το παράθυρο προσθήκης συμπληρώνεται μόνο του από το πρόχειρο. Χωρίς αυτό ανοίγει κενό και επικολλάτε εσείς τον σύνδεσμο."
   }
 }

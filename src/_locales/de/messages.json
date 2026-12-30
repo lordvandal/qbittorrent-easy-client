@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Dem Tracker unbekannt"
+  },
+  "noTracker": {
+    "message": "Ohne Tracker"
+  },
+  "pageTorrents": {
+    "message": "Torrents auf dieser Seite"
+  },
+  "pageTorrentsNone": {
+    "message": "Diese Seite verlinkt keine Torrents."
+  },
+  "pageTorrentsAdded": {
+    "message": "Hinzugefügt: $added$, fehlgeschlagen: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Torrents filtern..."
+  },
+  "searchTorrents": {
+    "message": "Torrents suchen"
+  },
+  "searchTorrentsFor": {
+    "message": "Torrents suchen: „$text$“",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Alle Kategorien"
+  },
+  "searchAllPlugins": {
+    "message": "Alle Plugins"
+  },
+  "searchOnlyEnabled": {
+    "message": "Nur aktivierte"
+  },
+  "searchStop": {
+    "message": "Suche anhalten"
+  },
+  "searchSearching": {
+    "message": "Suche läuft..."
+  },
+  "searchFound": {
+    "message": "Ergebnisse: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Suche lieferte keine Ergebnisse"
+  },
+  "searchEngine": {
+    "message": "Engine"
+  },
+  "searchLeeches": {
+    "message": "Leecher"
+  },
+  "searchPlugins": {
+    "message": "Such-Plugins"
+  },
+  "searchNoPlugins": {
+    "message": "Es sind keine Such-Plugins installiert."
+  },
+  "searchPluginUrl": {
+    "message": "Neue Suchmaschinen-Plugin-URL"
+  },
+  "searchInstall": {
+    "message": "Installieren"
+  },
+  "searchUninstall": {
+    "message": "Deinstallieren"
+  },
+  "rssFeeds": {
+    "message": "RSS-Feeds"
+  },
+  "rssRules": {
+    "message": "Downloadregeln"
+  },
+  "rssFeedUrl": {
+    "message": "Feed-URL"
+  },
+  "rssMarkRead": {
+    "message": "Markiere Einträge als gelesen"
+  },
+  "rssMakeRule": {
+    "message": "Regel erstellen"
+  },
+  "rssNewRule": {
+    "message": "Neue Regel hinzufügen..."
+  },
+  "rssRuleExists": {
+    "message": "Eine Regel mit diesem Namen existiert bereits. Bitte einen anderen Namen wählen."
+  },
+  "rssMustContain": {
+    "message": "Muss enthalten"
+  },
+  "rssMustNotContain": {
+    "message": "Enthält nicht"
+  },
+  "rssEpisodeFilter": {
+    "message": "Folgenfilter"
+  },
+  "rssSmartFilter": {
+    "message": "Smart-Folgenfilter verwenden"
+  },
+  "rssRegex": {
+    "message": "Reguläre Ausdrücke verwenden"
+  },
+  "rssApplyTo": {
+    "message": "Regeln auf Feeds anwenden"
+  },
+  "rssEnableReading": {
+    "message": "RSS-Feeds aktivieren"
+  },
+  "rssEnableDownloading": {
+    "message": "Automatisches Herunterladen von RSS-Torrents aktivieren"
+  },
+  "ruleEnabled": {
+    "message": "Aktiviert"
+  },
+  "ruleEdit": {
+    "message": "Bearbeiten"
+  },
+  "confirmRemove": {
+    "message": "Wirklich entfernen?"
+  },
+  "exportTorrent": {
+    "message": "Als .torrent Datei speichern..."
+  },
+  "addPeers": {
+    "message": "Peers hinzufügen..."
+  },
+  "addPeersHint": {
+    "message": "Liste der hinzuzufügenden Peers (pro Zeile eine IP)"
+  },
+  "peersAdded": {
+    "message": "Hinzugefügte Peers: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Peer dauerhaft bannen"
+  },
+  "peerBanned": {
+    "message": "Gesperrt: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Es wird geprüft, ob andere Torrents diese Dateien verwenden…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Es konnte nicht geprüft werden, ob andere Torrents diese Dateien verwenden."
+  },
+  "sharedFilesWarning": {
+    "message": "Andere Torrents verwenden dieselben Dateien und würden sie verlieren:"
+  },
+  "removeKeepFiles": {
+    "message": "Dateien behalten"
+  },
+  "addRules": {
+    "message": "Regeln nach Website oder Tracker"
+  },
+  "addRulesHint": {
+    "message": "Womit ein Torrent hinzugefügt wird, je nach Seite oder Tracker, von dem er stammt. Das Hinzufügen-Fenster startet mit diesen Werten; sie gelten auch für Torrents, die ohne das Fenster hinzugefügt werden."
+  },
+  "addRuleSite": {
+    "message": "Website oder Tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "Geben Sie einen Hostnamen wie example.org oder die Adresse einer Seite ein."
+  },
+  "addRuleDuplicate": {
+    "message": "Für diese Website gibt es bereits eine Regel."
+  },
+  "addRuleApplied": {
+    "message": "Ausgefüllt nach Ihrer Regel für $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "Was Sie nicht festlegen, bestimmen Ihre Regeln für jeden Torrent."
+  },
+  "servers": {
+    "message": "Server"
+  },
+  "serversHint": {
+    "message": "Fügen Sie ein weiteres qBittorrent hinzu, um in der Symbolleiste zwischen ihnen zu wechseln. Jedes hat eine eigene Verbindung, eigene Ordner und eigene Regeln. Symbol und Benachrichtigungen gehören zu dem gerade verwendeten."
+  },
+  "serverName": {
+    "message": "Name eines neuen Servers"
+  },
+  "serverUse": {
+    "message": "Verwenden"
+  },
+  "serverInUse": {
+    "message": "In Verwendung"
+  },
+  "shortcuts": {
+    "message": "Tastenkürzel"
+  },
+  "shortcutsHint": {
+    "message": "Sie funktionieren auf jeder Seite."
+  },
+  "shortcutOpen": {
+    "message": "Torrent-Liste öffnen"
+  },
+  "shortcutSidebar": {
+    "message": "Seitenleiste öffnen oder schließen"
+  },
+  "shortcutPaste": {
+    "message": "Torrent aus der Zwischenablage hinzufügen"
+  },
+  "shortcutSpeed": {
+    "message": "Alternative Geschwindigkeitsbegrenzungen umschalten"
+  },
+  "shortcutsChange": {
+    "message": "Tastenkürzel ändern"
+  },
+  "shortcutNone": {
+    "message": "Nicht festgelegt"
+  },
+  "clipboardAllow": {
+    "message": "Zwischenablage lesen"
+  },
+  "clipboardAllowHint": {
+    "message": "Das Hinzufügen-Fenster füllt sich selbst aus der Zwischenablage. Ohne dies öffnet es sich leer und Sie fügen den Link ein."
   }
 }

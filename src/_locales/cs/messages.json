@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Tracker ho nezná"
+  },
+  "noTracker": {
+    "message": "Bez trackeru"
+  },
+  "pageTorrents": {
+    "message": "Torrenty na této stránce"
+  },
+  "pageTorrentsNone": {
+    "message": "Stránka neodkazuje na žádné torrenty."
+  },
+  "pageTorrentsAdded": {
+    "message": "Přidáno: $added$, selhalo: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Filtrovat torrenty..."
+  },
+  "searchTorrents": {
+    "message": "Hledat torrenty"
+  },
+  "searchTorrentsFor": {
+    "message": "Hledat torrenty: „$text$“",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Všechny kategorie"
+  },
+  "searchAllPlugins": {
+    "message": "Všechny pluginy"
+  },
+  "searchOnlyEnabled": {
+    "message": "Pouze zapnuté"
+  },
+  "searchStop": {
+    "message": "Zastavit hledání"
+  },
+  "searchSearching": {
+    "message": "Hledání..."
+  },
+  "searchFound": {
+    "message": "Výsledky: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Nebyly nalezeny žádné výsledky"
+  },
+  "searchEngine": {
+    "message": "Vyhledávač"
+  },
+  "searchLeeches": {
+    "message": "Leecheři"
+  },
+  "searchPlugins": {
+    "message": "Pluginy pro vyhledávání"
+  },
+  "searchNoPlugins": {
+    "message": "Žádné vyhledávací pluginy nejsou instalovány."
+  },
+  "searchPluginUrl": {
+    "message": "URL nového vyhledávacího pluginu"
+  },
+  "searchInstall": {
+    "message": "Nainstalovat"
+  },
+  "searchUninstall": {
+    "message": "Odinstalovat"
+  },
+  "rssFeeds": {
+    "message": "RSS kanály"
+  },
+  "rssRules": {
+    "message": "Pravidla stahování"
+  },
+  "rssFeedUrl": {
+    "message": "Odkaz feedu"
+  },
+  "rssMarkRead": {
+    "message": "Označ jako přečtené"
+  },
+  "rssMakeRule": {
+    "message": "Vytvořit pravidlo"
+  },
+  "rssNewRule": {
+    "message": "Přidat nové pravidlo..."
+  },
+  "rssRuleExists": {
+    "message": "Pravidlo s tímto názvem již existuje, vyberte jiný název, prosím."
+  },
+  "rssMustContain": {
+    "message": "Musí obsahovat"
+  },
+  "rssMustNotContain": {
+    "message": "Nesmí obsahovat"
+  },
+  "rssEpisodeFilter": {
+    "message": "Filtr epizod"
+  },
+  "rssSmartFilter": {
+    "message": "Použijte inteligentní filtr epizod"
+  },
+  "rssRegex": {
+    "message": "Použijte regulární výrazy"
+  },
+  "rssApplyTo": {
+    "message": "Použít pravidlo na kanály"
+  },
+  "rssEnableReading": {
+    "message": "Povolit načítání RSS feedů"
+  },
+  "rssEnableDownloading": {
+    "message": "Zapnout automatické RSS stahování torrentů"
+  },
+  "ruleEnabled": {
+    "message": "Zapnuto"
+  },
+  "ruleEdit": {
+    "message": "Úpravy"
+  },
+  "confirmRemove": {
+    "message": "Opravdu odebrat?"
+  },
+  "exportTorrent": {
+    "message": "Uložit jako soubor .torrent..."
+  },
+  "addPeers": {
+    "message": "Přidání peerů..."
+  },
+  "addPeersHint": {
+    "message": "Seznam peerů pro přidání (jedna IP na řádek)"
+  },
+  "peersAdded": {
+    "message": "Přidaní peeři: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Natrvalo zakázat peer"
+  },
+  "peerBanned": {
+    "message": "Zakázáno: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Zjišťuje se, zda tyto soubory používají jiné torrenty…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Nepodařilo se zjistit, zda tyto soubory používají jiné torrenty."
+  },
+  "sharedFilesWarning": {
+    "message": "Stejné soubory používají i jiné torrenty a přišly by o ně:"
+  },
+  "removeKeepFiles": {
+    "message": "Ponechat soubory"
+  },
+  "addRules": {
+    "message": "Pravidla podle webu nebo trackeru"
+  },
+  "addRulesHint": {
+    "message": "S čím se torrent přidá podle stránky nebo trackeru, odkud pochází. Okno pro přidání se otevře s těmito hodnotami; platí i pro torrenty přidané bez něj."
+  },
+  "addRuleSite": {
+    "message": "Web nebo tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "Zadejte název hostitele, například example.org, nebo adresu stránky."
+  },
+  "addRuleDuplicate": {
+    "message": "Pro tento web už pravidlo existuje."
+  },
+  "addRuleApplied": {
+    "message": "Vyplněno podle vašeho pravidla: $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "Co nenastavíte, určí u každého torrentu vaše pravidla."
+  },
+  "servers": {
+    "message": "Servery"
+  },
+  "serversHint": {
+    "message": "Přidejte další qBittorrent a přepínejte mezi nimi z panelu nástrojů. Každý má vlastní připojení, složky a pravidla. Ikona a oznámení patří tomu, který se právě používá."
+  },
+  "serverName": {
+    "message": "Název nového serveru"
+  },
+  "serverUse": {
+    "message": "Použít"
+  },
+  "serverInUse": {
+    "message": "Používá se"
+  },
+  "shortcuts": {
+    "message": "Klávesové zkratky"
+  },
+  "shortcutsHint": {
+    "message": "Fungují na každé stránce."
+  },
+  "shortcutOpen": {
+    "message": "Otevřít seznam torrentů"
+  },
+  "shortcutSidebar": {
+    "message": "Otevřít nebo zavřít postranní panel"
+  },
+  "shortcutPaste": {
+    "message": "Přidat torrent ze schránky"
+  },
+  "shortcutSpeed": {
+    "message": "Přepnout alternativní limity rychlosti"
+  },
+  "shortcutsChange": {
+    "message": "Změnit zkratky"
+  },
+  "shortcutNone": {
+    "message": "Nenastaveno"
+  },
+  "clipboardAllow": {
+    "message": "Číst schránku"
+  },
+  "clipboardAllowHint": {
+    "message": "Okno pro přidání se vyplní samo ze schránky. Bez toho se otevře prázdné a odkaz vložíte vy."
   }
 }

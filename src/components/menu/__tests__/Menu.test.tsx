@@ -20,7 +20,7 @@ const store = vi.hoisted(() => ({
   setRefreshing: vi.fn(),
   isRefreshing: false,
   dialogs: new Map<string, unknown>(),
-  config: { showSpeedGraph: false } as unknown,
+  config: { showSpeedGraph: false, servers: [] } as unknown,
   client: undefined as unknown,
   torrentList: { isNarrowed: false, sortedTorrentIds: [] as number[] },
 }));
@@ -71,7 +71,7 @@ beforeEach(() => {
   store.setRefreshing.mockClear();
   store.isRefreshing = false;
   store.dialogs = new Map();
-  store.config = { showSpeedGraph: false };
+  store.config = { showSpeedGraph: false, servers: [] };
   store.torrentList = { isNarrowed: false, sortedTorrentIds: [3] };
   client = makeClient();
   store.client = client;
@@ -356,7 +356,7 @@ describe('Menu — speed graph', () => {
     draw();
     expect(screen.queryByTestId('graph')).toBeNull();
     cleanup();
-    store.config = { showSpeedGraph: true };
+    store.config = { showSpeedGraph: true, servers: [] };
     draw();
     expect(await screen.findByTestId('graph')).toBeInTheDocument();
   });

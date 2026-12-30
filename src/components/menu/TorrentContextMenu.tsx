@@ -6,6 +6,8 @@ import useRootStore from '../../hooks/useRootStore';
 import { useContextMenuSelection } from '../../hooks/useContextMenuSelection';
 import report from '../../tools/reportAction';
 import { getMessage } from '../../tools/i18n';
+import saveTorrentFile from '../../tools/saveTorrentFile';
+import serverAtLeast from '../../tools/serverAtLeast';
 
 interface TorrentContextMenuProps {
   children: ReactNode;
@@ -262,6 +264,14 @@ const TorrentMenuContent = observer(() => {
     report(navigator.clipboard.writeText(firstTorrent.hash));
   };
 
+  const handleSaveFile = () => {
+    report(saveTorrentFile(firstTorrent?.hash?.toLowerCase() ?? selectedIds[0]));
+  };
+
+  const handleComment = () => {
+    rootStore.createDialog({ type: 'comment', torrentIds: selectedIds.slice(0) });
+  };
+
   const handleMove = () => {
     if (!firstTorrent) return;
     rootStore.createDialog({
@@ -390,6 +400,16 @@ const TorrentMenuContent = observer(() => {
                 <ContextMenu.Item className="context-menu-item" onSelect={handleCopyMagnetUrl}>
                   {getMessage('magnetUri')}
                 </ContextMenu.Item>
+                {isQb && (
+                  <ContextMenu.Item className="context-menu-item" onSelect={handleSaveFile}>
+                    {getMessage('exportTorrent')}
+                  </ContextMenu.Item>
+                )}
+                {isQb && serverAtLeast(client.settings?.version, 5, 2) && (
+                  <ContextMenu.Item className="context-menu-item" onSelect={handleComment}>
+                    {getMessage('DT_COMMENT')}
+                  </ContextMenu.Item>
+                )}
               </>
             )}
             <ContextMenu.Item className="context-menu-item" onSelect={handleMove}>

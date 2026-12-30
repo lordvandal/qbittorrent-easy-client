@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Not on its tracker"
+  },
+  "noTracker": {
+    "message": "ტრეკერის გარეშე"
+  },
+  "pageTorrents": {
+    "message": "Torrents on this page"
+  },
+  "pageTorrentsNone": {
+    "message": "This page links to no torrents."
+  },
+  "pageTorrentsAdded": {
+    "message": "Added: $added$, failed: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "ტორენტებს გაფილტვრა..."
+  },
+  "searchTorrents": {
+    "message": "Search torrents"
+  },
+  "searchTorrentsFor": {
+    "message": "Search torrents: “$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "ყველა კატეგორია"
+  },
+  "searchAllPlugins": {
+    "message": "ყველა დამატება"
+  },
+  "searchOnlyEnabled": {
+    "message": "მხოლოდ ჩართული"
+  },
+  "searchStop": {
+    "message": "ძებნის გაჩერება"
+  },
+  "searchSearching": {
+    "message": "ძებნა..."
+  },
+  "searchFound": {
+    "message": "Results: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "ძებნა უშედეგოა"
+  },
+  "searchEngine": {
+    "message": "ძრავა"
+  },
+  "searchLeeches": {
+    "message": "ლიჩერები"
+  },
+  "searchPlugins": {
+    "message": "საძიებო მოდულები"
+  },
+  "searchNoPlugins": {
+    "message": "There aren't any search plugins installed."
+  },
+  "searchPluginUrl": {
+    "message": "ახალი საძიებო სისტემის მობულის ბმული"
+  },
+  "searchInstall": {
+    "message": "Install"
+  },
+  "searchUninstall": {
+    "message": "წაშლა"
+  },
+  "rssFeeds": {
+    "message": "RSS ლენტები"
+  },
+  "rssRules": {
+    "message": "გადმოწერის წესები"
+  },
+  "rssFeedUrl": {
+    "message": "Feed URL"
+  },
+  "rssMarkRead": {
+    "message": "ელემენტის წაკითხულად მონიშვნა"
+  },
+  "rssMakeRule": {
+    "message": "Create rule"
+  },
+  "rssNewRule": {
+    "message": "ახალი წესის დამატება..."
+  },
+  "rssRuleExists": {
+    "message": "წესი იგივე სახელით უკვე არსებობს, გთხოვთ აირჩიეთ სხვა სახელი."
+  },
+  "rssMustContain": {
+    "message": "უნდა შეიცავდეს"
+  },
+  "rssMustNotContain": {
+    "message": "არ უნდა შეიცავდეს"
+  },
+  "rssEpisodeFilter": {
+    "message": "ეპიზოდის ფილტრი"
+  },
+  "rssSmartFilter": {
+    "message": "ჭკვიანი ეპიზოდის ფილტრის გამოყენება"
+  },
+  "rssRegex": {
+    "message": "რეგულარული გამოსახულებების გამოყენება"
+  },
+  "rssApplyTo": {
+    "message": "წესის გადატარება ლენტებზე"
+  },
+  "rssEnableReading": {
+    "message": "Enable fetching RSS feeds"
+  },
+  "rssEnableDownloading": {
+    "message": "Enable auto downloading of RSS torrents"
+  },
+  "ruleEnabled": {
+    "message": "ჩართული"
+  },
+  "ruleEdit": {
+    "message": "რედაქტირება"
+  },
+  "confirmRemove": {
+    "message": "Really remove?"
+  },
+  "exportTorrent": {
+    "message": "შენახვა .torrent ფაილის სახით..."
+  },
+  "addPeers": {
+    "message": "პარტნიორების დამატება..."
+  },
+  "addPeersHint": {
+    "message": "პირების სია დამატებისთვის (თითო IP ხაზზე)"
+  },
+  "peersAdded": {
+    "message": "Peers added: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "პირის დაბლოკვა სამუდამოდ"
+  },
+  "peerBanned": {
+    "message": "Banned: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Checking whether other torrents use these files…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Could not check whether other torrents use these files."
+  },
+  "sharedFilesWarning": {
+    "message": "Other torrents use the same files and would lose them:"
+  },
+  "removeKeepFiles": {
+    "message": "Keep the files"
+  },
+  "addRules": {
+    "message": "Rules by site or tracker"
+  },
+  "addRulesHint": {
+    "message": "What a torrent is added with, by the page or the tracker it comes from. The add window starts with these values; torrents added without it follow them too."
+  },
+  "addRuleSite": {
+    "message": "Site or tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "Enter a host, such as example.org, or the address of a page."
+  },
+  "addRuleDuplicate": {
+    "message": "There is already a rule for this site."
+  },
+  "addRuleApplied": {
+    "message": "Filled in by your rule for $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "What you leave unset follows your rules, for each torrent."
+  },
+  "servers": {
+    "message": "Servers"
+  },
+  "serversHint": {
+    "message": "Add another qBittorrent to switch between them from the toolbar. Each keeps its own connection, folders and rules. The icon and the notifications follow the one in use."
+  },
+  "serverName": {
+    "message": "Name of a new server"
+  },
+  "serverUse": {
+    "message": "Use"
+  },
+  "serverInUse": {
+    "message": "In use"
+  },
+  "shortcuts": {
+    "message": "Keyboard shortcuts"
+  },
+  "shortcutsHint": {
+    "message": "They work on any page, whatever is on screen."
+  },
+  "shortcutOpen": {
+    "message": "Open the torrent list"
+  },
+  "shortcutSidebar": {
+    "message": "Open or close the sidebar"
+  },
+  "shortcutPaste": {
+    "message": "Add a torrent from the clipboard"
+  },
+  "shortcutSpeed": {
+    "message": "Switch the alternative speed limits"
+  },
+  "shortcutsChange": {
+    "message": "Change shortcuts"
+  },
+  "shortcutNone": {
+    "message": "Not set"
+  },
+  "clipboardAllow": {
+    "message": "Read the clipboard"
+  },
+  "clipboardAllowHint": {
+    "message": "The add window fills itself in from the clipboard. Without this, it opens empty and you paste the link."
   }
 }

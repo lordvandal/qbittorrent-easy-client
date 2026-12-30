@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "ซ/พ"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "แทร็กเกอร์ไม่รู้จัก"
+  },
+  "noTracker": {
+    "message": "ไม่มีแทร็กเกอร์"
+  },
+  "pageTorrents": {
+    "message": "ทอร์เรนต์ในหน้านี้"
+  },
+  "pageTorrentsNone": {
+    "message": "หน้านี้ไม่มีลิงก์ไปยังทอร์เรนต์"
+  },
+  "pageTorrentsAdded": {
+    "message": "เพิ่มแล้ว: $added$, ล้มเหลว: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "กรองทอร์เรนต์..."
+  },
+  "searchTorrents": {
+    "message": "ค้นหาทอร์เรนต์"
+  },
+  "searchTorrentsFor": {
+    "message": "ค้นหาทอร์เรนต์: “$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "ทุกประเภท"
+  },
+  "searchAllPlugins": {
+    "message": "ปลั๊กอินทั้งหมด"
+  },
+  "searchOnlyEnabled": {
+    "message": "เฉพาะที่เปิดใช้งาน"
+  },
+  "searchStop": {
+    "message": "หยุดค้นหา"
+  },
+  "searchSearching": {
+    "message": "กำลังค้นหา..."
+  },
+  "searchFound": {
+    "message": "ผลลัพธ์: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "ไม่พบผลลัพธ์"
+  },
+  "searchEngine": {
+    "message": "เครื่องมือค้นหา"
+  },
+  "searchLeeches": {
+    "message": "ผู้รับ"
+  },
+  "searchPlugins": {
+    "message": "ค้นหาปลั๊กอิน"
+  },
+  "searchNoPlugins": {
+    "message": "ไม่มีปลั๊กอินค้นหาติดตั้งอยู่"
+  },
+  "searchPluginUrl": {
+    "message": "ปลั๊กอินเครื่องมือค้นหา URL ใหม่"
+  },
+  "searchInstall": {
+    "message": "ติดตั้ง"
+  },
+  "searchUninstall": {
+    "message": "ถอนการติดตั้ง"
+  },
+  "rssFeeds": {
+    "message": "RSS ฟีด"
+  },
+  "rssRules": {
+    "message": "ดาวน์โหลดกฎ"
+  },
+  "rssFeedUrl": {
+    "message": "URL ของฟีด"
+  },
+  "rssMarkRead": {
+    "message": "ทำเครื่องหมายรายการที่อ่านแล้ว"
+  },
+  "rssMakeRule": {
+    "message": "สร้างกฎ"
+  },
+  "rssNewRule": {
+    "message": "เพิ่มกฏใหม่..."
+  },
+  "rssRuleExists": {
+    "message": "มีกฎที่ใช้ชื่อนี้อยู่แล้วกรุณาลือกชื่ออื่น."
+  },
+  "rssMustContain": {
+    "message": "ต้องมี"
+  },
+  "rssMustNotContain": {
+    "message": "ต้องไม่มี"
+  },
+  "rssEpisodeFilter": {
+    "message": "ตัวกรองตอน"
+  },
+  "rssSmartFilter": {
+    "message": "ใช้ตัวกรองตอนอัจฉริยะ"
+  },
+  "rssRegex": {
+    "message": "ใช้การแสดงออกปกติ (Regular Expression)"
+  },
+  "rssApplyTo": {
+    "message": "ใช้กฎกับฟีด"
+  },
+  "rssEnableReading": {
+    "message": "เปิดใช้งานการดึงฟีด RSS"
+  },
+  "rssEnableDownloading": {
+    "message": "เปิดใช้งานการดาวน์โหลด RSS ทอร์เรนต์อัตโนมัติ"
+  },
+  "ruleEnabled": {
+    "message": "เปิดใช้งาน"
+  },
+  "ruleEdit": {
+    "message": "แก้ไข"
+  },
+  "confirmRemove": {
+    "message": "ลบจริงหรือไม่?"
+  },
+  "exportTorrent": {
+    "message": "บันทึกเป็นไฟล์ .torrent..."
+  },
+  "addPeers": {
+    "message": "เพิ่มเพียร์..."
+  },
+  "addPeersHint": {
+    "message": "รายชื่อเพียร์ที่จะเพิ่ม (หนึ่ง IP ต่อบรรทัด)"
+  },
+  "peersAdded": {
+    "message": "เพียร์ที่เพิ่ม: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "แบนเพียร์ถาวร"
+  },
+  "peerBanned": {
+    "message": "แบนแล้ว: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "กำลังตรวจสอบว่าทอร์เรนต์อื่นใช้ไฟล์เหล่านี้หรือไม่…"
+  },
+  "sharedFilesUnknown": {
+    "message": "ไม่สามารถตรวจสอบได้ว่าทอร์เรนต์อื่นใช้ไฟล์เหล่านี้หรือไม่"
+  },
+  "sharedFilesWarning": {
+    "message": "ทอร์เรนต์อื่นใช้ไฟล์เดียวกันและจะสูญเสียไฟล์:"
+  },
+  "removeKeepFiles": {
+    "message": "เก็บไฟล์ไว้"
+  },
+  "addRules": {
+    "message": "กฎตามเว็บไซต์หรือแทร็กเกอร์"
+  },
+  "addRulesHint": {
+    "message": "ค่าที่ใช้เพิ่มทอร์เรนต์ ตามหน้าเว็บหรือแทร็กเกอร์ที่มา หน้าต่างเพิ่มจะเริ่มด้วยค่าเหล่านี้ และใช้กับทอร์เรนต์ที่เพิ่มโดยไม่ผ่านหน้าต่างด้วย"
+  },
+  "addRuleSite": {
+    "message": "เว็บไซต์หรือแทร็กเกอร์"
+  },
+  "addRuleInvalidSite": {
+    "message": "ป้อนชื่อโฮสต์ เช่น example.org หรือที่อยู่ของหน้าเว็บ"
+  },
+  "addRuleDuplicate": {
+    "message": "มีกฎสำหรับเว็บไซต์นี้แล้ว"
+  },
+  "addRuleApplied": {
+    "message": "กรอกตามกฎของคุณสำหรับ $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "สิ่งที่คุณไม่ได้ตั้งจะเป็นไปตามกฎของคุณ สำหรับแต่ละทอร์เรนต์"
+  },
+  "servers": {
+    "message": "เซิร์ฟเวอร์"
+  },
+  "serversHint": {
+    "message": "เพิ่ม qBittorrent อีกตัวเพื่อสลับไปมาจากแถบเครื่องมือ แต่ละตัวมีการเชื่อมต่อ โฟลเดอร์ และกฎของตัวเอง ไอคอนและการแจ้งเตือนเป็นของตัวที่กำลังใช้"
+  },
+  "serverName": {
+    "message": "ชื่อเซิร์ฟเวอร์ใหม่"
+  },
+  "serverUse": {
+    "message": "ใช้"
+  },
+  "serverInUse": {
+    "message": "กำลังใช้"
+  },
+  "shortcuts": {
+    "message": "แป้นพิมพ์ลัด"
+  },
+  "shortcutsHint": {
+    "message": "ใช้ได้ในทุกหน้า"
+  },
+  "shortcutOpen": {
+    "message": "เปิดรายการทอร์เรนต์"
+  },
+  "shortcutSidebar": {
+    "message": "เปิดหรือปิดแถบด้านข้าง"
+  },
+  "shortcutPaste": {
+    "message": "เพิ่มทอร์เรนต์จากคลิปบอร์ด"
+  },
+  "shortcutSpeed": {
+    "message": "สลับขีดจำกัดความเร็วทางเลือก"
+  },
+  "shortcutsChange": {
+    "message": "เปลี่ยนแป้นพิมพ์ลัด"
+  },
+  "shortcutNone": {
+    "message": "ไม่ได้ตั้ง"
+  },
+  "clipboardAllow": {
+    "message": "อ่านคลิปบอร์ด"
+  },
+  "clipboardAllowHint": {
+    "message": "หน้าต่างเพิ่มจะกรอกเองจากคลิปบอร์ด หากไม่เปิดใช้ หน้าต่างจะว่างเปล่าและคุณวางลิงก์เอง"
   }
 }

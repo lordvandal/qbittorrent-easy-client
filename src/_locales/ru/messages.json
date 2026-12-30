@@ -1939,5 +1939,254 @@
     "message": "С/П",
     "originalKey": "OV_COL_SEEDS_PEERS",
     "modifed": 1
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Неизвестен трекеру"
+  },
+  "noTracker": {
+    "message": "Без трекера"
+  },
+  "pageTorrents": {
+    "message": "Торренты на этой странице"
+  },
+  "pageTorrentsNone": {
+    "message": "На этой странице нет ссылок на торренты."
+  },
+  "pageTorrentsAdded": {
+    "message": "Добавлено: $added$, не удалось: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Фильтр торрентов..."
+  },
+  "searchTorrents": {
+    "message": "Поиск торрентов"
+  },
+  "searchTorrentsFor": {
+    "message": "Поиск торрентов: «$text$»",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Все категории"
+  },
+  "searchAllPlugins": {
+    "message": "Все плагины"
+  },
+  "searchOnlyEnabled": {
+    "message": "Только включённые"
+  },
+  "searchStop": {
+    "message": "Остановить поиск"
+  },
+  "searchSearching": {
+    "message": "Идёт поиск..."
+  },
+  "searchFound": {
+    "message": "Результаты: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Поиск не дал результатов"
+  },
+  "searchEngine": {
+    "message": "Поисковик"
+  },
+  "searchLeeches": {
+    "message": "Личи"
+  },
+  "searchPlugins": {
+    "message": "Поисковые плагины"
+  },
+  "searchNoPlugins": {
+    "message": "Отсутствуют установленные поисковые плагины."
+  },
+  "searchPluginUrl": {
+    "message": "Адрес нового поискового плагина"
+  },
+  "searchInstall": {
+    "message": "Установить"
+  },
+  "searchUninstall": {
+    "message": "Удалить"
+  },
+  "rssFeeds": {
+    "message": "RSS-ленты"
+  },
+  "rssRules": {
+    "message": "Правила загрузки"
+  },
+  "rssFeedUrl": {
+    "message": "Адрес ленты"
+  },
+  "rssMarkRead": {
+    "message": "Отметить прочитанными"
+  },
+  "rssMakeRule": {
+    "message": "Создать правило"
+  },
+  "rssNewRule": {
+    "message": "Добавить новое правило..."
+  },
+  "rssRuleExists": {
+    "message": "Правило с таким именем уже существует. Пожалуйста, выберите другое."
+  },
+  "rssMustContain": {
+    "message": "Должно содержать"
+  },
+  "rssMustNotContain": {
+    "message": "Не должно содержать"
+  },
+  "rssEpisodeFilter": {
+    "message": "Фильтр эпизодов"
+  },
+  "rssSmartFilter": {
+    "message": "Использовать умный фильтр эпизодов"
+  },
+  "rssRegex": {
+    "message": "Использовать регулярные выражения"
+  },
+  "rssApplyTo": {
+    "message": "Применить правило к лентам"
+  },
+  "rssEnableReading": {
+    "message": "Включить получение RSS-лент"
+  },
+  "rssEnableDownloading": {
+    "message": "Включить автозагрузку торрентов из RSS"
+  },
+  "ruleEnabled": {
+    "message": "Включён"
+  },
+  "ruleEdit": {
+    "message": "Правка"
+  },
+  "confirmRemove": {
+    "message": "Точно удалить?"
+  },
+  "exportTorrent": {
+    "message": "Сохранить в .torrent-файл..."
+  },
+  "addPeers": {
+    "message": "Добавить пиров..."
+  },
+  "addPeersHint": {
+    "message": "Список пиров для добавления (один IP на строку)"
+  },
+  "peersAdded": {
+    "message": "Добавлено пиров: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Запретить пира навсегда"
+  },
+  "peerBanned": {
+    "message": "Заблокирован: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Проверка, используют ли эти файлы другие торренты…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Не удалось проверить, используют ли эти файлы другие торренты."
+  },
+  "sharedFilesWarning": {
+    "message": "Те же файлы используют другие торренты, и они их лишатся:"
+  },
+  "removeKeepFiles": {
+    "message": "Сохранить файлы"
+  },
+  "addRules": {
+    "message": "Правила по сайту или трекеру"
+  },
+  "addRulesHint": {
+    "message": "С чем добавляется торрент в зависимости от страницы или трекера, откуда он взят. Окно добавления открывается с этими значениями; они действуют и для торрентов, добавленных без него."
+  },
+  "addRuleSite": {
+    "message": "Сайт или трекер"
+  },
+  "addRuleInvalidSite": {
+    "message": "Введите имя узла, например example.org, или адрес страницы."
+  },
+  "addRuleDuplicate": {
+    "message": "Для этого сайта уже есть правило."
+  },
+  "addRuleApplied": {
+    "message": "Заполнено по вашему правилу для $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "Всё, что вы не зададите, определят ваши правила для каждого торрента."
+  },
+  "servers": {
+    "message": "Серверы"
+  },
+  "serversHint": {
+    "message": "Добавьте ещё один qBittorrent, чтобы переключаться между ними с панели инструментов. У каждого своё подключение, папки и правила. Значок и уведомления относятся к используемому."
+  },
+  "serverName": {
+    "message": "Имя нового сервера"
+  },
+  "serverUse": {
+    "message": "Использовать"
+  },
+  "serverInUse": {
+    "message": "Используется"
+  },
+  "shortcuts": {
+    "message": "Сочетания клавиш"
+  },
+  "shortcutsHint": {
+    "message": "Работают на любой странице."
+  },
+  "shortcutOpen": {
+    "message": "Открыть список торрентов"
+  },
+  "shortcutSidebar": {
+    "message": "Открыть или закрыть боковую панель"
+  },
+  "shortcutPaste": {
+    "message": "Добавить торрент из буфера обмена"
+  },
+  "shortcutSpeed": {
+    "message": "Переключить альтернативные ограничения скорости"
+  },
+  "shortcutsChange": {
+    "message": "Изменить сочетания клавиш"
+  },
+  "shortcutNone": {
+    "message": "Не задано"
+  },
+  "clipboardAllow": {
+    "message": "Читать буфер обмена"
+  },
+  "clipboardAllowHint": {
+    "message": "Окно добавления само заполняется из буфера обмена. Без этого оно открывается пустым, и ссылку вставляете вы."
   }
 }

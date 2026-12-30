@@ -5,6 +5,7 @@ import type { TransmissionResponse } from '../TransmissionTransport';
 import type { RpcTransport } from '../rpcTransport';
 import {
   hashToId,
+  isUnregistered,
   parseTrackerList,
   splitTags,
   SPEED_UNIT,
@@ -27,6 +28,7 @@ import {
   torrentInfoHash,
   type TorrentFile,
 } from '../../tools/infoHash';
+import { announceHost } from '../../tools/seedTimeRules';
 import { installOriginFix, removeOriginFix } from './originFix';
 
 interface TransportConfig {
@@ -50,11 +52,14 @@ interface ApiRequest {
   form?: Record<string, string>;
   body?: FormData;
   timeoutMs?: number;
+  /** The answer is a file, not text */
+  binary?: boolean;
 }
 
 interface ApiAnswer {
   status: number;
   text: string;
+  bytes?: ArrayBuffer;
 }
 
 /** Fields of torrent-get that only /torrents/properties can answer */
@@ -75,6 +80,10 @@ const PROPERTY_FIELDS = new Set([
 const TRACKER_FIELDS = new Set(['trackerList']);
 
 const RETRY_DELAY = 1000;
+
+/** Torrents whose trackers are read in one poll, to learn why they fail */
+const TRACKERS_PER_POLL = 10;
+const TRACKER_WORDS_TTL = 15 * 60 * 1000;
 
 function httpError(status: number, statusText: string): ErrorWithCode & { status: number } {
   const error = new ErrorWithCode(
@@ -162,6 +171,11 @@ class QbittorrentTransport implements RpcTransport {
   /** Whether the cache holds a full list yet */
   private synced = false;
   private syncing: Promise<void> | null = null;
+  /** Announce URLs and the torrents on each, as /sync/maindata gives them */
+  private trackers = new Map<string, string[]>();
+  /** What the trackers of a torrent in error said, and when it was asked */
+  private trackerWords = new Map<string, { at: number; unregistered: boolean }>();
+  private askingTrackers = false;
   /** Torrents changed or removed since the list was last read */
   private changed = new Set<string>();
   private gone = new Set<string>();
@@ -223,7 +237,10 @@ class QbittorrentTransport implements RpcTransport {
         redirect: 'manual',
       },
       request.timeoutMs ?? FETCH_TIMEOUT,
-      async (response) => ({ status: response.status, text: await response.text() })
+      async (response) =>
+        request.binary && response.ok
+          ? { status: response.status, text: '', bytes: await response.arrayBuffer() }
+          : { status: response.status, text: await response.text() }
     );
   }
 
@@ -250,6 +267,10 @@ class QbittorrentTransport implements RpcTransport {
    * retries a read once after a network failure.
    */
   private async api(path: string, request: ApiRequest = {}): Promise<string> {
+    return (await this.ask(path, request)).text;
+  }
+
+  private async ask(path: string, request: ApiRequest): Promise<ApiAnswer> {
     const isRead = (request.method ?? (request.form || request.body ? 'POST' : 'GET')) === 'GET';
     let answer: ApiAnswer;
     try {
@@ -267,7 +288,7 @@ class QbittorrentTransport implements RpcTransport {
 
     if (answer.status >= 200 && answer.status < 300) {
       this.onConnected();
-      return answer.text;
+      return answer;
     }
     // Each says which call failed and why, in words: the pages show the
     // message as it is, and "Error" alone sent nobody anywhere
@@ -301,6 +322,27 @@ class QbittorrentTransport implements RpcTransport {
     }
   }
 
+  // The rest of the API, for QbExtras: what has no Transmission counterpart
+
+  call(path: string, request?: ApiRequest): Promise<string> {
+    return this.api(path, request);
+  }
+
+  callJson<T>(path: string, request?: ApiRequest): Promise<T> {
+    return this.json<T>(path, request);
+  }
+
+  async callBinary(path: string, request: ApiRequest): Promise<ArrayBuffer> {
+    const { bytes } = await this.ask(path, { ...request, binary: true });
+    if (!bytes) throw new ErrorWithCode(`No data from ${path}`, 'RESPONSE_IS_NOT_OK');
+    return bytes;
+  }
+
+  /** The torrents of the last sync */
+  knownTorrents(): QbTorrent[] {
+    return [...this.torrents.values()];
+  }
+
   private async ensureWebApiVersion(): Promise<string> {
     if (!this.webApiVersion) {
       this.webApiVersion = (await this.api('app/webapiVersion')).trim();
@@ -332,12 +374,14 @@ class QbittorrentTransport implements RpcTransport {
   private async fetchList(hashes?: string[]): Promise<QbTorrent[]> {
     const query = hashes ? { hashes: hashes.join('|') } : undefined;
     const list = await this.json<QbTorrent[]>('torrents/info', { query });
-    this.remember(list, false);
-    return list;
+    // Over what the sync had: this answer lacks what only the sync tells
+    const merged = list.map((torrent) => ({ ...this.torrents.get(torrent.hash), ...torrent }));
+    this.remember(merged, false);
+    return merged;
   }
 
   /** Transmission ids (numbers or hashes) as qBittorrent hashes */
-  private async hashesOf(ids: unknown): Promise<string[]> {
+  async hashesOf(ids: unknown): Promise<string[]> {
     const list = Array.isArray(ids) ? ids : ids === undefined ? [] : [ids];
     const resolve = () =>
       list.map((id) =>
@@ -386,6 +430,8 @@ class QbittorrentTransport implements RpcTransport {
       torrents_removed?: string[];
       categories?: Record<string, { name?: string; savePath?: string }>;
       categories_removed?: string[];
+      trackers?: Record<string, string[]>;
+      trackers_removed?: string[];
       server_state?: Record<string, unknown>;
     }>('sync/maindata', { query: { rid: String(this.syncRid) } });
 
@@ -397,6 +443,7 @@ class QbittorrentTransport implements RpcTransport {
       this.hashById.clear();
       this.serverState = {};
       this.categories = {};
+      this.trackers.clear();
       this.synced = true;
     }
     for (const [hash, fields] of Object.entries(data.torrents ?? {})) {
@@ -417,8 +464,84 @@ class QbittorrentTransport implements RpcTransport {
       this.categories[name] = { ...(this.categories[name] ?? {}), ...category };
     }
     for (const name of data.categories_removed ?? []) delete this.categories[name];
+    if (data.trackers || data.trackers_removed || data.torrents) this.placeTrackers(data);
     Object.assign(this.serverState, data.server_state ?? {});
     this.syncRid = data.rid;
+  }
+
+  /** Puts on each torrent the hosts it announces to, and marks those that changed */
+  private placeTrackers(data: {
+    trackers?: Record<string, string[]>;
+    trackers_removed?: string[];
+  }): void {
+    for (const [url, hashes] of Object.entries(data.trackers ?? {})) this.trackers.set(url, hashes);
+    for (const url of data.trackers_removed ?? []) this.trackers.delete(url);
+    const hosts = new Map<string, Set<string>>();
+    for (const [url, hashes] of this.trackers) {
+      const host = announceHost(url);
+      if (!host) continue;
+      for (const hash of hashes) {
+        const known = hosts.get(hash);
+        if (known) known.add(host);
+        else hosts.set(hash, new Set([host]));
+      }
+    }
+    for (const torrent of this.torrents.values()) {
+      const found = [...(hosts.get(torrent.hash) ?? [])].sort();
+      // The one it is announcing to, when the server gave no list
+      const current = !found.length && torrent.tracker ? announceHost(torrent.tracker) : null;
+      const next = current ? [current] : found;
+      if (next.join() === (torrent.tracker_hosts ?? []).join()) continue;
+      torrent.tracker_hosts = next;
+      this.changed.add(torrent.hash);
+    }
+  }
+
+  /**
+   * The list says that a tracker answered with an error, not which: "torrent
+   * not registered" is read from the torrent's own trackers, a few at a time,
+   * and asked again only now and then.
+   */
+  private async askTrackers(): Promise<void> {
+    if (this.askingTrackers) return;
+    this.askingTrackers = true;
+    try {
+      const now = Date.now();
+      const due: QbTorrent[] = [];
+      for (const torrent of this.torrents.values()) {
+        if (!torrent.has_tracker_error) {
+          this.setUnregistered(torrent, false);
+          this.trackerWords.delete(torrent.hash);
+          continue;
+        }
+        const known = this.trackerWords.get(torrent.hash);
+        // A list read afresh has lost the answer
+        if (known) this.setUnregistered(torrent, known.unregistered);
+        if (!known || now - known.at > TRACKER_WORDS_TTL) due.push(torrent);
+      }
+      for (const hash of this.trackerWords.keys()) {
+        if (!this.torrents.has(hash)) this.trackerWords.delete(hash);
+      }
+      await Promise.all(
+        due.slice(0, TRACKERS_PER_POLL).map(async ({ hash }) => {
+          const trackers = await this.json<QbTracker[]>('torrents/trackers', { query: { hash } });
+          const unregistered = isUnregistered(trackers);
+          this.trackerWords.set(hash, { at: now, unregistered });
+          const torrent = this.torrents.get(hash);
+          if (torrent) this.setUnregistered(torrent, unregistered);
+        })
+      );
+    } catch {
+      // Gone meanwhile, or the server is: the next poll asks again
+    } finally {
+      this.askingTrackers = false;
+    }
+  }
+
+  private setUnregistered(torrent: QbTorrent, unregistered: boolean): void {
+    if ((torrent.unregistered ?? false) === unregistered) return;
+    torrent.unregistered = unregistered;
+    this.changed.add(torrent.hash);
   }
 
   private async serverStateNow(): Promise<Record<string, unknown>> {
@@ -518,6 +641,8 @@ class QbittorrentTransport implements RpcTransport {
 
     const wasSynced = this.synced;
     await this.sync();
+    // Not waited for: what they say shows with the next poll
+    void this.askTrackers();
 
     if (recently && wasSynced) {
       // Only what moved since the last read, and what left
@@ -912,6 +1037,18 @@ class QbittorrentTransport implements RpcTransport {
     } else if (typeof args.filename === 'string') {
       ({ hash, name } = magnetInfo(args.filename));
       form.append('urls', args.filename);
+      const plugin = args['qbt-downloader'];
+      if (typeof plugin === 'string' && plugin && !/^magnet:/i.test(args.filename)) {
+        // The search plugin that found it knows how to get it. Until 5.1 that
+        // was a call of its own, which takes no options
+        if (!versionAtLeast(await this.ensureWebApiVersion(), '2.13.1')) {
+          await this.api('search/downloadTorrent', {
+            form: { torrentUrl: args.filename, pluginName: plugin },
+          });
+          return { 'torrent-added': { id: 0, name: args.filename } };
+        }
+        form.append('downloader', plugin);
+      }
     } else {
       throw refused('Nothing to add');
     }

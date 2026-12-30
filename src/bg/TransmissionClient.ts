@@ -20,6 +20,9 @@ import SettingsService, {
 import SeedTimeLimitService, { type SeedTimeNotifier } from './SeedTimeLimitService';
 import DiskSpaceService, { type DiskSpaceNotifier } from './DiskSpaceService';
 import type { SeedTimeRule } from '../types/seedTimeLimit';
+import type { AddRule } from '../types/addRule';
+import QbExtras from './qbittorrent/QbExtras';
+import type { QbRequest } from '../types/qbRequest';
 
 const logger = getLogger('TransmissionClient');
 
@@ -39,6 +42,7 @@ interface BgStore {
     showDownloadCompleteNotifications: boolean;
     needsTrackerStats: boolean;
     seedTimeLimits: readonly SeedTimeRule[];
+    addRules: readonly AddRule[];
     diskSpaceNotification: boolean;
     diskLowPercent: number;
     diskCriticalPercent: number;
@@ -80,6 +84,7 @@ class TransmissionClient {
   private settingsService: SettingsService;
   private seedTimeLimitService: SeedTimeLimitService;
   private diskSpaceService: DiskSpaceService;
+  private extras: QbExtras;
 
   constructor(bg: Bg) {
     const bgStore = bg.bgStore;
@@ -107,6 +112,8 @@ class TransmissionClient {
       },
     });
 
+    this.extras = new QbExtras(this.transport);
+
     this.torrentService = new TorrentService({
       transport: this.transport,
       clientStore: bgStore.client,
@@ -114,6 +121,7 @@ class TransmissionClient {
       getShowNotifications: () => bgStore.requireConfig().showDownloadCompleteNotifications,
       // Only pay for trackerStats when a column that displays it is visible
       getNeedsTrackerStats: () => bgStore.requireConfig().needsTrackerStats,
+      getAddRules: () => bgStore.requireConfig().addRules,
       isRetired: () => this.retired,
     });
 
@@ -257,6 +265,10 @@ class TransmissionClient {
     enabled: boolean
   ): Promise<TransmissionResponse> {
     return this.torrentService.setTorrentOption(ids, option, enabled);
+  }
+  /** Search, RSS and the rest that is qBittorrent's alone */
+  qbRequest(request: QbRequest): Promise<unknown> {
+    return this.extras.run(request);
   }
   setTorrentSeedingTimeLimit(ids: TorrentId[], minutes: number): Promise<TransmissionResponse> {
     return this.torrentService.setTorrentSeedingTimeLimit(ids, minutes);

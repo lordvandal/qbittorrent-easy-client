@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Onbekend bij de tracker"
+  },
+  "noTracker": {
+    "message": "Zonder trackers"
+  },
+  "pageTorrents": {
+    "message": "Torrents op deze pagina"
+  },
+  "pageTorrentsNone": {
+    "message": "Deze pagina verwijst niet naar torrents."
+  },
+  "pageTorrentsAdded": {
+    "message": "Toegevoegd: $added$, mislukt: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Torrents filteren..."
+  },
+  "searchTorrents": {
+    "message": "Torrents zoeken"
+  },
+  "searchTorrentsFor": {
+    "message": "Torrents zoeken: “$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Alle categorieën"
+  },
+  "searchAllPlugins": {
+    "message": "Alle plugins"
+  },
+  "searchOnlyEnabled": {
+    "message": "Alleen ingeschakeld"
+  },
+  "searchStop": {
+    "message": "Zoeken stoppen"
+  },
+  "searchSearching": {
+    "message": "Zoeken..."
+  },
+  "searchFound": {
+    "message": "Resultaten: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Zoeken gaf geen resultaten"
+  },
+  "searchEngine": {
+    "message": "Engine"
+  },
+  "searchLeeches": {
+    "message": "Leechers"
+  },
+  "searchPlugins": {
+    "message": "Zoekplugins"
+  },
+  "searchNoPlugins": {
+    "message": "Er zijn geen zoekplugins geïnstalleerd."
+  },
+  "searchPluginUrl": {
+    "message": "Nieuwe zoekmachineplugin-URL"
+  },
+  "searchInstall": {
+    "message": "Installeren"
+  },
+  "searchUninstall": {
+    "message": "Deïnstalleren"
+  },
+  "rssFeeds": {
+    "message": "RSS-feeds"
+  },
+  "rssRules": {
+    "message": "Downloadregels"
+  },
+  "rssFeedUrl": {
+    "message": "Feed-URL"
+  },
+  "rssMarkRead": {
+    "message": "Items als gelezen markeren"
+  },
+  "rssMakeRule": {
+    "message": "Regel aanmaken"
+  },
+  "rssNewRule": {
+    "message": "Nieuwe regel toevoegen..."
+  },
+  "rssRuleExists": {
+    "message": "Een regel met deze naam bestaat reeds. Kies een andere naam."
+  },
+  "rssMustContain": {
+    "message": "Moet bevatten"
+  },
+  "rssMustNotContain": {
+    "message": "Mag niet bevatten"
+  },
+  "rssEpisodeFilter": {
+    "message": "Afleveringsfilter"
+  },
+  "rssSmartFilter": {
+    "message": "Slimme afleveringsfilter gebruiken"
+  },
+  "rssRegex": {
+    "message": "Reguliere expressies gebruiken"
+  },
+  "rssApplyTo": {
+    "message": "Regel toepassen op feeds"
+  },
+  "rssEnableReading": {
+    "message": "Ophalen van RSS-feeds inschakelen"
+  },
+  "rssEnableDownloading": {
+    "message": "Automatisch downloaden van RSS-torrents inschakelen"
+  },
+  "ruleEnabled": {
+    "message": "Ingeschakeld"
+  },
+  "ruleEdit": {
+    "message": "Bewerken"
+  },
+  "confirmRemove": {
+    "message": "Echt verwijderen?"
+  },
+  "exportTorrent": {
+    "message": "Opslaan als .torrent-bestand..."
+  },
+  "addPeers": {
+    "message": "Peers toevoegen..."
+  },
+  "addPeersHint": {
+    "message": "Lijst van toe te voegen peers (een IP per regel)"
+  },
+  "peersAdded": {
+    "message": "Toegevoegde peers: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Peer permanent verbannen"
+  },
+  "peerBanned": {
+    "message": "Geblokkeerd: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Controleren of andere torrents deze bestanden gebruiken…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Kon niet controleren of andere torrents deze bestanden gebruiken."
+  },
+  "sharedFilesWarning": {
+    "message": "Andere torrents gebruiken dezelfde bestanden en zouden ze kwijtraken:"
+  },
+  "removeKeepFiles": {
+    "message": "Bestanden behouden"
+  },
+  "addRules": {
+    "message": "Regels per site of tracker"
+  },
+  "addRulesHint": {
+    "message": "Waarmee een torrent wordt toegevoegd, naar de pagina of tracker waar hij vandaan komt. Het toevoegvenster begint met deze waarden; ze gelden ook voor torrents die zonder dat venster worden toegevoegd."
+  },
+  "addRuleSite": {
+    "message": "Site of tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "Voer een hostnaam in, zoals example.org, of het adres van een pagina."
+  },
+  "addRuleDuplicate": {
+    "message": "Er is al een regel voor deze site."
+  },
+  "addRuleApplied": {
+    "message": "Ingevuld volgens je regel voor $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "Wat je niet instelt, volgt je regels, voor elke torrent."
+  },
+  "servers": {
+    "message": "Servers"
+  },
+  "serversHint": {
+    "message": "Voeg nog een qBittorrent toe om er vanuit de werkbalk tussen te wisselen. Elk heeft een eigen verbinding, eigen mappen en eigen regels. Het pictogram en de meldingen horen bij degene die in gebruik is."
+  },
+  "serverName": {
+    "message": "Naam van een nieuwe server"
+  },
+  "serverUse": {
+    "message": "Gebruiken"
+  },
+  "serverInUse": {
+    "message": "In gebruik"
+  },
+  "shortcuts": {
+    "message": "Sneltoetsen"
+  },
+  "shortcutsHint": {
+    "message": "Ze werken op elke pagina."
+  },
+  "shortcutOpen": {
+    "message": "De torrentlijst openen"
+  },
+  "shortcutSidebar": {
+    "message": "De zijbalk openen of sluiten"
+  },
+  "shortcutPaste": {
+    "message": "Een torrent van het klembord toevoegen"
+  },
+  "shortcutSpeed": {
+    "message": "De alternatieve snelheidslimieten omschakelen"
+  },
+  "shortcutsChange": {
+    "message": "Sneltoetsen wijzigen"
+  },
+  "shortcutNone": {
+    "message": "Niet ingesteld"
+  },
+  "clipboardAllow": {
+    "message": "Het klembord lezen"
+  },
+  "clipboardAllowHint": {
+    "message": "Het toevoegvenster vult zichzelf in vanaf het klembord. Zonder dit opent het leeg en plak je de link zelf."
   }
 }

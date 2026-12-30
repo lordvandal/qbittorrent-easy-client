@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Necunoscut trackerului"
+  },
+  "noTracker": {
+    "message": "Fără tracker"
+  },
+  "pageTorrents": {
+    "message": "Torrentele din pagină"
+  },
+  "pageTorrentsNone": {
+    "message": "Pagina nu conține linkuri către torrente."
+  },
+  "pageTorrentsAdded": {
+    "message": "Adăugate: $added$, eșuate: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Filtrează torrentele..."
+  },
+  "searchTorrents": {
+    "message": "Caută torrente"
+  },
+  "searchTorrentsFor": {
+    "message": "Caută torrente: „$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Toate categoriile"
+  },
+  "searchAllPlugins": {
+    "message": "Toate modulele"
+  },
+  "searchOnlyEnabled": {
+    "message": "Doar cele activate"
+  },
+  "searchStop": {
+    "message": "Oprește căutarea"
+  },
+  "searchSearching": {
+    "message": "Se caută..."
+  },
+  "searchFound": {
+    "message": "Rezultate: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Căutarea nu a returnat rezultate"
+  },
+  "searchEngine": {
+    "message": "Motor"
+  },
+  "searchLeeches": {
+    "message": "Leechers"
+  },
+  "searchPlugins": {
+    "message": "Module de căutare"
+  },
+  "searchNoPlugins": {
+    "message": "Nu sunt module de căutare instalate."
+  },
+  "searchPluginUrl": {
+    "message": "URL nou pentru modulul motorului de căutare"
+  },
+  "searchInstall": {
+    "message": "Instalează"
+  },
+  "searchUninstall": {
+    "message": "Dezinstalează"
+  },
+  "rssFeeds": {
+    "message": "Fluxuri RSS"
+  },
+  "rssRules": {
+    "message": "Reguli de descărcare"
+  },
+  "rssFeedUrl": {
+    "message": "URL flux"
+  },
+  "rssMarkRead": {
+    "message": "Marchează elementele ca citite"
+  },
+  "rssMakeRule": {
+    "message": "Creează regulă"
+  },
+  "rssNewRule": {
+    "message": "Adaugă regulă nouă..."
+  },
+  "rssRuleExists": {
+    "message": "Există deja o regulă cu acest nume, alege alt nume."
+  },
+  "rssMustContain": {
+    "message": "Trebuie să conțină"
+  },
+  "rssMustNotContain": {
+    "message": "Nu trebuie să conțină"
+  },
+  "rssEpisodeFilter": {
+    "message": "Filtru episod"
+  },
+  "rssSmartFilter": {
+    "message": "Folosește filtrul inteligent de episoade"
+  },
+  "rssRegex": {
+    "message": "Folosește expresii regulate"
+  },
+  "rssApplyTo": {
+    "message": "Aplică regula la fluxuri"
+  },
+  "rssEnableReading": {
+    "message": "Activează preluarea fluxurilor RSS"
+  },
+  "rssEnableDownloading": {
+    "message": "Activează descărcarea automată a torrentelor RSS"
+  },
+  "ruleEnabled": {
+    "message": "Activat"
+  },
+  "ruleEdit": {
+    "message": "Editează"
+  },
+  "confirmRemove": {
+    "message": "Sigur elimini?"
+  },
+  "exportTorrent": {
+    "message": "Salvează ca fișier .torrent..."
+  },
+  "addPeers": {
+    "message": "Adaugă peers..."
+  },
+  "addPeersHint": {
+    "message": "Peers de adăugat (câte un IP pe linie)"
+  },
+  "peersAdded": {
+    "message": "Peers adăugați: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Blochează definitiv acest peer"
+  },
+  "peerBanned": {
+    "message": "Blocat: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Se verifică dacă alte torrente folosesc aceste fișiere…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Nu s-a putut verifica dacă alte torrente folosesc aceste fișiere."
+  },
+  "sharedFilesWarning": {
+    "message": "Alte torrente folosesc aceleași fișiere și le-ar pierde:"
+  },
+  "removeKeepFiles": {
+    "message": "Păstrează fișierele"
+  },
+  "addRules": {
+    "message": "Reguli după site sau tracker"
+  },
+  "addRulesHint": {
+    "message": "Cu ce valori se adaugă un torrent, în funcție de pagina sau trackerul de la care provine. Fereastra de adăugare pornește cu aceste valori; ele se aplică și torrentelor adăugate fără fereastră."
+  },
+  "addRuleSite": {
+    "message": "Site sau tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "Introdu un nume de gazdă, de exemplu example.org, sau adresa unei pagini."
+  },
+  "addRuleDuplicate": {
+    "message": "Există deja o regulă pentru acest site."
+  },
+  "addRuleApplied": {
+    "message": "Completat după regula ta pentru $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "Ce lași nesetat urmează regulile tale, pentru fiecare torrent."
+  },
+  "servers": {
+    "message": "Servere"
+  },
+  "serversHint": {
+    "message": "Adaugă alt qBittorrent ca să comuți între ele din bara de instrumente. Fiecare are propria conexiune, propriile dosare și reguli. Iconița și notificările îl urmează pe cel folosit."
+  },
+  "serverName": {
+    "message": "Numele unui server nou"
+  },
+  "serverUse": {
+    "message": "Folosește"
+  },
+  "serverInUse": {
+    "message": "În uz"
+  },
+  "shortcuts": {
+    "message": "Comenzi rapide de la tastatură"
+  },
+  "shortcutsHint": {
+    "message": "Funcționează pe orice pagină."
+  },
+  "shortcutOpen": {
+    "message": "Deschide lista de torrente"
+  },
+  "shortcutSidebar": {
+    "message": "Deschide sau închide bara laterală"
+  },
+  "shortcutPaste": {
+    "message": "Adaugă un torrent din clipboard"
+  },
+  "shortcutSpeed": {
+    "message": "Comută limitele alternative de viteză"
+  },
+  "shortcutsChange": {
+    "message": "Modifică comenzile rapide"
+  },
+  "shortcutNone": {
+    "message": "Nesetat"
+  },
+  "clipboardAllow": {
+    "message": "Citește clipboardul"
+  },
+  "clipboardAllowHint": {
+    "message": "Fereastra de adăugare preia singură linkul din clipboard. Fără asta se deschide goală și lipești tu linkul."
   }
 }

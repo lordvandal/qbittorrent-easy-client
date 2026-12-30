@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "ז/ע"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "לא מוכר לגשש"
+  },
+  "noTracker": {
+    "message": "חסר־עוקבנים"
+  },
+  "pageTorrents": {
+    "message": "הטורנטים בדף זה"
+  },
+  "pageTorrentsNone": {
+    "message": "אין בדף זה קישורים לטורנטים."
+  },
+  "pageTorrentsAdded": {
+    "message": "נוספו: $added$, נכשלו: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "סנן טורנטים..."
+  },
+  "searchTorrents": {
+    "message": "חיפוש טורנטים"
+  },
+  "searchTorrentsFor": {
+    "message": "חיפוש טורנטים: „$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "כל הקטגוריות"
+  },
+  "searchAllPlugins": {
+    "message": "כל המתקעים"
+  },
+  "searchOnlyEnabled": {
+    "message": "רק מאופשרים"
+  },
+  "searchStop": {
+    "message": "עצור חיפוש"
+  },
+  "searchSearching": {
+    "message": "מחפש..."
+  },
+  "searchFound": {
+    "message": "תוצאות: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "החיפוש לא הניב תוצאות"
+  },
+  "searchEngine": {
+    "message": "מנוע"
+  },
+  "searchLeeches": {
+    "message": "עלוקות"
+  },
+  "searchPlugins": {
+    "message": "מתקעי חיפוש"
+  },
+  "searchNoPlugins": {
+    "message": "אין תוספי חיפוש מותקנים."
+  },
+  "searchPluginUrl": {
+    "message": "כתובת מתקע חדש של מנוע חיפוש"
+  },
+  "searchInstall": {
+    "message": "התקן"
+  },
+  "searchUninstall": {
+    "message": "הסר"
+  },
+  "rssFeeds": {
+    "message": "הזנות RSS"
+  },
+  "rssRules": {
+    "message": "כללי הורדה"
+  },
+  "rssFeedUrl": {
+    "message": "כתובת הזנה"
+  },
+  "rssMarkRead": {
+    "message": "סמן פריטים כנקראו"
+  },
+  "rssMakeRule": {
+    "message": "צור כלל"
+  },
+  "rssNewRule": {
+    "message": "הוסף כלל חדש..."
+  },
+  "rssRuleExists": {
+    "message": "כלל עם שם זה כבר קיים, אנא בחר שם אחר."
+  },
+  "rssMustContain": {
+    "message": "חייב להכיל"
+  },
+  "rssMustNotContain": {
+    "message": "חייב לא להכיל"
+  },
+  "rssEpisodeFilter": {
+    "message": "מסנן פרקים"
+  },
+  "rssSmartFilter": {
+    "message": "השתמש במסנן פרקים חכם"
+  },
+  "rssRegex": {
+    "message": "השתמש בביטויים רגולריים"
+  },
+  "rssApplyTo": {
+    "message": "החל כלל על הזנות"
+  },
+  "rssEnableReading": {
+    "message": "אפשר משיכת הזנות RSS"
+  },
+  "rssEnableDownloading": {
+    "message": "אפשר הורדה אוטומטית של טורנטי RSS"
+  },
+  "ruleEnabled": {
+    "message": "מאופשר"
+  },
+  "ruleEdit": {
+    "message": "ערוך"
+  },
+  "confirmRemove": {
+    "message": "להסיר באמת?"
+  },
+  "exportTorrent": {
+    "message": "שמור כקובץ torrent..."
+  },
+  "addPeers": {
+    "message": "הוסף עמיתים..."
+  },
+  "addPeersHint": {
+    "message": "רשימת עמיתים להוספה (IP אחד לשורה)"
+  },
+  "peersAdded": {
+    "message": "עמיתים שנוספו: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "החרם עמית לצמיתות"
+  },
+  "peerBanned": {
+    "message": "נחסם: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "בודק אם טורנטים אחרים משתמשים בקבצים אלה…"
+  },
+  "sharedFilesUnknown": {
+    "message": "לא ניתן היה לבדוק אם טורנטים אחרים משתמשים בקבצים אלה."
+  },
+  "sharedFilesWarning": {
+    "message": "טורנטים אחרים משתמשים באותם קבצים ויאבדו אותם:"
+  },
+  "removeKeepFiles": {
+    "message": "השאר את הקבצים"
+  },
+  "addRules": {
+    "message": "כללים לפי אתר או גשש"
+  },
+  "addRulesHint": {
+    "message": "במה מתווסף טורנט, לפי הדף או הגשש שממנו הגיע. חלון ההוספה נפתח עם ערכים אלה; הם חלים גם על טורנטים שנוספים בלעדיו."
+  },
+  "addRuleSite": {
+    "message": "אתר או גשש"
+  },
+  "addRuleInvalidSite": {
+    "message": "יש להזין שם מארח, כגון example.org, או כתובת של דף."
+  },
+  "addRuleDuplicate": {
+    "message": "כבר יש כלל לאתר זה."
+  },
+  "addRuleApplied": {
+    "message": "מולא לפי הכלל שלך עבור $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "מה שלא נקבע ייקבע לפי הכללים שלך, לכל טורנט."
+  },
+  "servers": {
+    "message": "שרתים"
+  },
+  "serversHint": {
+    "message": "אפשר להוסיף qBittorrent נוסף ולעבור ביניהם מסרגל הכלים. לכל אחד חיבור, תיקיות וכללים משלו. הסמל וההתראות שייכים לזה שבשימוש."
+  },
+  "serverName": {
+    "message": "שם של שרת חדש"
+  },
+  "serverUse": {
+    "message": "השתמש"
+  },
+  "serverInUse": {
+    "message": "בשימוש"
+  },
+  "shortcuts": {
+    "message": "קיצורי מקלדת"
+  },
+  "shortcutsHint": {
+    "message": "הם פועלים בכל דף."
+  },
+  "shortcutOpen": {
+    "message": "פתיחת רשימת הטורנטים"
+  },
+  "shortcutSidebar": {
+    "message": "פתיחה או סגירה של סרגל הצד"
+  },
+  "shortcutPaste": {
+    "message": "הוספת טורנט מלוח הגזירים"
+  },
+  "shortcutSpeed": {
+    "message": "החלפת מגבלות המהירות החלופיות"
+  },
+  "shortcutsChange": {
+    "message": "שינוי קיצורים"
+  },
+  "shortcutNone": {
+    "message": "לא הוגדר"
+  },
+  "clipboardAllow": {
+    "message": "קריאת לוח הגזירים"
+  },
+  "clipboardAllowHint": {
+    "message": "חלון ההוספה מתמלא בעצמו מלוח הגזירים. בלי זה הוא נפתח ריק ויש להדביק את הקישור."
   }
 }

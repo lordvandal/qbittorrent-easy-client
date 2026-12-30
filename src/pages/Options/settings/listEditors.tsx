@@ -4,6 +4,8 @@ import callApi from '../../../tools/callApi';
 import { kilobytesPerSecond } from '../../../tools/format';
 import normalizeFolderPath from '../../../tools/normalizeFolderPath';
 import { MAX_SEED_TIME_HOURS, parseTrackerHost } from '../../../tools/seedTimeRules';
+import parseLabels from '../../../tools/parseLabels';
+import type { AddRule, AddRuleStart } from '../../../types/addRule';
 import type { SeedTimeRule } from '../../../types/seedTimeLimit';
 import useRootStore from '../../../hooks/useRootStore';
 import { useDraft } from './draftContext';
@@ -21,7 +23,7 @@ interface ToolButtonProps {
   onClick: () => void;
 }
 
-const ToolButton = ({ icon, name, disabled, onClick }: ToolButtonProps) => (
+export const ToolButton = ({ icon, name, disabled, onClick }: ToolButtonProps) => (
   <button
     type="button"
     className="tool"
@@ -59,7 +61,7 @@ interface AddFormProps {
   children: ReactNode;
 }
 
-const AddForm = ({ error, disabled, onSubmit, children }: AddFormProps) => (
+export const AddForm = ({ error, disabled, onSubmit, children }: AddFormProps) => (
   <form
     className="row add-form"
     autoComplete="off"
@@ -91,7 +93,7 @@ interface AddFieldProps {
   wide?: boolean;
 }
 
-const AddField = ({ label, value, onChange, unit, wide, ...input }: AddFieldProps) => (
+export const AddField = ({ label, value, onChange, unit, wide, ...input }: AddFieldProps) => (
   <label className={wide ? 'add-field wide' : 'add-field'}>
     <span>{label}</span>
     <span className="field">
@@ -466,6 +468,124 @@ export const TrackersEditor = observer(() => {
         />
       </div>
     </div>
+  );
+});
+
+const NEW_ADD_RULE: AddRule = { site: '', category: '', labels: '', folder: '', start: '' };
+
+const START_CHOICES: [AddRuleStart, string][] = [
+  ['', 'serverDefault'],
+  ['start', 'startNow'],
+  ['paused', 'OV_FL_PAUSED'],
+];
+
+/** What torrents of a site or a tracker are added with */
+export const AddRulesEditor = observer(() => {
+  const draft = useDraft();
+  const settings = useRootStore().client?.settings;
+  const rules = draft.value('addRules');
+  const [rule, setRule] = useState(NEW_ADD_RULE);
+  const [error, setError] = useState('');
+  const edit = (part: Partial<AddRule>) => {
+    setRule({ ...rule, ...part });
+    setError('');
+  };
+
+  const add = () => {
+    const site = parseTrackerHost(rule.site);
+    if (!site) return setError(msg('addRuleInvalidSite'));
+    if (rules.some((other) => other.site === site)) return setError(msg('addRuleDuplicate'));
+    draft.set('addRules', [
+      ...rules,
+      {
+        site,
+        category: rule.category.trim(),
+        labels: parseLabels(rule.labels).join(', '),
+        folder: normalizeFolderPath(rule.folder),
+        start: rule.start,
+      },
+    ]);
+    setRule(NEW_ADD_RULE);
+  };
+
+  const describe = ({ category, labels, folder, start }: AddRule): string =>
+    [
+      category && `${msg('category')}: ${category}`,
+      labels && `${msg('OV_COL_LABEL')}: ${labels}`,
+      folder && `${msg('folder')}: ${folder}`,
+      start && `${msg('addStartMode')}: ${msg(start === 'start' ? 'startNow' : 'OV_FL_PAUSED')}`,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+
+  return (
+    <>
+      {rules.length === 0 && <Empty>{msg('seedTimeNone')}</Empty>}
+      <ul>
+        {rules.map((item) => (
+          <Item key={item.site} title={item.site} detail={describe(item)}>
+            <ToolButton
+              icon="trash"
+              name={msg('removeItem', item.site)}
+              onClick={() =>
+                draft.set(
+                  'addRules',
+                  rules.filter((other) => other.site !== item.site)
+                )
+              }
+            />
+          </Item>
+        ))}
+      </ul>
+      <AddForm error={error} onSubmit={add}>
+        <AddField
+          wide
+          required
+          label={msg('addRuleSite')}
+          placeholder="example.org"
+          value={rule.site}
+          onChange={(site) => edit({ site })}
+        />
+        <AddField
+          label={msg('category')}
+          list="add-rule-categories"
+          value={rule.category}
+          onChange={(category) => edit({ category })}
+        />
+        <datalist id="add-rule-categories">
+          {settings?.categories.map(({ name }) => (
+            <option key={name} value={name} />
+          ))}
+        </datalist>
+        <AddField
+          label={msg('OV_COL_LABEL')}
+          value={rule.labels}
+          onChange={(labels) => edit({ labels })}
+        />
+        <AddField
+          wide
+          label={msg('folder')}
+          placeholder={settings?.downloadDir}
+          value={rule.folder}
+          onChange={(folder) => edit({ folder })}
+        />
+        <label className="add-field">
+          <span>{msg('addStartMode')}</span>
+          <span className="field">
+            <select
+              value={rule.start}
+              onChange={(e) => edit({ start: e.currentTarget.value as AddRuleStart })}
+            >
+              {START_CHOICES.map(([value, label]) => (
+                <option key={value} value={value}>
+                  {msg(label)}
+                </option>
+              ))}
+            </select>
+          </span>
+        </label>
+      </AddForm>
+    </>
   );
 });
 

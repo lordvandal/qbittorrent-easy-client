@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Not on its tracker"
+  },
+  "noTracker": {
+    "message": "Brez sledilnika"
+  },
+  "pageTorrents": {
+    "message": "Torrents on this page"
+  },
+  "pageTorrentsNone": {
+    "message": "This page links to no torrents."
+  },
+  "pageTorrentsAdded": {
+    "message": "Added: $added$, failed: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Filtriraj torrente..."
+  },
+  "searchTorrents": {
+    "message": "Search torrents"
+  },
+  "searchTorrentsFor": {
+    "message": "Search torrents: “$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Vse kategorije"
+  },
+  "searchAllPlugins": {
+    "message": "Vsi vstavki"
+  },
+  "searchOnlyEnabled": {
+    "message": "Samo omogočeni"
+  },
+  "searchStop": {
+    "message": "Ustavi iskanje"
+  },
+  "searchSearching": {
+    "message": "Iskanje..."
+  },
+  "searchFound": {
+    "message": "Results: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Iskanje ni vrnilo rezultatov"
+  },
+  "searchEngine": {
+    "message": "Iskalni"
+  },
+  "searchLeeches": {
+    "message": "Pijavke"
+  },
+  "searchPlugins": {
+    "message": "Vstavki iskanja"
+  },
+  "searchNoPlugins": {
+    "message": "Ni nameščenih vtičnikov za iskanje."
+  },
+  "searchPluginUrl": {
+    "message": "URL novega vtičnika iskalnika"
+  },
+  "searchInstall": {
+    "message": "Install"
+  },
+  "searchUninstall": {
+    "message": "Odstrani"
+  },
+  "rssFeeds": {
+    "message": "Viri RSS"
+  },
+  "rssRules": {
+    "message": "Pravila prenosov"
+  },
+  "rssFeedUrl": {
+    "message": "Vir URL"
+  },
+  "rssMarkRead": {
+    "message": "Označi predmete kot prebrane"
+  },
+  "rssMakeRule": {
+    "message": "Create rule"
+  },
+  "rssNewRule": {
+    "message": "Dodaj novo pravilo..."
+  },
+  "rssRuleExists": {
+    "message": "Pravilo z tem imenom že obstaja, prosim izberi drugo ime."
+  },
+  "rssMustContain": {
+    "message": "Mora vsebovati"
+  },
+  "rssMustNotContain": {
+    "message": "Ne sme vsebovati"
+  },
+  "rssEpisodeFilter": {
+    "message": "Filter epizod"
+  },
+  "rssSmartFilter": {
+    "message": "Uporabi pametni filter epizod"
+  },
+  "rssRegex": {
+    "message": "Uporabi splošne izraze"
+  },
+  "rssApplyTo": {
+    "message": "Uveljavi pravilo za vire"
+  },
+  "rssEnableReading": {
+    "message": "Omogoči pridobivanje RSS virov"
+  },
+  "rssEnableDownloading": {
+    "message": "Omogoči samodejni prejem RSS torrentov"
+  },
+  "ruleEnabled": {
+    "message": "Omogočeno"
+  },
+  "ruleEdit": {
+    "message": "Uredi"
+  },
+  "confirmRemove": {
+    "message": "Really remove?"
+  },
+  "exportTorrent": {
+    "message": "Shrani kot datoteko .torrent..."
+  },
+  "addPeers": {
+    "message": "Dodaj soležnike..."
+  },
+  "addPeersHint": {
+    "message": "Seznam soležnikov za dodajanje (en IP na vrstico)"
+  },
+  "peersAdded": {
+    "message": "Peers added: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Trajno izobči soležnika"
+  },
+  "peerBanned": {
+    "message": "Banned: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Checking whether other torrents use these files…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Could not check whether other torrents use these files."
+  },
+  "sharedFilesWarning": {
+    "message": "Other torrents use the same files and would lose them:"
+  },
+  "removeKeepFiles": {
+    "message": "Keep the files"
+  },
+  "addRules": {
+    "message": "Rules by site or tracker"
+  },
+  "addRulesHint": {
+    "message": "What a torrent is added with, by the page or the tracker it comes from. The add window starts with these values; torrents added without it follow them too."
+  },
+  "addRuleSite": {
+    "message": "Site or tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "Enter a host, such as example.org, or the address of a page."
+  },
+  "addRuleDuplicate": {
+    "message": "There is already a rule for this site."
+  },
+  "addRuleApplied": {
+    "message": "Filled in by your rule for $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "What you leave unset follows your rules, for each torrent."
+  },
+  "servers": {
+    "message": "Servers"
+  },
+  "serversHint": {
+    "message": "Add another qBittorrent to switch between them from the toolbar. Each keeps its own connection, folders and rules. The icon and the notifications follow the one in use."
+  },
+  "serverName": {
+    "message": "Name of a new server"
+  },
+  "serverUse": {
+    "message": "Use"
+  },
+  "serverInUse": {
+    "message": "In use"
+  },
+  "shortcuts": {
+    "message": "Keyboard shortcuts"
+  },
+  "shortcutsHint": {
+    "message": "They work on any page, whatever is on screen."
+  },
+  "shortcutOpen": {
+    "message": "Open the torrent list"
+  },
+  "shortcutSidebar": {
+    "message": "Open or close the sidebar"
+  },
+  "shortcutPaste": {
+    "message": "Add a torrent from the clipboard"
+  },
+  "shortcutSpeed": {
+    "message": "Switch the alternative speed limits"
+  },
+  "shortcutsChange": {
+    "message": "Change shortcuts"
+  },
+  "shortcutNone": {
+    "message": "Not set"
+  },
+  "clipboardAllow": {
+    "message": "Read the clipboard"
+  },
+  "clipboardAllowHint": {
+    "message": "The add window fills itself in from the clipboard. Without this, it opens empty and you paste the link."
   }
 }

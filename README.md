@@ -21,18 +21,25 @@ interface is that project's; what changed is the part that talks to the server.
 
 - **The torrent list**: progress, speeds, ratio, time left, state, size, seeds and peers, category,
   availability, sorted, and filtered by qBittorrent's states (stalled, checking, moving,
-  errored, tracker problem, ...), by category and by tag, together, with counts. It follows qBittorrent's incremental sync, so only what changed travels.
+  errored, tracker problem, not on its tracker, ...), by category, by tag and by tracker, together, with counts. It follows qBittorrent's incremental sync, so only what changed travels.
 - **Categories and tags**, set from the right-click menu or when adding; categories are created, edited and
   removed in the settings
 - **Start, stop, force start, recheck, reannounce, move and rename** one torrent or a selection; first and
   last pieces first, sequential download, automatic torrent management and super seeding
-- **Remove** with or without the data. Nothing is ever removed on its own.
+- **Remove** with or without the data, with a warning when other torrents use the same files. Nothing is ever
+  removed on its own.
 - **Details of a torrent**: general information, files in their folders (include, exclude, priority),
   peers, trackers (edit the list), its own speed limits and its three share limits (ratio, seeding time,
   inactive seeding time)
 - **Add torrents**: click a magnet link, right-click a link or a download button, paste links, or drop `.torrent`
-  files on the popup. Choose which files to download. With options: folder, speed limits, category, tags, start stopped, content layout, skip hash check, sequential
+  files on the popup; or list every torrent a page links to and tick the ones you want. Choose which files to download. With options: folder, speed limits, category, tags, start stopped, content layout, skip hash check, sequential
   download, first and last pieces first, add to top of queue.
+- **Rules by site or tracker**: the category, tags, folder and start mode a torrent from there is added with
+- **Search** with qBittorrent's search plugins, also from text selected on a page
+- **RSS**: qBittorrent's feeds and download rules
+- **Several servers**, with a switch in the toolbar
+- **In the popup, in a tab, or in Firefox's sidebar**, with [keyboard shortcuts](#keyboard-shortcuts)
+- **Save** a torrent's `.torrent` file, edit its comment, add peers and ban one
 - **Speed limits** in one click, the alternative limits and a switch between them
 - **Notifications** when a download completes, and when free disk space runs low
 - **Server settings**: folders, adding defaults, queue, connections, ports, IP filter, share limits and what
@@ -59,7 +66,23 @@ Client**. What happens then is set under **Context menu → Magnet links**: open
 filled in (the default), or add at once. Firefox keeps the choice of application in its own settings, under
 **General → Applications**.
 
+### Keyboard shortcuts
+
+| Keys | What they do |
+| --- | --- |
+| Alt+Shift+Q | Open the torrent list |
+| Alt+Shift+B | Open or close the sidebar |
+| Alt+Shift+V | Open the add window for a link from the clipboard |
+| Alt+Shift+L | Switch the alternative speed limits |
+
+They work on any page and can be changed: **Settings → Keyboard shortcuts → Change shortcuts**. For the
+clipboard, turn on **Read the clipboard** there, or paste the link yourself into the window that opens.
+
 ### Good to know
+
+- **Search needs Python on the server**, and at least one search plugin. The add-on installs a plugin from its
+  address; a list is at <https://plugins.qbittorrent.org>.
+- **With several servers, only the one in use is watched**: the number on the icon and the notifications are its.
 
 - **Plain `http://` servers work.** Firefox upgrades the requests of Manifest V3 add-ons to `https://` unless the
   add-on opts out; this one does.

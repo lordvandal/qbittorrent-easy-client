@@ -68,7 +68,11 @@ export interface IBgForContextMenu {
     };
   };
   client: {
-    putTorrent(data: { blob?: Blob; url?: string }, directory?: string): Promise<unknown>;
+    putTorrent(
+      data: { blob?: Blob; url?: string },
+      directory?: string,
+      options?: { pageUrl?: string; useRules?: boolean }
+    ): Promise<unknown>;
     updateTorrents(): Promise<unknown>;
   } | null;
   whenReady(): Promise<void>;

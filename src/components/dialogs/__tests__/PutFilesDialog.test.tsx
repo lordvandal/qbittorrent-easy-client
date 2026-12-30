@@ -6,7 +6,7 @@ const showError = vi.hoisted(() => vi.fn());
 vi.mock('../../../tools/showError', () => ({ default: showError }));
 
 const store = vi.hoisted(() => ({
-  config: { folders: [] as { name: string; path: string }[] },
+  config: { addRules: [] as unknown[], folders: [] as { name: string; path: string }[] },
   client: undefined as unknown,
 }));
 vi.mock('../../../hooks/useRootStore', () => ({ default: () => store }));
@@ -61,7 +61,7 @@ beforeEach(() => {
     ),
   };
   store.client = client;
-  store.config = { folders: [] };
+  store.config = { addRules: [], folders: [] };
   dialogStore = { close: vi.fn(), files: [fileOf(1000)] };
 });
 
@@ -230,6 +230,7 @@ describe('PutFilesDialog — before the client is ready', () => {
 describe('PutFilesDialog — choosing a folder', () => {
   beforeEach(() => {
     store.config = {
+      addRules: [],
       folders: [
         { name: 'Films', path: '/mnt/films' },
         { name: 'Séries', path: '/mnt/series' },

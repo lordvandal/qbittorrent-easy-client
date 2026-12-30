@@ -4,6 +4,7 @@ import useRootStore from '../../hooks/useRootStore';
 import parseLabels from '../../tools/parseLabels';
 import type { SendFilesOptions } from '../../types/messages';
 import { getMessage } from '../../tools/i18n';
+import type { AddRule } from '../../types/addRule';
 import { kilobytesPerSecond } from '../../tools/format';
 
 /**
@@ -58,7 +59,13 @@ export function readAddOptions(form: HTMLFormElement): SendFilesOptions | undefi
  * (category, content layout, hash check, piece order, queue position) where
  * the server is qBittorrent, Transmission's otherwise.
  */
-const AddOptions = observer(({ open = false }: { open?: boolean }) => {
+interface AddOptionsProps {
+  open?: boolean;
+  /** The settings' rule for this torrent: what the fields start with */
+  rule?: AddRule;
+}
+
+const AddOptions = observer(({ open = false, rule }: AddOptionsProps) => {
   const rootStore = useRootStore();
   const client = rootStore?.client;
   const features = client?.settings?.features;
@@ -69,6 +76,8 @@ const AddOptions = observer(({ open = false }: { open?: boolean }) => {
   const canAddLabels = Boolean(features?.addLabels);
   const canDownloadInOrder = Boolean(features?.sequentialDownload);
   const categories = (client?.settings?.categories ?? []).map((category) => category.name);
+  // Not on the server yet: qBittorrent makes it with the torrent
+  if (rule?.category && !categories.includes(rule.category)) categories.push(rule.category);
 
   return (
     <details className="add-options" open={open}>
@@ -77,7 +86,7 @@ const AddOptions = observer(({ open = false }: { open?: boolean }) => {
         {isQb && (
           <label className="dialog-field">
             <span>{getMessage('category')}</span>
-            <select name="category" defaultValue="">
+            <select name="category" defaultValue={rule?.category ?? ''}>
               <option value="">{getMessage('noCategory')}</option>
               {categories.map((name) => (
                 <option key={name} value={name}>
@@ -89,7 +98,7 @@ const AddOptions = observer(({ open = false }: { open?: boolean }) => {
         )}
         <label className="dialog-field">
           <span>{getMessage('addStartMode')}</span>
-          <select name="startMode" defaultValue="">
+          <select name="startMode" defaultValue={rule?.start ?? ''}>
             <option value="">
               {byDefault(settings?.startAddedTorrents === false ? 'OV_FL_PAUSED' : 'startNow')}
             </option>
@@ -135,7 +144,7 @@ const AddOptions = observer(({ open = false }: { open?: boolean }) => {
         {canAddLabels && (
           <label className="dialog-field">
             <span>{getMessage('OV_COL_LABEL')}</span>
-            <input type="text" name="labels" />
+            <input type="text" name="labels" defaultValue={rule?.labels ?? ''} />
           </label>
         )}
         {isQb &&

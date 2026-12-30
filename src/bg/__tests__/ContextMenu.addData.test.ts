@@ -66,7 +66,9 @@ describe('ContextMenu — menu contexts', () => {
     const items = create.mock.calls.map((call) => call[0] as chrome.contextMenus.CreateProperties);
     expect(items.length).toBeGreaterThan(0);
 
-    for (const item of items) {
+    // The entries for a page and for selected text are meant for just that
+    const own = ['pageTorrents', 'search'];
+    for (const item of items.filter(({ id }) => !own.includes(JSON.parse(String(id)).name))) {
       // Chrome applies 'page' only when NO more specific context matches, so an
       // image-based download button needs 'image' spelled out
       expect(item.contexts).toEqual(
@@ -110,7 +112,10 @@ describe('ContextMenu — addData torrent gate', () => {
 
     await menu.onSendLink({ url: 'magnet:?xt=urn:btih:abc' }, PLACE);
 
-    expect(putTorrent).toHaveBeenCalledWith({ url: 'magnet:?xt=urn:btih:abc' }, undefined);
+    expect(putTorrent).toHaveBeenCalledWith({ url: 'magnet:?xt=urn:btih:abc' }, undefined, {
+      pageUrl: undefined,
+      useRules: true,
+    });
   });
 
   it('refuses any other unsupported scheme instead of posting it as a filename', async () => {

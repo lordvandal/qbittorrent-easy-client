@@ -1938,5 +1938,254 @@
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P",
     "originalKey": "OV_COL_SEEDS_PEERS"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Desconhecido pelo rastreador"
+  },
+  "noTracker": {
+    "message": "Sem rastreadores"
+  },
+  "pageTorrents": {
+    "message": "Torrents desta página"
+  },
+  "pageTorrentsNone": {
+    "message": "Esta página não tem links para torrents."
+  },
+  "pageTorrentsAdded": {
+    "message": "Adicionados: $added$, falharam: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Filtrar torrents..."
+  },
+  "searchTorrents": {
+    "message": "Pesquisar torrents"
+  },
+  "searchTorrentsFor": {
+    "message": "Pesquisar torrents: “$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Todas as categorias"
+  },
+  "searchAllPlugins": {
+    "message": "Todos os plugins"
+  },
+  "searchOnlyEnabled": {
+    "message": "Só ativados"
+  },
+  "searchStop": {
+    "message": "Parar busca"
+  },
+  "searchSearching": {
+    "message": "Procurando..."
+  },
+  "searchFound": {
+    "message": "Resultados: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "A busca não retornou resultados"
+  },
+  "searchEngine": {
+    "message": "Mecanismo"
+  },
+  "searchLeeches": {
+    "message": "Leechers"
+  },
+  "searchPlugins": {
+    "message": "Plugins de busca"
+  },
+  "searchNoPlugins": {
+    "message": "Não há nenhum plugin de busca instalado."
+  },
+  "searchPluginUrl": {
+    "message": "URL do novo plugin do motor de busca"
+  },
+  "searchInstall": {
+    "message": "Instalar"
+  },
+  "searchUninstall": {
+    "message": "Desinstalar"
+  },
+  "rssFeeds": {
+    "message": "Feeds do RSS"
+  },
+  "rssRules": {
+    "message": "Regras do Download"
+  },
+  "rssFeedUrl": {
+    "message": "URL do feed"
+  },
+  "rssMarkRead": {
+    "message": "Marcar itens como lidos"
+  },
+  "rssMakeRule": {
+    "message": "Criar regra"
+  },
+  "rssNewRule": {
+    "message": "Adicionar nova regra..."
+  },
+  "rssRuleExists": {
+    "message": "Uma regra com este nome já existe, por favor escolha outro nome."
+  },
+  "rssMustContain": {
+    "message": "Deve Conter"
+  },
+  "rssMustNotContain": {
+    "message": "Não Deve Conter"
+  },
+  "rssEpisodeFilter": {
+    "message": "Filtro do Episódio"
+  },
+  "rssSmartFilter": {
+    "message": "Usar Filtro Inteligente dos Episódios"
+  },
+  "rssRegex": {
+    "message": "Usar Expressões Regulares"
+  },
+  "rssApplyTo": {
+    "message": "Aplicar a regra aos feeds"
+  },
+  "rssEnableReading": {
+    "message": "Ativar a busca de feeds do RSS"
+  },
+  "rssEnableDownloading": {
+    "message": "Ativar auto-download dos torrents do RSS"
+  },
+  "ruleEnabled": {
+    "message": "Ativado"
+  },
+  "ruleEdit": {
+    "message": "Editar"
+  },
+  "confirmRemove": {
+    "message": "Remover mesmo?"
+  },
+  "exportTorrent": {
+    "message": "Salvar como arquivo .torrent..."
+  },
+  "addPeers": {
+    "message": "Adicionar pares..."
+  },
+  "addPeersHint": {
+    "message": "Lista de pares pra adicionar (um IP por linha)"
+  },
+  "peersAdded": {
+    "message": "Pares adicionados: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Banir o par permanentemente"
+  },
+  "peerBanned": {
+    "message": "Banido: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Verificando se outros torrents usam estes arquivos…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Não foi possível verificar se outros torrents usam estes arquivos."
+  },
+  "sharedFilesWarning": {
+    "message": "Outros torrents usam os mesmos arquivos e os perderiam:"
+  },
+  "removeKeepFiles": {
+    "message": "Manter os arquivos"
+  },
+  "addRules": {
+    "message": "Regras por site ou rastreador"
+  },
+  "addRulesHint": {
+    "message": "Com o que um torrent é adicionado, conforme a página ou o rastreador de onde vem. A janela de adicionar começa com estes valores; eles também valem para torrents adicionados sem ela."
+  },
+  "addRuleSite": {
+    "message": "Site ou rastreador"
+  },
+  "addRuleInvalidSite": {
+    "message": "Digite um nome de host, como example.org, ou o endereço de uma página."
+  },
+  "addRuleDuplicate": {
+    "message": "Já existe uma regra para este site."
+  },
+  "addRuleApplied": {
+    "message": "Preenchido pela sua regra para $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "O que você não definir segue suas regras, para cada torrent."
+  },
+  "servers": {
+    "message": "Servidores"
+  },
+  "serversHint": {
+    "message": "Adicione outro qBittorrent para alternar entre eles na barra de ferramentas. Cada um tem sua própria conexão, pastas e regras. O ícone e as notificações seguem o que está em uso."
+  },
+  "serverName": {
+    "message": "Nome de um novo servidor"
+  },
+  "serverUse": {
+    "message": "Usar"
+  },
+  "serverInUse": {
+    "message": "Em uso"
+  },
+  "shortcuts": {
+    "message": "Atalhos do teclado"
+  },
+  "shortcutsHint": {
+    "message": "Funcionam em qualquer página."
+  },
+  "shortcutOpen": {
+    "message": "Abrir a lista de torrents"
+  },
+  "shortcutSidebar": {
+    "message": "Abrir ou fechar a barra lateral"
+  },
+  "shortcutPaste": {
+    "message": "Adicionar um torrent da área de transferência"
+  },
+  "shortcutSpeed": {
+    "message": "Alternar os limites de velocidade alternativos"
+  },
+  "shortcutsChange": {
+    "message": "Alterar atalhos"
+  },
+  "shortcutNone": {
+    "message": "Não definido"
+  },
+  "clipboardAllow": {
+    "message": "Ler a área de transferência"
+  },
+  "clipboardAllowHint": {
+    "message": "A janela de adicionar se preenche sozinha com a área de transferência. Sem isso, ela abre vazia e você cola o link."
   }
 }

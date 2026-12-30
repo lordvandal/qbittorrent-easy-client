@@ -6,7 +6,7 @@ const showError = vi.hoisted(() => vi.fn());
 vi.mock('../../../tools/showError', () => ({ default: showError }));
 
 const store = vi.hoisted(() => ({
-  config: { folders: [] as { name: string; path: string }[] },
+  config: { addRules: [] as unknown[], folders: [] as { name: string; path: string }[] },
   client: undefined as unknown,
 }));
 
@@ -38,7 +38,7 @@ beforeEach(() => {
     settings: { features: { addLabels: true, sequentialDownload: true } },
   };
   store.client = client;
-  store.config = { folders: [] };
+  store.config = { addRules: [], folders: [] };
   dialogStore = { close: vi.fn() };
 });
 
@@ -163,6 +163,7 @@ describe('PutUrlDialog — refusing an empty URL', () => {
 describe('PutUrlDialog — choosing a folder', () => {
   beforeEach(() => {
     store.config = {
+      addRules: [],
       folders: [
         { name: 'Films', path: '/mnt/films' },
         { name: 'Séries', path: '/mnt/series' },
@@ -190,7 +191,7 @@ describe('PutUrlDialog — choosing a folder', () => {
   });
 
   it('offers no folder select at all when none are configured', () => {
-    store.config = { folders: [] };
+    store.config = { addRules: [], folders: [] };
     open();
 
     expect(document.querySelector('select[name="directory"]')).toBeNull();

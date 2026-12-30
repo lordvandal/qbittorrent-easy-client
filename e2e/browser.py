@@ -1,5 +1,5 @@
 """The packaged add-on in a real Firefox, against the servers of servers.py."""
-import functools, http.cookiejar, http.server, json, os, pathlib, sys, threading, time, traceback
+import functools, http.cookiejar, http.server, json, os, pathlib, subprocess, sys, threading, time, traceback
 import urllib.parse, urllib.request
 from selenium import webdriver
 from selenium.common.exceptions import NoSuchWindowException
@@ -17,7 +17,8 @@ SHOTS = ROOT / 'shots'
 SHOTS.mkdir(exist_ok=True)
 
 # --- the server, seen without the add-on
-opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+jar = http.cookiejar.CookieJar()
+opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
 
 
 def api(path, **form):
@@ -54,6 +55,9 @@ options.add_argument('--width=1280')
 options.add_argument('--height=900')
 options.set_preference('extensions.webextensions.uuids', json.dumps({ADDON: UUID}))
 options.set_preference('intl.locale.requested', 'en-US')
+(ROOT / 'saved').mkdir(exist_ok=True)
+for key, value in (('folderList', 2), ('dir', str(ROOT / 'saved')), ('useDownloadDir', True)):
+    options.set_preference(f'browser.download.{key}', value)
 # Lets the test read and set Firefox's own choice of application for magnets
 service = webdriver.FirefoxService(service_args=['--allow-system-access'])
 driver = webdriver.Firefox(options=options, service=service)
@@ -242,18 +246,229 @@ def languages():
             assert word in driver.page_source, code
 
 
+def add_file(name, **fields):
+    """A torrent put on the server without the add-on"""
+    subprocess.run(['curl', '-fsS', '-b', f'{cookie.name}={cookie.value}', '-F', f'torrents=@{ROOT}/{name}.torrent',
+                    *[part for key, value in fields.items() for part in ('-F', f'{key}={value}')],
+                    f'{SERVER}/api/v2/torrents/add'], check=True)
+    print()
+    return until(f'{name} on the server', lambda: torrent(name))
+
+
+def menu_on(name):
+    ActionChains(driver).context_click(text(name)).perform()
+
+
+def add_rule():
+    driver.get(f'{PAGE}/options.html#/ctx')
+    driver.refresh()
+    panel = text('Rules by site or tracker', 'h2').find_element(By.XPATH, './ancestor::section')
+    fields = panel.find_elements(By.CSS_SELECTOR, '.add-form input')
+    for field, value in zip(fields, ('http://tracker:6969/announce', 'films', 'from-rule')):
+        field.send_keys(value)
+    panel.find_element(By.CSS_SELECTOR, '.add-form button[type=submit]').click()
+    settings_save()
+    driver.save_screenshot(str(SHOTS / 'rules.png'))
+    time.sleep(1)
+    # The add window starts with it
+    driver.get(f'{PAGE}/index.html')
+    text('first')
+    find('.btn.add_magnet').click()
+    shown('input[name=url]').send_keys(f"magnet:?xt=urn:btih:{HASHES['second']}&tr=http://tracker:6969/announce")
+    text('Filled in by your rule for tracker')
+    assert find('select[name=category]').get_attribute('value') == 'films'
+    assert find('input[name=labels]').get_attribute('value') == 'from-rule'
+    driver.save_screenshot(str(SHOTS / 'add-rule.png'))
+
+
+def rule_was_followed():
+    entry = torrent('second')
+    assert (entry['category'], entry['tags']) == ('films', 'from-rule'), entry
+
+
+def filters():
+    add_file('gone', savepath='/data', skip_checking='true', seedMode='true')
+    driver.get(f'{PAGE}/index.html')
+    text('gone')
+    find('.rc-select').click()
+    options = until('the filters', lambda: driver.find_elements(By.CSS_SELECTOR, '.rc-select-item-option'))
+    print('  filters:', [o.text.replace('\n', ' ') for o in options])
+    driver.save_screenshot(str(SHOTS / 'filters.png'))
+    option = lambda name: next(o for o in driver.find_elements(By.CSS_SELECTOR, '.rc-select-item-option') if o.text.split('\n')[0] == name)
+    until('the tracker disowning it', lambda: option('Not on its tracker').text.endswith('1'), 60)
+    option('Not on its tracker').click()
+    names = lambda: [n for n in ('first', 'second', 'gone') if driver.find_elements(By.XPATH, f'//*[@id="root"]//*[text()="{n}"]')]
+    until('only that one', lambda: names() == ['gone'])
+    option('All').click()
+    option('tracker').click()
+    until('all of the tracker', lambda: names() == ['first', 'second', 'gone'])
+    option('All').click()
+
+
+def shared_files():
+    add_file('second-twin', savepath='/downloads', skip_checking='true', seedMode='true')
+    driver.get(f'{PAGE}/index.html')
+    until('both', lambda: len(driver.find_elements(By.XPATH, '//*[@id="root"]//*[text()="second"]')) == 2)
+    # Which of the two is on top does not matter: each is the other's twin
+    ActionChains(driver).context_click(driver.find_elements(By.XPATH, '//*[@id="root"]//*[text()="second"]')[0]).perform()
+    text('Remove And').click()
+    text('Delete .torrent + Data').click()
+    text('Other torrents use the same files')
+    driver.save_screenshot(str(SHOTS / 'shared.png'))
+    text('Keep the files', 'button').click()
+    left = until('one of them left', lambda: [n for n in ('second', 'second-twin') if torrent(n)] and
+                 sum(bool(torrent(n)) for n in ('second', 'second-twin')) == 1 and True)
+    assert left and (ROOT / 'downloads-a/second/film.bin').stat().st_size == 3_000_000
+
+
+def page_torrents():
+    driver.get('http://127.0.0.1:9000/links.html')
+    page = driver.current_window_handle
+    driver.switch_to.new_window('tab')
+    driver.get(f'{PAGE}/index.html')
+    text('first')
+    tab = driver.execute_async_script("""const done = arguments[0], w = window.wrappedJSObject || window;
+      w.chrome.tabs.query({}, w.Function('done', 'return tabs => done(tabs.find(t => /links/.test(t.url)).id)')(done))""")
+    driver.get(f'{PAGE}/index.html?page={tab}')
+    text('Torrents on this page', 'h2')
+    rows = until('the links', lambda: driver.find_elements(By.CSS_SELECTOR, '.page-links li'))
+    print('  links:', [r.text for r in rows])
+    assert [r.text for r in rows] == ['first', 'second', 'Third one']
+    find('.page-links').find_element(By.XPATH, './/li[contains(., "Third one")]//input').click()
+    driver.save_screenshot(str(SHOTS / 'page.png'))
+    find('.dialog-foot button[type=submit]').click()
+    text('Added: 1, failed: 0')
+    until('it on the server', lambda: torrent('live-two'))
+    driver.close()
+    driver.switch_to.window(page)
+
+
+def search():
+    driver.get(f'{PAGE}/index.html?search=words')
+    text("There aren't any search plugins installed.")
+    find('.search-plugins form input').send_keys('http://tracker:6969/files/e2efake.py')
+    text('Install', 'button').click()
+    until('the plugin', lambda: 'E2E engine' in find('.search-plugins').text, 40)
+    find('.search-bar button[type=submit]').click()
+    rows = until('the results', lambda: driver.find_elements(By.CSS_SELECTOR, '.search-results tbody tr'), 60)
+    print('  results:', [r.text for r in rows])
+    text('Results: 2')
+    assert rows[0].text.startswith('live-two words'), 'most seeds first'
+    driver.save_screenshot(str(SHOTS / 'search.png'))
+    rows[1].find_element(By.CSS_SELECTOR, 'button').click()
+    value = until('its link', lambda: find('input[name=url]').get_attribute('value'))
+    assert value.endswith('live-one.torrent')
+    find('.dialog-foot button[type=submit]').click()
+    entry = until('the torrent on the server', lambda: torrent('live-one'))
+    print('  category:', repr(entry['category']))
+
+
+def rss():
+    driver.get(f'{PAGE}/index.html')
+    shown('.btn.rss').click()
+    text('Enable fetching RSS feeds').click()
+    until('the reader on', lambda: api('app/preferences')['rss_processing_enabled'])
+    shown('.rss-dialog input[type=url]').send_keys('http://tracker:6969/files/feed.xml', Keys.ENTER)
+    text('From.The.Feed.S01E02.1080p-GRP')
+    text('E2E feed')
+    driver.save_screenshot(str(SHOTS / 'rss.png'))
+    text('Create rule', 'button').click()
+    form = shown('.rss-rule')
+    assert form.find_element(By.CSS_SELECTOR, 'input').get_attribute('value') == 'From The Feed'
+    Select(form.find_element(By.CSS_SELECTOR, 'select')).select_by_value('films')
+    driver.save_screenshot(str(SHOTS / 'rss-rule.png'))
+    text('Enable auto downloading of RSS torrents').click()
+    until('the downloader on', lambda: api('app/preferences')['rss_auto_downloading_enabled'])
+    form.find_element(By.CSS_SELECTOR, 'button[type=submit]').click()
+    rules = until('the rule', lambda: api('rss/rules'))
+    print('  rules:', rules)
+    entry = until('what it matched', lambda: torrent('from-feed'), 60)
+    assert entry['category'] == 'films'
+
+
+def save_file_and_comment():
+    driver.get(f'{PAGE}/index.html')
+    menu_on('first')
+    text('Extra').click()
+    text('Save as .torrent file').click()
+    saved = until('the file', lambda: list((ROOT / 'saved').glob('*.torrent')))
+    print('  saved:', saved[0].name)
+    assert b'4:name5:first' in saved[0].read_bytes()
+    menu_on('first')
+    text('Extra').click()
+    text('Comment').click()
+    until('it can be edited', lambda: find('textarea.dialog-text').is_enabled())
+    find('textarea.dialog-text').send_keys('seen by e2e')
+    text('Save', 'button').click()
+    until('the comment', lambda: api('torrents/properties?hash=' + HASHES['first'])['comment'] == 'seen by e2e')
+
+
+def peers():
+    driver.get(f'{PAGE}/index.html')
+    menu_on('first')
+    text('Properties').click()
+    text('Peers', 'button').click()
+    text('Add peers', 'button').click()
+    find('.peer-add textarea').send_keys('192.0.2.77:6881')
+    find('.peer-add button').click()
+    text('Peers added: 1')
+    driver.save_screenshot(str(SHOTS / 'peers.png'))
+
+
+def speed_shortcut():
+    before = api('transfer/speedLimitsMode')
+    with driver.context('chrome'):
+        driver.execute_script('WebExtensionPolicy.getByID(arguments[0]).extension.shortcuts.onCommand("toggle-alt-speed")', ADDON)
+    until('the limits switched', lambda: api('transfer/speedLimitsMode') != before)
+    print('  speed limits:', before, '->', api('transfer/speedLimitsMode'))
+
+
+def sidebar():
+    driver.set_window_size(500, 900)
+    driver.get(f'{PAGE}/index.html#sidebar')
+    text('first')
+    driver.save_screenshot(str(SHOTS / 'sidebar.png'))
+    driver.set_window_size(1280, 900)
+
+
+def two_servers():
+    driver.get(f'{PAGE}/options.html#/')
+    driver.refresh()
+    panel = text('Servers', 'h2').find_element(By.XPATH, './ancestor::section')
+    panel.find_element(By.CSS_SELECTOR, '.add-form:last-child input').send_keys('Seeder')
+    panel.find_element(By.CSS_SELECTOR, '.add-form:last-child button').click()
+    until('the new one at work', lambda: 'In use' in find('form[aria-label=Seeder]').text)
+    address = find('input[aria-label="IP/Host"]')
+    address.send_keys('http://127.0.0.1:8081', Keys.TAB)
+    settings_save()
+    driver.save_screenshot(str(SHOTS / 'servers.png'))
+    time.sleep(3)
+    driver.get(f'{PAGE}/index.html')
+    select = Select(shown('.server-select select'))
+    print('  servers:', [o.text for o in select.options])
+    print('  rows on Seeder:', find('#root').text[:200].replace('\n', ' | '))
+    here = lambda name: driver.find_elements(By.XPATH, f'//*[@id="root"]//*[text()="{name}"]')
+    until('its list', lambda: here('second') and not here('gone'))
+    select.select_by_visible_text('127.0.0.1')
+    until('the first server again', lambda: here('gone'))
+    driver.save_screenshot(str(SHOTS / 'switched.png'))
+
+
 STEPS = [first_run, magnet_registered, magnet_to_window, list_shows_it, share_limit, global_share_limit,
-         magnet_at_once, languages]
+         add_rule, magnet_at_once, rule_was_followed, filters, shared_files, page_torrents, search, rss,
+         save_file_and_comment, peers, speed_shortcut, sidebar, two_servers, languages]
 
 (ROOT / 'www').mkdir(exist_ok=True)
 (ROOT / 'www/links.html').write_text('<title>links</title>' + ''.join(
     f'<p><a id="{n}" href="magnet:?xt=urn:btih:{HASHES[n]}&dn={n}&tr={urllib.parse.quote("http://tracker:6969/announce", safe="")}">{n}</a></p>'
-    for n in ('first', 'second')))
+    for n in ('first', 'second')) + '<p><b>Third one, in a list</b></p><ul><li><a href="/live-two.torrent" title="Third one">dl</a></li></ul>')
+(ROOT / 'www/live-two.torrent').write_bytes((ROOT / 'live-two.torrent').read_bytes())
 web = http.server.ThreadingHTTPServer(('127.0.0.1', 9000), functools.partial(
     http.server.SimpleHTTPRequestHandler, directory=str(ROOT / 'www')))
 threading.Thread(target=web.serve_forever, daemon=True).start()
 
 print('login', api('auth/login', username='admin', password='e2e-password'))
+cookie = next(iter(jar))
 driver.install_addon(sys.argv[1], temporary=True)
 time.sleep(2)
 failed = []

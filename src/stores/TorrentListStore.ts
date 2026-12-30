@@ -22,6 +22,7 @@ const customLabels = [
   'MOVING',
   'ERRORED',
   'TRACKER',
+  'UNREGISTERED',
 ] as const;
 
 const NO_LABEL = 'NO_LABEL';
@@ -32,6 +33,9 @@ const NO_LABEL = 'NO_LABEL';
  * tags can share a name, and they are not the same filter.
  */
 export const CATEGORY_PREFIX = 'CATEGORY:';
+
+/** The same for a tracker, by its host; the bare prefix is "no tracker" */
+export const TRACKER_PREFIX = 'TRACKER:';
 
 const STALLED_STATES = ['stalledDL', 'stalledUP'];
 const CHECKING_STATES = ['checkingDL', 'checkingUP', 'checkingResumeData'];
@@ -66,21 +70,28 @@ function matchesBuiltIn(torrent: ITorrentStore, label: string): boolean {
       return torrent.hasError;
     case 'TRACKER':
       return Boolean(torrent.trackerIssueStr);
+    case 'UNREGISTERED':
+      return torrent.trackerIssue === 'unregistered';
     case NO_LABEL:
       return !torrent.labels || torrent.labels.length === 0;
     default:
       if (label.startsWith(CATEGORY_PREFIX)) {
         return (torrent.category ?? '') === label.slice(CATEGORY_PREFIX.length);
       }
+      if (label.startsWith(TRACKER_PREFIX)) {
+        const host = label.slice(TRACKER_PREFIX.length);
+        return host ? torrent.trackerHosts.includes(host) : torrent.trackerHosts.length === 0;
+      }
       return false;
   }
 }
 
-export type FilterKind = 'state' | 'category' | 'tag';
+export type FilterKind = 'state' | 'category' | 'tag' | 'tracker';
 
 /** Filters of different kinds narrow the list together, one of each kind */
 export function filterKind({ label, custom }: Filter): FilterKind {
   if (!custom || label === NO_LABEL) return 'tag';
+  if (label.startsWith(TRACKER_PREFIX)) return 'tracker';
   return label.startsWith(CATEGORY_PREFIX) ? 'category' : 'state';
 }
 
@@ -162,6 +173,17 @@ const TorrentListStore = types
           for (const label of sorted) {
             result.push({ label, custom: false });
           }
+        }
+
+        const hosts = new Set<string>();
+        for (const torrent of rootStore.client.torrents.values()) {
+          for (const host of torrent.trackerHosts) hosts.add(host);
+        }
+        if (hosts.size > 0) {
+          for (const host of Array.from(hosts).sort((a, b) => a.localeCompare(b))) {
+            result.push({ label: TRACKER_PREFIX + host, custom: true });
+          }
+          result.push({ label: TRACKER_PREFIX, custom: true });
         }
 
         return result;

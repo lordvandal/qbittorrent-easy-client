@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react';
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
 import DialogSubject from './DialogSubject';
@@ -8,6 +8,8 @@ import showError from '../../tools/showError';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import useCapturedTorrentIds from '../../hooks/useCapturedTorrentIds';
 import { getMessage } from '../../tools/i18n';
+import qbRequest from '../../tools/qbRequest';
+import stripBidiControls from '../../tools/stripBidiControls';
 
 interface RemoveConfirmDialogStore {
   close: () => void;
@@ -19,6 +21,9 @@ interface RemoveConfirmDialogProps {
   dialogStore: RemoveConfirmDialogStore;
 }
 
+/** Names in the warning about shared files, the rest counted */
+const SHOWN_NAMES = 5;
+
 const RemoveConfirmDialog = observer(({ dialogStore }: RemoveConfirmDialogProps) => {
   const rootStore = useRootStore();
   const client = rootStore?.client;
@@ -29,13 +34,21 @@ const RemoveConfirmDialog = observer(({ dialogStore }: RemoveConfirmDialogProps)
   // destroy a different torrent's files.
   const removalIds = useCapturedTorrentIds(dialogStore.torrentIds);
 
-  const handleSubmit = useCallback(
-    (e: FormEvent) => {
-      e.preventDefault();
+  // Cross-seeded torrents share their files: what goes with this one would be
+  // missing from the others. Asked before the button can be pressed
+  const [sharing, setSharing] = useState<string[] | 'reading' | 'unknown'>(
+    dialogStore.deleteData ? 'reading' : []
+  );
+  useEffect(() => {
+    if (!dialogStore.deleteData) return;
+    qbRequest('sharedFiles', { ids: removalIds }).then(setSharing, () => setSharing('unknown'));
+  }, [dialogStore, removalIds]);
 
+  const remove = useCallback(
+    (withData: boolean) => {
       if (!client) return;
 
-      const removeMethod = dialogStore.deleteData
+      const removeMethod = withData
         ? client.torrentsRemoveTorrentFiles
         : client.torrentsRemoveTorrent;
 
@@ -47,6 +60,10 @@ const RemoveConfirmDialog = observer(({ dialogStore }: RemoveConfirmDialogProps)
     },
     [client, dialogStore, removalIds]
   );
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    remove(dialogStore.deleteData);
+  };
 
   const { deleteData } = dialogStore;
   const several = dialogStore.torrentIds.length > 1;
@@ -65,12 +82,32 @@ const RemoveConfirmDialog = observer(({ dialogStore }: RemoveConfirmDialogProps)
               getMessage('removeKeepsData')
             )}
           </p>
+          {sharing === 'reading' && <p className="hint">{getMessage('sharedFilesReading')}</p>}
+          {sharing === 'unknown' && <p className="hint">{getMessage('sharedFilesUnknown')}</p>}
+          {Array.isArray(sharing) && sharing.length > 0 && (
+            <div role="alert" className="shared-files">
+              <p>{getMessage('sharedFilesWarning')}</p>
+              <ul>
+                {sharing.slice(0, SHOWN_NAMES).map((name, index) => (
+                  <li key={index}>{stripBidiControls(name)}</li>
+                ))}
+              </ul>
+              {sharing.length > SHOWN_NAMES && (
+                <p>{getMessage('andMore', String(sharing.length - SHOWN_NAMES))}</p>
+              )}
+            </div>
+          )}
         </div>
         <div className="dialog-foot">
           <button type="button" onClick={handleClose} data-autofocus>
             {getMessage('DLG_BTN_CANCEL')}
           </button>
-          <button type="submit" className="danger">
+          {Array.isArray(sharing) && sharing.length > 0 && (
+            <button type="button" onClick={() => remove(false)}>
+              {getMessage('removeKeepFiles')}
+            </button>
+          )}
+          <button type="submit" className="danger" disabled={sharing === 'reading'}>
             {getMessage('ML_REMOVE')}
           </button>
         </div>

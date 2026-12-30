@@ -7,6 +7,7 @@ import {
   activeFilters,
   CATEGORY_PREFIX,
   filterKind,
+  TRACKER_PREFIX,
   type Filter,
   type FilterKind,
 } from '../stores/TorrentListStore';
@@ -16,10 +17,14 @@ const idOf = ({ label, custom }: Filter): string => JSON.stringify({ label, cust
 const isCategory = ({ label, custom }: Filter): boolean =>
   custom && label.startsWith(CATEGORY_PREFIX);
 
+const isTracker = ({ label, custom }: Filter): boolean =>
+  custom && label.startsWith(TRACKER_PREFIX);
+
 function textOf(filter: Filter): string {
   const { label, custom } = filter;
   // A category by its own name; the bare prefix is "no category"
   if (isCategory(filter)) return label.slice(CATEGORY_PREFIX.length) || getMessage('noCategory');
+  if (isTracker(filter)) return label.slice(TRACKER_PREFIX.length) || getMessage('noTracker');
   if (!custom) return label;
   // Falling back to the raw label matters for a filter another build saved: it
   // has no translation here, and an empty entry says nothing
@@ -28,7 +33,10 @@ function textOf(filter: Filter): string {
 
 const imageOf = (filter: Filter) =>
   filter.custom ? (
-    <span className="image" data-image={isCategory(filter) ? 'CATEGORY' : filter.label} />
+    <span
+      className="image"
+      data-image={isCategory(filter) ? 'CATEGORY' : isTracker(filter) ? 'HOST' : filter.label}
+    />
   ) : null;
 
 const ALL: Filter = { label: 'ALL', custom: true };
@@ -37,10 +45,11 @@ const KINDS: [FilterKind, string][] = [
   ['state', 'OV_COL_STATUS'],
   ['category', 'category'],
   ['tag', 'OV_COL_LABEL'],
+  ['tracker', 'DT_TAB_TRACKERS'],
 ];
 
 /**
- * The filters: one state, one category and one tag at a time, together. The
+ * The filters: one state, category, tag and tracker at a time, together. The
  * list stays open while they are chosen, each with the number of torrents it
  * would leave; a second click takes a filter off, and "All" takes off all.
  */

@@ -72,6 +72,11 @@ const leadsNowhere = (url: string, pageUrl?: string): boolean =>
   /^(?:javascript|about|blob|data):/i.test(url) ||
   (pageUrl !== undefined && url.split('#')[0] === pageUrl.split('#')[0]);
 
+/** The add-on's page, next to the tab it is about */
+const openBeside = (tab: chrome.tabs.Tab, query: string): void => {
+  chrome.tabs.create({ url: `/index.html?${query}`, index: tab.index + 1 });
+};
+
 class ContextMenu {
   bg: IBgForContextMenu;
 
@@ -141,7 +146,7 @@ class ContextMenu {
   async onSendLink(request: PageRequest, place: ClickPlace, directory?: string): Promise<void> {
     // Download phase. The torrent service never sees these failures, so this
     // is the only place that can tell the user a dead link did nothing.
-    await this.addFound(() => this.fetchTorrent(request, place), directory);
+    await this.addFound(() => this.fetchTorrent(request, place), place, directory);
   }
 
   /**
@@ -150,7 +155,7 @@ class ContextMenu {
    * taken before the browser saves or opens it.
    */
   async onCapture(place: ClickPlace, directory?: string, linkUrl?: string): Promise<void> {
-    await this.addFound(() => this.clickAndCatch(place, linkUrl), directory);
+    await this.addFound(() => this.clickAndCatch(place, linkUrl), place, directory);
   }
 
   /** The address of a link is only read by itself when its click gave nothing */
@@ -181,7 +186,11 @@ class ContextMenu {
     }
   }
 
-  private async addFound(find: () => Promise<TorrentSource>, directory?: string): Promise<void> {
+  private async addFound(
+    find: () => Promise<TorrentSource>,
+    place: ClickPlace,
+    directory?: string
+  ): Promise<void> {
     let data: TorrentSource;
     try {
       data = await find();
@@ -189,7 +198,7 @@ class ContextMenu {
       this.fail(err);
       return;
     }
-    await this.addData(data, directory);
+    await this.addData(data, directory, place.pageUrl);
   }
 
   private async onClick(
@@ -227,7 +236,7 @@ class ContextMenu {
     }
   }
 
-  private async addData(data: TorrentSource, directory?: string): Promise<void> {
+  private async addData(data: TorrentSource, directory?: string, pageUrl?: string): Promise<void> {
     // What we fetched must actually be a torrent: right-clicking a torrent's
     // TITLE link (its HTML page) used to post the page to the daemon, which
     // answered "invalid or corrupt torrent file" with no hint why
@@ -246,7 +255,7 @@ class ContextMenu {
       return;
     }
     try {
-      await this.bg.client.putTorrent(data, directory);
+      await this.bg.client.putTorrent(data, directory, { pageUrl, useRules: true });
     } catch (err) {
       logger.error('onSendLink: putTorrent error', err);
       return;
@@ -283,7 +292,18 @@ class ContextMenu {
             case 'default': {
               await this.bg.whenReady();
               if (!tab?.id) return;
-              await this.onClick(info, tab);
+              // Picked from the folders: the default one is meant, whatever a
+              // rule says. An empty name stands for it
+              await this.onClick(info, tab, itemInfo.source === 'folder' ? '' : undefined);
+              break;
+            }
+            case 'pageTorrents': {
+              if (tab?.id) openBeside(tab, `page=${tab.id}`);
+              break;
+            }
+            case 'search': {
+              const words = (info.selectionText ?? '').trim();
+              if (tab && words) openBeside(tab, `search=${encodeURIComponent(words)}`);
               break;
             }
             case 'createFolder': {
@@ -324,6 +344,18 @@ class ContextMenu {
         contexts: MENU_CONTEXTS,
       });
       await this.createFolderMenu(menuId);
+      // The browser puts several entries of one add-on in a submenu. A link
+      // keeps its single one: these are for a page and for selected text
+      await contextMenusCreate({
+        id: JSON.stringify({ type: 'action', name: 'pageTorrents' }),
+        title: getMessage('pageTorrents'),
+        contexts: ['page'],
+      });
+      await contextMenusCreate({
+        id: JSON.stringify({ type: 'action', name: 'search' }),
+        title: getMessage('searchTorrentsFor', '%s'),
+        contexts: ['selection'],
+      });
     });
   }
 

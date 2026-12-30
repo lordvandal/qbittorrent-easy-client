@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Okänd för trackern"
+  },
+  "noTracker": {
+    "message": "Utan spårare"
+  },
+  "pageTorrents": {
+    "message": "Torrenter på den här sidan"
+  },
+  "pageTorrentsNone": {
+    "message": "Sidan länkar inte till några torrenter."
+  },
+  "pageTorrentsAdded": {
+    "message": "Tillagda: $added$, misslyckade: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Filtrera torrenter..."
+  },
+  "searchTorrents": {
+    "message": "Sök torrenter"
+  },
+  "searchTorrentsFor": {
+    "message": "Sök torrenter: ”$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Alla kategorier"
+  },
+  "searchAllPlugins": {
+    "message": "Alla insticksmoduler"
+  },
+  "searchOnlyEnabled": {
+    "message": "Endast aktiverade"
+  },
+  "searchStop": {
+    "message": "Stoppa sökning"
+  },
+  "searchSearching": {
+    "message": "Söker..."
+  },
+  "searchFound": {
+    "message": "Resultat: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Sökningen gav inga resultat"
+  },
+  "searchEngine": {
+    "message": "Sökmotor"
+  },
+  "searchLeeches": {
+    "message": "Hämtare"
+  },
+  "searchPlugins": {
+    "message": "Sökinsticksmoduler"
+  },
+  "searchNoPlugins": {
+    "message": "Det finns inga sökinsticksmoduler installerade."
+  },
+  "searchPluginUrl": {
+    "message": "URL till ny sökinsticksmodul"
+  },
+  "searchInstall": {
+    "message": "Installera"
+  },
+  "searchUninstall": {
+    "message": "Avinstallera"
+  },
+  "rssFeeds": {
+    "message": "RSS-flöden"
+  },
+  "rssRules": {
+    "message": "Hämtningsregler"
+  },
+  "rssFeedUrl": {
+    "message": "Flödets URL"
+  },
+  "rssMarkRead": {
+    "message": "Markera poster som lästa"
+  },
+  "rssMakeRule": {
+    "message": "Skapa regel"
+  },
+  "rssNewRule": {
+    "message": "Lägg till ny regel..."
+  },
+  "rssRuleExists": {
+    "message": "Det finns redan en regel med det namnet. Välj ett annat namn."
+  },
+  "rssMustContain": {
+    "message": "Måste innehålla"
+  },
+  "rssMustNotContain": {
+    "message": "Får inte innehålla"
+  },
+  "rssEpisodeFilter": {
+    "message": "Avsnittsfilter"
+  },
+  "rssSmartFilter": {
+    "message": "Använd smart avsnittsfilter"
+  },
+  "rssRegex": {
+    "message": "Använd reguljära uttryck"
+  },
+  "rssApplyTo": {
+    "message": "Tillämpa regel på flöden"
+  },
+  "rssEnableReading": {
+    "message": "Aktivera hämtning av RSS-flöden"
+  },
+  "rssEnableDownloading": {
+    "message": "Aktivera automatisk hämtning av RSS-torrenter"
+  },
+  "ruleEnabled": {
+    "message": "Aktiverad"
+  },
+  "ruleEdit": {
+    "message": "Redigera"
+  },
+  "confirmRemove": {
+    "message": "Verkligen ta bort?"
+  },
+  "exportTorrent": {
+    "message": "Spara som .torrent-fil..."
+  },
+  "addPeers": {
+    "message": "Lägg till motparter..."
+  },
+  "addPeersHint": {
+    "message": "Motparter att lägga till (en IP-adress per rad)"
+  },
+  "peersAdded": {
+    "message": "Tillagda jämlikar: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Spärra motparten permanent"
+  },
+  "peerBanned": {
+    "message": "Bannlyst: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Kontrollerar om andra torrenter använder de här filerna…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Det gick inte att kontrollera om andra torrenter använder de här filerna."
+  },
+  "sharedFilesWarning": {
+    "message": "Andra torrenter använder samma filer och skulle förlora dem:"
+  },
+  "removeKeepFiles": {
+    "message": "Behåll filerna"
+  },
+  "addRules": {
+    "message": "Regler efter webbplats eller tracker"
+  },
+  "addRulesHint": {
+    "message": "Vad en torrent läggs till med, efter sidan eller trackern den kommer från. Fönstret för att lägga till börjar med de här värdena; de gäller även torrenter som läggs till utan det."
+  },
+  "addRuleSite": {
+    "message": "Webbplats eller tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "Ange ett värdnamn, till exempel example.org, eller adressen till en sida."
+  },
+  "addRuleDuplicate": {
+    "message": "Det finns redan en regel för den här webbplatsen."
+  },
+  "addRuleApplied": {
+    "message": "Ifyllt enligt din regel för $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "Det du inte anger följer dina regler, för varje torrent."
+  },
+  "servers": {
+    "message": "Servrar"
+  },
+  "serversHint": {
+    "message": "Lägg till en qBittorrent till för att växla mellan dem från verktygsfältet. Var och en har egen anslutning, egna mappar och egna regler. Ikonen och aviseringarna följer den som används."
+  },
+  "serverName": {
+    "message": "Namn på en ny server"
+  },
+  "serverUse": {
+    "message": "Använd"
+  },
+  "serverInUse": {
+    "message": "Används"
+  },
+  "shortcuts": {
+    "message": "Kortkommandon"
+  },
+  "shortcutsHint": {
+    "message": "De fungerar på alla sidor."
+  },
+  "shortcutOpen": {
+    "message": "Öppna torrentlistan"
+  },
+  "shortcutSidebar": {
+    "message": "Öppna eller stäng sidofältet"
+  },
+  "shortcutPaste": {
+    "message": "Lägg till en torrent från urklipp"
+  },
+  "shortcutSpeed": {
+    "message": "Växla de alternativa hastighetsgränserna"
+  },
+  "shortcutsChange": {
+    "message": "Ändra kortkommandon"
+  },
+  "shortcutNone": {
+    "message": "Inte angett"
+  },
+  "clipboardAllow": {
+    "message": "Läs urklipp"
+  },
+  "clipboardAllowHint": {
+    "message": "Fönstret för att lägga till fylls i av sig självt från urklipp. Utan detta öppnas det tomt och du klistrar in länken."
   }
 }

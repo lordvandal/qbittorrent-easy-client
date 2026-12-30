@@ -24,13 +24,42 @@ def bencode(value):
     return b'd' + b''.join(bencode(k) + bencode(value[k]) for k in sorted(value)) + b'e'
 
 
-def torrent(name, files):
-    """Writes the data under data/ and the .torrent beside it; returns its hash"""
+PLUGIN = """#VERSION: 1.00
+# AUTHORS: e2e
+from novaprinter import prettyPrinter
+
+
+class e2efake(object):
+    url = 'http://tracker:6969'
+    name = 'E2E engine'
+    supported_categories = {'all': '0', 'movies': '1'}
+
+    def search(self, what, cat='all'):
+        for name, seeds in (('live-one', 7), ('live-two', 9)):
+            prettyPrinter({'link': f'http://tracker:6969/files/{name}.torrent', 'name': f'{name} {what}',
+                           'size': '3040500', 'seeds': seeds, 'leech': 1, 'engine_url': self.url,
+                           'desc_link': f'http://tracker:6969/{name}', 'pub_date': 1700000000})
+"""
+
+FEED = """<?xml version="1.0"?><rss version="2.0"><channel><title>E2E feed</title><link>http://tracker:6969/</link>
+<item><title>From.The.Feed.S01E02.1080p-GRP</title><guid>feed-1</guid><link>http://tracker:6969/feed-1</link>
+<enclosure type="application/x-bittorrent" length="1" url="http://tracker:6969/files/from-feed.torrent"/></item>
+</channel></rss>"""
+
+
+def torrent(name, files, announce=TRACKER, twin_of=None):
+    """Writes the data under data/ and the .torrent beside it; returns its hash.
+
+    A twin has the files of another one: cross-seeding, with a hash of its own
+    """
+    file = name
+    if twin_of:
+        name = twin_of
     data = b''
     listed = []
     for path, size in files:
-        content = os.urandom(size)
         target = ROOT / 'data' / name / path
+        content = target.read_bytes() if twin_of else os.urandom(size)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
         data += content
@@ -42,7 +71,10 @@ def torrent(name, files):
         'pieces': b''.join(hashlib.sha1(data[i:i + piece]).digest() for i in range(0, len(data), piece)),
         'files': listed,
     }
-    (ROOT / f'{name}.torrent').write_bytes(bencode({'announce': TRACKER, 'info': info}))
+    if twin_of:
+        info['source'] = 'elsewhere'
+    for folder in (ROOT, ROOT / 'site'):
+        (folder / f'{file}.torrent').write_bytes(bencode({'announce': announce, 'info': info}))
     return hashlib.sha1(bencode(info)).hexdigest()
 
 
@@ -73,13 +105,20 @@ def docker(*args):
 
 def main():
     big = [('film.bin', 3_000_000), ('Subs/English.srt', 40_000), ('readme.txt', 500)]
+    (ROOT / 'site').mkdir(parents=True)
+    (ROOT / 'site/e2efake.py').write_text(PLUGIN)
+    (ROOT / 'site/feed.xml').write_text(FEED)
     hashes = {name: torrent(name, big) for name in ('first', 'second', 'live-one', 'live-two')}
+    hashes['from-feed'] = torrent('from-feed', [('episode.bin', 90_000)])
+    hashes['gone'] = torrent('gone', [('old.bin', 90_000)], 'http://tracker:6969/gone/announce')
+    hashes['second-twin'] = torrent('second-twin', big, 'http://other-tracker:6969/announce', twin_of='second')
     (ROOT / 'hashes.json').write_text(json.dumps(hashes))
     config('a', 8080, '')
     config('b', 8081, 'WebUI\\AuthSubnetWhitelistEnabled=true\nWebUI\\AuthSubnetWhitelist=0.0.0.0/0')
     here = pathlib.Path(__file__).parent.resolve()
     docker('network', 'create', 'e2e')
     docker('run', '-d', '--name', 'tracker', '--network', 'e2e', '-v', f'{here}/tracker.py:/tracker.py:ro',
+           '-v', f'{ROOT}/site:/files:ro',
            'python:3-alpine', 'python', '/tracker.py')
     for name, port in (('a', 8080), ('b', 8081)):
         (ROOT / f'downloads-{name}').mkdir()

@@ -188,3 +188,9 @@
     opacity: 1;
   }
 }
+
+body.sidebar .status-panel {
+  .session-totals {
+    display: none;
+  }
+}

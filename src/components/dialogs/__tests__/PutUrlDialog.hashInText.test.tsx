@@ -9,7 +9,7 @@ const client = vi.hoisted(() => ({
   settings: { features: { addLabels: false, sequentialDownload: false } },
 }));
 vi.mock('../../../hooks/useRootStore', () => ({
-  default: () => ({ config: { folders: [] }, client }),
+  default: () => ({ config: { folders: [], addRules: [] }, client }),
 }));
 
 import PutUrlDialog from '../PutUrlDialog';

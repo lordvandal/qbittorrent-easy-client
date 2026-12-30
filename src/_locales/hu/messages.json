@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "A tracker nem ismeri"
+  },
+  "noTracker": {
+    "message": "Tracker nélküli"
+  },
+  "pageTorrents": {
+    "message": "Az oldal torrentjei"
+  },
+  "pageTorrentsNone": {
+    "message": "Ezen az oldalon nincs torrent hivatkozás."
+  },
+  "pageTorrentsAdded": {
+    "message": "Hozzáadva: $added$, sikertelen: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Torrentek szűrése..."
+  },
+  "searchTorrents": {
+    "message": "Torrentek keresése"
+  },
+  "searchTorrentsFor": {
+    "message": "Torrentek keresése: „$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Összes kategória"
+  },
+  "searchAllPlugins": {
+    "message": "Minden modul"
+  },
+  "searchOnlyEnabled": {
+    "message": "Csak az engedélyezettek"
+  },
+  "searchStop": {
+    "message": "Keresés leállítása"
+  },
+  "searchSearching": {
+    "message": "Keresés..."
+  },
+  "searchFound": {
+    "message": "Találatok: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "A keresés nem hozott eredményt"
+  },
+  "searchEngine": {
+    "message": "Motor"
+  },
+  "searchLeeches": {
+    "message": "Leecherek"
+  },
+  "searchPlugins": {
+    "message": "Keresőmodulok"
+  },
+  "searchNoPlugins": {
+    "message": "Nincsenek telepítve keresőmodulok."
+  },
+  "searchPluginUrl": {
+    "message": "Új keresőmodul webcíme"
+  },
+  "searchInstall": {
+    "message": "Telepítés"
+  },
+  "searchUninstall": {
+    "message": "Eltávolítás"
+  },
+  "rssFeeds": {
+    "message": "RSS csatornák"
+  },
+  "rssRules": {
+    "message": "Letöltési szabályok"
+  },
+  "rssFeedUrl": {
+    "message": "Csatorna webcíme"
+  },
+  "rssMarkRead": {
+    "message": "Elemek megjelölése olvasottként"
+  },
+  "rssMakeRule": {
+    "message": "Szabály létrehozása"
+  },
+  "rssNewRule": {
+    "message": "Új szabály hozzáadása..."
+  },
+  "rssRuleExists": {
+    "message": "Már van ilyen nevű szabály, válassz másik nevet."
+  },
+  "rssMustContain": {
+    "message": "Tartalmaznia kell"
+  },
+  "rssMustNotContain": {
+    "message": "Nem szabad tartalmaznia"
+  },
+  "rssEpisodeFilter": {
+    "message": "Epizódszűrő"
+  },
+  "rssSmartFilter": {
+    "message": "Okos epizódszűrő használata"
+  },
+  "rssRegex": {
+    "message": "Reguláris kifejezések használata"
+  },
+  "rssApplyTo": {
+    "message": "Szabály alkalmazása a csatornákra"
+  },
+  "rssEnableReading": {
+    "message": "RSS csatornák lekérésének engedélyezése"
+  },
+  "rssEnableDownloading": {
+    "message": "Az RSS torrentek automatikus letöltésének engedélyezése"
+  },
+  "ruleEnabled": {
+    "message": "Engedélyezve"
+  },
+  "ruleEdit": {
+    "message": "Szerkesztés"
+  },
+  "confirmRemove": {
+    "message": "Biztosan eltávolítod?"
+  },
+  "exportTorrent": {
+    "message": "Mentés .torrent fájlként..."
+  },
+  "addPeers": {
+    "message": "Peerek hozzáadása..."
+  },
+  "addPeersHint": {
+    "message": "Hozzáadandó peerek (soronként egy IP)"
+  },
+  "peersAdded": {
+    "message": "Hozzáadott peerek: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Peer végleges tiltása"
+  },
+  "peerBanned": {
+    "message": "Letiltva: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Annak ellenőrzése, hogy más torrentek használják-e ezeket a fájlokat…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Nem sikerült ellenőrizni, hogy más torrentek használják-e ezeket a fájlokat."
+  },
+  "sharedFilesWarning": {
+    "message": "Más torrentek is ezeket a fájlokat használják, és elveszítenék őket:"
+  },
+  "removeKeepFiles": {
+    "message": "Fájlok megtartása"
+  },
+  "addRules": {
+    "message": "Szabályok oldal vagy tracker szerint"
+  },
+  "addRulesHint": {
+    "message": "Mivel legyen hozzáadva egy torrent, aszerint, hogy melyik oldalról vagy trackerről származik. A hozzáadási ablak ezekkel az értékekkel nyílik meg; az ablak nélkül hozzáadott torrentekre is érvényesek."
+  },
+  "addRuleSite": {
+    "message": "Oldal vagy tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "Adj meg egy gépnevet, például example.org, vagy egy oldal címét."
+  },
+  "addRuleDuplicate": {
+    "message": "Ehhez az oldalhoz már van szabály."
+  },
+  "addRuleApplied": {
+    "message": "A(z) $site$ szabályod alapján kitöltve",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "Amit nem állítasz be, azt torrentenként a szabályaid határozzák meg."
+  },
+  "servers": {
+    "message": "Szerverek"
+  },
+  "serversHint": {
+    "message": "Adj hozzá egy másik qBittorrentet, és az eszköztárról válthatsz közöttük. Mindegyiknek saját kapcsolata, mappái és szabályai vannak. Az ikon és az értesítések a használatban lévőt követik."
+  },
+  "serverName": {
+    "message": "Az új szerver neve"
+  },
+  "serverUse": {
+    "message": "Használat"
+  },
+  "serverInUse": {
+    "message": "Használatban"
+  },
+  "shortcuts": {
+    "message": "Gyorsbillentyűk"
+  },
+  "shortcutsHint": {
+    "message": "Bármelyik oldalon működnek."
+  },
+  "shortcutOpen": {
+    "message": "A torrentlista megnyitása"
+  },
+  "shortcutSidebar": {
+    "message": "Az oldalsáv megnyitása vagy bezárása"
+  },
+  "shortcutPaste": {
+    "message": "Torrent hozzáadása a vágólapról"
+  },
+  "shortcutSpeed": {
+    "message": "Az alternatív sebességkorlátok átkapcsolása"
+  },
+  "shortcutsChange": {
+    "message": "Gyorsbillentyűk módosítása"
+  },
+  "shortcutNone": {
+    "message": "Nincs megadva"
+  },
+  "clipboardAllow": {
+    "message": "Vágólap olvasása"
+  },
+  "clipboardAllowHint": {
+    "message": "A hozzáadási ablak magától kitölti a hivatkozást a vágólapról. Enélkül üresen nyílik meg, és te illeszted be."
   }
 }

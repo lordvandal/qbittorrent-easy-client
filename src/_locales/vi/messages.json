@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Máy theo dõi không biết"
+  },
+  "noTracker": {
+    "message": "Không máy theo dõi"
+  },
+  "pageTorrents": {
+    "message": "Torrent trong trang này"
+  },
+  "pageTorrentsNone": {
+    "message": "Trang này không có liên kết tới torrent nào."
+  },
+  "pageTorrentsAdded": {
+    "message": "Đã thêm: $added$, thất bại: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Lọc torrent..."
+  },
+  "searchTorrents": {
+    "message": "Tìm torrent"
+  },
+  "searchTorrentsFor": {
+    "message": "Tìm torrent: “$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Tất cả danh mục"
+  },
+  "searchAllPlugins": {
+    "message": "Tất cả tiện ích"
+  },
+  "searchOnlyEnabled": {
+    "message": "Chỉ được bật"
+  },
+  "searchStop": {
+    "message": "Dừng tìm kiếm"
+  },
+  "searchSearching": {
+    "message": "Đang tìm kiếm..."
+  },
+  "searchFound": {
+    "message": "Kết quả: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Tìm kiếm không trả về kết quả"
+  },
+  "searchEngine": {
+    "message": "Máy"
+  },
+  "searchLeeches": {
+    "message": "Người leech"
+  },
+  "searchPlugins": {
+    "message": "Tìm kiếm plugin"
+  },
+  "searchNoPlugins": {
+    "message": "Không có bất kỳ plugin tìm kiếm nào được cài đặt."
+  },
+  "searchPluginUrl": {
+    "message": "URL plugin công cụ tìm kiếm mới"
+  },
+  "searchInstall": {
+    "message": "Cài đặt"
+  },
+  "searchUninstall": {
+    "message": "Gỡ bỏ"
+  },
+  "rssFeeds": {
+    "message": "Nguồn cấp RSS"
+  },
+  "rssRules": {
+    "message": "Quy tắc Tải về"
+  },
+  "rssFeedUrl": {
+    "message": "URL nguồn cấp dữ liệu"
+  },
+  "rssMarkRead": {
+    "message": "Đánh dấu các mục đã đọc"
+  },
+  "rssMakeRule": {
+    "message": "Tạo quy tắc"
+  },
+  "rssNewRule": {
+    "message": "Thêm quy tắc mới..."
+  },
+  "rssRuleExists": {
+    "message": "Một quy tắc có tên này đã tồn tại, hãy chọn một tên khác."
+  },
+  "rssMustContain": {
+    "message": "Phải Chứa"
+  },
+  "rssMustNotContain": {
+    "message": "Không được chứa"
+  },
+  "rssEpisodeFilter": {
+    "message": "Bộ Lọc Tập"
+  },
+  "rssSmartFilter": {
+    "message": "Sử Dụng Bộ Lọc Tập Thông Minh"
+  },
+  "rssRegex": {
+    "message": "Dùng Biểu Thức Chính Quy"
+  },
+  "rssApplyTo": {
+    "message": "Dùng Quy tắc cho Nguồn cấp dữ liệu"
+  },
+  "rssEnableReading": {
+    "message": "Bật nạp luồng RSS"
+  },
+  "rssEnableDownloading": {
+    "message": "Bật tự động tải về RSS torrents"
+  },
+  "ruleEnabled": {
+    "message": "Đã bật"
+  },
+  "ruleEdit": {
+    "message": "Sửa"
+  },
+  "confirmRemove": {
+    "message": "Chắc chắn xóa?"
+  },
+  "exportTorrent": {
+    "message": "Lưu tệp .torrent..."
+  },
+  "addPeers": {
+    "message": "Thêm máy ngang hàng..."
+  },
+  "addPeersHint": {
+    "message": "Danh sách máy ngang hàng để thêm vào (một IP trên mỗi đường dây)"
+  },
+  "peersAdded": {
+    "message": "Máy ngang hàng đã thêm: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Cấm máy ngang hàng vĩnh viễn"
+  },
+  "peerBanned": {
+    "message": "Đã cấm: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Đang kiểm tra xem torrent khác có dùng các tệp này không…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Không thể kiểm tra xem torrent khác có dùng các tệp này không."
+  },
+  "sharedFilesWarning": {
+    "message": "Các torrent khác dùng cùng những tệp này và sẽ mất chúng:"
+  },
+  "removeKeepFiles": {
+    "message": "Giữ lại các tệp"
+  },
+  "addRules": {
+    "message": "Quy tắc theo trang web hoặc máy theo dõi"
+  },
+  "addRulesHint": {
+    "message": "Torrent được thêm với những gì, tùy theo trang hoặc máy theo dõi mà nó đến từ. Cửa sổ thêm mở ra với các giá trị này; chúng cũng áp dụng cho torrent được thêm không qua cửa sổ."
+  },
+  "addRuleSite": {
+    "message": "Trang web hoặc máy theo dõi"
+  },
+  "addRuleInvalidSite": {
+    "message": "Nhập tên máy chủ, ví dụ example.org, hoặc địa chỉ của một trang."
+  },
+  "addRuleDuplicate": {
+    "message": "Đã có quy tắc cho trang web này."
+  },
+  "addRuleApplied": {
+    "message": "Đã điền theo quy tắc của bạn cho $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "Những gì bạn không đặt sẽ theo quy tắc của bạn, cho từng torrent."
+  },
+  "servers": {
+    "message": "Máy chủ"
+  },
+  "serversHint": {
+    "message": "Thêm một qBittorrent khác để chuyển đổi giữa chúng từ thanh công cụ. Mỗi máy có kết nối, thư mục và quy tắc riêng. Biểu tượng và thông báo theo máy đang dùng."
+  },
+  "serverName": {
+    "message": "Tên máy chủ mới"
+  },
+  "serverUse": {
+    "message": "Dùng"
+  },
+  "serverInUse": {
+    "message": "Đang dùng"
+  },
+  "shortcuts": {
+    "message": "Phím tắt"
+  },
+  "shortcutsHint": {
+    "message": "Hoạt động trên mọi trang."
+  },
+  "shortcutOpen": {
+    "message": "Mở danh sách torrent"
+  },
+  "shortcutSidebar": {
+    "message": "Mở hoặc đóng thanh bên"
+  },
+  "shortcutPaste": {
+    "message": "Thêm torrent từ bảng nhớ tạm"
+  },
+  "shortcutSpeed": {
+    "message": "Chuyển giới hạn tốc độ thay thế"
+  },
+  "shortcutsChange": {
+    "message": "Đổi phím tắt"
+  },
+  "shortcutNone": {
+    "message": "Chưa đặt"
+  },
+  "clipboardAllow": {
+    "message": "Đọc bảng nhớ tạm"
+  },
+  "clipboardAllowHint": {
+    "message": "Cửa sổ thêm tự điền từ bảng nhớ tạm. Nếu không, nó mở trống và bạn dán liên kết."
   }
 }

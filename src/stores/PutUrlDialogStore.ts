@@ -8,6 +8,12 @@ const PutUrlDialogStore = types.compose(
     type: types.literal('putUrl'),
     /** A link to start with: a magnet clicked on a page */
     url: types.optional(types.string, ''),
+    /** The page it was found on */
+    pageUrl: types.optional(types.string, ''),
+    /** The search plugin that found it, and fetches it */
+    downloader: types.optional(types.string, ''),
+    /** Start with what is in the clipboard */
+    paste: types.optional(types.boolean, false),
   })
 );
 

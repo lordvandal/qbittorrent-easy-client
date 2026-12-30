@@ -22,3 +22,9 @@ export default function allFolders(
   }
   return result;
 }
+
+/** The folders with one more, when it is not among them */
+export function withFolder(folders: Folder[], path: string | undefined): Folder[] {
+  if (!path || folders.some((folder) => folder.path === path)) return folders;
+  return [...folders, { name: '', path }];
+}

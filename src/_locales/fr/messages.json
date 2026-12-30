@@ -1938,5 +1938,254 @@
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/C",
     "originalKey": "OV_COL_SEEDS_PEERS"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Inconnu de son tracker"
+  },
+  "noTracker": {
+    "message": "Sans tracker"
+  },
+  "pageTorrents": {
+    "message": "Torrents de cette page"
+  },
+  "pageTorrentsNone": {
+    "message": "Cette page ne contient aucun lien vers un torrent."
+  },
+  "pageTorrentsAdded": {
+    "message": "Ajoutés : $added$, échecs : $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Filtrer les torrents..."
+  },
+  "searchTorrents": {
+    "message": "Rechercher des torrents"
+  },
+  "searchTorrentsFor": {
+    "message": "Rechercher des torrents : « $text$ »",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Toutes les catégories"
+  },
+  "searchAllPlugins": {
+    "message": "Tous les greffons"
+  },
+  "searchOnlyEnabled": {
+    "message": "Greffons activés"
+  },
+  "searchStop": {
+    "message": "Arrêter la recherche"
+  },
+  "searchSearching": {
+    "message": "Recherche en cours..."
+  },
+  "searchFound": {
+    "message": "Résultats : $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "La recherche n'a retourné aucun résultat"
+  },
+  "searchEngine": {
+    "message": "Moteur"
+  },
+  "searchLeeches": {
+    "message": "Téléchargeurs"
+  },
+  "searchPlugins": {
+    "message": "Greffons de recherche"
+  },
+  "searchNoPlugins": {
+    "message": "Aucun greffon de recherche n'est installé."
+  },
+  "searchPluginUrl": {
+    "message": "URL du nouveau greffon du moteur de recherche"
+  },
+  "searchInstall": {
+    "message": "Installer"
+  },
+  "searchUninstall": {
+    "message": "Désinstaller"
+  },
+  "rssFeeds": {
+    "message": "Flux RSS"
+  },
+  "rssRules": {
+    "message": "Règles de téléchargement"
+  },
+  "rssFeedUrl": {
+    "message": "URL du flux"
+  },
+  "rssMarkRead": {
+    "message": "Marquer les éléments lus"
+  },
+  "rssMakeRule": {
+    "message": "Créer une règle"
+  },
+  "rssNewRule": {
+    "message": "Ajouter une nouvelle règle..."
+  },
+  "rssRuleExists": {
+    "message": "Une règle avec ce nom existe déjà, veuillez en choisir un autre."
+  },
+  "rssMustContain": {
+    "message": "Doit contenir"
+  },
+  "rssMustNotContain": {
+    "message": "Ne doit pas contenir"
+  },
+  "rssEpisodeFilter": {
+    "message": "Filtre d'épisodes"
+  },
+  "rssSmartFilter": {
+    "message": "Utiliser le filtre d'épisode intelligent"
+  },
+  "rssRegex": {
+    "message": "Utiliser les expressions régulières"
+  },
+  "rssApplyTo": {
+    "message": "Appliquer la règle aux flux"
+  },
+  "rssEnableReading": {
+    "message": "Activer la récupération de flux RSS"
+  },
+  "rssEnableDownloading": {
+    "message": "Activer le téléchargement automatique des torrents par RSS"
+  },
+  "ruleEnabled": {
+    "message": "Activé"
+  },
+  "ruleEdit": {
+    "message": "Édition"
+  },
+  "confirmRemove": {
+    "message": "Vraiment supprimer ?"
+  },
+  "exportTorrent": {
+    "message": "Enregistrer en tant que fichier .torrent..."
+  },
+  "addPeers": {
+    "message": "Ajouter des pairs..."
+  },
+  "addPeersHint": {
+    "message": "Liste des pairs à ajouter (une IP par ligne)"
+  },
+  "peersAdded": {
+    "message": "Pairs ajoutés : $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Bannir le pair indéfiniment"
+  },
+  "peerBanned": {
+    "message": "Banni : $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Vérification que d’autres torrents n’utilisent pas ces fichiers…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Impossible de vérifier si d’autres torrents utilisent ces fichiers."
+  },
+  "sharedFilesWarning": {
+    "message": "D’autres torrents utilisent les mêmes fichiers et les perdraient :"
+  },
+  "removeKeepFiles": {
+    "message": "Conserver les fichiers"
+  },
+  "addRules": {
+    "message": "Règles par site ou tracker"
+  },
+  "addRulesHint": {
+    "message": "Avec quoi un torrent est ajouté, selon la page ou le tracker d’où il vient. La fenêtre d’ajout s’ouvre avec ces valeurs ; elles s’appliquent aussi aux torrents ajoutés sans elle."
+  },
+  "addRuleSite": {
+    "message": "Site ou tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "Saisissez un nom d’hôte, comme example.org, ou l’adresse d’une page."
+  },
+  "addRuleDuplicate": {
+    "message": "Il existe déjà une règle pour ce site."
+  },
+  "addRuleApplied": {
+    "message": "Rempli selon votre règle pour $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "Ce que vous ne définissez pas suit vos règles, pour chaque torrent."
+  },
+  "servers": {
+    "message": "Serveurs"
+  },
+  "serversHint": {
+    "message": "Ajoutez un autre qBittorrent pour passer de l’un à l’autre depuis la barre d’outils. Chacun a sa connexion, ses dossiers et ses règles. L’icône et les notifications suivent celui en cours d’utilisation."
+  },
+  "serverName": {
+    "message": "Nom d’un nouveau serveur"
+  },
+  "serverUse": {
+    "message": "Utiliser"
+  },
+  "serverInUse": {
+    "message": "En cours d’utilisation"
+  },
+  "shortcuts": {
+    "message": "Raccourcis clavier"
+  },
+  "shortcutsHint": {
+    "message": "Ils fonctionnent sur n’importe quelle page."
+  },
+  "shortcutOpen": {
+    "message": "Ouvrir la liste des torrents"
+  },
+  "shortcutSidebar": {
+    "message": "Ouvrir ou fermer le panneau latéral"
+  },
+  "shortcutPaste": {
+    "message": "Ajouter un torrent depuis le presse-papiers"
+  },
+  "shortcutSpeed": {
+    "message": "Basculer les limites de vitesse alternatives"
+  },
+  "shortcutsChange": {
+    "message": "Modifier les raccourcis"
+  },
+  "shortcutNone": {
+    "message": "Non défini"
+  },
+  "clipboardAllow": {
+    "message": "Lire le presse-papiers"
+  },
+  "clipboardAllowHint": {
+    "message": "La fenêtre d’ajout se remplit seule depuis le presse-papiers. Sans cela, elle s’ouvre vide et vous collez le lien."
   }
 }

@@ -1,5 +1,31 @@
 # Changes
 
+## 0.5.0
+
+New:
+
+- Rules by site or tracker (Context menu): what a torrent from there is added with. A category, tags, a folder,
+  started or stopped. The add window starts with them, and torrents added without it follow them too.
+- All torrents on a page: a button in the popup and the sidebar, and an entry in the page's right-click menu,
+  list every magnet and .torrent link of the page. Filter the list, tick the ones you want, add them together.
+- Before a torrent is removed with its data, the window says whether other torrents use the same files
+  (cross-seeding), names them, and offers to keep the files.
+- Filters by tracker, and a filter for torrents their tracker does not know any more.
+- Keyboard shortcuts: open the list (Alt+Shift+Q), open the sidebar (Alt+Shift+B), add from the clipboard
+  (Alt+Shift+V), switch the alternative speed limits (Alt+Shift+L). They can be changed from the settings.
+- The list in Firefox's sidebar.
+- Search with qBittorrent's search plugins, from the toolbar or from text selected on a page. The plugins can be
+  installed, updated, turned off and removed there.
+- qBittorrent's RSS reader: feeds, their articles, and the download rules, which can be made from an article.
+- Several servers, with a switch in the toolbar. Each has its own connection, folders and rules.
+- Save the .torrent file of a torrent; edit its comment (qBittorrent 5.2 and later); add peers by hand and ban
+  one.
+
+Fixed:
+
+- A tracker problem could disappear from the list until the tracker answered again, once the details of the
+  torrent had been opened.
+
 ## 0.4.0
 
 New:

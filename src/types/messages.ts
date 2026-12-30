@@ -7,6 +7,7 @@
 
 import type { TorrentId } from './index';
 import type { TorrentAddOptions, TorrentOption } from '../bg/TorrentService';
+import type { QbRequest } from './qbRequest';
 import type { SeedTimeRule } from './seedTimeLimit';
 import type { ServerConnection } from '../tools/serverUrl';
 
@@ -64,7 +65,14 @@ export type BgMessage =
   | ChangeCategoryMessage
   | SetTorrentSeedingTimeLimitMessage
   | GetSeedTimeTrackersMessage
-  | PreviewSeedTimeRuleMessage;
+  | PreviewSeedTimeRuleMessage
+  | QbRequestMessage;
+
+/** What qBittorrent does besides torrents: see types/qbRequest.ts */
+export interface QbRequestMessage {
+  action: 'qbRequest';
+  request: QbRequest;
+}
 
 // Store sync messages
 export interface GetBgStoreDeltaMessage {
@@ -250,6 +258,10 @@ export type SendFilesOptions = Pick<
   | 'downloadLimit'
   | 'uploadLimit'
   | 'fileCount'
+  | 'pageUrl'
+  | 'useRules'
+  | 'downloader'
+  | 'quiet'
 >;
 
 export interface GetFreeSpaceMessage {

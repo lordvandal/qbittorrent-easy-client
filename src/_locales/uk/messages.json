@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "С/П"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Невідомий трекеру"
+  },
+  "noTracker": {
+    "message": "Без трекерів"
+  },
+  "pageTorrents": {
+    "message": "Торренти на цій сторінці"
+  },
+  "pageTorrentsNone": {
+    "message": "На цій сторінці немає посилань на торренти."
+  },
+  "pageTorrentsAdded": {
+    "message": "Додано: $added$, не вдалося: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Фільтрувати торренти..."
+  },
+  "searchTorrents": {
+    "message": "Пошук торрентів"
+  },
+  "searchTorrentsFor": {
+    "message": "Пошук торрентів: «$text$»",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Всі категорії"
+  },
+  "searchAllPlugins": {
+    "message": "Всі додатки"
+  },
+  "searchOnlyEnabled": {
+    "message": "Лише увімкнені"
+  },
+  "searchStop": {
+    "message": "Зупинити пошук"
+  },
+  "searchSearching": {
+    "message": "Шукаю..."
+  },
+  "searchFound": {
+    "message": "Результати: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Пошук не дав результів"
+  },
+  "searchEngine": {
+    "message": "Двигун"
+  },
+  "searchLeeches": {
+    "message": "Лічери"
+  },
+  "searchPlugins": {
+    "message": "Пошукові додатки"
+  },
+  "searchNoPlugins": {
+    "message": "Немає встановлених плагінів пошуку."
+  },
+  "searchPluginUrl": {
+    "message": "Нова адреса пошукового додатка"
+  },
+  "searchInstall": {
+    "message": "Встановити"
+  },
+  "searchUninstall": {
+    "message": "Видалити"
+  },
+  "rssFeeds": {
+    "message": "RSS-подачі"
+  },
+  "rssRules": {
+    "message": "Правила завантаження"
+  },
+  "rssFeedUrl": {
+    "message": "URL подачі"
+  },
+  "rssMarkRead": {
+    "message": "Позначити як прочитане"
+  },
+  "rssMakeRule": {
+    "message": "Створити правило"
+  },
+  "rssNewRule": {
+    "message": "Додати нове правило..."
+  },
+  "rssRuleExists": {
+    "message": "Правило з цією назвою вже існує, будь ласка, оберіть іншу назву."
+  },
+  "rssMustContain": {
+    "message": "Повинно містити"
+  },
+  "rssMustNotContain": {
+    "message": "Не може містити"
+  },
+  "rssEpisodeFilter": {
+    "message": "Фільтр серій"
+  },
+  "rssSmartFilter": {
+    "message": "Використовувати розумний фільтр серій"
+  },
+  "rssRegex": {
+    "message": "Використовувати регулярні вирази"
+  },
+  "rssApplyTo": {
+    "message": "Застосувати правило до подач"
+  },
+  "rssEnableReading": {
+    "message": "Увімкнути завантаження RSS-подач"
+  },
+  "rssEnableDownloading": {
+    "message": "Увімкнути автоматичне завантаження торрентів із RSS"
+  },
+  "ruleEnabled": {
+    "message": "Увімкнено"
+  },
+  "ruleEdit": {
+    "message": "Редагувати"
+  },
+  "confirmRemove": {
+    "message": "Справді вилучити?"
+  },
+  "exportTorrent": {
+    "message": "Зберегти як файл .torrent..."
+  },
+  "addPeers": {
+    "message": "Додати піри..."
+  },
+  "addPeersHint": {
+    "message": "Список пірів, яких ви хочете додати (один IP на рядок)"
+  },
+  "peersAdded": {
+    "message": "Додано пірів: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Заблокувати піра"
+  },
+  "peerBanned": {
+    "message": "Заблоковано: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Перевірка, чи використовують ці файли інші торренти…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Не вдалося перевірити, чи використовують ці файли інші торренти."
+  },
+  "sharedFilesWarning": {
+    "message": "Ті самі файли використовують інші торренти, і вони їх втратять:"
+  },
+  "removeKeepFiles": {
+    "message": "Зберегти файли"
+  },
+  "addRules": {
+    "message": "Правила за сайтом або трекером"
+  },
+  "addRulesHint": {
+    "message": "З чим додається торрент залежно від сторінки або трекера, звідки він походить. Вікно додавання відкривається з цими значеннями; вони діють і для торрентів, доданих без нього."
+  },
+  "addRuleSite": {
+    "message": "Сайт або трекер"
+  },
+  "addRuleInvalidSite": {
+    "message": "Введіть ім’я вузла, наприклад example.org, або адресу сторінки."
+  },
+  "addRuleDuplicate": {
+    "message": "Для цього сайту вже є правило."
+  },
+  "addRuleApplied": {
+    "message": "Заповнено за вашим правилом для $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "Те, чого ви не задасте, визначать ваші правила для кожного торрента."
+  },
+  "servers": {
+    "message": "Сервери"
+  },
+  "serversHint": {
+    "message": "Додайте ще один qBittorrent, щоб перемикатися між ними з панелі інструментів. Кожен має власне з’єднання, теки та правила. Піктограма і сповіщення стосуються того, що використовується."
+  },
+  "serverName": {
+    "message": "Назва нового сервера"
+  },
+  "serverUse": {
+    "message": "Використати"
+  },
+  "serverInUse": {
+    "message": "Використовується"
+  },
+  "shortcuts": {
+    "message": "Комбінації клавіш"
+  },
+  "shortcutsHint": {
+    "message": "Працюють на будь-якій сторінці."
+  },
+  "shortcutOpen": {
+    "message": "Відкрити список торрентів"
+  },
+  "shortcutSidebar": {
+    "message": "Відкрити або закрити бічну панель"
+  },
+  "shortcutPaste": {
+    "message": "Додати торрент із буфера обміну"
+  },
+  "shortcutSpeed": {
+    "message": "Перемкнути альтернативні обмеження швидкості"
+  },
+  "shortcutsChange": {
+    "message": "Змінити комбінації клавіш"
+  },
+  "shortcutNone": {
+    "message": "Не задано"
+  },
+  "clipboardAllow": {
+    "message": "Читати буфер обміну"
+  },
+  "clipboardAllowHint": {
+    "message": "Вікно додавання саме заповнюється з буфера обміну. Без цього воно відкривається порожнім, і посилання вставляєте ви."
   }
 }

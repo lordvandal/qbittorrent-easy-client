@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Ukendt for trackeren"
+  },
+  "noTracker": {
+    "message": "Trackerløs"
+  },
+  "pageTorrents": {
+    "message": "Torrents på denne side"
+  },
+  "pageTorrentsNone": {
+    "message": "Siden linker ikke til nogen torrents."
+  },
+  "pageTorrentsAdded": {
+    "message": "Tilføjet: $added$, mislykket: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Filtrer torrents..."
+  },
+  "searchTorrents": {
+    "message": "Søg efter torrents"
+  },
+  "searchTorrentsFor": {
+    "message": "Søg efter torrents: “$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Alle kategorier"
+  },
+  "searchAllPlugins": {
+    "message": "Alle plugins"
+  },
+  "searchOnlyEnabled": {
+    "message": "Kun aktiverede"
+  },
+  "searchStop": {
+    "message": "Stop søgning"
+  },
+  "searchSearching": {
+    "message": "Søger..."
+  },
+  "searchFound": {
+    "message": "Resultater: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Søgningen gav ingen resultater"
+  },
+  "searchEngine": {
+    "message": "Søgemaskine"
+  },
+  "searchLeeches": {
+    "message": "Leechere"
+  },
+  "searchPlugins": {
+    "message": "Søge-plugins"
+  },
+  "searchNoPlugins": {
+    "message": "Der er ingen søgeudvidelser installeret."
+  },
+  "searchPluginUrl": {
+    "message": "Ny URL for søgemotor-plugin"
+  },
+  "searchInstall": {
+    "message": "Installer"
+  },
+  "searchUninstall": {
+    "message": "Afinstaller"
+  },
+  "rssFeeds": {
+    "message": "RSS-feeds"
+  },
+  "rssRules": {
+    "message": "Downloadregler"
+  },
+  "rssFeedUrl": {
+    "message": "URL for feed"
+  },
+  "rssMarkRead": {
+    "message": "Mærk elementer som læst"
+  },
+  "rssMakeRule": {
+    "message": "Opret regel"
+  },
+  "rssNewRule": {
+    "message": "Tilføj ny regel..."
+  },
+  "rssRuleExists": {
+    "message": "Der findes allerede en regel med dette navn, vælg venligst et andet navn."
+  },
+  "rssMustContain": {
+    "message": "Skal indeholde"
+  },
+  "rssMustNotContain": {
+    "message": "Skal ikke indeholde"
+  },
+  "rssEpisodeFilter": {
+    "message": "Episodefilter"
+  },
+  "rssSmartFilter": {
+    "message": "Brug smart episodefilter"
+  },
+  "rssRegex": {
+    "message": "Brug regulære udtryk"
+  },
+  "rssApplyTo": {
+    "message": "Anvend regel på feeds"
+  },
+  "rssEnableReading": {
+    "message": "Aktivér hentning af RSS-feeds"
+  },
+  "rssEnableDownloading": {
+    "message": "Aktivér automatisk download af RSS-torrents"
+  },
+  "ruleEnabled": {
+    "message": "Aktiveret"
+  },
+  "ruleEdit": {
+    "message": "Rediger"
+  },
+  "confirmRemove": {
+    "message": "Vil du virkelig fjerne?"
+  },
+  "exportTorrent": {
+    "message": "Gem som .torrent-fil..."
+  },
+  "addPeers": {
+    "message": "Tilføj modparter..."
+  },
+  "addPeersHint": {
+    "message": "Liste over modparter som skal tilføjes (én IP pr. linje)"
+  },
+  "peersAdded": {
+    "message": "Tilføjede peers: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Udeluk modpart permanent"
+  },
+  "peerBanned": {
+    "message": "Udelukket: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Kontrollerer, om andre torrents bruger disse filer…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Kunne ikke kontrollere, om andre torrents bruger disse filer."
+  },
+  "sharedFilesWarning": {
+    "message": "Andre torrents bruger de samme filer og ville miste dem:"
+  },
+  "removeKeepFiles": {
+    "message": "Behold filerne"
+  },
+  "addRules": {
+    "message": "Regler efter websted eller tracker"
+  },
+  "addRulesHint": {
+    "message": "Hvad en torrent tilføjes med, efter siden eller trackeren den kommer fra. Tilføjelsesvinduet starter med disse værdier; de gælder også torrents, der tilføjes uden det."
+  },
+  "addRuleSite": {
+    "message": "Websted eller tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "Angiv et værtsnavn, f.eks. example.org, eller adressen på en side."
+  },
+  "addRuleDuplicate": {
+    "message": "Der er allerede en regel for dette websted."
+  },
+  "addRuleApplied": {
+    "message": "Udfyldt efter din regel for $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "Det, du ikke angiver, følger dine regler for hver torrent."
+  },
+  "servers": {
+    "message": "Servere"
+  },
+  "serversHint": {
+    "message": "Tilføj endnu en qBittorrent for at skifte mellem dem fra værktøjslinjen. Hver har sin egen forbindelse, egne mapper og egne regler. Ikonet og notifikationerne følger den, der er i brug."
+  },
+  "serverName": {
+    "message": "Navn på en ny server"
+  },
+  "serverUse": {
+    "message": "Brug"
+  },
+  "serverInUse": {
+    "message": "I brug"
+  },
+  "shortcuts": {
+    "message": "Tastaturgenveje"
+  },
+  "shortcutsHint": {
+    "message": "De virker på alle sider."
+  },
+  "shortcutOpen": {
+    "message": "Åbn torrentlisten"
+  },
+  "shortcutSidebar": {
+    "message": "Åbn eller luk sidepanelet"
+  },
+  "shortcutPaste": {
+    "message": "Tilføj en torrent fra udklipsholderen"
+  },
+  "shortcutSpeed": {
+    "message": "Skift de alternative hastighedsgrænser"
+  },
+  "shortcutsChange": {
+    "message": "Skift genveje"
+  },
+  "shortcutNone": {
+    "message": "Ikke angivet"
+  },
+  "clipboardAllow": {
+    "message": "Læs udklipsholderen"
+  },
+  "clipboardAllowHint": {
+    "message": "Tilføjelsesvinduet udfyldes selv fra udklipsholderen. Uden dette åbner det tomt, og du indsætter linket."
   }
 }

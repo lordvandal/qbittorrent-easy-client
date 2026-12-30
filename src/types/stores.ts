@@ -55,6 +55,7 @@ export interface TorrentSnapshot {
   reannounceIn?: number;
   seedingTimeLimit?: number;
   trackerIssue?: string;
+  trackerHosts?: readonly string[];
 }
 
 // Torrent store views (computed properties)
@@ -97,6 +98,7 @@ export interface TorrentViews {
   readonly bandwidthPriorityStr: string;
   readonly availabilityStr: string;
   readonly trackerIssueStr: string;
+  readonly trackerHosts: readonly string[];
   readonly timeActiveStr: string;
   readonly hash: string | null;
 }

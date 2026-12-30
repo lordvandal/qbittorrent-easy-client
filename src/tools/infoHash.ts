@@ -134,6 +134,27 @@ export interface TorrentFile {
   size: number;
 }
 
+/** The announce URLs of a .torrent */
+export function listTrackers(data: Uint8Array): string[] {
+  const found = new Set<string>();
+  const collect = (value: Bencode): void => {
+    if (ArrayBuffer.isView(value)) found.add(text(value));
+    else if (Array.isArray(value)) value.forEach(collect);
+  };
+  try {
+    if (data[0] !== 0x64) return [];
+    let p = 1;
+    while (p < data.length && data[p] !== 0x65) {
+      const [key, valueStart] = readString(data, p);
+      if (key === 'announce' || key === 'announce-list') collect(decode(data, valueStart)[0]);
+      p = skipValue(data, valueStart);
+    }
+  } catch {
+    // What was read before it broke off still counts
+  }
+  return [...found];
+}
+
 /** A bencoded value: numbers, byte strings, lists and dictionaries */
 type Bencode = number | Uint8Array | Bencode[] | Map<string, Bencode>;
 

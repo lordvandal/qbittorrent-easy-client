@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Nieznany trackerowi"
+  },
+  "noTracker": {
+    "message": "Bez trackera"
+  },
+  "pageTorrents": {
+    "message": "Torrenty na tej stronie"
+  },
+  "pageTorrentsNone": {
+    "message": "Ta strona nie zawiera odnośników do torrentów."
+  },
+  "pageTorrentsAdded": {
+    "message": "Dodano: $added$, niepowodzenia: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Filtruj torrenty..."
+  },
+  "searchTorrents": {
+    "message": "Szukaj torrentów"
+  },
+  "searchTorrentsFor": {
+    "message": "Szukaj torrentów: „$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Wszystkie kategorie"
+  },
+  "searchAllPlugins": {
+    "message": "Wszystkie wtyczki"
+  },
+  "searchOnlyEnabled": {
+    "message": "Tylko włączone"
+  },
+  "searchStop": {
+    "message": "Zatrzymaj wyszukiwanie"
+  },
+  "searchSearching": {
+    "message": "Wyszukiwanie..."
+  },
+  "searchFound": {
+    "message": "Wyniki: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Wyszukiwanie nie zwróciło wyników"
+  },
+  "searchEngine": {
+    "message": "Wyszukiwarka"
+  },
+  "searchLeeches": {
+    "message": "Pijawki"
+  },
+  "searchPlugins": {
+    "message": "Wtyczki wyszukiwania"
+  },
+  "searchNoPlugins": {
+    "message": "Nie ma zainstalowanych żadnych wtyczek wyszukiwania."
+  },
+  "searchPluginUrl": {
+    "message": "Nowy adres URL wtyczki wyszukiwania"
+  },
+  "searchInstall": {
+    "message": "Zainstaluj"
+  },
+  "searchUninstall": {
+    "message": "Odinstaluj"
+  },
+  "rssFeeds": {
+    "message": "Kanały RSS"
+  },
+  "rssRules": {
+    "message": "Reguły pobierania"
+  },
+  "rssFeedUrl": {
+    "message": "Adres URL kanału"
+  },
+  "rssMarkRead": {
+    "message": "Zaznacz jako przeczytane"
+  },
+  "rssMakeRule": {
+    "message": "Utwórz regułę"
+  },
+  "rssNewRule": {
+    "message": "Dodaj nową regułę..."
+  },
+  "rssRuleExists": {
+    "message": "Reguła o wybranej nazwie już istnieje. Wybierz inną."
+  },
+  "rssMustContain": {
+    "message": "Musi zawierać"
+  },
+  "rssMustNotContain": {
+    "message": "Nie może zawierać"
+  },
+  "rssEpisodeFilter": {
+    "message": "Filtr odcinków"
+  },
+  "rssSmartFilter": {
+    "message": "Użyj inteligentnego filtra odcinków"
+  },
+  "rssRegex": {
+    "message": "Użyj wyrażeń regularnych"
+  },
+  "rssApplyTo": {
+    "message": "Zastosuj regułę do kanałów"
+  },
+  "rssEnableReading": {
+    "message": "Włącz pobieranie kanałów RSS"
+  },
+  "rssEnableDownloading": {
+    "message": "Włącz automatyczne pobieranie torrentów RSS"
+  },
+  "ruleEnabled": {
+    "message": "Włączone"
+  },
+  "ruleEdit": {
+    "message": "Edycja"
+  },
+  "confirmRemove": {
+    "message": "Na pewno usunąć?"
+  },
+  "exportTorrent": {
+    "message": "Zapisz jako plik .torrent..."
+  },
+  "addPeers": {
+    "message": "Dodaj partnerów..."
+  },
+  "addPeersHint": {
+    "message": "Lista partnerów do dodania (po jednym IP w wierszu)"
+  },
+  "peersAdded": {
+    "message": "Dodani partnerzy: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Zbanuj partnera na stałe"
+  },
+  "peerBanned": {
+    "message": "Zablokowano: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Sprawdzanie, czy inne torrenty używają tych plików…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Nie udało się sprawdzić, czy inne torrenty używają tych plików."
+  },
+  "sharedFilesWarning": {
+    "message": "Inne torrenty używają tych samych plików i straciłyby je:"
+  },
+  "removeKeepFiles": {
+    "message": "Zachowaj pliki"
+  },
+  "addRules": {
+    "message": "Reguły według witryny lub trackera"
+  },
+  "addRulesHint": {
+    "message": "Z czym torrent jest dodawany, zależnie od strony lub trackera, z którego pochodzi. Okno dodawania zaczyna od tych wartości; obowiązują też torrenty dodawane bez niego."
+  },
+  "addRuleSite": {
+    "message": "Witryna lub tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "Podaj nazwę hosta, na przykład example.org, albo adres strony."
+  },
+  "addRuleDuplicate": {
+    "message": "Dla tej witryny jest już reguła."
+  },
+  "addRuleApplied": {
+    "message": "Wypełniono według reguły dla $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "To, czego nie ustawisz, wynika z twoich reguł, dla każdego torrenta."
+  },
+  "servers": {
+    "message": "Serwery"
+  },
+  "serversHint": {
+    "message": "Dodaj kolejnego qBittorrenta, aby przełączać się między nimi z paska narzędzi. Każdy ma własne połączenie, foldery i reguły. Ikona i powiadomienia dotyczą tego, który jest używany."
+  },
+  "serverName": {
+    "message": "Nazwa nowego serwera"
+  },
+  "serverUse": {
+    "message": "Użyj"
+  },
+  "serverInUse": {
+    "message": "W użyciu"
+  },
+  "shortcuts": {
+    "message": "Skróty klawiszowe"
+  },
+  "shortcutsHint": {
+    "message": "Działają na każdej stronie."
+  },
+  "shortcutOpen": {
+    "message": "Otwórz listę torrentów"
+  },
+  "shortcutSidebar": {
+    "message": "Otwórz lub zamknij panel boczny"
+  },
+  "shortcutPaste": {
+    "message": "Dodaj torrent ze schowka"
+  },
+  "shortcutSpeed": {
+    "message": "Przełącz alternatywne limity prędkości"
+  },
+  "shortcutsChange": {
+    "message": "Zmień skróty"
+  },
+  "shortcutNone": {
+    "message": "Nie ustawiono"
+  },
+  "clipboardAllow": {
+    "message": "Odczytuj schowek"
+  },
+  "clipboardAllowHint": {
+    "message": "Okno dodawania samo wypełnia się ze schowka. Bez tego otwiera się puste i wklejasz odnośnik."
   }
 }

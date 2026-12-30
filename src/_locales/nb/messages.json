@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Ukjent for sporeren"
+  },
+  "noTracker": {
+    "message": "Sporerløse"
+  },
+  "pageTorrents": {
+    "message": "Torrenter på denne siden"
+  },
+  "pageTorrentsNone": {
+    "message": "Siden lenker ikke til noen torrenter."
+  },
+  "pageTorrentsAdded": {
+    "message": "Lagt til: $added$, mislyktes: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Filtrer torrenter..."
+  },
+  "searchTorrents": {
+    "message": "Søk etter torrenter"
+  },
+  "searchTorrentsFor": {
+    "message": "Søk etter torrenter: «$text$»",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Alle kategorier"
+  },
+  "searchAllPlugins": {
+    "message": "Alle programtillegg"
+  },
+  "searchOnlyEnabled": {
+    "message": "Kun aktiverte"
+  },
+  "searchStop": {
+    "message": "Stopp søket"
+  },
+  "searchSearching": {
+    "message": "Søker..."
+  },
+  "searchFound": {
+    "message": "Resultater: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Søket ga ingen resultater"
+  },
+  "searchEngine": {
+    "message": "Motor"
+  },
+  "searchLeeches": {
+    "message": "Snyltere"
+  },
+  "searchPlugins": {
+    "message": "Søketillegg"
+  },
+  "searchNoPlugins": {
+    "message": "Ingen søkeprogramtillegg installert."
+  },
+  "searchPluginUrl": {
+    "message": "Ny nettadresse for søkemotortillegg"
+  },
+  "searchInstall": {
+    "message": "Installer"
+  },
+  "searchUninstall": {
+    "message": "Avinstaller"
+  },
+  "rssFeeds": {
+    "message": "Informasjonskanaler"
+  },
+  "rssRules": {
+    "message": "Nedlastingsregler"
+  },
+  "rssFeedUrl": {
+    "message": "URL til informasjonskanal"
+  },
+  "rssMarkRead": {
+    "message": "Marker ting som lest"
+  },
+  "rssMakeRule": {
+    "message": "Lag regel"
+  },
+  "rssNewRule": {
+    "message": "Legg til ny regel..."
+  },
+  "rssRuleExists": {
+    "message": "En regel med dette navnet eksisterer allerede, velg et annet navn."
+  },
+  "rssMustContain": {
+    "message": "Må inneholde"
+  },
+  "rssMustNotContain": {
+    "message": "Kan ikke inneholde"
+  },
+  "rssEpisodeFilter": {
+    "message": "Episodefilter"
+  },
+  "rssSmartFilter": {
+    "message": "Bruk episodesmartfilteret"
+  },
+  "rssRegex": {
+    "message": "Bruk regulære uttrykk"
+  },
+  "rssApplyTo": {
+    "message": "Ta i bruk regel ovenfor informasjonskanaler"
+  },
+  "rssEnableReading": {
+    "message": "Skru på innhenting av RSS-informasjonskanaler"
+  },
+  "rssEnableDownloading": {
+    "message": "Skru på automatisk nedlasting av RSS-torrenter"
+  },
+  "ruleEnabled": {
+    "message": "Aktivert"
+  },
+  "ruleEdit": {
+    "message": "Rediger"
+  },
+  "confirmRemove": {
+    "message": "Vil du virkelig fjerne?"
+  },
+  "exportTorrent": {
+    "message": "Lagre som .torrent-fil..."
+  },
+  "addPeers": {
+    "message": "Legg til likemenn..."
+  },
+  "addPeersHint": {
+    "message": "Liste over likemenn som skal legges til (Én IP per linje)"
+  },
+  "peersAdded": {
+    "message": "Likemenn lagt til: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Bannlys likemann for godt"
+  },
+  "peerBanned": {
+    "message": "Bannlyst: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Undersøker om andre torrenter bruker disse filene…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Kunne ikke undersøke om andre torrenter bruker disse filene."
+  },
+  "sharedFilesWarning": {
+    "message": "Andre torrenter bruker de samme filene og ville mistet dem:"
+  },
+  "removeKeepFiles": {
+    "message": "Behold filene"
+  },
+  "addRules": {
+    "message": "Regler etter nettsted eller sporer"
+  },
+  "addRulesHint": {
+    "message": "Hva en torrent legges til med, etter siden eller sporeren den kommer fra. Vinduet for å legge til starter med disse verdiene; de gjelder også torrenter som legges til uten det."
+  },
+  "addRuleSite": {
+    "message": "Nettsted eller sporer"
+  },
+  "addRuleInvalidSite": {
+    "message": "Skriv inn et vertsnavn, for eksempel example.org, eller adressen til en side."
+  },
+  "addRuleDuplicate": {
+    "message": "Det finnes allerede en regel for dette nettstedet."
+  },
+  "addRuleApplied": {
+    "message": "Fylt ut etter regelen din for $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "Det du ikke angir, følger reglene dine for hver torrent."
+  },
+  "servers": {
+    "message": "Tjenere"
+  },
+  "serversHint": {
+    "message": "Legg til enda en qBittorrent for å bytte mellom dem fra verktøylinjen. Hver har egen tilkobling, egne mapper og egne regler. Ikonet og varslene følger den som er i bruk."
+  },
+  "serverName": {
+    "message": "Navn på en ny tjener"
+  },
+  "serverUse": {
+    "message": "Bruk"
+  },
+  "serverInUse": {
+    "message": "I bruk"
+  },
+  "shortcuts": {
+    "message": "Tastatursnarveier"
+  },
+  "shortcutsHint": {
+    "message": "De virker på alle sider."
+  },
+  "shortcutOpen": {
+    "message": "Åpne torrentlisten"
+  },
+  "shortcutSidebar": {
+    "message": "Åpne eller lukk sidefeltet"
+  },
+  "shortcutPaste": {
+    "message": "Legg til en torrent fra utklippstavlen"
+  },
+  "shortcutSpeed": {
+    "message": "Bytt de alternative hastighetsgrensene"
+  },
+  "shortcutsChange": {
+    "message": "Endre snarveier"
+  },
+  "shortcutNone": {
+    "message": "Ikke angitt"
+  },
+  "clipboardAllow": {
+    "message": "Les utklippstavlen"
+  },
+  "clipboardAllowHint": {
+    "message": "Vinduet for å legge til fylles ut av seg selv fra utklippstavlen. Uten dette åpnes det tomt, og du limer inn lenken."
   }
 }

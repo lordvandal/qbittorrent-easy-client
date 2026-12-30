@@ -82,6 +82,9 @@
     'pause_all': 'pause',
     'add_file': 'add',
     'add_magnet': 'magnet',
+    'page_torrents': 'page_torrents',
+    'search_torrents': 'search_web',
+    'rss': 'rss',
     'alt_speed': 'alt_speed',
     'sort': 'sort',
   );
@@ -235,4 +238,53 @@
   :root:not([data-theme='light']) .menu.modern {
     --bar-bg: #151514;
   }
+}
+
+.menu li.server-select {
+  width: auto;
+  max-width: 150px;
+  margin-inline-start: 4px;
+
+  select {
+    @include dialog-field;
+    height: 28px;
+    padding-block: 0;
+  }
+}
+
+// A sidebar is as narrow as the user makes it: the buttons go on as many rows
+// as they need, the search and the filters below them
+body.sidebar .menu {
+  flex-wrap: wrap;
+  height: auto;
+  padding-block: 4px;
+
+  li.logo,
+  li.graph,
+  li.separate {
+    display: none;
+  }
+
+  li.search {
+    order: 1;
+    flex: 1 1 120px;
+    width: auto;
+  }
+
+  li.select {
+    order: 1;
+    flex: 1 1 120px;
+    width: auto;
+  }
+}
+
+.menu li.select {
+  // Gives way when the search opens beside it
+  flex: 0 1 160px;
+  min-width: 90px;
+}
+
+// With a server to choose, the popup has no room left for a graph worth reading
+body.popup .menu:has(.server-select) .graph {
+  visibility: hidden;
 }

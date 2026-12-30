@@ -27,6 +27,28 @@
         "declarativeNetRequestWithHostAccess",
         "webRequest"
     ],
+    "optional_permissions": [
+        "clipboardRead"
+    ],
+    "commands": {
+        "_execute_action": {
+            "suggested_key": {
+                "default": "Alt+Shift+Q"
+            }
+        },
+        "add-clipboard": {
+            "suggested_key": {
+                "default": "Alt+Shift+V"
+            },
+            "description": "__MSG_shortcutPaste__"
+        },
+        "toggle-alt-speed": {
+            "suggested_key": {
+                "default": "Alt+Shift+L"
+            },
+            "description": "__MSG_shortcutSpeed__"
+        }
+    },
     "host_permissions": [
         "http://*/*",
         "https://*/*"
@@ -38,7 +60,7 @@
         "page": "options.html",
         "open_in_tab": true
     },
-    "version": "0.4.0",
+    "version": "0.5.0",
     "content_scripts": [
         {
             "matches": [

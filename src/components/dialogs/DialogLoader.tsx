@@ -14,6 +14,10 @@ const dialogComponents = {
   setLabels: React.lazy(() => import('./SetLabelsDialog')),
   speedLimit: React.lazy(() => import('./SpeedLimitDialog')),
   torrentDetails: React.lazy(() => import('./TorrentDetailsDialog')),
+  pageLinks: React.lazy(() => import('./PageLinksDialog')),
+  search: React.lazy(() => import('./SearchDialog')),
+  rss: React.lazy(() => import('./RssDialog')),
+  comment: React.lazy(() => import('./CommentDialog')),
 };
 
 type DialogType = keyof typeof dialogComponents;

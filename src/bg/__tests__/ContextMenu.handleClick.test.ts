@@ -121,7 +121,11 @@ describe('ContextMenu.handleClick — the default entry', () => {
     const magnet = `magnet:?xt=urn:btih:${'1'.repeat(40)}`;
     await click(createMenu(), { menuItemId, linkUrl: magnet }, TAB);
 
-    expect(putTorrent).toHaveBeenCalledWith({ url: magnet }, undefined);
+    expect(putTorrent).toHaveBeenCalledWith(
+      { url: magnet },
+      undefined,
+      expect.objectContaining({ useRules: true })
+    );
     expect(capture).not.toHaveBeenCalled();
   });
 
@@ -167,7 +171,7 @@ describe('ContextMenu.handleClick — a folder entry', () => {
     const menu = createMenu();
     await click(menu, { menuItemId: folderId(1), linkUrl: 'https://x/a.torrent' }, TAB);
 
-    expect(putTorrent).toHaveBeenCalledWith(expect.anything(), '/mnt/series');
+    expect(putTorrent).toHaveBeenCalledWith(expect.anything(), '/mnt/series', expect.anything());
   });
 
   it('captures to the chosen folder when there is no link', async () => {
@@ -175,7 +179,7 @@ describe('ContextMenu.handleClick — a folder entry', () => {
     await click(menu, { menuItemId: folderId(0) }, TAB);
 
     expect(capture).toHaveBeenCalledWith(12, undefined);
-    expect(putTorrent).toHaveBeenCalledWith(expect.anything(), '/mnt/films');
+    expect(putTorrent).toHaveBeenCalledWith(expect.anything(), '/mnt/films', expect.anything());
   });
 
   it('reports a folder that has gone rather than using the default directory', async () => {

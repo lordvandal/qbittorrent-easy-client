@@ -40,11 +40,11 @@ the site once.
    - secrets `FIREFOX_JWT_ISSUER` and `FIREFOX_JWT_SECRET`, from
      <https://addons.mozilla.org/developers/addon/api/key/>;
    - variable `DEPLOY_FIREFOX` = `true`.
-3. Tag and push: `git tag v0.4.0 && git push origin v0.4.0`. The release workflow checks, builds, lints the
+3. Tag and push: `git tag v0.5.0 && git push origin v0.5.0`. The release workflow checks, builds, lints the
    package, and uploads it with its source.
 4. Then it updates the listing from `docs/amo` (`builder/amoListing.js`): summary, description, icon,
    screenshots with captions (the new ones go up before the old ones are deleted), and the release notes of the
-   version, taken from its section of `CHANGELOG.md`. `node builder/amoListing.js --version 0.4.0 --dry-run`
+   version, taken from its section of `CHANGELOG.md`. `node builder/amoListing.js --version 0.5.0 --dry-run`
    shows what it would send.
 
 The screenshots are 1280×800, taken from the Chrome build against a pretend server with sample data.
@@ -85,9 +85,13 @@ workflow sends them; to change the listing, change them there.
 >   plain http://; Firefox's MV3 default would rewrite those requests to https:// and they would never connect.
 > - protocol_handlers (magnet): opens the add-on's own page with the clicked magnet link, which is then added to
 >   the user's server, after a confirmation unless the user turned it off.
+> - sidebar_action, commands: the same list in the sidebar, and four keyboard shortcuts.
+> - clipboardRead (optional): asked for only when the user turns on "Read the clipboard" in the settings. It is
+>   read in one place, when the user presses the "add from the clipboard" shortcut (src/tools/readClipboard.ts).
 > - declarativeNetRequestWithHostAccess: inherited from the original. Session rules give the Referer a site
 >   expects when the add-on downloads a .torrent the user chose to add from it (src/tools/browserRequest.ts).
 > - scripting: inherited from the original. Catches the torrent behind a download button the user
->   right-clicked, in that tab only (src/tools/captureTorrentFromTab.ts).
+>   right-clicked, in that tab only (src/tools/captureTorrentFromTab.ts). Reads the links of the page when the
+>   user asks for its torrents (src/tools/pageLinks.ts).
 >
 > To test without a qBittorrent of your own, qbittorrent-nox runs locally with its Web UI on port 8080.

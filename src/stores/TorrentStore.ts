@@ -67,6 +67,7 @@ export class Torrent {
   readonly reannounceIn: number;
   readonly seedingTimeLimit: number;
   readonly trackerIssue: string;
+  readonly trackerHosts: readonly string[];
 
   constructor(data: TorrentSnapshot) {
     this.id = data.id;
@@ -119,11 +120,13 @@ export class Torrent {
     this.reannounceIn = data.reannounceIn ?? 0;
     this.seedingTimeLimit = data.seedingTimeLimit ?? -2;
     this.trackerIssue = data.trackerIssue ?? '';
+    this.trackerHosts = data.trackerHosts ?? [];
   }
 
   /** In words, and only while it runs: a stopped torrent talks to no tracker */
   get trackerIssueStr(): string {
     if (this.isStopped || !this.trackerIssue) return '';
+    if (this.trackerIssue === 'unregistered') return getMessage('OV_CAT_UNREGISTERED');
     return getMessage(this.trackerIssue === 'error' ? 'trackerError' : 'trackerWarning');
   }
 

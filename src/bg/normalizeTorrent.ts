@@ -25,6 +25,7 @@ function qbFields(torrent: Record<string, unknown>): QbTorrentFields {
   num('popularity');
   num('reannounceIn');
   num('seedingTimeLimit');
+  if (Array.isArray(torrent.trackerHosts)) result.trackerHosts = torrent.trackerHosts as string[];
   return result;
 }
 

@@ -1,9 +1,9 @@
 import type { FormEvent } from 'react';
-import allFolders from '../../tools/allFolders';
+import allFolders, { withFolder } from '../../tools/allFolders';
 import React, { useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
-import DirectorySelect, { readDirectoryChoice } from '../DirectorySelect';
+import DirectorySelect, { pathOption, readDirectoryChoice } from '../DirectorySelect';
 import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
 import stripBidiControls from '../../tools/stripBidiControls';
@@ -15,6 +15,9 @@ import { getMessage } from '../../tools/i18n';
 import FilePicker from './FilePicker';
 import { listTorrentFiles } from '../../tools/infoHash';
 import AddOptions, { readAddOptions } from './AddOptions';
+import AddRuleNote from './AddRuleNote';
+import { findAddRule, originHosts } from '../../tools/addRules';
+import type { AddRule } from '../../types/addRule';
 import type { SendFilesOptions } from '../../types/messages';
 
 interface PutFilesDialogStore {
@@ -46,6 +49,29 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
   const [sending, setSending] = useState(false);
   const choice = useRef<Pick<SendFilesOptions, 'filesUnwanted' | 'fileCount'> | null>(null);
   const handleClose = useDialogClose(dialogStore);
+  const addRules = config?.addRules;
+  // The one rule all the files fall under fills in the fields. Undefined while
+  // they are read, null when there is none, or not the same one for all
+  const [rule, setRule] = useState<AddRule | null | undefined>(addRules?.length ? undefined : null);
+  const byRules = rule === null && (addRules?.length ?? 0) > 0;
+  useEffect(() => {
+    if (!addRules?.length) return;
+    let gone = false;
+    const read = async (file: File) => {
+      if (file.size > MAX_FETCH_SIZE) return undefined;
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      return findAddRule(addRules, originHosts({ file: bytes }));
+    };
+    Promise.all(dialogStore.files.map(read)).then(
+      ([first, ...others]) => {
+        if (!gone) setRule(first && others.every((other) => other === first) ? first : null);
+      },
+      () => !gone && setRule(null)
+    );
+    return () => {
+      gone = true;
+    };
+  }, [addRules, dialogStore]);
 
   const handleSubmit = useCallback(
     (e?: FormEvent<HTMLFormElement>) => {
@@ -65,6 +91,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
           options = { ...options, ...choice.current };
         }
       }
+      if (byRules || (!e && addRules?.length)) options = { ...options, useRules: true };
 
       // Same size cap as the tab-fetch path: oversized files would be read
       // fully into memory before upload
@@ -127,7 +154,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
           /* close() on a destroyed store */
         });
     },
-    [client, folders, dialogStore]
+    [client, folders, dialogStore, byRules, addRules]
   );
 
   // Auto-submit when there is no directory to choose. The ref, not the empty
@@ -150,7 +177,10 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
 
   const directorySelect = hasDirectorySelect ? (
     <DirectorySelect
-      folders={folders}
+      // Keyed: a rule found meanwhile has other values to start with
+      key={rule?.site}
+      folders={withFolder(folders, rule?.folder)}
+      defaultValue={rule?.folder ? pathOption(rule.folder) : undefined}
       knownDirectories={client?.knownDirectories}
       defaultDirectory={client?.settings?.downloadDir}
     />
@@ -176,8 +206,11 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
               }}
             />
           )}
+          {hasDirectorySelect && (
+            <AddRuleNote rule={rule ?? undefined} several={byRules && files.length > 1} />
+          )}
           {directorySelect}
-          {hasDirectorySelect && <AddOptions />}
+          {hasDirectorySelect && <AddOptions key={rule?.site} rule={rule ?? undefined} />}
         </div>
         <div className="dialog-foot">
           <button type="button" onClick={handleClose}>

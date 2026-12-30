@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "種/節"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "追蹤器上未註冊"
+  },
+  "noTracker": {
+    "message": "缺少追蹤者"
+  },
+  "pageTorrents": {
+    "message": "此頁面上的 Torrent"
+  },
+  "pageTorrentsNone": {
+    "message": "此頁面沒有指向 Torrent 的連結。"
+  },
+  "pageTorrentsAdded": {
+    "message": "已新增：$added$，失敗：$failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "過濾 torrent..."
+  },
+  "searchTorrents": {
+    "message": "搜尋 Torrent"
+  },
+  "searchTorrentsFor": {
+    "message": "搜尋 Torrent：「$text$」",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "所有類別"
+  },
+  "searchAllPlugins": {
+    "message": "所有附加元件"
+  },
+  "searchOnlyEnabled": {
+    "message": "僅已啟用"
+  },
+  "searchStop": {
+    "message": "停止搜尋"
+  },
+  "searchSearching": {
+    "message": "正在搜尋..."
+  },
+  "searchFound": {
+    "message": "結果：$count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "沒有搜尋結果"
+  },
+  "searchEngine": {
+    "message": "引擎"
+  },
+  "searchLeeches": {
+    "message": "下載者"
+  },
+  "searchPlugins": {
+    "message": "搜尋附加元件"
+  },
+  "searchNoPlugins": {
+    "message": "沒有安裝任何搜尋附加元件。."
+  },
+  "searchPluginUrl": {
+    "message": "新搜尋引擎附加元件 URL"
+  },
+  "searchInstall": {
+    "message": "安裝"
+  },
+  "searchUninstall": {
+    "message": "解除安裝"
+  },
+  "rssFeeds": {
+    "message": "RSS feed"
+  },
+  "rssRules": {
+    "message": "下載原則"
+  },
+  "rssFeedUrl": {
+    "message": "Feed URL"
+  },
+  "rssMarkRead": {
+    "message": "標記項目為已讀"
+  },
+  "rssMakeRule": {
+    "message": "建立規則"
+  },
+  "rssNewRule": {
+    "message": "增加新原則..."
+  },
+  "rssRuleExists": {
+    "message": "已有這原則名稱，請選擇另一個名稱。."
+  },
+  "rssMustContain": {
+    "message": "必須包含"
+  },
+  "rssMustNotContain": {
+    "message": "必須不包含"
+  },
+  "rssEpisodeFilter": {
+    "message": "章節過濾器"
+  },
+  "rssSmartFilter": {
+    "message": "使用智慧型章節過濾器"
+  },
+  "rssRegex": {
+    "message": "使用正規表示式"
+  },
+  "rssApplyTo": {
+    "message": "套用原則到 feed"
+  },
+  "rssEnableReading": {
+    "message": "啟用抓取 RSS feed"
+  },
+  "rssEnableDownloading": {
+    "message": "啟用自動 RSS torrent 下載"
+  },
+  "ruleEnabled": {
+    "message": "已啟用"
+  },
+  "ruleEdit": {
+    "message": "編輯"
+  },
+  "confirmRemove": {
+    "message": "確定要移除？"
+  },
+  "exportTorrent": {
+    "message": "另存為 .torrent 檔案..."
+  },
+  "addPeers": {
+    "message": "新增下載者..."
+  },
+  "addPeersHint": {
+    "message": "要新增的下載者清單 (每行一個 IP)"
+  },
+  "peersAdded": {
+    "message": "已新增的下載者：$count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "永遠封鎖下載者"
+  },
+  "peerBanned": {
+    "message": "已封鎖：$ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "正在檢查其他 Torrent 是否使用這些檔案…"
+  },
+  "sharedFilesUnknown": {
+    "message": "無法檢查其他 Torrent 是否使用這些檔案。"
+  },
+  "sharedFilesWarning": {
+    "message": "其他 Torrent 使用相同的檔案，刪除後它們將失去檔案："
+  },
+  "removeKeepFiles": {
+    "message": "保留檔案"
+  },
+  "addRules": {
+    "message": "依網站或追蹤器的規則"
+  },
+  "addRulesHint": {
+    "message": "依 Torrent 來源的頁面或追蹤器決定新增時使用的值。新增視窗會預先填入這些值；不經視窗新增的 Torrent 也適用。"
+  },
+  "addRuleSite": {
+    "message": "網站或追蹤器"
+  },
+  "addRuleInvalidSite": {
+    "message": "請輸入主機名稱（例如 example.org）或頁面位址。"
+  },
+  "addRuleDuplicate": {
+    "message": "此網站已有規則。"
+  },
+  "addRuleApplied": {
+    "message": "已依您為 $site$ 設定的規則填寫",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "未設定的項目將依您的規則逐一決定。"
+  },
+  "servers": {
+    "message": "伺服器"
+  },
+  "serversHint": {
+    "message": "新增另一個 qBittorrent，即可從工具列在它們之間切換。每個都有自己的連線、資料夾和規則。圖示和通知對應使用中的那個。"
+  },
+  "serverName": {
+    "message": "新伺服器的名稱"
+  },
+  "serverUse": {
+    "message": "使用"
+  },
+  "serverInUse": {
+    "message": "使用中"
+  },
+  "shortcuts": {
+    "message": "鍵盤快速鍵"
+  },
+  "shortcutsHint": {
+    "message": "在任何頁面上都有效。"
+  },
+  "shortcutOpen": {
+    "message": "開啟 Torrent 清單"
+  },
+  "shortcutSidebar": {
+    "message": "開啟或關閉側邊欄"
+  },
+  "shortcutPaste": {
+    "message": "從剪貼簿新增 Torrent"
+  },
+  "shortcutSpeed": {
+    "message": "切換替代速度限制"
+  },
+  "shortcutsChange": {
+    "message": "變更快速鍵"
+  },
+  "shortcutNone": {
+    "message": "未設定"
+  },
+  "clipboardAllow": {
+    "message": "讀取剪貼簿"
+  },
+  "clipboardAllowHint": {
+    "message": "新增視窗會自動從剪貼簿填入。否則視窗開啟時為空，由您貼上連結。"
   }
 }

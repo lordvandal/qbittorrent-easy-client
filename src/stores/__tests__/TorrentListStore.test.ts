@@ -102,6 +102,7 @@ describe('TorrentListStore', () => {
         'MOVING',
         'ERRORED',
         'TRACKER',
+        'UNREGISTERED',
       ]);
       expect(filters.every((f) => f.custom)).toBe(true);
     });

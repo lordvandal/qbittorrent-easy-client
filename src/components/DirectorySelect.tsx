@@ -10,7 +10,7 @@ interface DirectorySelectProps {
   /** Destinations torrents already use (ClientStore.knownDirectories) */
   knownDirectories?: string[];
   name?: string;
-  defaultValue?: number;
+  defaultValue?: number | string;
   showCustomOption?: boolean;
   onChange?: (e: ChangeEvent<HTMLSelectElement>) => void;
   label?: string;
@@ -24,6 +24,9 @@ interface DirectorySelectProps {
  * taken out under an open dialog moved the next one to the place picked.
  */
 const KNOWN_PREFIX = 'path:';
+
+/** The option of a folder, to start with */
+export const pathOption = (path: string): string => KNOWN_PREFIX + path;
 
 export type DirectoryChoice =
   | { kind: 'default' }

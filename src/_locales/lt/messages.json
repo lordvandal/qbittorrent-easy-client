@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Not on its tracker"
+  },
+  "noTracker": {
+    "message": "Be seklių"
+  },
+  "pageTorrents": {
+    "message": "Torrents on this page"
+  },
+  "pageTorrentsNone": {
+    "message": "This page links to no torrents."
+  },
+  "pageTorrentsAdded": {
+    "message": "Added: $added$, failed: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Filtruoti torentus..."
+  },
+  "searchTorrents": {
+    "message": "Search torrents"
+  },
+  "searchTorrentsFor": {
+    "message": "Search torrents: “$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Visos kategorijos"
+  },
+  "searchAllPlugins": {
+    "message": "Visi papildiniai"
+  },
+  "searchOnlyEnabled": {
+    "message": "Tik įjungti"
+  },
+  "searchStop": {
+    "message": "Stop search"
+  },
+  "searchSearching": {
+    "message": "Ieškoma..."
+  },
+  "searchFound": {
+    "message": "Results: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Paieška negrąžino jokių rezultatų"
+  },
+  "searchEngine": {
+    "message": "Engine"
+  },
+  "searchLeeches": {
+    "message": "Siuntėjai"
+  },
+  "searchPlugins": {
+    "message": "Paieškos papildiniai"
+  },
+  "searchNoPlugins": {
+    "message": "Nėra įdiegta jokių paieškos papildinių."
+  },
+  "searchPluginUrl": {
+    "message": "Naujo paieškos sistemos papildinio URL"
+  },
+  "searchInstall": {
+    "message": "Install"
+  },
+  "searchUninstall": {
+    "message": "Pašalinti"
+  },
+  "rssFeeds": {
+    "message": "RSS kanalai"
+  },
+  "rssRules": {
+    "message": "Atsiuntimo taisyklės"
+  },
+  "rssFeedUrl": {
+    "message": "Kanalo URL"
+  },
+  "rssMarkRead": {
+    "message": "Žymėti elementus kaip skaitytus"
+  },
+  "rssMakeRule": {
+    "message": "Create rule"
+  },
+  "rssNewRule": {
+    "message": "Pridėti naują taisyklę..."
+  },
+  "rssRuleExists": {
+    "message": "Taisyklė tokiu vardu jau egzistuoja, pasirinkite kitokį vardą."
+  },
+  "rssMustContain": {
+    "message": "Privalo turėti žodį"
+  },
+  "rssMustNotContain": {
+    "message": "Privalo neturėti žodžio"
+  },
+  "rssEpisodeFilter": {
+    "message": "Epizodų filtras"
+  },
+  "rssSmartFilter": {
+    "message": "Naudoti išmanųjį epizodų filtrą"
+  },
+  "rssRegex": {
+    "message": "Naudoti reguliariuosius reiškinius"
+  },
+  "rssApplyTo": {
+    "message": "Taikyti taisyklę šiems kanalams"
+  },
+  "rssEnableReading": {
+    "message": "Įjungti RSS kanalų gavimą"
+  },
+  "rssEnableDownloading": {
+    "message": "Įjungti automatinį RSS torentų atsiuntimą"
+  },
+  "ruleEnabled": {
+    "message": "Įjungta"
+  },
+  "ruleEdit": {
+    "message": "Taisyti"
+  },
+  "confirmRemove": {
+    "message": "Really remove?"
+  },
+  "exportTorrent": {
+    "message": "Išsaugoti kaip .torrent file..."
+  },
+  "addPeers": {
+    "message": "Pridėti siuntėjus..."
+  },
+  "addPeersHint": {
+    "message": "Norimų pridėti siuntėjų sąrašas (po vieną IP eilutėje)"
+  },
+  "peersAdded": {
+    "message": "Peers added: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "Uždrausti siuntėją visam laikui"
+  },
+  "peerBanned": {
+    "message": "Banned: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Checking whether other torrents use these files…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Could not check whether other torrents use these files."
+  },
+  "sharedFilesWarning": {
+    "message": "Other torrents use the same files and would lose them:"
+  },
+  "removeKeepFiles": {
+    "message": "Keep the files"
+  },
+  "addRules": {
+    "message": "Rules by site or tracker"
+  },
+  "addRulesHint": {
+    "message": "What a torrent is added with, by the page or the tracker it comes from. The add window starts with these values; torrents added without it follow them too."
+  },
+  "addRuleSite": {
+    "message": "Site or tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "Enter a host, such as example.org, or the address of a page."
+  },
+  "addRuleDuplicate": {
+    "message": "There is already a rule for this site."
+  },
+  "addRuleApplied": {
+    "message": "Filled in by your rule for $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "What you leave unset follows your rules, for each torrent."
+  },
+  "servers": {
+    "message": "Servers"
+  },
+  "serversHint": {
+    "message": "Add another qBittorrent to switch between them from the toolbar. Each keeps its own connection, folders and rules. The icon and the notifications follow the one in use."
+  },
+  "serverName": {
+    "message": "Name of a new server"
+  },
+  "serverUse": {
+    "message": "Use"
+  },
+  "serverInUse": {
+    "message": "In use"
+  },
+  "shortcuts": {
+    "message": "Keyboard shortcuts"
+  },
+  "shortcutsHint": {
+    "message": "They work on any page, whatever is on screen."
+  },
+  "shortcutOpen": {
+    "message": "Open the torrent list"
+  },
+  "shortcutSidebar": {
+    "message": "Open or close the sidebar"
+  },
+  "shortcutPaste": {
+    "message": "Add a torrent from the clipboard"
+  },
+  "shortcutSpeed": {
+    "message": "Switch the alternative speed limits"
+  },
+  "shortcutsChange": {
+    "message": "Change shortcuts"
+  },
+  "shortcutNone": {
+    "message": "Not set"
+  },
+  "clipboardAllow": {
+    "message": "Read the clipboard"
+  },
+  "clipboardAllowHint": {
+    "message": "The add window fills itself in from the clipboard. Without this, it opens empty and you paste the link."
   }
 }

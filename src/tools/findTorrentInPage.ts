@@ -72,6 +72,32 @@ const isTorrentFile = (url: URL): boolean =>
   /\.torrent$/i.test(url.pathname) ||
   [...url.searchParams.values()].some((value) => /\.torrent$/i.test(value));
 
+const parse = (address: string): URL | null => {
+  try {
+    const url = new URL(address);
+    return /^https?:$/.test(url.protocol) ? url : null;
+  } catch {
+    return null;
+  }
+};
+
+/** An address that names a .torrent file */
+export function isTorrentAddress(address: string): boolean {
+  const url = parse(address);
+  return url !== null && isTorrentFile(url);
+}
+
+/** "download.php?id=12" on the page's own site: what private trackers use */
+export function isDownloadAddress(address: string, pageUrl: string): boolean {
+  const url = parse(address);
+  return (
+    url !== null &&
+    url.host === parse(pageUrl)?.host &&
+    DOWNLOAD.test(url.pathname + url.search) &&
+    idsOf(url).length > 0
+  );
+}
+
 /** One link per torrent: mirrors of one file carry the same hash */
 function distinct(urls: URL[]): URL[] {
   const seen = new Map<string, URL>();

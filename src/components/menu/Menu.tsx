@@ -9,6 +9,7 @@ import isTextEntry from '../../tools/isTextEntry';
 import SearchBox from '../SearchBox';
 import SortMenu from '../SortMenu';
 import LabelSelect from '../LabelSelect';
+import ServerSelect from './ServerSelect';
 import logo from '../../assets/icons/icon_128.png';
 import { getMessage } from '../../tools/i18n';
 
@@ -206,7 +207,7 @@ const Menu = observer(() => {
     );
   }
 
-  const isModern = config.layout === 'modern';
+  const isModern = config.layout === 'modern' || Boolean(rootStore?.isSidebar);
 
   const listedCount = [String(listedIds?.length ?? 0)];
   const startAllText = listedIds
@@ -260,6 +261,7 @@ const Menu = observer(() => {
             type="button"
           />
         </li>
+        <ServerSelect />
         <li className="separate" />
         <li>
           <button
@@ -287,6 +289,36 @@ const Menu = observer(() => {
             title={getMessage('MM_FILE_ADD_URL')}
             aria-label={getMessage('MM_FILE_ADD_URL')}
             className="btn add_magnet"
+            type="button"
+          />
+        </li>
+        {/* A tab of its own shows no page to read */}
+        {(rootStore?.isPopup || rootStore?.isSidebar) && (
+          <li>
+            <button
+              onClick={() => rootStore.createDialog({ type: 'pageLinks' })}
+              title={getMessage('pageTorrents')}
+              aria-label={getMessage('pageTorrents')}
+              className="btn page_torrents"
+              type="button"
+            />
+          </li>
+        )}
+        <li>
+          <button
+            onClick={() => rootStore?.createDialog({ type: 'search' })}
+            title={getMessage('searchTorrents')}
+            aria-label={getMessage('searchTorrents')}
+            className="btn search_torrents"
+            type="button"
+          />
+        </li>
+        <li>
+          <button
+            onClick={() => rootStore?.createDialog({ type: 'rss' })}
+            title="RSS"
+            aria-label="RSS"
+            className="btn rss"
             type="button"
           />
         </li>

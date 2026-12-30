@@ -1919,5 +1919,254 @@
   },
   "OV_COL_SEEDS_PEERS_SHORT": {
     "message": "S/P"
+  },
+  "OV_CAT_UNREGISTERED": {
+    "message": "Not on its tracker"
+  },
+  "noTracker": {
+    "message": "İzləyicilərsiz"
+  },
+  "pageTorrents": {
+    "message": "Torrents on this page"
+  },
+  "pageTorrentsNone": {
+    "message": "This page links to no torrents."
+  },
+  "pageTorrentsAdded": {
+    "message": "Added: $added$, failed: $failed$",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "filterNames": {
+    "message": "Torrentləri süzgəclə..."
+  },
+  "searchTorrents": {
+    "message": "Search torrents"
+  },
+  "searchTorrentsFor": {
+    "message": "Search torrents: “$text$”",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchAllCategories": {
+    "message": "Bütün kateqoriyalar"
+  },
+  "searchAllPlugins": {
+    "message": "Bütün qoşmalar"
+  },
+  "searchOnlyEnabled": {
+    "message": "Yalnız aktiv edilənlər"
+  },
+  "searchStop": {
+    "message": "Axtarışı dayandırın"
+  },
+  "searchSearching": {
+    "message": "Axtarılır..."
+  },
+  "searchFound": {
+    "message": "Results: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNothing": {
+    "message": "Axtarış nəticə vermədi"
+  },
+  "searchEngine": {
+    "message": "Mühərrik"
+  },
+  "searchLeeches": {
+    "message": "İstismar edənlər"
+  },
+  "searchPlugins": {
+    "message": "Axtarış qoşmaları"
+  },
+  "searchNoPlugins": {
+    "message": "Heç bir axtarış plaqini quraşdırılmayıb."
+  },
+  "searchPluginUrl": {
+    "message": "Yeni axtarış sistemi qoşması keçidi"
+  },
+  "searchInstall": {
+    "message": "Install"
+  },
+  "searchUninstall": {
+    "message": "Silmək"
+  },
+  "rssFeeds": {
+    "message": "RSS lentləri"
+  },
+  "rssRules": {
+    "message": "Yükləmə Qaydaları"
+  },
+  "rssFeedUrl": {
+    "message": "Lent URL-u"
+  },
+  "rssMarkRead": {
+    "message": "Elementləri oxunmuş kimi işarələmək"
+  },
+  "rssMakeRule": {
+    "message": "Create rule"
+  },
+  "rssNewRule": {
+    "message": "Yeni qayda əlavə edin..."
+  },
+  "rssRuleExists": {
+    "message": "Bu adla qayda adı artıq mövcuddur, lütfən başqa ad seçin."
+  },
+  "rssMustContain": {
+    "message": "İbarət olmalıdır"
+  },
+  "rssMustNotContain": {
+    "message": "İbarət olmamalıdır"
+  },
+  "rssEpisodeFilter": {
+    "message": "Bölüm filtri"
+  },
+  "rssSmartFilter": {
+    "message": "Ağıllı bölmə filtrindən istifadə edin"
+  },
+  "rssRegex": {
+    "message": "Müntəzəm ifadələrdən istifadə edin"
+  },
+  "rssApplyTo": {
+    "message": "Qaydaları kanallara tətbiq edin"
+  },
+  "rssEnableReading": {
+    "message": "RSS lentlərinin alınmasını aktiv etmək"
+  },
+  "rssEnableDownloading": {
+    "message": "RSS torrentlərinin avtomatik yüklənməsini aktiv etmək"
+  },
+  "ruleEnabled": {
+    "message": "Aktiv edildi"
+  },
+  "ruleEdit": {
+    "message": "Düzəliş etmək"
+  },
+  "confirmRemove": {
+    "message": "Really remove?"
+  },
+  "exportTorrent": {
+    "message": ".torrent faylı kimi saxla..."
+  },
+  "addPeers": {
+    "message": "İştirakçı əlavə edin..."
+  },
+  "addPeersHint": {
+    "message": "İştirakçılar siyahısı əlavə edildi (hər sətirə bir İP)"
+  },
+  "peersAdded": {
+    "message": "Peers added: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "banPeer": {
+    "message": "İştirakçını birdəfəlik əngəlləmək"
+  },
+  "peerBanned": {
+    "message": "Banned: $ip$",
+    "placeholders": {
+      "ip": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedFilesReading": {
+    "message": "Checking whether other torrents use these files…"
+  },
+  "sharedFilesUnknown": {
+    "message": "Could not check whether other torrents use these files."
+  },
+  "sharedFilesWarning": {
+    "message": "Other torrents use the same files and would lose them:"
+  },
+  "removeKeepFiles": {
+    "message": "Keep the files"
+  },
+  "addRules": {
+    "message": "Rules by site or tracker"
+  },
+  "addRulesHint": {
+    "message": "What a torrent is added with, by the page or the tracker it comes from. The add window starts with these values; torrents added without it follow them too."
+  },
+  "addRuleSite": {
+    "message": "Site or tracker"
+  },
+  "addRuleInvalidSite": {
+    "message": "Enter a host, such as example.org, or the address of a page."
+  },
+  "addRuleDuplicate": {
+    "message": "There is already a rule for this site."
+  },
+  "addRuleApplied": {
+    "message": "Filled in by your rule for $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "addRuleEach": {
+    "message": "What you leave unset follows your rules, for each torrent."
+  },
+  "servers": {
+    "message": "Servers"
+  },
+  "serversHint": {
+    "message": "Add another qBittorrent to switch between them from the toolbar. Each keeps its own connection, folders and rules. The icon and the notifications follow the one in use."
+  },
+  "serverName": {
+    "message": "Name of a new server"
+  },
+  "serverUse": {
+    "message": "Use"
+  },
+  "serverInUse": {
+    "message": "In use"
+  },
+  "shortcuts": {
+    "message": "Keyboard shortcuts"
+  },
+  "shortcutsHint": {
+    "message": "They work on any page, whatever is on screen."
+  },
+  "shortcutOpen": {
+    "message": "Open the torrent list"
+  },
+  "shortcutSidebar": {
+    "message": "Open or close the sidebar"
+  },
+  "shortcutPaste": {
+    "message": "Add a torrent from the clipboard"
+  },
+  "shortcutSpeed": {
+    "message": "Switch the alternative speed limits"
+  },
+  "shortcutsChange": {
+    "message": "Change shortcuts"
+  },
+  "shortcutNone": {
+    "message": "Not set"
+  },
+  "clipboardAllow": {
+    "message": "Read the clipboard"
+  },
+  "clipboardAllowHint": {
+    "message": "The add window fills itself in from the clipboard. Without this, it opens empty and you paste the link."
   }
 }

@@ -64,6 +64,8 @@ let calls: Call[];
 let torrents: ReturnType<typeof torrent>[];
 let prefs: Record<string, unknown>;
 let speedMode: string;
+let announces: Record<string, string[]>;
+let trackerMessage: string;
 let loggedIn: boolean;
 let webApiVersion: string;
 let config: { authenticationRequired: boolean; login: string; password: string };
@@ -139,6 +141,7 @@ function server(call: Call): Response {
         torrents: delta,
         ...(removed.length ? { torrents_removed: removed } : {}),
         categories: full ? categories : {},
+        ...(full ? { trackers: announces } : {}),
         server_state: { free_space_on_disk: 1073741824, alltime_dl: 5, alltime_ul: 6 },
       });
     }
@@ -150,6 +153,11 @@ function server(call: Call): Response {
         { index: 1, name: 'dir/b.nfo', size: 10, progress: 0, priority: 0 },
       ]);
     case 'torrents/trackers':
+      if (trackerMessage) {
+        return reply(200, [
+          { url: 'https://t1/announce', tier: 0, status: 5, msg: trackerMessage },
+        ]);
+      }
       return reply(200, [
         {
           url: '** [DHT] **',
@@ -290,6 +298,8 @@ const last = () => calls[calls.length - 1];
 beforeEach(() => {
   vi.stubGlobal('fetch', fetchMock);
   calls = [];
+  announces = {};
+  trackerMessage = '';
   torrents = [torrent(HASH_A), torrent(HASH_B, { state: 'stoppedDL', progress: 0.4 })];
   prefs = { save_path: '/downloads', dl_limit: 0, up_limit: 512000, alt_dl_limit: 10240 };
   speedMode = '0';
@@ -696,6 +706,51 @@ describe('QbittorrentTransport — folders and free space', () => {
     const response = await make().sendAction({ method: 'session-get' });
     fetchMock.mockImplementation(original!);
     expect(response.arguments['qbt-folders']).toEqual([{ name: 'films', path: '/data/films' }]);
+  });
+});
+
+describe('QbittorrentTransport — trackers of the list', () => {
+  const poll = async (transport: QbittorrentTransport) =>
+    (
+      await transport.sendAction({
+        method: 'torrent-get',
+        arguments: { fields: ['id'], ids: 'recently-active' },
+      })
+    ).arguments.torrents as Record<string, unknown>[];
+
+  it('gives each torrent the hosts it announces to', async () => {
+    announces = {
+      'https://one.org/announce?key=x': [HASH_A],
+      'udp://two.net:6969/announce': [HASH_A, HASH_B],
+    };
+    const list = await poll(make());
+    expect(list.map((entry) => entry.trackerHosts)).toEqual([['one.org', 'two.net'], ['two.net']]);
+  });
+
+  it('learns which ones their tracker does not know, and shows it with the next poll', async () => {
+    trackerMessage = 'Unregistered torrent';
+    torrents = [torrent(HASH_A, { has_tracker_error: true }), torrent(HASH_B)];
+    const transport = make();
+    expect((await poll(transport))[0].trackerIssue).toBe('error');
+    await vi.waitFor(() => expect(paths()).toContain('torrents/trackers'));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    const [changed] = await poll(transport);
+    expect(changed).toMatchObject({ hashString: HASH_A, trackerIssue: 'unregistered' });
+    // Asked once, not with every poll
+    await poll(transport);
+    expect(paths().filter((path) => path === 'torrents/trackers')).toHaveLength(1);
+  });
+
+  it('keeps what only the sync tells when one torrent is read again', async () => {
+    torrents = [torrent(HASH_A, { has_tracker_warning: true })];
+    const transport = make();
+    await poll(transport);
+    torrents = [torrent(HASH_A)];
+    const { arguments: answer } = await transport.sendAction({
+      method: 'torrent-get',
+      arguments: { fields: ['id'], ids: [HASH_A] },
+    });
+    expect((answer.torrents as Record<string, unknown>[])[0].trackerIssue).toBe('warning');
   });
 });
 

@@ -83,6 +83,19 @@ function transformManifest(manifest, browser, env = process.env) {
     },
   ];
 
+  // The list docked beside the page. Chrome's side panel is another API.
+  // open_at_install: false, or it would open by itself with the installation
+  result.sidebar_action = {
+    default_title: manifest.name,
+    default_panel: 'index.html#sidebar',
+    default_icon: manifest.action.default_icon,
+    open_at_install: false,
+  };
+  result.commands = {
+    ...manifest.commands,
+    _execute_sidebar_action: { suggested_key: { default: 'Alt+Shift+B' } },
+  };
+
   result.permissions = [...manifest.permissions, 'clipboardWrite', 'webRequestBlocking'];
 
   return result;
