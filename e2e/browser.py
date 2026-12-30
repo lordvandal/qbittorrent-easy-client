@@ -54,8 +54,6 @@ options.add_argument('--width=1280')
 options.add_argument('--height=900')
 options.set_preference('extensions.webextensions.uuids', json.dumps({ADDON: UUID}))
 options.set_preference('intl.locale.requested', 'en-US')
-# Firefox's own "allow this site to open magnet links" question
-options.set_preference('security.external_protocol_requires_permission', False)
 # Lets the test read and set Firefox's own choice of application for magnets
 service = webdriver.FirefoxService(service_args=['--allow-system-access'])
 driver = webdriver.Firefox(options=options, service=service)
@@ -80,6 +78,34 @@ def on_addon():
         except NoSuchWindowException:
             pass
     return False
+
+
+def answer_firefox(remember):
+    """Firefox asks, as it does the first time: pick the add-on, then Open Link"""
+    def once():
+        with driver.context('chrome'):
+            return driver.execute_script('''
+              for (const frame of document.querySelectorAll(".dialogFrame")) {
+                const doc = frame.contentDocument, dialog = doc && doc.querySelector("dialog");
+                if (!dialog || !doc.documentURI.includes("/protocolhandler/") && !/appChooser|permissionDialog/.test(doc.documentURI)) continue;
+                const said = doc.documentURI.split("/").pop() + ": " + (doc.body || doc.documentElement).textContent.replace(/\\s+/g, " ").trim();
+                const item = [...doc.querySelectorAll("richlistitem")].find(i => (i.outerHTML + i.textContent).includes("qBittorrent"));
+                if (item) item.click();
+                const box = doc.getElementById("remember");
+                if (box && box.checked !== arguments[0]) box.click();
+                const accept = dialog.getButton("accept");
+                if (accept.disabled) return null;
+                accept.click();
+                return said + " | items: " + [...doc.querySelectorAll("richlistitem")].map(i => i.textContent.trim() || i.getAttribute("name")).join(", ") + " | " + accept.label;
+              }
+              return null;''', remember)
+    end = time.time() + 15
+    while time.time() < end and not on_addon():
+        said = once()
+        if said:
+            print('  Firefox asked:', said)
+            time.sleep(1)
+        time.sleep(0.5)
 
 
 def tabs():
@@ -110,12 +136,6 @@ def magnet_registered():
           for (let i = 0; i < list.length; i++) {
             const app = list.queryElementAt(i, Ci.nsIHandlerApp);
             found.push(app.name);
-            if (app.name.includes("qBittorrent")) {
-              info.preferredApplicationHandler = app;
-              info.preferredAction = Ci.nsIHandlerInfo.useHelperApp;
-              info.alwaysAskBeforeHandling = false;
-              Cc["@mozilla.org/uriloader/handler-service;1"].getService(Ci.nsIHandlerService).store(info);
-            }
           }
           return found;''')
     print('  magnet handlers:', handlers)
@@ -129,7 +149,7 @@ def click_magnet(name):
 
 def magnet_to_window():
     click_magnet('first')
-    time.sleep(4)
+    answer_firefox(remember=True)
     print('  tabs:', tabs())
     until('the add window', on_addon)
     value = until('the link in it', lambda: find('input[name=url]').get_attribute('value'))
@@ -199,7 +219,7 @@ def magnet_at_once():
     settings_save()
     time.sleep(1)
     click_magnet('second')
-    time.sleep(4)
+    time.sleep(3)
     print('  tabs:', tabs())
     until('the torrent on the server', lambda: torrent('second'))
     until('back on the page', lambda: any(
@@ -210,6 +230,7 @@ def magnet_at_once():
 def languages():
     for code, word in (('hu', 'Keresés'), ('ar', 'البحث'), ('ltg', 'All')):
         driver.get(f'{PAGE}/options.html')
+        until('the language list', lambda: driver.find_elements(By.CSS_SELECTOR, 'option[value=hu]'))
         driver.execute_script('''const s = [...document.querySelectorAll('select')].find(s => [...s.options].some(o => o.value === 'hu'));
           s.value = arguments[0]; s.dispatchEvent(new Event('change', {bubbles: true}))''', code)
         time.sleep(1)

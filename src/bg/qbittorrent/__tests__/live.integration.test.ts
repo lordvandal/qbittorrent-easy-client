@@ -110,8 +110,13 @@ describe.skipIf(!url || !files.length)(
       let torrents = await list();
       for (const entry of added) {
         const torrent = torrents.find((t) => t.hashString === entry.hashString);
-        // The data is there: checked, then seeding
-        expect([TR_STATUS.SEED, TR_STATUS.CHECK, TR_STATUS.CHECK_WAIT]).toContain(torrent?.status);
+        // The data is there: checked, then seeding, or in line for it
+        expect([
+          TR_STATUS.SEED,
+          TR_STATUS.SEED_WAIT,
+          TR_STATUS.CHECK,
+          TR_STATUS.CHECK_WAIT,
+        ]).toContain(torrent?.status);
       }
       await send('torrent-stop', { ids });
       await wait(1000);
