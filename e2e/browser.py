@@ -60,6 +60,8 @@ for key, value in (('folderList', 2), ('dir', str(ROOT / 'saved')), ('useDownloa
     options.set_preference(f'browser.download.{key}', value)
 # Lets the test read and set Firefox's own choice of application for magnets
 service = webdriver.FirefoxService(service_args=['--allow-system-access'])
+options.accept_insecure_certs = False
+options.set_preference('network.dns.localDomains', 'qbt.e2e.test')
 driver = webdriver.Firefox(options=options, service=service)
 print('Firefox', driver.capabilities['browserVersion'])
 
@@ -158,6 +160,11 @@ def magnet_to_window():
     until('the add window', on_addon)
     value = until('the link in it', lambda: find('input[name=url]').get_attribute('value'))
     assert value.startswith('magnet:?xt=urn:btih:' + HASHES['first']), value
+    if API < (2, 11, 9):
+        # An older server cannot list the files of a magnet: added as it is
+        find('.dialog-foot button[type=submit]').click()
+        until('the download', lambda: torrent('first')['progress'] == 1, 90)
+        return
     text('Choose files', 'button').click()
     rows = until('the file list', lambda: driver.find_elements(By.CSS_SELECTOR, '.file-picker li'), 90)
     names = [row.text.split('\n')[0] for row in rows]
@@ -295,6 +302,8 @@ def filters():
     print('  filters:', [o.text.replace('\n', ' ') for o in options])
     driver.save_screenshot(str(SHOTS / 'filters.png'))
     option = lambda name: next(o for o in driver.find_elements(By.CSS_SELECTOR, '.rc-select-item-option') if o.text.split('\n')[0] == name)
+    if API < (2, 11, 7):
+        return
     until('the tracker disowning it', lambda: option('Not on its tracker').text.endswith('1'), 60)
     option('Not on its tracker').click()
     names = lambda: [n for n in ('first', 'second', 'gone') if driver.find_elements(By.XPATH, f'//*[@id="root"]//*[text()="{n}"]')]
@@ -335,7 +344,7 @@ def page_torrents():
     text('Torrents on this page', 'h2')
     rows = until('the links', lambda: driver.find_elements(By.CSS_SELECTOR, '.page-links li'))
     print('  links:', [r.text for r in rows])
-    assert [r.text for r in rows] == ['first', 'second', 'Third one']
+    assert [r.text for r in rows] == ['first', 'second', 'ctx', 'Third one']
     find('.page-links').find_element(By.XPATH, './/li[contains(., "Third one")]//input').click()
     driver.save_screenshot(str(SHOTS / 'page.png'))
     find('.dialog-foot button[type=submit]').click()
@@ -397,6 +406,8 @@ def save_file_and_comment():
     saved = until('the file', lambda: list((ROOT / 'saved').glob('*.torrent')))
     print('  saved:', saved[0].name)
     assert b'4:name5:first' in saved[0].read_bytes()
+    if API < (2, 12, 1):
+        return
     menu_on('first')
     text('Extra').click()
     text('Comment').click()
@@ -477,14 +488,463 @@ def two_servers():
     driver.save_screenshot(str(SHOTS / 'switched.png'))
 
 
+def item(label):
+    """An entry of the add-on's own menus, by its whole text"""
+    path = f'//*[starts-with(@role, "menuitem")][normalize-space(translate(., "\u25b8\u203a", "")) = "{label}" or normalize-space(.) = "\u2713 {label}"]'
+    return until(label, lambda: next(e for e in driver.find_elements(By.XPATH, path) if e.is_displayed()))
+
+
+def do(name, *labels):
+    menu_on(name)
+    for label in labels:
+        item(label).click()
+        time.sleep(0.2)
+
+
+def is_now(what, name, check):
+    until(f'{name}: {what}', lambda: check(torrent(name)))
+
+
+def open_list():
+    driver.get('about:blank')
+    driver.get(f'{PAGE}/index.html')
+    text('first')
+
+
+def upload_file():
+    open_list()
+    driver.find_element(By.CSS_SELECTOR, 'input[type=file]').send_keys(str(ROOT / 'file.torrent'))
+    time.sleep(1.5)
+    submit = driver.find_elements(By.CSS_SELECTOR, '.dialog-foot button[type=submit]')
+    print('  asked first:', bool(submit))
+    if submit:
+        assert find('select[name=category]').get_attribute('value') == 'films', 'the rule of its tracker'
+        submit[0].click()
+    entry = until('it on the server', lambda: torrent('file'))
+    assert entry['category'] == 'films', entry
+    until('the download', lambda: torrent('file')['progress'] == 1, 90)
+
+
+def start_and_stop():
+    open_list()
+    do('file', 'Stop')
+    is_now('stopped', 'file', lambda t: t['state'] in ('stoppedUP', 'pausedUP'))
+    do('file', 'Start')
+    is_now('running', 'file', lambda t: t['state'] not in ('stoppedUP', 'pausedUP'))
+    do('file', 'Force start')
+    is_now('forced', 'file', lambda t: t['force_start'])
+    do('file', 'Force start')
+    is_now('not forced', 'file', lambda t: not t['force_start'])
+    do('file', 'Force Re-Check')
+    is_now('checked', 'file', lambda t: t['progress'] == 1 and not t['state'].startswith('checking'))
+
+
+def its_settings():
+    open_list()
+    do('file', 'Extra', 'Category', 'Uncategorized')
+    is_now('no category', 'file', lambda t: t['category'] == '')
+    do('file', 'Extra', 'Category', 'films')
+    is_now('its category', 'file', lambda t: t['category'] == 'films')
+    do('file', 'Extra', 'Tags')
+    field = shown('input[name=labels]')
+    field.send_keys(Keys.CONTROL, 'a')
+    field.send_keys('one, two')
+    find('.dialog-foot .primary').click()
+    is_now('its tags', 'file', lambda t: sorted(x.strip() for x in t['tags'].split(',')) == ['one', 'two'])
+    for label, key in (('Sequential download', 'seq_dl'), ('First and last pieces first', 'f_l_piece_prio')):
+        before = torrent('file')[key]
+        do('file', 'Extra', label)
+        is_now(label, 'file', lambda t: t[key] != before)
+    do('file', 'Extra', 'Ask more peers')
+    do('file', 'Extra', 'Move')
+    field = shown('input[name=location]')
+    field.send_keys(Keys.CONTROL, 'a')
+    field.send_keys('/downloads/moved')
+    find('.dialog-foot .primary').click()
+    is_now('moved', 'file', lambda t: t['save_path'].rstrip('/') == '/downloads/moved' and t['state'] != 'moving')
+    assert (ROOT / 'downloads-a/moved/file/chosen.bin').exists()
+    do('file', 'Extra', 'Rename')
+    field = shown('input[name=name]')
+    field.send_keys(Keys.CONTROL, 'a')
+    field.send_keys('renamed')
+    find('.dialog-foot .primary').click()
+    is_now('renamed', 'file', lambda t: t['name'] == 'renamed')
+    text('renamed')
+
+
+def its_files():
+    open_list()
+    do('second', 'List of files')
+    row = lambda: until('the file', lambda: next(e for e in driver.find_elements(By.XPATH, '//*[contains(@class, "file-list")]//td//*[contains(text(), "film.bin")]') if e.is_displayed()))
+    level = lambda: next(f for f in api('torrents/files?hash=' + torrent_hash) if 'film' in f['name'])['priority']
+    torrent_hash = HASHES['second'] if torrent('second') else HASHES['second-twin']
+    print('  priority:', level())
+    ActionChains(driver).context_click(row()).perform()
+    item('High').click()
+    until('high', lambda: level() == 6)
+    ActionChains(driver).context_click(row()).perform()
+    path = '//*[starts-with(@role, "menuitem")][contains(., "Normal")]'
+    until('Normal', lambda: driver.find_element(By.XPATH, path)).click()
+    until('normal', lambda: level() == 1)
+    driver.save_screenshot(str(SHOTS / 'files.png'))
+
+
+def its_trackers():
+    open_list()
+    do('first', 'Properties')
+    text('Trackers', 'button').click()
+    area = shown('.tracker-list-edit textarea')
+    area.send_keys(Keys.CONTROL, Keys.END)
+    area.send_keys(Keys.ENTER, Keys.ENTER, 'http://added.e2e.test/announce')
+    find('.dialog-foot .primary').click()
+    urls = lambda: [t['url'] for t in api('torrents/trackers?hash=' + HASHES['first'])]
+    until('the tracker', lambda: 'http://added.e2e.test/announce' in urls())
+    area = shown('.tracker-list-edit textarea')
+    driver.save_screenshot(str(SHOTS / 'trackers.png'))
+    area.send_keys(Keys.CONTROL, 'a')
+    area.send_keys('http://tracker:6969/announce')
+    time.sleep(0.5)
+    find('.dialog-foot .primary').click()
+    until('it gone again', lambda: 'http://added.e2e.test/announce' not in urls())
+
+
+def server_settings():
+    driver.get('about:blank')
+    driver.get(f'{PAGE}/options.html#/downloads')
+    panel = text('Categories', 'h2').find_element(By.XPATH, './ancestor::section')
+    fields = panel.find_elements(By.CSS_SELECTOR, '.add-form:last-of-type input')[-2:]
+    fields[0].send_keys('made-here')
+    fields[1].send_keys('/downloads/made')
+    panel.find_elements(By.CSS_SELECTOR, 'button[type=submit]')[-1].click()
+    until('the category', lambda: api('torrents/categories').get('made-here', {}).get('savePath') == '/downloads/made')
+    before = api('app/preferences')
+    stopped = lambda prefs: prefs.get('add_stopped_enabled', prefs.get('start_paused_enabled'))
+    text('Start added torrents', 'label').click()
+    settings_save()
+    until('the switch', lambda: stopped(api('app/preferences')) != stopped(before))
+    text('Start added torrents', 'label').click()
+    settings_save()
+    until('it back', lambda: stopped(api('app/preferences')) == stopped(before))
+    driver.get('about:blank')
+    driver.get(f'{PAGE}/options.html#/speed')
+    toggle = until('the download limit', lambda: driver.find_elements(By.CSS_SELECTOR, 'input[role=switch]'))[0]
+    toggle.find_element(By.XPATH, './..').click()
+    field = until('its value', lambda: driver.find_elements(By.CSS_SELECTOR, '.panel input:not([type=checkbox])'))[0]
+    field.send_keys(Keys.CONTROL, 'a')
+    field.send_keys('5000')
+    settings_save()
+    until('the limit on the server', lambda: api('app/preferences')['dl_limit'] == 5000 * 1024)
+    driver.save_screenshot(str(SHOTS / 'speed.png'))
+    api('app/setPreferences', json=json.dumps({'dl_limit': 0}))
+
+
+def firefox_menu(target, label):
+    """Right-click in the page, then Firefox's own menu"""
+    ActionChains(driver).context_click(target).perform()
+    with driver.context('chrome'):
+        found = until(f'{label} in the menu', lambda: driver.execute_script('''
+          const menu = document.getElementById("contentAreaContextMenu");
+          if (menu.state !== "open") return null;
+          const items = [...menu.querySelectorAll("menuitem, menu")].filter(i => !i.hidden && /qbittorrent/i.test(i.id + (i.closest("menu") || {id: ""}).id));
+          const hit = items.find(i => i.localName === "menuitem" && i.label === arguments[0]) || items.find(i => i.label === arguments[0]);
+          if (!hit) return null;
+          const seen = items.map(i => i.localName + ":" + i.label).join(", ");
+          let entry = hit;
+          if (hit.localName === "menu") {
+            // Folders under it: the first one is not what is meant, the default is
+            entry = [...hit.querySelectorAll("menuitem")].find(i => i.label.startsWith("Default directory"));
+          }
+          entry.doCommand();
+          menu.hidePopup();
+          return seen''', label))
+    print('  menu:', found)
+
+
+def on_links():
+    driver.get('about:blank')
+    driver.get('http://127.0.0.1:9000/links.html')
+    return driver.current_window_handle
+
+
+def new_tab_of_addon(known):
+    handle = until('a tab of the add-on', lambda: next(iter(set(driver.window_handles) - known), None))
+    driver.switch_to.window(handle)
+    until('its page', lambda: driver.current_url.startswith(PAGE))
+
+
+def back_to(page):
+    driver.close()
+    driver.switch_to.window(page)
+
+
+def right_click():
+    page, known = on_links(), set(driver.window_handles)
+    firefox_menu(find('#ctx'), 'Add in qBittorrent')
+    entry = until('the link on the server', lambda: torrent('ctx'))
+    print('  category, tags:', entry['category'], entry['tags'])
+    assert entry['tags'] == 'from-rule', entry
+
+    firefox_menu(find('#empty'), 'Torrents on this page')
+    new_tab_of_addon(known)
+    rows = until('the links', lambda: driver.find_elements(By.CSS_SELECTOR, '.page-links li'))
+    assert len(rows) == 4, [r.text for r in rows]
+    back_to(page)
+
+    words = find('#words')
+    ActionChains(driver).double_click(words).perform()
+    driver.execute_script('getSelection().selectAllChildren(arguments[0])', words)
+    firefox_menu(words, 'Search torrents: “wanted words”')
+    new_tab_of_addon(known)
+    until('the words', lambda: find('.search-bar input').get_attribute('value') == 'wanted words')
+    until('results', lambda: driver.find_elements(By.CSS_SELECTOR, '.search-results tbody tr'), 60)
+    back_to(page)
+
+
+def press(*keys):
+    """Pressed in Firefox's window, as a hand would, whatever page is shown"""
+    with driver.context('chrome'):
+        chain = ActionChains(driver)
+        for key in keys[:-1]:
+            chain.key_down(key)
+        chain.send_keys(keys[-1])
+        for key in reversed(keys[:-1]):
+            chain.key_up(key)
+        chain.perform()
+
+
+def clipboard(value=None):
+    with driver.context('chrome'):
+        if value is not None:
+            driver.execute_script('Cc["@mozilla.org/widget/clipboardhelper;1"].getService(Ci.nsIClipboardHelper).copyString(arguments[0])', value)
+        return driver.execute_async_script('navigator.clipboard.readText().then(arguments[0], e => arguments[0]("ERROR " + e))')
+
+
+def shortcuts():
+    page, known = on_links(), set(driver.window_handles)
+    before = api('transfer/speedLimitsMode')
+    press(Keys.ALT, Keys.SHIFT, 'l')
+    until('the speed limits switched', lambda: api('transfer/speedLimitsMode') != before)
+    print('  Alt+Shift+L ok')
+
+    link = f"magnet:?xt=urn:btih:{'c' * 40}&dn=pasted"
+    print('  clipboard:', clipboard(link))
+    press(Keys.ALT, Keys.SHIFT, 'v')
+    new_tab_of_addon(known)
+    field = shown('input[name=url]')
+    time.sleep(1.5)
+    assert field.get_attribute('value') == '', 'not allowed to read the clipboard yet'
+    assert driver.switch_to.active_element == field
+    field.send_keys(Keys.CONTROL, 'v')
+    until('the pasted link', lambda: field.get_attribute('value') == link)
+    print('  Alt+Shift+V ok, pasted by hand')
+    back_to(page)
+
+    driver.get(f'{PAGE}/options.html#/shortcuts')
+    print('  keys shown:', [k.text for k in until('the keys', lambda: driver.find_elements(By.CSS_SELECTOR, 'kbd'))])
+    driver.save_screenshot(str(SHOTS / 'shortcuts.png'))
+    find('#clipboard-permission').find_element(By.XPATH, './..').click()
+    with driver.context('chrome'):
+        print('  Firefox asked:', until('the question', lambda: driver.execute_script('''
+          const note = document.querySelector("#notification-popup popupnotification");
+          if (!note || document.getElementById("notification-popup").state !== "open") return null;
+          const said = note.textContent.replace(/\\s+/g, " ").trim() || note.id;
+          note.button.click();
+          return said || "?"'''))[:200])
+    until('the switch on', lambda: find('#clipboard-permission').is_selected())
+    page, known = on_links(), set(driver.window_handles)
+    clipboard(link)
+    press(Keys.ALT, Keys.SHIFT, 'v')
+    new_tab_of_addon(known)
+    until('the link by itself', lambda: find('input[name=url]').get_attribute('value') == link)
+    print('  Alt+Shift+V ok, filled in by itself')
+    back_to(page)
+
+    press(Keys.ALT, Keys.SHIFT, 'q')
+    with driver.context('chrome'):
+        popup = until('the popup', lambda: driver.execute_script('''
+          const inner = [...document.querySelectorAll("browser.webextension-popup-browser")].find(b => b.currentURI.spec.startsWith("moz-extension"));
+          const panel = inner && inner.closest("panel");
+          return panel && panel.state === "open" ? inner.currentURI.spec + " " + inner.clientWidth + "x" + inner.clientHeight : null'''))
+        time.sleep(2)
+        driver.save_screenshot(str(SHOTS / 'popup.png'))
+        print('  Alt+Shift+Q ok:', popup)
+        driver.execute_script('for (const p of document.querySelectorAll("panel")) if (p.state === "open") p.hidePopup()')
+
+    is_open = lambda: driver.execute_script('return SidebarController.isOpen')
+    with driver.context('chrome'):
+        was = is_open()
+    press(Keys.ALT, Keys.SHIFT, 'b')
+    with driver.context('chrome'):
+        until('the sidebar toggled', lambda: is_open() != was)
+    press(Keys.ALT, Keys.SHIFT, 'b')
+    with driver.context('chrome'):
+        until('and back', lambda: is_open() == was)
+    print('  Alt+Shift+B ok')
+
+
+def ban_peer():
+    add_file('slow', savepath='/downloads', dlLimit='150000')
+    until('a peer', lambda: api('sync/torrentPeers?rid=0&hash=' + HASHES['slow']).get('peers'), 60)
+    open_list()
+    do('slow', 'Properties')
+    text('Peers', 'button').click()
+    button = until('the peer', lambda: driver.find_elements(By.CSS_SELECTOR, '.peer-ban'), 40)[0]
+    peer = button.find_element(By.XPATH, './..').text
+    print('  peer:', repr(peer))
+    button.click()
+    driver.save_screenshot(str(SHOTS / 'ban.png'))
+    assert not api('app/preferences')['banned_IPs'], 'banned before it was confirmed'
+    find('.peer-ban.asking').click()
+    banned = until('it banned', lambda: api('app/preferences')['banned_IPs'])
+    print('  banned:', banned)
+    assert banned in peer
+    text('Banned: ' + banned)
+    until('it gone', lambda: not api('sync/torrentPeers?rid=0&hash=' + HASHES['slow']).get('peers'))
+    api('app/setPreferences', json=json.dumps({'banned_IPs': ''}))
+
+
+def remove_for_good():
+    open_list()
+    do('slow', 'Remove And', 'Delete .torrent + Data')
+    text('Remove the torrent and its files')
+    until('checked', lambda: find('.dialog-foot .danger').is_enabled())
+    assert not driver.find_elements(By.CSS_SELECTOR, '.shared-files')
+    find('.dialog-foot .danger').click()
+    until('it gone', lambda: not torrent('slow'))
+    until('its data too', lambda: not (ROOT / 'downloads-a/slow/slow.bin').exists())
+    do('ctx', 'Remove')
+    find('.dialog-foot .danger').click()
+    until('it gone', lambda: not torrent('ctx'))
+    assert (ROOT / 'downloads-a/ctx').exists() or list((ROOT / 'downloads-a').rglob('clicked.bin')), 'its data stays'
+
+
+def tidy_search_and_rss():
+    open_list()
+    shown('.btn.search_torrents').click()
+    text('Search plugins', 'summary').click()
+    box = shown('.search-plugins li input')
+    box.click()
+    until('it off', lambda: not api('search/plugins')[0]['enabled'])
+    until('it can be pressed', lambda: find('.search-plugins li input').is_enabled())
+    find('.search-plugins li button').click()
+    until('it removed', lambda: not api('search/plugins'))
+    find('.dialog-close').click()
+    shown('.btn.rss').click()
+    text('Download Rules', 'button').click()
+    text('Edit', 'button').click()
+    name = shown('.rss-rule input')
+    name.send_keys(' 2')
+    find('.rss-rule button[type=submit]').click()
+    until('the rule renamed', lambda: list(api('rss/rules')) == ['From The Feed 2'])
+    assert api('rss/rules')['From The Feed 2']['mustContain'] == 'From The Feed'
+    for _ in range(2):
+        until('the button', lambda: find('.rss-rules li button:last-child').is_enabled())
+        find('.rss-rules li button:last-child').click()
+    until('the rule removed', lambda: not api('rss/rules'))
+    text('RSS feeds', 'button').click()
+    for _ in range(2):
+        until('the button', lambda: find('.rss-actions button:last-child').is_enabled())
+        find('.rss-actions button:last-child').click()
+    until('the feed removed', lambda: not api('rss/items'))
+
+
+def connect(address, login, password):
+    driver.get('about:blank')
+    driver.get(f'{PAGE}/options.html#/')
+    for css, value in (('input[aria-label="IP/Host"]', address), ('input[autocomplete=username], input[name=login]', login),
+                       ('input[type=password]', password)):
+        field = shown(css) if css.startswith('input[aria') or css.startswith('input[type') else text('Username', 'label').find_element(By.XPATH, './following::input[1]')
+        field.send_keys(Keys.CONTROL, 'a')
+        field.send_keys(Keys.DELETE)
+        if value:
+            field.send_keys(value)
+    ActionChains(driver).send_keys(Keys.TAB).perform()
+    settings_save()
+    until('Saved', lambda: driver.find_elements(By.XPATH, '//*[normalize-space(.)="Saved"]'))
+    ssl = driver.find_elements(By.CSS_SELECTOR, 'input[role=switch]')[0]
+    assert ssl.is_selected() == address.startswith('https'), 'the address says which'
+
+
+def https_behind_a_proxy():
+    """As on a NAS: https by name, a certificate of a private authority, nginx, then qBittorrent"""
+    pem = (ROOT / 'tls/ca.crt').read_text()
+    body = ''.join(line for line in pem.splitlines() if '-----' not in line)
+    with driver.context('chrome'):
+        driver.execute_script('Cc["@mozilla.org/security/x509certdb;1"].getService(Ci.nsIX509CertDB).addCertFromBase64(arguments[0], "CT,,")', body)
+    https = 'https://qbt.e2e.test:8443'
+    connect(https, 'admin', 'e2e-password')
+    open_list()
+    driver.save_screenshot(str(SHOTS / 'https.png'))
+    print('  username and password ok')
+    do('first', 'Stop')
+    is_now('stopped', 'first', lambda t: t['state'] in ('stoppedUP', 'pausedUP'))
+    do('first', 'Start')
+    if API >= (2, 14, 1):
+        key = api('app/rotateAPIKey', _='')['apiKey']
+        with driver.context('chrome'):
+            driver.execute_script('Services.cookies.removeAll()')
+        connect(https, '', key)
+        open_list()
+        do('first', 'Stop')
+        is_now('stopped with the key', 'first', lambda t: t['state'] in ('stoppedUP', 'pausedUP'))
+        do('first', 'Start')
+        with driver.context('chrome'):
+            cookies = driver.execute_script('return Services.cookies.cookies.filter(c => c.host.includes("qbt.e2e.test")).map(c => c.name)')
+        print('  API key ok, cookies kept:', cookies)
+        connect(https, '', 'qbt_wrong')
+        driver.get('about:blank')
+        driver.get(f'{PAGE}/index.html')
+        until('a wrong key refused', lambda: not driver.find_elements(By.XPATH, '//*[text()="first"]'))
+    connect(SERVER, 'admin', 'e2e-password')
+    open_list()
+
+
+def remove_server():
+    driver.get('about:blank')
+    driver.get(f'{PAGE}/options.html#/')
+    row = until('the other server', lambda: find('form[aria-label=Seeder]'))
+    row.find_element(By.CSS_SELECTOR, 'button.tool').click()
+    text('Really remove?', 'button').click()
+    until('one left', lambda: not driver.find_elements(By.CSS_SELECTOR, 'form[aria-label=Seeder]'))
+    open_list()
+    assert not driver.find_elements(By.CSS_SELECTOR, '.server-select')
+
+
+def backup():
+    driver.get('about:blank')
+    driver.get(f'{PAGE}/options.html#/backup')
+    areas = until('the texts', lambda: driver.find_elements(By.CSS_SELECTOR, 'textarea'))
+    saved = until('the settings', lambda: areas[0].get_attribute('value'))
+    data = json.loads(saved)
+    print('  keys:', len(data), 'rules:', data.get('addRules'))
+    assert data['addRules'][0]['site'] == 'tracker'
+    data.update(theme='dark', layout='modern')
+    driver.execute_script('''Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(arguments[0], arguments[1]);
+      arguments[0].dispatchEvent(new Event("input", {bubbles: true}))''', areas[1], json.dumps(data))
+    text('Restore', 'button').click()
+    for _ in range(3):
+        try:
+            alert = driver.switch_to.alert
+            print('  asked:', alert.text[:120])
+            alert.accept()
+            time.sleep(0.5)
+        except Exception:
+            break
+    open_list()
+    assert driver.find_elements(By.CSS_SELECTOR, '.torrent-card')
+    driver.save_screenshot(str(SHOTS / 'dark.png'))
+
+
 STEPS = [first_run, magnet_registered, magnet_to_window, list_shows_it, share_limit, global_share_limit,
-         add_rule, magnet_at_once, rule_was_followed, filters, shared_files, page_torrents, search, rss,
-         save_file_and_comment, peers, speed_shortcut, sidebar, two_servers, languages]
+         add_rule, magnet_at_once, rule_was_followed, filters, shared_files, upload_file, start_and_stop,
+         its_settings, its_files, its_trackers, server_settings, page_torrents, search, rss, right_click,
+         save_file_and_comment, peers, ban_peer, remove_for_good, tidy_search_and_rss, speed_shortcut, sidebar,
+         shortcuts, two_servers, https_behind_a_proxy, remove_server, backup, languages]
 
 (ROOT / 'www').mkdir(exist_ok=True)
 (ROOT / 'www/links.html').write_text('<title>links</title>' + ''.join(
     f'<p><a id="{n}" href="magnet:?xt=urn:btih:{HASHES[n]}&dn={n}&tr={urllib.parse.quote("http://tracker:6969/announce", safe="")}">{n}</a></p>'
-    for n in ('first', 'second')) + '<p><b>Third one, in a list</b></p><ul><li><a href="/live-two.torrent" title="Third one">dl</a></li></ul>')
+    for n in ('first', 'second', 'ctx')) + '<p id="words">wanted words</p><p id="empty" style="height:60px"></p><p><b>Third one, in a list</b></p><ul><li><a href="/live-two.torrent" title="Third one">dl</a></li></ul>')
 (ROOT / 'www/live-two.torrent').write_bytes((ROOT / 'live-two.torrent').read_bytes())
 web = http.server.ThreadingHTTPServer(('127.0.0.1', 9000), functools.partial(
     http.server.SimpleHTTPRequestHandler, directory=str(ROOT / 'www')))
@@ -492,6 +952,8 @@ threading.Thread(target=web.serve_forever, daemon=True).start()
 
 print('login', api('auth/login', username='admin', password='e2e-password'))
 cookie = next(iter(jar))
+API = tuple(int(n) for n in api('app/webapiVersion').split('.')) if isinstance(api('app/webapiVersion'), str) else (int(api('app/webapiVersion')),)
+print('Web API', API)
 driver.install_addon(sys.argv[1], temporary=True)
 time.sleep(2)
 failed = []

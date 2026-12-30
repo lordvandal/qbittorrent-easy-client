@@ -175,6 +175,7 @@ const BackupPanels = () => {
         webPathname: '',
         login: '',
         authenticationRequired: true,
+        servers: [],
       });
       const changes = getConnectionChanges(clean, current);
       if (changes.length && !window.confirm(msg('restoreConnectionChanged', changes.join(', ')))) {

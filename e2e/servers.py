@@ -103,6 +103,38 @@ def docker(*args):
     subprocess.run(['docker', *args], check=True)
 
 
+PROXY = """server {
+  listen 443 ssl;
+  ssl_certificate /tls/site.crt;
+  ssl_certificate_key /tls/site.key;
+  location / {
+    proxy_pass http://qbt-a:8080;
+    proxy_http_version 1.1;
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+"""
+
+
+def https_proxy():
+    """nginx before `a`, as a NAS sets it up, with a certificate of our own authority"""
+    tls = ROOT / 'tls'
+    tls.mkdir()
+    openssl = lambda *args: subprocess.run(['openssl', *args], check=True, cwd=tls, capture_output=True)
+    openssl('req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '30', '-keyout', 'ca.key', '-out', 'ca.crt',
+            '-subj', '/CN=E2E authority', '-addext', 'keyUsage=critical,keyCertSign,cRLSign')
+    openssl('req', '-newkey', 'rsa:2048', '-nodes', '-keyout', 'site.key', '-out', 'site.csr', '-subj', '/CN=qbt.e2e.test')
+    (tls / 'site.ext').write_text('subjectAltName=DNS:qbt.e2e.test\nextendedKeyUsage=serverAuth\nbasicConstraints=CA:FALSE\n')
+    openssl('x509', '-req', '-in', 'site.csr', '-CA', 'ca.crt', '-CAkey', 'ca.key', '-CAcreateserial', '-days', '30',
+            '-extfile', 'site.ext', '-out', 'site.crt')
+    (tls / 'default.conf').write_text(PROXY)
+    docker('run', '-d', '--name', 'proxy', '--network', 'e2e', '-p', '8443:443', '-v', f'{tls}:/tls:ro',
+           '-v', f'{tls}/default.conf:/etc/nginx/conf.d/default.conf:ro', 'nginx:alpine')
+
+
 def main():
     big = [('film.bin', 3_000_000), ('Subs/English.srt', 40_000), ('readme.txt', 500)]
     (ROOT / 'site').mkdir(parents=True)
@@ -112,6 +144,9 @@ def main():
     hashes['from-feed'] = torrent('from-feed', [('episode.bin', 90_000)])
     hashes['gone'] = torrent('gone', [('old.bin', 90_000)], 'http://tracker:6969/gone/announce')
     hashes['second-twin'] = torrent('second-twin', big, 'http://other-tracker:6969/announce', twin_of='second')
+    hashes['ctx'] = torrent('ctx', [('clicked.bin', 200_000)])
+    hashes['file'] = torrent('file', [('chosen.bin', 200_000)])
+    hashes['slow'] = torrent('slow', [('slow.bin', 40_000_000)])
     (ROOT / 'hashes.json').write_text(json.dumps(hashes))
     config('a', 8080, '')
     config('b', 8081, 'WebUI\\AuthSubnetWhitelistEnabled=true\nWebUI\\AuthSubnetWhitelist=0.0.0.0/0')
@@ -125,6 +160,7 @@ def main():
         docker('run', '-d', '--name', f'qbt-{name}', '--network', 'e2e', '-p', f'{port}:{port}', '-e', f'PUID={os.getuid()}',
                '-e', f'PGID={os.getgid()}', '-e', f'WEBUI_PORT={port}', '-v', f'{ROOT / name}:/config',
                '-v', f'{ROOT}/downloads-{name}:/downloads', '-v', f'{ROOT}/data:/data', IMAGE)
+    https_proxy()
     for port in (8080, 8081):
         for _ in range(60):
             try:
@@ -136,7 +172,7 @@ def main():
             raise SystemExit(f'no answer on {port}')
     call = lambda path: urllib.request.urlopen(f'http://127.0.0.1:8081/api/v2/{path}').read().decode()
     print('qBittorrent', call('app/version'), 'Web API', call('app/webapiVersion'))
-    for name in ('first', 'second'):
+    for name in ('first', 'second', 'ctx', 'file', 'slow'):
         subprocess.run(['curl', '-fsS', '-F', f'torrents=@{ROOT}/{name}.torrent', '-F', 'savepath=/data',
                         '-F', 'stopped=false', 'http://127.0.0.1:8081/api/v2/torrents/add'], check=True)
     time.sleep(8)
