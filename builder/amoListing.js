@@ -130,21 +130,16 @@ async function main() {
   const current = wanted.map((caption) =>
     previews.filter((preview) => captionOf(preview) === caption).pop()
   );
-  const upToDate = current.every(Boolean);
+  const upToDate = process.argv.includes('--keep-screenshots') || current.every(Boolean);
   const old = previews
-    .filter((preview) => !upToDate || !current.includes(preview))
+    .filter((preview) => !upToDate || (current.every(Boolean) && !current.includes(preview)))
     .map((preview) => preview.id);
   let position = 0;
   for (const shot of upToDate ? [] : listing.screenshots) {
     const form = new FormData();
     form.append('image', file(shot.file), shot.file);
     form.append('position', String(position));
-    const created = await api('POST', `/addons/addon/${ADDON}/previews/`, form);
-    if (created.id) {
-      await api('PATCH', `/addons/addon/${ADDON}/previews/${created.id}/`, {
-        caption: { [LOCALE]: shot.caption },
-      });
-    }
+    await api('POST', `/addons/addon/${ADDON}/previews/`, form);
     position += 1;
     await wait(1500);
   }
@@ -152,6 +147,30 @@ async function main() {
   for (const id of old) {
     await api('DELETE', `/addons/addon/${ADDON}/previews/${id}/`);
     await wait(1500);
+  }
+
+  // Captions last: AMO resizes a new screenshot after answering, and a
+  // caption set before that is lost. Set, then check, a few times
+  if (!dryRun) {
+    for (let round = 1; round <= 4; round++) {
+      await wait(20000);
+      const now = await api('GET', `/addons/addon/${ADDON}/`);
+      const shown = [...(now.previews ?? [])].sort((a, b) => a.position - b.position);
+      const missing = shown
+        .map((preview, index) => ({ preview, caption: wanted[index] }))
+        .filter(({ preview, caption }) => caption && captionOf(preview) !== caption);
+      if (!missing.length) {
+        console.log('captions in place');
+        break;
+      }
+      if (round === 4) throw new Error(`${missing.length} captions did not stay`);
+      for (const { preview, caption } of missing) {
+        await api('PATCH', `/addons/addon/${ADDON}/previews/${preview.id}/`, {
+          caption: { [LOCALE]: caption },
+        });
+        await wait(1500);
+      }
+    }
   }
 
   // Release notes of the version just uploaded: it may take a moment to appear

@@ -10,6 +10,11 @@ on:
         description: 'Version whose release notes to set (empty: none)'
         required: false
         type: string
+      keep_screenshots:
+        description: 'Keep the screenshots on AMO (only set the captions)'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -34,4 +39,7 @@ jobs:
           AMO_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
           AMO_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
           VERSION: ${{ inputs.version }}
-        run: node builder/amoListing.js ${VERSION:+--version "$VERSION"}
+          KEEP: ${{ inputs.keep_screenshots }}
+        run: >-
+          node builder/amoListing.js ${VERSION:+--version "$VERSION"}
+          $( [ "$KEEP" = true ] && echo --keep-screenshots )
