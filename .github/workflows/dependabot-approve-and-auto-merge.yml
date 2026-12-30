@@ -1,7 +1,9 @@
 name: Dependabot Pull Request Approve and Merge
 
-# Runs with write access and never checks out the pull request's code
-on: pull_request_target
+# Not pull_request_target: since December 2, 2026 GitHub blocks it in public
+# repositories. On Dependabot's own branches pull_request gets the write access
+# asked for below, and nothing here checks out or runs the update's code.
+on: pull_request
 
 permissions:
   pull-requests: write
