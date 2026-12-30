@@ -9,9 +9,9 @@ interface SearchPluginsProps {
   open: boolean;
 }
 
-/** qBittorrent installs in the background and says nothing: looked at again */
-const INSTALL_CHECKS = 5;
-const INSTALL_DELAY = 1500;
+/** Updates come one by one, some time after qBittorrent said yes */
+const UPDATE_CHECKS = 5;
+const UPDATE_DELAY = 1500;
 
 /** The search plugins of the server: turned on or off, installed, removed */
 const SearchPlugins = ({ plugins, onChange, open }: SearchPluginsProps) => {
@@ -28,7 +28,7 @@ const SearchPlugins = ({ plugins, onChange, open }: SearchPluginsProps) => {
     try {
       await qbRequest('searchPluginChange', args);
       for (let check = 0; check < checks; check++) {
-        if (checks > 1) await new Promise((resolve) => setTimeout(resolve, INSTALL_DELAY));
+        if (checks > 1) await new Promise((resolve) => setTimeout(resolve, UPDATE_DELAY));
         await onChange();
       }
     } catch (err) {
@@ -42,8 +42,7 @@ const SearchPlugins = ({ plugins, onChange, open }: SearchPluginsProps) => {
     e.preventDefault();
     const name = address.trim();
     if (!name) return;
-    setAddress('');
-    void change({ change: 'install', name }, INSTALL_CHECKS);
+    void change({ change: 'install', name });
   };
 
   return (
@@ -100,7 +99,7 @@ const SearchPlugins = ({ plugins, onChange, open }: SearchPluginsProps) => {
           <button
             type="button"
             disabled={busy}
-            onClick={() => change({ change: 'update' }, INSTALL_CHECKS)}
+            onClick={() => change({ change: 'update' }, UPDATE_CHECKS)}
           >
             {getMessage('update')}
           </button>

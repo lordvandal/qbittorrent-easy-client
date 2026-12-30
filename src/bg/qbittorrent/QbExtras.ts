@@ -1,6 +1,7 @@
 import type QbittorrentTransport from './QbittorrentTransport';
 import type { QbFile, QbTorrent } from './mapping';
 import { arrayBufferToBase64 } from '../../tools/binaryConversion';
+import { getMessage } from '../../tools/i18n';
 import type {
   QbRequest,
   QbRequestKind,
@@ -43,6 +44,10 @@ const RESULTS_PER_READ = 500;
 
 /** Torrents whose files are compared one by one before a removal, at most */
 const MAX_COMPARED = 60;
+
+/** How long a plugin is waited for after qBittorrent was told to install it */
+const INSTALL_CHECKS = 10;
+const INSTALL_DELAY = 1000;
 
 const text = (value: unknown): string => (typeof value === 'string' ? value : '');
 const texts = (value: unknown): string[] =>
@@ -188,7 +193,7 @@ export default class QbExtras {
       }));
     },
     searchPluginChange: async ({ change, name = '' }) => {
-      if (change === 'install') await this.post('search/installPlugin', { sources: name });
+      if (change === 'install') await this.installPlugin(name);
       else if (change === 'remove') await this.post('search/uninstallPlugin', { names: name });
       else if (change === 'update') await this.post('search/updatePlugins', {});
       else {
@@ -272,6 +277,34 @@ export default class QbExtras {
     },
     sharedFiles: ({ ids }) => this.sharedFiles(ids),
   };
+
+  /**
+   * qBittorrent fetches and tries a plugin after it has answered, and tells
+   * nobody how that went: the list of plugins does, or else its log.
+   */
+  private async installPlugin(source: string): Promise<void> {
+    const list = async () =>
+      (await this.transport.callJson<RawPlugin[]>('search/plugins'))
+        .map(({ name, version }) => `${name} ${version}`)
+        .join('\n');
+    const log = (after: number) =>
+      this.transport
+        .callJson<{ id: number; message: string }[]>('log/main', {
+          query: { last_known_id: String(after) },
+        })
+        .catch(() => []);
+    const before = await list();
+    const lastId = (await log(-1)).pop()?.id ?? -1;
+    await this.post('search/installPlugin', { sources: source });
+    for (let check = 0; check < INSTALL_CHECKS; check++) {
+      await new Promise((resolve) => setTimeout(resolve, INSTALL_DELAY));
+      if ((await list()) !== before) return;
+    }
+    const said = (await log(lastId)).filter(({ message }) => /plugin|python|nova/i.test(message));
+    throw new Error(
+      [getMessage('searchNotInstalled'), ...said.map(({ message }) => message)].join('\n')
+    );
+  }
 
   /**
    * The torrents, other than these, that seed files these would take with

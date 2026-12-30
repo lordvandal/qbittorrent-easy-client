@@ -2168,5 +2168,8 @@
   },
   "clipboardAllowHint": {
     "message": "Ekleme penceresi panodan kendiliğinden doldurulur. Bu olmadan boş açılır ve bağlantıyı siz yapıştırırsınız."
+  },
+  "searchNotInstalled": {
+    "message": "Eklenti yüklenmedi. Adresini, sunucunun ona erişebildiğini ve Python bulunduğunu denetleyin."
   }
 }

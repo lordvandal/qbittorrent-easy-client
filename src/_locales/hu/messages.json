@@ -2168,5 +2168,8 @@
   },
   "clipboardAllowHint": {
     "message": "A hozzáadási ablak magától kitölti a hivatkozást a vágólapról. Enélkül üresen nyílik meg, és te illeszted be."
+  },
+  "searchNotInstalled": {
+    "message": "A modul nem települt. Ellenőrizd a címét, és hogy a szerver eléri-e, illetve van-e rajta Python."
   }
 }

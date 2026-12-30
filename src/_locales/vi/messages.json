@@ -2168,5 +2168,8 @@
   },
   "clipboardAllowHint": {
     "message": "Cửa sổ thêm tự điền từ bảng nhớ tạm. Nếu không, nó mở trống và bạn dán liên kết."
+  },
+  "searchNotInstalled": {
+    "message": "Plugin chưa được cài đặt. Hãy kiểm tra địa chỉ, và máy chủ có truy cập được và có Python không."
   }
 }

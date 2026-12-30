@@ -2168,5 +2168,8 @@
   },
   "clipboardAllowHint": {
     "message": "The add window fills itself in from the clipboard. Without this, it opens empty and you paste the link."
+  },
+  "searchNotInstalled": {
+    "message": "The plugin was not installed. Check its address, and that the server can reach it and has Python."
   }
 }

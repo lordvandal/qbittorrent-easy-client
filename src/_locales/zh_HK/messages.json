@@ -2168,5 +2168,8 @@
   },
   "clipboardAllowHint": {
     "message": "新增視窗會自動從剪貼簿填入。否則視窗開啟時為空，由您貼上連結。"
+  },
+  "searchNotInstalled": {
+    "message": "外掛程式未安裝。請檢查其位址，以及伺服器能否存取該位址並已安裝 Python。"
   }
 }

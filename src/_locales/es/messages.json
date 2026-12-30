@@ -2187,5 +2187,8 @@
   },
   "clipboardAllowHint": {
     "message": "La ventana de añadir se rellena sola desde el portapapeles. Sin esto se abre vacía y pegas tú el enlace."
+  },
+  "searchNotInstalled": {
+    "message": "El complemento no se instaló. Comprueba su dirección y que el servidor pueda acceder a ella y tenga Python."
   }
 }

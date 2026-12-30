@@ -2168,5 +2168,8 @@
   },
   "clipboardAllowHint": {
     "message": "Het toevoegvenster vult zichzelf in vanaf het klembord. Zonder dit opent het leeg en plak je de link zelf."
+  },
+  "searchNotInstalled": {
+    "message": "De plug-in is niet geïnstalleerd. Controleer het adres, en of de server het kan bereiken en Python heeft."
   }
 }

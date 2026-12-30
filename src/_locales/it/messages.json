@@ -2168,5 +2168,8 @@
   },
   "clipboardAllowHint": {
     "message": "La finestra di aggiunta si compila da sola dagli appunti. Senza, si apre vuota e incolli tu il collegamento."
+  },
+  "searchNotInstalled": {
+    "message": "Il plugin non è stato installato. Controlla l’indirizzo e che il server possa raggiungerlo e abbia Python."
   }
 }

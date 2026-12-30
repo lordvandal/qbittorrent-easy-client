@@ -2168,5 +2168,8 @@
   },
   "clipboardAllowHint": {
     "message": "A janela de adicionar preenche-se sozinha a partir da área de transferência. Sem isto, abre vazia e o utilizador cola a ligação."
+  },
+  "searchNotInstalled": {
+    "message": "O plugin não foi instalado. Verifique o endereço e se o servidor consegue aceder-lhe e tem Python."
   }
 }

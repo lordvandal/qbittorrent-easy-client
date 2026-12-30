@@ -328,7 +328,8 @@ def page_torrents():
     driver.get(f'{PAGE}/index.html')
     text('first')
     tab = driver.execute_async_script("""const done = arguments[0], w = window.wrappedJSObject || window;
-      w.chrome.tabs.query({}, w.Function('done', 'return tabs => done(tabs.find(t => /links/.test(t.url)).id)')(done))""")
+      const found = tabs => done(tabs.find(t => /links/.test(t.url)).id);
+      w.chrome.tabs.query(cloneInto({}, w), exportFunction(found, w))""")
     driver.get(f'{PAGE}/index.html?page={tab}')
     text('Torrents on this page', 'h2')
     rows = until('the links', lambda: driver.find_elements(By.CSS_SELECTOR, '.page-links li'))
@@ -348,7 +349,8 @@ def search():
     text("There aren't any search plugins installed.")
     find('.search-plugins form input').send_keys('http://tracker:6969/files/e2efake.py')
     text('Install', 'button').click()
-    until('the plugin', lambda: 'E2E engine' in find('.search-plugins').text, 40)
+    driver.save_screenshot(str(SHOTS / 'plugins.png'))
+    until('the plugin', lambda: any(o.text == 'E2E engine' for o in driver.find_elements(By.CSS_SELECTOR, '.search-bar option')), 40)
     find('.search-bar button[type=submit]').click()
     rows = until('the results', lambda: driver.find_elements(By.CSS_SELECTOR, '.search-results tbody tr'), 60)
     print('  results:', [r.text for r in rows])

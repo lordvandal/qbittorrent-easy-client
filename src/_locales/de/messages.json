@@ -2168,5 +2168,8 @@
   },
   "clipboardAllowHint": {
     "message": "Das Hinzufügen-Fenster füllt sich selbst aus der Zwischenablage. Ohne dies öffnet es sich leer und Sie fügen den Link ein."
+  },
+  "searchNotInstalled": {
+    "message": "Das Plugin wurde nicht installiert. Prüfen Sie die Adresse und ob der Server sie erreicht und Python hat."
   }
 }

@@ -2168,5 +2168,8 @@
   },
   "clipboardAllowHint": {
     "message": "Vinduet for å legge til fylles ut av seg selv fra utklippstavlen. Uten dette åpnes det tomt, og du limer inn lenken."
+  },
+  "searchNotInstalled": {
+    "message": "Programtillegget ble ikke installert. Kontroller adressen, og at tjeneren kan nå den og har Python."
   }
 }

@@ -2168,5 +2168,8 @@
   },
   "clipboardAllowHint": {
     "message": "Fereastra de adăugare preia singură linkul din clipboard. Fără asta se deschide goală și lipești tu linkul."
+  },
+  "searchNotInstalled": {
+    "message": "Modulul nu a fost instalat. Verifică adresa și dacă serverul o poate accesa și are Python."
   }
 }

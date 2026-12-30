@@ -2187,5 +2187,8 @@
   },
   "clipboardAllowHint": {
     "message": "La fenêtre d’ajout se remplit seule depuis le presse-papiers. Sans cela, elle s’ouvre vide et vous collez le lien."
+  },
+  "searchNotInstalled": {
+    "message": "Le greffon n’a pas été installé. Vérifiez son adresse, et que le serveur peut y accéder et dispose de Python."
   }
 }

@@ -2168,5 +2168,8 @@
   },
   "clipboardAllowHint": {
     "message": "Tilføjelsesvinduet udfyldes selv fra udklipsholderen. Uden dette åbner det tomt, og du indsætter linket."
+  },
+  "searchNotInstalled": {
+    "message": "Udvidelsen blev ikke installeret. Kontrollér adressen, og at serveren kan nå den og har Python."
   }
 }

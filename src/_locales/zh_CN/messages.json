@@ -2187,5 +2187,8 @@
   },
   "clipboardAllowHint": {
     "message": "添加窗口会自动从剪贴板填入。否则窗口打开时为空，由您粘贴链接。"
+  },
+  "searchNotInstalled": {
+    "message": "插件未安装。请检查其地址，以及服务器能否访问该地址并已安装 Python。"
   }
 }

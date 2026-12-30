@@ -2168,5 +2168,8 @@
   },
   "clipboardAllowHint": {
     "message": "Okno dodawania samo wypełnia się ze schowka. Bez tego otwiera się puste i wklejasz odnośnik."
+  },
+  "searchNotInstalled": {
+    "message": "Wtyczka nie została zainstalowana. Sprawdź jej adres oraz czy serwer ma do niego dostęp i ma Pythona."
   }
 }

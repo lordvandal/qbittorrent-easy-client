@@ -2168,5 +2168,8 @@
   },
   "clipboardAllowHint": {
     "message": "Okno pro přidání se vyplní samo ze schránky. Bez toho se otevře prázdné a odkaz vložíte vy."
+  },
+  "searchNotInstalled": {
+    "message": "Zásuvný modul se nenainstaloval. Zkontrolujte jeho adresu a zda na ni server dosáhne a má Python."
   }
 }

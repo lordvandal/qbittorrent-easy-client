@@ -2168,5 +2168,8 @@
   },
   "clipboardAllowHint": {
     "message": "Fönstret för att lägga till fylls i av sig självt från urklipp. Utan detta öppnas det tomt och du klistrar in länken."
+  },
+  "searchNotInstalled": {
+    "message": "Insticksmodulen installerades inte. Kontrollera adressen, och att servern når den och har Python."
   }
 }

@@ -2168,5 +2168,8 @@
   },
   "clipboardAllowHint": {
     "message": "Jendela penambahan terisi sendiri dari papan klip. Tanpa ini, jendela terbuka kosong dan Anda menempelkan tautannya."
+  },
+  "searchNotInstalled": {
+    "message": "Plugin tidak terpasang. Periksa alamatnya, dan pastikan server dapat menjangkaunya serta memiliki Python."
   }
 }
