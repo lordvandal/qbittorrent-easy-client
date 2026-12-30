@@ -82,7 +82,7 @@ def main():
     docker('run', '-d', '--name', 'tracker', '--network', 'e2e', '-v', f'{here}/tracker.py:/tracker.py:ro',
            'python:3-alpine', 'python', '/tracker.py')
     for name, port in (('a', 8080), ('b', 8081)):
-        docker('run', '-d', '--name', name, '--network', 'e2e', '-p', f'{port}:8080', '-e', f'PUID={os.getuid()}',
+        docker('run', '-d', '--name', f'qbt-{name}', '--network', 'e2e', '-p', f'{port}:8080', '-e', f'PUID={os.getuid()}',
                '-e', f'PGID={os.getgid()}', '-e', 'WEBUI_PORT=8080', '-v', f'{ROOT / name}:/config',
                *(['-v', f'{ROOT}/data:/data'] if name == 'b' else []), IMAGE)
     for port in (8080, 8081):

@@ -49,14 +49,15 @@ def until(what, check, seconds=30):
 # --- the browser
 options = webdriver.FirefoxOptions()
 options.add_argument('-headless')
-options.add_argument('-remote-allow-system-access')
 options.add_argument('--width=1280')
 options.add_argument('--height=900')
 options.set_preference('extensions.webextensions.uuids', json.dumps({ADDON: UUID}))
 options.set_preference('intl.locale.requested', 'en-US')
 # Firefox's own "allow this site to open magnet links" question
 options.set_preference('security.external_protocol_requires_permission', False)
-driver = webdriver.Firefox(options=options)
+# Lets the test read and set Firefox's own choice of application for magnets
+service = webdriver.FirefoxService(service_args=['--allow-system-access'])
+driver = webdriver.Firefox(options=options, service=service)
 print('Firefox', driver.capabilities['browserVersion'])
 
 find = lambda css: driver.find_element(By.CSS_SELECTOR, css)

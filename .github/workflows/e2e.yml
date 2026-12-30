@@ -54,7 +54,7 @@ jobs:
 
       - name: Server logs
         if: failure()
-        run: docker logs a | tail -40; docker logs b | tail -40
+        run: docker logs qbt-a | tail -40; docker logs qbt-b | tail -40
 
       - name: Keep the screenshots
         if: ${{ !cancelled() }}
