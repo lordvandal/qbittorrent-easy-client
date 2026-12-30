@@ -108,9 +108,16 @@ async function main() {
   if (listing.summary.length > 250) throw new Error('the summary is over 250 characters');
 
   // Texts
+  // Texts: English, then the other languages (a summary in every language
+  // AMO shows; a description where there is one, English elsewhere)
+  const summaries = listing.summaryTranslations ?? {};
+  const descriptions = listing.descriptionTranslations ?? {};
+  for (const [locale, text] of Object.entries(summaries)) {
+    if (text.length > 250) throw new Error(`the ${locale} summary is over 250 characters`);
+  }
   await api('PATCH', `/addons/addon/${ADDON}/`, {
-    summary: { [LOCALE]: listing.summary },
-    description: { [LOCALE]: listing.description },
+    summary: { [LOCALE]: listing.summary, ...summaries },
+    description: { [LOCALE]: listing.description, ...descriptions },
   });
 
   // Icon: multipart, on its own

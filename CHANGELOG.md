@@ -1,5 +1,11 @@
 # Changes
 
+## Unreleased
+
+- States in their own colours, in the list (both layouts) and in the details window: seeding is bright green
+  and finished a muted grey-green, downloading is blue, stalled a paler blue, checking and moving amber, stopped
+  and queued grey, errors red. Seeding and finished, and downloading and stopped, looked the same before.
+
 ## 0.3.0
 
 Closer to qBittorrent itself:

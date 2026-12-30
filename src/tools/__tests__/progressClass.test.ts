@@ -16,11 +16,21 @@ describe('progressClass', () => {
 
   it('tells seeding, complete and in progress apart', () => {
     expect(progressClass(torrent({ isSeeding: true, isCompleted: true }))).toBe('seeding');
-    expect(progressClass(torrent({ isCompleted: true }))).toBe('complete');
+    expect(progressClass(torrent({ isCompleted: true, isStopped: true }))).toBe('complete');
     expect(progressClass(torrent())).toBe('downloading');
   });
 
   it('does not call a torrent complete while it is being checked', () => {
-    expect(progressClass(torrent({ isCompleted: true, isChecking: true }))).toBe('downloading');
+    expect(progressClass(torrent({ isCompleted: true, isChecking: true }))).toBe('checking');
+    expect(progressClass(torrent({ isQueuedToCheckFiles: true }))).toBe('checking');
+    expect(progressClass(torrent({ qbState: 'checkingResumeData' }))).toBe('checking');
+  });
+
+  it('gives each state that looks alike its own class', () => {
+    expect(progressClass(torrent({ isStopped: true }))).toBe('stopped');
+    expect(progressClass(torrent({ isQueuedToDownload: true }))).toBe('queued');
+    expect(progressClass(torrent({ isQueuedToSeed: true, isCompleted: true }))).toBe('queued');
+    expect(progressClass(torrent({ isStalled: true }))).toBe('stalled');
+    expect(progressClass(torrent({ qbState: 'moving', isCompleted: true }))).toBe('moving');
   });
 });

@@ -165,26 +165,10 @@
     }
   }
 
-  &.seeding,
-  &.complete {
-    .bar div {
-      background: #2f9e57;
-    }
+  @include torrent-state-colors('.bar div', '.state');
 
-    .state {
-      color: var(--success-color);
-    }
-  }
-
-  &.error {
-    .bar div {
-      background: #d6473d;
-    }
-
-    .state {
-      color: var(--error-color);
-      font-weight: 600;
-    }
+  &.error .state {
+    font-weight: 600;
   }
 
   .toggle {

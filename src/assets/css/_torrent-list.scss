@@ -127,6 +127,13 @@ div.torrent-list-layer table {
     @include text-ellipsis;
     text-align: center;
 
+    // The state in its colour, as in the modern list
+    @each $state, $tone in $torrent-states {
+      &.state-#{$state} {
+        color: var(--state-#{$tone}-text);
+      }
+    }
+
     .error_icon {
       width: 16px;
       height: 16px;

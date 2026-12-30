@@ -179,3 +179,33 @@
     opacity: 0.5;
   }
 }
+
+// A torrent's state class (tools/progressClass) as the colour of its bar and,
+// when given, of its state text
+$torrent-states: (
+  'downloading': 'download',
+  'stalled': 'stalled',
+  'seeding': 'seed',
+  'complete': 'done',
+  'checking': 'work',
+  'moving': 'work',
+  'queued': 'idle',
+  'stopped': 'idle',
+  'error': 'error',
+);
+
+@mixin torrent-state-colors($bar, $text: null) {
+  @each $state, $tone in $torrent-states {
+    &.#{$state} {
+      #{$bar} {
+        background: var(--state-#{$tone}-bar);
+      }
+
+      @if $text {
+        #{$text} {
+          color: var(--state-#{$tone}-text);
+        }
+      }
+    }
+  }
+}

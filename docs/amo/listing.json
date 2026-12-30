@@ -3,12 +3,58 @@
   "description": "A full client for the qBittorrent Web UI in a popup or a tab, ported from Transmission Easy Client.\n\n**Follow your downloads**: progress, speeds, ratio, time left, availability and qBittorrent's own states (stalled, forced, moving, checking, missing files). Filter by state, by category and by tag; search and sort on any column. The list follows qBittorrent's incremental sync, so only what changed travels. A notification when a download completes, and when disk space runs low.\n\n**Add torrents**: right-click a link, a magnet or a download button; paste several links at once; drop .torrent files on the popup. Choose the folder, the category, tags, start stopped, content layout, skip hash check, sequential download, first and last pieces first, add to top of queue. Sites that need an account work, with your session.\n\n**Manage a torrent**: start, stop, force start, recheck, reannounce, move, rename, set its category and tags, remove with or without the data. Switch sequential download, first and last pieces first, automatic torrent management and super seeding. Its files in their folders, with include, exclude and priority. Its peers and trackers, and edit the tracker list. Its own speed limits and its three share limits: ratio, seeding time, inactive seeding time.\n\n**Control the server**: speed limits in one click, alternative limits, and the main settings: folders, adding defaults, queue, connections, ports, IP filter, share limits and what happens at them, scheduler, programs to run.\n\nWorks with plain http:// servers on your network and with servers behind a reverse proxy. Signs in with the Web UI username and password, or with an API key (qBittorrent 5.2+). qBittorrent 4.x and 5.x.\n\nNothing is collected. Not made or endorsed by the qBittorrent project.",
   "icon": "icon-128.png",
   "screenshots": [
-    { "file": "screenshot-1-list.png", "caption": "The torrent list, with the speed graph" },
-    { "file": "screenshot-2-filters.png", "caption": "qBittorrent's filters: states, categories and tags" },
-    { "file": "screenshot-3-menu.png", "caption": "Category, first and last pieces first, automatic management, from the right-click menu" },
-    { "file": "screenshot-4-details.png", "caption": "The details of a torrent: transfer, availability, dates, content" },
-    { "file": "screenshot-5-add.png", "caption": "Adding a torrent with qBittorrent's options" },
-    { "file": "screenshot-6-seeding.png", "caption": "Server settings: share limits and what happens at them" },
-    { "file": "screenshot-7-dark.png", "caption": "The dark theme" }
-  ]
+    {
+      "file": "screenshot-1-list.png",
+      "caption": "The torrent list, with the speed graph"
+    },
+    {
+      "file": "screenshot-2-filters.png",
+      "caption": "qBittorrent's filters: states, categories and tags"
+    },
+    {
+      "file": "screenshot-3-menu.png",
+      "caption": "Category, first and last pieces first, automatic management, from the right-click menu"
+    },
+    {
+      "file": "screenshot-4-details.png",
+      "caption": "The details of a torrent: transfer, availability, dates, content"
+    },
+    {
+      "file": "screenshot-5-add.png",
+      "caption": "Adding a torrent with qBittorrent's options"
+    },
+    {
+      "file": "screenshot-6-seeding.png",
+      "caption": "Server settings: share limits and what happens at them"
+    },
+    {
+      "file": "screenshot-7-dark.png",
+      "caption": "The dark theme"
+    }
+  ],
+  "summaryTranslations": {
+    "cs": "Spravujte svůj server qBittorrent z Firefoxu: seznam torrentů se stavy, kategoriemi a štítky qBittorrentu, podrobnosti, soubory, peery a trackery, limity rychlosti a sdílení a přidávání torrentů z libovolné stránky pravým kliknutím.",
+    "de": "Verwalten Sie Ihren qBittorrent-Server aus Firefox: die Torrent-Liste mit den Zuständen, Kategorien und Tags von qBittorrent, Details, Dateien, Peers und Tracker, Geschwindigkeits- und Teilungsgrenzen, Torrents per Rechtsklick von jeder Seite.",
+    "el": "Διαχειριστείτε τον διακομιστή qBittorrent από το Firefox: λίστα torrent με καταστάσεις, κατηγορίες και ετικέτες του qBittorrent, λεπτομέρειες, αρχεία, peers και trackers, όρια ταχύτητας και διαμοιρασμού, προσθήκη torrent με δεξί κλικ.",
+    "es-ES": "Gestiona tu servidor qBittorrent desde Firefox: la lista de torrents con los estados, categorías y etiquetas de qBittorrent, detalles, archivos, pares y trackers, límites de velocidad y de compartición, y torrents añadidos con un clic derecho.",
+    "fr": "Gérez votre serveur qBittorrent depuis Firefox : la liste des torrents avec les états, catégories et étiquettes de qBittorrent, détails, fichiers, pairs et trackers, limites de vitesse et de partage, ajout de torrents d'un clic droit.",
+    "he": "נהלו את שרת ה-qBittorrent שלכם מ-Firefox: רשימת הטורנטים עם המצבים, הקטגוריות והתגיות של qBittorrent, פרטים, קבצים, עמיתים ועוקבים, מגבלות מהירות ושיתוף, והוספת טורנטים מכל דף בלחיצה ימנית.",
+    "hu": "Kezelje qBittorrent szerverét a Firefoxból: a torrentlista a qBittorrent állapotaival, kategóriáival és címkéivel, részletek, fájlok, peerek és trackerek, sebesség- és megosztási korlátok, torrent hozzáadása bármely oldalról jobb kattintással.",
+    "it": "Gestisci il tuo server qBittorrent da Firefox: l'elenco dei torrent con stati, categorie ed etichette di qBittorrent, dettagli, file, peer e tracker, limiti di velocità e di condivisione, e torrent aggiunti da qualsiasi pagina con un clic destro.",
+    "nl": "Beheer je qBittorrent-server vanuit Firefox: de torrentlijst met de statussen, categorieën en tags van qBittorrent, details, bestanden, peers en trackers, snelheids- en deellimieten, en torrents toevoegen met een rechtsklik op elke pagina.",
+    "pl": "Zarządzaj serwerem qBittorrent z Firefoksa: lista torrentów ze stanami, kategoriami i tagami qBittorrenta, szczegóły, pliki, peery i trackery, limity prędkości i udostępniania oraz dodawanie torrentów z dowolnej strony prawym kliknięciem.",
+    "pt-BR": "Gerencie seu servidor qBittorrent pelo Firefox: a lista de torrents com os estados, categorias e etiquetas do qBittorrent, detalhes, arquivos, pares e trackers, limites de velocidade e de compartilhamento, e torrents adicionados com clique direito.",
+    "ro": "Gestionați serverul qBittorrent din Firefox: lista de torrente cu stările, categoriile și etichetele qBittorrent, detalii, fișiere, peeri și trackere, limite de viteză și de partajare, torrente adăugate de pe orice pagină cu clic dreapta.",
+    "ru": "Управляйте сервером qBittorrent из Firefox: список торрентов с состояниями, категориями и метками qBittorrent, подробности, файлы, пиры и трекеры, ограничения скорости и раздачи, добавление торрентов с любой страницы правым кликом.",
+    "sv-SE": "Hantera din qBittorrent-server från Firefox: torrentlistan med qBittorrents tillstånd, kategorier och taggar, detaljer, filer, peers och trackers, hastighets- och delningsgränser, och torrenter som läggs till med högerklick från valfri sida.",
+    "tr": "qBittorrent sunucunuzu Firefox'tan yönetin: qBittorrent durumları, kategorileri ve etiketleriyle torrent listesi, ayrıntılar, dosyalar, eşler ve izleyiciler, hız ve paylaşım sınırları, herhangi bir sayfadan sağ tıkla torrent ekleme.",
+    "uk": "Керуйте сервером qBittorrent із Firefox: список торентів зі станами, категоріями та мітками qBittorrent, подробиці, файли, піри й трекери, обмеження швидкості та роздачі, додавання торентів з будь-якої сторінки правим кліком.",
+    "vi": "Quản lý máy chủ qBittorrent từ Firefox: danh sách torrent với trạng thái, danh mục và thẻ của qBittorrent, chi tiết, tệp, peer và tracker, giới hạn tốc độ và chia sẻ, thêm torrent từ bất kỳ trang nào bằng cách nhấp chuột phải.",
+    "zh-CN": "在 Firefox 中管理你的 qBittorrent 服务器：带有 qBittorrent 状态、分类和标签的种子列表，详情、文件、对等方和 Tracker，速度和分享限制，以及在任意页面右键添加种子。",
+    "zh-TW": "在 Firefox 中管理您的 qBittorrent 伺服器：附有 qBittorrent 狀態、分類與標籤的種子清單，詳細資訊、檔案、對等端與 Tracker，速度與分享限制，並可在任何頁面按右鍵新增種子。"
+  },
+  "descriptionTranslations": {
+    "hu": "Teljes kliens a qBittorrent webes felületéhez, felugró ablakban vagy lapon, a Transmission Easy Client átirata.\n\n**Kövesse a letöltéseit**: folyamat, sebességek, arány, hátralévő idő, elérhetőség és a qBittorrent saját állapotai (elakadt, kényszerített, áthelyezés, ellenőrzés, hiányzó fájlok). Szűrés állapot, kategória és címke szerint; keresés és rendezés bármely oszlop szerint. A lista a qBittorrent növekményes szinkronizálását követi, így csak a változás utazik. Értesítés, ha egy letöltés elkészül, és ha fogy a lemezterület.\n\n**Torrentek hozzáadása**: jobb kattintás egy linkre, magnetre vagy letöltés gombra; egyszerre több link beillesztése; .torrent fájlok ráejtése a felugró ablakra. Választható a mappa, a kategória, a címkék, a leállítva indítás, a tartalom elrendezése, a hash-ellenőrzés kihagyása, a sorrendi letöltés, az első és utolsó darabok előre, és a sor elejére helyezés. A bejelentkezést igénylő oldalak is működnek, az Ön munkamenetével.\n\n**Egy torrent kezelése**: indítás, leállítás, kényszerített indítás, újraellenőrzés, újrabejelentés, áthelyezés, átnevezés, kategória és címkék beállítása, eltávolítás az adatokkal vagy nélkülük. Kapcsolható a sorrendi letöltés, az első és utolsó darabok előre, az automatikus torrentkezelés és a szuper seed. A fájljai mappáikban, bevonással, kizárással és prioritással. A peerjei és trackerei, a trackerlista szerkesztése. Saját sebességkorlátai és három megosztási korlátja: arány, seedelési idő, inaktív seedelési idő.\n\n**A szerver vezérlése**: sebességkorlátok egy kattintással, alternatív korlátok, és a fő beállítások: mappák, hozzáadási alapértékek, sor, kapcsolatok, portok, IP-szűrő, megosztási korlátok és ami náluk történik, ütemező, futtatandó programok.\n\nMűködik a hálózatán lévő sima http:// szerverekkel és fordított proxy mögötti szerverekkel is. Bejelentkezés a webes felület felhasználónevével és jelszavával, vagy API-kulccsal (qBittorrent 5.2+). qBittorrent 4.x és 5.x.\n\nSemmilyen adatot nem gyűjt. Nem a qBittorrent projekt készítette és nem is támogatja.",
+    "ro": "Un client complet pentru interfața web qBittorrent, într-o fereastră pop-up sau într-un tab, portat din Transmission Easy Client.\n\n**Urmăriți descărcările**: progres, viteze, raport, timp rămas, disponibilitate și stările proprii qBittorrent (blocat, forțat, în mutare, în verificare, fișiere lipsă). Filtrare după stare, categorie și etichetă; căutare și sortare după orice coloană. Lista urmează sincronizarea incrementală a qBittorrent, așa că se transferă doar ce s-a schimbat. O notificare când o descărcare se termină și când spațiul pe disc scade.\n\n**Adăugați torrente**: clic dreapta pe un link, un magnet sau un buton de descărcare; lipiți mai multe linkuri deodată; trageți fișiere .torrent pe fereastra pop-up. Alegeți folderul, categoria, etichetele, pornirea oprită, structura conținutului, sărirea verificării hash, descărcarea secvențială, prima și ultima bucată întâi, adăugarea la începutul cozii. Și site-urile care cer cont funcționează, cu sesiunea dvs.\n\n**Gestionați un torrent**: pornire, oprire, pornire forțată, reverificare, reanunțare, mutare, redenumire, setarea categoriei și a etichetelor, eliminare cu sau fără date. Comutați descărcarea secvențială, prima și ultima bucată întâi, gestionarea automată și super seeding. Fișierele sale în folderele lor, cu includere, excludere și prioritate. Peerii și trackerele sale, cu editarea listei de trackere. Limitele sale de viteză și cele trei limite de partajare: raport, timp de seeding, timp de seeding inactiv.\n\n**Controlați serverul**: limite de viteză dintr-un clic, limite alternative și setările principale: foldere, valori implicite la adăugare, coadă, conexiuni, porturi, filtru IP, limite de partajare și ce se întâmplă la atingerea lor, programator, programe de rulat.\n\nFuncționează cu servere http:// simple din rețeaua dvs. și cu servere din spatele unui reverse proxy. Autentificare cu utilizatorul și parola interfeței web sau cu o cheie API (qBittorrent 5.2+). qBittorrent 4.x și 5.x.\n\nNu se colectează nimic. Nu este realizat sau susținut de proiectul qBittorrent."
+  }
 }

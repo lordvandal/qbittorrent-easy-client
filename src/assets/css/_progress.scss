@@ -68,16 +68,32 @@ table {
         }
 
         // Progress bar colors
+        // Pale fills under the percentage, a tone per state: seeding is not
+        // finished, downloading is not stopped
         &.downloading {
           background-color: var(--progress-download);
         }
 
+        &.stalled {
+          background-color: var(--progress-stalled);
+        }
+
         &.seeding {
-          background-color: var(--progress-done);
+          background-color: var(--progress-seed);
         }
 
         &.complete {
           background-color: var(--progress-done);
+        }
+
+        &.checking,
+        &.moving {
+          background-color: var(--progress-work);
+        }
+
+        &.queued,
+        &.stopped {
+          background-color: var(--progress-idle);
         }
 
         &.error {

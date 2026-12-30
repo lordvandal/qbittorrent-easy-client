@@ -121,7 +121,10 @@ const torrentColumnRenderers: Record<string, ColumnRenderer> = {
     }
     return (
       <td key="status" className="status">
-        <div title={errorMessage ? `${torrent.stateText} — ${errorMessage}` : torrent.stateText}>
+        <div
+          className={`state-${progressClass(torrent)}`}
+          title={errorMessage ? `${torrent.stateText} — ${errorMessage}` : torrent.stateText}
+        >
           {errorIcon}
           {torrent.stateText}
         </div>

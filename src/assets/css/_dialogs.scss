@@ -389,16 +389,7 @@ div.loading {
       }
     }
 
-    &.seeding,
-    &.complete {
-      .bar div {
-        background: #2f9e57;
-      }
-    }
-
-    &.error .bar div {
-      background: #d6473d;
-    }
+    @include torrent-state-colors('.bar div', 'strong');
   }
 
   .props-groups,
