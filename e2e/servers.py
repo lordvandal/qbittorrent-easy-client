@@ -103,8 +103,10 @@ def docker(*args):
     subprocess.run(['docker', *args], check=True)
 
 
-PROXY = """server {
+PROXY = """log_format seen '$status $request_method $uri host=$http_host origin=$http_origin referer=$http_referer site=$http_sec_fetch_site auth=$http_authorization';
+server {
   listen 443 ssl;
+  access_log /dev/stdout seen;
   ssl_certificate /tls/site.crt;
   ssl_certificate_key /tls/site.key;
   location / {

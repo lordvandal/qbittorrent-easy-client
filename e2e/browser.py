@@ -881,6 +881,7 @@ def https_behind_a_proxy():
         through_https()
     finally:
         print('  add-on:', find('body').text[-300:].replace('\n', ' | '))
+        print('  proxy said:', subprocess.run(['docker', 'logs', '--tail', '12', 'proxy'], capture_output=True, text=True))
         log = (ROOT / 'a/qBittorrent/logs/qbittorrent.log').read_text()
         print('  qBittorrent said:', '\n    '.join([l for l in log.split('\n') if 'WebUI:' in l or 'WebAPI login' in l][-6:]))
         connect(SERVER, 'admin', 'e2e-password')
@@ -894,6 +895,10 @@ def through_https():
     with driver.context('chrome'):
         driver.execute_script('Cc["@mozilla.org/security/x509certdb;1"].getService(Ci.nsIX509CertDB).addCertFromBase64(arguments[0], "CT,,")', body)
     https = 'https://qbt.e2e.test'
+    print('  curl:', subprocess.run(['curl', '-sS', '-m', '5', '--cacert', str(ROOT / 'tls/ca.crt'), '--resolve', 'qbt.e2e.test:443:127.0.0.1',
+                                     https + '/api/v2/app/version', '-w', ' %{http_code}'], capture_output=True, text=True))
+    driver.get(https)
+    print('  opened in Firefox:', driver.title)
     connect(https, 'admin', 'e2e-password')
     open_list()
     driver.save_screenshot(str(SHOTS / 'https.png'))
@@ -961,6 +966,8 @@ STEPS = [first_run, magnet_registered, magnet_to_window, list_shows_it, share_li
          its_settings, its_files, its_trackers, server_settings, page_torrents, search, rss, right_click,
          save_file_and_comment, peers, ban_peer, remove_for_good, tidy_search_and_rss, speed_shortcut, sidebar,
          shortcuts, two_servers, https_behind_a_proxy, remove_server, backup, languages]
+if os.environ.get('E2E_STEPS'):
+    STEPS = [globals()[name] for name in os.environ['E2E_STEPS'].split()]
 
 (ROOT / 'www').mkdir(exist_ok=True)
 (ROOT / 'www/links.html').write_text('<title>links</title>' + ''.join(

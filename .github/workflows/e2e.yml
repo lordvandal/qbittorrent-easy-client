@@ -9,6 +9,8 @@ on:
       image:
         description: The qBittorrent image
         default: linuxserver/qbittorrent:libtorrentv1
+      steps:
+        description: Only these steps of e2e/browser.py, separated by spaces
   push:
     branches:
       - e2e
@@ -22,6 +24,7 @@ jobs:
     timeout-minutes: 25
     env:
       QBT_IMAGE: ${{ inputs.image || 'linuxserver/qbittorrent:libtorrentv1' }}
+      E2E_STEPS: ${{ inputs.steps }}
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
