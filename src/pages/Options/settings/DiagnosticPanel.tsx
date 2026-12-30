@@ -30,7 +30,7 @@ function useEnvironment(): string[] {
       // failures and must not become one.
     }
     return [
-      `Transmission Easy Client ${version}`.trim(),
+      `qBittorrent Easy Client ${version}`.trim(),
       daemon,
       typeof navigator === 'undefined' ? '' : navigator.userAgent,
     ];

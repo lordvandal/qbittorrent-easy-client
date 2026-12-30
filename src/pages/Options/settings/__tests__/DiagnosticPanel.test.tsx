@@ -94,7 +94,7 @@ describe('DiagnosticPanel — what it shows', () => {
   it('carries the extension version', async () => {
     await draw();
 
-    await waitFor(() => expect(report().value).toMatch(/Transmission Easy Client \d/));
+    await waitFor(() => expect(report().value).toMatch(/qBittorrent Easy Client \d/));
   });
 
   it('shows a repeat count, so a fold does not read as one event', async () => {
