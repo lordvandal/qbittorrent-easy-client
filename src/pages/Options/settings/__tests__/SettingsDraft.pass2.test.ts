@@ -131,12 +131,18 @@ describe('SettingsDraft — text', () => {
     expect(draft.value('pathname')).toBe('/qbt');
   });
 
-  it('keeps the port when a pasted URL does not name one', () => {
-    const { draft } = setup();
-    draft.set('hostname', 'https://nas.example');
+  it.each([
+    ['http://nas.example', 9091, '9091'],
+    // qBittorrent's own port speaks no https: this is a proxy
+    ['https://nas.example', 9091, '443'],
+    ['https://nas.example:8443', 9091, '8443'],
+    ['http://nas.example', 443, '80'],
+  ])('takes %s over port %i as port %s', (address, port, expected) => {
+    const { draft } = setup({ config: { port } });
+    draft.set('hostname', address);
     draft.normalizeAddress();
     expect(draft.value('hostname')).toBe('nas.example');
-    expect(draft.text('port')).toBe('9091');
+    expect(draft.text('port')).toBe(expected);
   });
 
   it('leaves the other fields alone when the address was not edited', () => {

@@ -201,6 +201,10 @@ export default class SettingsDraft {
     const { hostname, port, ssl, pathname } = parseServerAddress(this.value('hostname'));
     this.set('hostname', hostname);
     if (port !== undefined) this.setText('port', String(port));
+    // qBittorrent's own port speaks plain http: https without a port is a proxy,
+    // where a browser would find it. Back to http, that port says nothing
+    else if (ssl) this.setText('port', '443');
+    else if (ssl === false && this.text('port') === '443') this.setText('port', '80');
     if (ssl !== undefined) this.set('ssl', ssl);
     if (pathname !== undefined) this.set('pathname', pathname);
   }

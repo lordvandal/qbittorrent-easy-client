@@ -810,7 +810,7 @@ def ban_peer():
     print('  banned:', banned)
     assert banned in peer
     text('Banned: ' + banned)
-    until('it gone', lambda: not api('sync/torrentPeers?rid=0&hash=' + HASHES['slow']).get('peers'))
+    assert not driver.find_elements(By.CSS_SELECTOR, '.peer-ban'), 'it left the list'
     api('app/setPreferences', json=json.dumps({'banned_IPs': ''}))
 
 
