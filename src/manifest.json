@@ -33,18 +33,18 @@
     "commands": {
         "_execute_action": {
             "suggested_key": {
-                "default": "Alt+Shift+Q"
+                "default": "Alt+Shift+1"
             }
         },
         "add-clipboard": {
             "suggested_key": {
-                "default": "Alt+Shift+V"
+                "default": "Alt+Shift+3"
             },
             "description": "__MSG_shortcutPaste__"
         },
         "toggle-alt-speed": {
             "suggested_key": {
-                "default": "Alt+Shift+L"
+                "default": "Alt+Shift+4"
             },
             "description": "__MSG_shortcutSpeed__"
         }

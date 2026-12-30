@@ -70,10 +70,10 @@ filled in (the default), or add at once. Firefox keeps the choice of application
 
 | Keys | What they do |
 | --- | --- |
-| Alt+Shift+Q | Open the torrent list |
-| Alt+Shift+B | Open or close the sidebar |
-| Alt+Shift+V | Open the add window for a link from the clipboard |
-| Alt+Shift+L | Switch the alternative speed limits |
+| Alt+Shift+1 | Open the torrent list |
+| Alt+Shift+2 | Open or close the sidebar |
+| Alt+Shift+3 | Open the add window for a link from the clipboard |
+| Alt+Shift+4 | Switch the alternative speed limits |
 
 They work on any page and can be changed: **Settings → Keyboard shortcuts → Change shortcuts**. For the
 clipboard, turn on **Read the clipboard** there, or paste the link yourself into the window that opens.

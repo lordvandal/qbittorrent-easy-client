@@ -93,7 +93,9 @@ function transformManifest(manifest, browser, env = process.env) {
   };
   result.commands = {
     ...manifest.commands,
-    _execute_sidebar_action: { suggested_key: { default: 'Alt+Shift+B' } },
+    // Digits, all four: Alt+Shift and a letter opens the menu of Firefox's menu
+    // bar with that letter (V: View, B: Bookmarks), another one in each language
+    _execute_sidebar_action: { suggested_key: { default: 'Alt+Shift+2' } },
   };
 
   result.permissions = [...manifest.permissions, 'clipboardWrite', 'webRequestBlocking'];

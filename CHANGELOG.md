@@ -11,8 +11,8 @@ New:
 - Before a torrent is removed with its data, the window says whether other torrents use the same files
   (cross-seeding), names them, and offers to keep the files.
 - Filters by tracker, and a filter for torrents their tracker does not know any more (qBittorrent 5.2 and later).
-- Keyboard shortcuts: open the list (Alt+Shift+Q), open the sidebar (Alt+Shift+B), add from the clipboard
-  (Alt+Shift+V), switch the alternative speed limits (Alt+Shift+L). They can be changed from the settings.
+- Keyboard shortcuts: open the list (Alt+Shift+1), open the sidebar (Alt+Shift+2), add from the clipboard
+  (Alt+Shift+3), switch the alternative speed limits (Alt+Shift+4). They can be changed from the settings.
 - The list in Firefox's sidebar.
 - Search with qBittorrent's search plugins, from the toolbar or from text selected on a page. The plugins can be
   installed, updated, turned off and removed there.

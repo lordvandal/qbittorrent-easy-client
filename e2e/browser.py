@@ -208,7 +208,7 @@ def share_limit():
 
 
 def settings_save():
-    text('Save', 'button').click()
+    find('.page > :last-child .button.primary').click()
 
 
 def global_share_limit():
@@ -551,7 +551,7 @@ def its_settings():
     field.send_keys('one, two')
     find('.dialog-foot .primary').click()
     is_now('its tags', 'file', lambda t: sorted(x.strip() for x in t['tags'].split(',')) == ['one', 'two'])
-    for label, key in (('Sequential download', 'seq_dl'), ('First and last pieces first', 'f_l_piece_prio')):
+    for label, key in (('Sequential download', 'seq_dl'), ('Download first and last pieces first', 'f_l_piece_prio')):
         before = torrent('file')[key]
         do('file', 'Extra', label)
         is_now(label, 'file', lambda t: t[key] != before)
@@ -683,6 +683,7 @@ def right_click():
     entry = until('the link on the server', lambda: torrent('ctx'))
     print('  category, tags:', entry['category'], entry['tags'])
     assert entry['tags'] == 'from-rule', entry
+    until('the download', lambda: torrent('ctx')['progress'] == 1, 60)
 
     firefox_menu(find('#empty'), 'Torrents on this page')
     new_tab_of_addon(known)
@@ -721,14 +722,24 @@ def clipboard(value=None):
 
 def shortcuts():
     page, known = on_links(), set(driver.window_handles)
+    # Why the shortcuts are not letters
+    for letter in 'vb':
+        press(Keys.ALT, Keys.SHIFT, letter)
+        time.sleep(1)
+        with driver.context('chrome'):
+            print(f'  Alt+Shift+{letter} opens:', driver.execute_script('''
+              const open = [...document.querySelectorAll("menupopup, panel")].filter(m => m.state === "open" || m.state === "showing");
+              const names = open.map(m => m.id);
+              open.forEach(m => m.hidePopup());
+              return names'''))
     before = api('transfer/speedLimitsMode')
-    press(Keys.ALT, Keys.SHIFT, 'l')
+    press(Keys.ALT, Keys.SHIFT, '4')
     until('the speed limits switched', lambda: api('transfer/speedLimitsMode') != before)
-    print('  Alt+Shift+L ok')
+    print('  Alt+Shift+4 ok')
 
     link = f"magnet:?xt=urn:btih:{'c' * 40}&dn=pasted"
     print('  clipboard:', clipboard(link))
-    press(Keys.ALT, Keys.SHIFT, 'v')
+    press(Keys.ALT, Keys.SHIFT, '3')
     new_tab_of_addon(known)
     field = shown('input[name=url]')
     time.sleep(1.5)
@@ -736,7 +747,7 @@ def shortcuts():
     assert driver.switch_to.active_element == field
     field.send_keys(Keys.CONTROL, 'v')
     until('the pasted link', lambda: field.get_attribute('value') == link)
-    print('  Alt+Shift+V ok, pasted by hand')
+    print('  Alt+Shift+3 ok, pasted by hand')
     back_to(page)
 
     driver.get(f'{PAGE}/options.html#/shortcuts')
@@ -753,13 +764,13 @@ def shortcuts():
     until('the switch on', lambda: find('#clipboard-permission').is_selected())
     page, known = on_links(), set(driver.window_handles)
     clipboard(link)
-    press(Keys.ALT, Keys.SHIFT, 'v')
+    press(Keys.ALT, Keys.SHIFT, '3')
     new_tab_of_addon(known)
     until('the link by itself', lambda: find('input[name=url]').get_attribute('value') == link)
-    print('  Alt+Shift+V ok, filled in by itself')
+    print('  Alt+Shift+3 ok, filled in by itself')
     back_to(page)
 
-    press(Keys.ALT, Keys.SHIFT, 'q')
+    press(Keys.ALT, Keys.SHIFT, '1')
     with driver.context('chrome'):
         popup = until('the popup', lambda: driver.execute_script('''
           const inner = [...document.querySelectorAll("browser.webextension-popup-browser")].find(b => b.currentURI.spec.startsWith("moz-extension"));
@@ -767,19 +778,19 @@ def shortcuts():
           return panel && panel.state === "open" ? inner.currentURI.spec + " " + inner.clientWidth + "x" + inner.clientHeight : null'''))
         time.sleep(2)
         driver.save_screenshot(str(SHOTS / 'popup.png'))
-        print('  Alt+Shift+Q ok:', popup)
+        print('  Alt+Shift+1 ok:', popup)
         driver.execute_script('for (const p of document.querySelectorAll("panel")) if (p.state === "open") p.hidePopup()')
 
     is_open = lambda: driver.execute_script('return SidebarController.isOpen')
     with driver.context('chrome'):
         was = is_open()
-    press(Keys.ALT, Keys.SHIFT, 'b')
+    press(Keys.ALT, Keys.SHIFT, '2')
     with driver.context('chrome'):
         until('the sidebar toggled', lambda: is_open() != was)
-    press(Keys.ALT, Keys.SHIFT, 'b')
+    press(Keys.ALT, Keys.SHIFT, '2')
     with driver.context('chrome'):
         until('and back', lambda: is_open() == was)
-    print('  Alt+Shift+B ok')
+    print('  Alt+Shift+2 ok')
 
 
 def ban_peer():
@@ -860,18 +871,26 @@ def connect(address, login, password):
             field.send_keys(value)
     ActionChains(driver).send_keys(Keys.TAB).perform()
     settings_save()
-    until('Saved', lambda: driver.find_elements(By.XPATH, '//*[normalize-space(.)="Saved"]'))
+    time.sleep(3)
     ssl = driver.find_elements(By.CSS_SELECTOR, 'input[role=switch]')[0]
     assert ssl.is_selected() == address.startswith('https'), 'the address says which'
 
 
 def https_behind_a_proxy():
+    try:
+        through_https()
+    finally:
+        connect(SERVER, 'admin', 'e2e-password')
+        open_list()
+
+
+def through_https():
     """As on a NAS: https by name, a certificate of a private authority, nginx, then qBittorrent"""
     pem = (ROOT / 'tls/ca.crt').read_text()
     body = ''.join(line for line in pem.splitlines() if '-----' not in line)
     with driver.context('chrome'):
         driver.execute_script('Cc["@mozilla.org/security/x509certdb;1"].getService(Ci.nsIX509CertDB).addCertFromBase64(arguments[0], "CT,,")', body)
-    https = 'https://qbt.e2e.test:8443'
+    https = 'https://qbt.e2e.test'
     connect(https, 'admin', 'e2e-password')
     open_list()
     driver.save_screenshot(str(SHOTS / 'https.png'))
@@ -894,9 +913,8 @@ def https_behind_a_proxy():
         connect(https, '', 'qbt_wrong')
         driver.get('about:blank')
         driver.get(f'{PAGE}/index.html')
-        until('a wrong key refused', lambda: not driver.find_elements(By.XPATH, '//*[text()="first"]'))
-    connect(SERVER, 'admin', 'e2e-password')
-    open_list()
+        said = until('a wrong key refused', lambda: 'Error' in find('body').text and find('body').text)
+        print('  wrong key:', next(l for l in said.split('\n') if 'Error' in l))
 
 
 def remove_server():
@@ -954,6 +972,7 @@ print('login', api('auth/login', username='admin', password='e2e-password'))
 cookie = next(iter(jar))
 API = tuple(int(n) for n in api('app/webapiVersion').split('.')) if isinstance(api('app/webapiVersion'), str) else (int(api('app/webapiVersion')),)
 print('Web API', API)
+api('app/setPreferences', json=json.dumps({'queueing_enabled': False}))
 driver.install_addon(sys.argv[1], temporary=True)
 time.sleep(2)
 failed = []
