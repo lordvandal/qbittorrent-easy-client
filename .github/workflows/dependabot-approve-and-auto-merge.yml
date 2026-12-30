@@ -19,13 +19,23 @@ jobs:
       PR_URL: ${{ github.event.pull_request.html_url }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      # This first step will fail if there's no metadata and so the approval
-      # will not occur.
+      # Dependabot writes what it updates, and by how much, in its commit. Read
+      # from there, and only when every commit is its own and signed: anything
+      # else stops here, before the approval. (dependabot/fetch-metadata reads
+      # the same lines, but this repository only runs actions it has allowed.)
       - name: Dependabot metadata
-        id: dependabot-metadata
-        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
-        with:
-          github-token: '${{ secrets.GITHUB_TOKEN }}'
+        id: metadata
+        env:
+          COMMITS: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/commits
+        run: |
+          gh api "$COMMITS" > commits.json
+          jq -e 'length > 0 and all(.[]; .author.login == "dependabot[bot]" and .commit.verification.verified)' commits.json
+          types=$(jq -r '.[].commit.message' commits.json | grep -oE 'version-update:semver-(major|minor|patch)' | sort -u)
+          echo "$types"
+          case "$types" in
+            *major*) echo 'major=true' >> "$GITHUB_OUTPUT" ;;
+            *) echo 'major=false' >> "$GITHUB_OUTPUT" ;;
+          esac
 
       # Here the PR gets approved. Needs "Allow GitHub Actions to create and
       # approve pull requests" (Settings, Actions, General); the merge below
@@ -37,7 +47,7 @@ jobs:
       # main has no required checks, and without them `gh pr merge --auto`
       # merges at once, tests or no tests. So the tests are waited for here.
       - name: Wait for the CI build to pass
-        if: ${{ steps.dependabot-metadata.outputs.update-type != 'version-update:semver-major' }}
+        if: ${{ steps.metadata.outputs.major == 'false' }}
         env:
           RUNS: repos/${{ github.repository }}/actions/workflows/ci.yml/runs?event=pull_request&head_sha=${{ github.event.pull_request.head.sha }}
         run: |
@@ -56,5 +66,5 @@ jobs:
       # Finally, patch and minor updates are merged; a major one waits for a
       # person. Only the commit that was tested: a later push starts over.
       - name: Merge patch and minor updates
-        if: ${{ steps.dependabot-metadata.outputs.update-type != 'version-update:semver-major' }}
+        if: ${{ steps.metadata.outputs.major == 'false' }}
         run: gh pr merge --squash --match-head-commit "${{ github.event.pull_request.head.sha }}" "$PR_URL"
