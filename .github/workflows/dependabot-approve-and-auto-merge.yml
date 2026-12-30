@@ -33,7 +33,8 @@ jobs:
           types=$(jq -r '.[].commit.message' commits.json | grep -oE 'version-update:semver-(major|minor|patch)' | sort -u)
           echo "$types"
           case "$types" in
-            *major*) echo 'major=true' >> "$GITHUB_OUTPUT" ;;
+            # Major, or not said: a person decides
+            *major* | '') echo 'major=true' >> "$GITHUB_OUTPUT" ;;
             *) echo 'major=false' >> "$GITHUB_OUTPUT" ;;
           esac
 
