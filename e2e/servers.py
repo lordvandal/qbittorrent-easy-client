@@ -46,7 +46,7 @@ def torrent(name, files):
     return hashlib.sha1(bencode(info)).hexdigest()
 
 
-def config(name, extra):
+def config(name, port, extra):
     salt = os.urandom(16)
     key = hashlib.pbkdf2_hmac('sha512', PASSWORD.encode(), salt, 100000, 64)
     stored = f'{base64.b64encode(salt).decode()}:{base64.b64encode(key).decode()}'
@@ -60,7 +60,7 @@ Session\\Port=6881
 Accepted=true
 
 [Preferences]
-WebUI\\Port=8080
+WebUI\\Port={port}
 WebUI\\Username=admin
 WebUI\\Password_PBKDF2="@ByteArray({stored})"
 {extra}
@@ -75,15 +75,15 @@ def main():
     big = [('film.bin', 3_000_000), ('Subs/English.srt', 40_000), ('readme.txt', 500)]
     hashes = {name: torrent(name, big) for name in ('first', 'second', 'live-one', 'live-two')}
     (ROOT / 'hashes.json').write_text(json.dumps(hashes))
-    config('a', '')
-    config('b', 'WebUI\\AuthSubnetWhitelistEnabled=true\nWebUI\\AuthSubnetWhitelist=0.0.0.0/0')
+    config('a', 8080, '')
+    config('b', 8081, 'WebUI\\AuthSubnetWhitelistEnabled=true\nWebUI\\AuthSubnetWhitelist=0.0.0.0/0')
     here = pathlib.Path(__file__).parent.resolve()
     docker('network', 'create', 'e2e')
     docker('run', '-d', '--name', 'tracker', '--network', 'e2e', '-v', f'{here}/tracker.py:/tracker.py:ro',
            'python:3-alpine', 'python', '/tracker.py')
     for name, port in (('a', 8080), ('b', 8081)):
-        docker('run', '-d', '--name', f'qbt-{name}', '--network', 'e2e', '-p', f'{port}:8080', '-e', f'PUID={os.getuid()}',
-               '-e', f'PGID={os.getgid()}', '-e', 'WEBUI_PORT=8080', '-v', f'{ROOT / name}:/config',
+        docker('run', '-d', '--name', f'qbt-{name}', '--network', 'e2e', '-p', f'{port}:{port}', '-e', f'PUID={os.getuid()}',
+               '-e', f'PGID={os.getgid()}', '-e', f'WEBUI_PORT={port}', '-v', f'{ROOT / name}:/config',
                *(['-v', f'{ROOT}/data:/data'] if name == 'b' else []), IMAGE)
     for port in (8080, 8081):
         for _ in range(60):

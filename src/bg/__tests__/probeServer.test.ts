@@ -81,6 +81,16 @@ describe('probeServer', () => {
     expect((await probeServer([server('nas')])).status).toBe('auth');
   });
 
+  it('tells a wrong password from a refused host name, both 401 since 5.2', async () => {
+    const account = { login: 'me', password: 'wrong' };
+    hosts = {
+      nas: (path) => new Response('', { status: path.endsWith('/auth/login') ? 401 : 403 }),
+      alias: says(401),
+    };
+    expect((await probeServer([server('nas')], account)).status).toBe('auth');
+    expect((await probeServer([server('alias')], account)).status).toBe('host');
+  });
+
   it.each([
     [401, 'host'],
     [404, 'notTransmission'],

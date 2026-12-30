@@ -19,6 +19,7 @@ New:
 
 Fixed, for qBittorrent 5.2 and later:
 
+- A wrong password at the first setup was reported as a refused host name.
 - A torrent's own ratio and seeding time limits were refused.
 - Switching on a global share limit had no effect.
 - Skip hash check had no effect.

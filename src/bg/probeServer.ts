@@ -70,7 +70,11 @@ async function probeOne(server: ServerConnection, account?: Credentials): Promis
       });
       // Too many failed logins: qBittorrent bans the address for a while
       if (login.status === 403) return 'denied';
-      if (login.status === 401) return 'host';
+      // From 5.2 on, 401 is both a wrong password and a refused host name. Any
+      // other call tells them apart: only the name makes that one a 401 too
+      if (login.status === 401) {
+        return (await call('app/version')).status === 401 ? 'host' : 'auth';
+      }
       if (login.status === 404) return 'notTransmission';
       const ok = login.status === 204 || (login.status === 200 && /^ok/i.test(login.text.trim()));
       if (!ok) return login.status === 200 ? 'auth' : 'notTransmission';
