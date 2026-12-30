@@ -61,6 +61,9 @@ for key, value in (('folderList', 2), ('dir', str(ROOT / 'saved')), ('useDownloa
 # Lets the test read and set Firefox's own choice of application for magnets
 service = webdriver.FirefoxService(service_args=['--allow-system-access'])
 options.accept_insecure_certs = False
+if os.environ.get('FIREFOX'):
+    # Fetched by Selenium when it is not the one installed
+    options.browser_version = os.environ['FIREFOX']
 options.set_preference('network.dns.localDomains', 'qbt.e2e.test')
 driver = webdriver.Firefox(options=options, service=service)
 print('Firefox', driver.capabilities['browserVersion'])

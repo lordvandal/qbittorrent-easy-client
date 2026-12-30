@@ -9,6 +9,8 @@ on:
       image:
         description: The qBittorrent image
         default: linuxserver/qbittorrent:libtorrentv1
+      firefox:
+        description: A Firefox version, for example 140.0; the installed one otherwise
       steps:
         description: Only these steps of e2e/browser.py, separated by spaces
   push:
@@ -24,6 +26,7 @@ jobs:
     timeout-minutes: 25
     env:
       QBT_IMAGE: ${{ inputs.image || 'linuxserver/qbittorrent:libtorrentv1' }}
+      FIREFOX: ${{ inputs.firefox }}
       E2E_STEPS: ${{ inputs.steps }}
     steps:
       - name: Checkout code
