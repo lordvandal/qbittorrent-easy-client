@@ -81,6 +81,13 @@ const TRACKER_FIELDS = new Set(['trackerList']);
 
 const RETRY_DELAY = 1000;
 
+/**
+ * What a speed limit starts at when it is switched on for the first time, in
+ * KiB/s: with 0, which is "none" to qBittorrent, the switch went off again
+ */
+const FIRST_LIMIT = 1024;
+const DEFAULT_PEER_PORT = 6881;
+
 /** Torrents whose trackers are read in one poll, to learn why they fail */
 const TRACKERS_PER_POLL = 10;
 const TRACKER_WORDS_TTL = 15 * 60 * 1000;
@@ -189,9 +196,11 @@ class QbittorrentTransport implements RpcTransport {
   private shareLimits = new Map<string, number>();
   private shareLimitsOn = new Map<string, boolean>();
   private limits = {
-    down: { value: 0, enabled: false },
-    up: { value: 0, enabled: false },
+    down: { value: FIRST_LIMIT, enabled: false },
+    up: { value: FIRST_LIMIT, enabled: false },
   };
+  /** A random port is port 0 to qBittorrent, which forgets the one before */
+  private peerPort = DEFAULT_PEER_PORT;
 
   constructor(options: TransportOptions) {
     this.url = options.url.replace(/\/+$/, '');
@@ -1269,12 +1278,19 @@ class QbittorrentTransport implements RpcTransport {
       settings[limit.key] = value >= 0 ? value : kept;
       settings[limit.switchKey] = enabled;
     }
+    const port = Number(settings['peer-port']);
+    if (port > 0) this.peerPort = port;
+    else settings['peer-port'] = this.peerPort;
     this.rpcVersion = settings['rpc-version'] as number;
     return settings;
   }
 
   private async sessionSet(args: Args): Promise<Args> {
     const { prefs, altSpeedEnabled } = toPreferences(args);
+    // Switched off, qBittorrent takes no notice until it is given a port
+    if (prefs.random_port === false && prefs.listen_port === undefined) {
+      prefs.listen_port = this.peerPort;
+    }
 
     for (const [key, side, pref] of [
       ['speed-limit-down', 'down', 'dl_limit'],

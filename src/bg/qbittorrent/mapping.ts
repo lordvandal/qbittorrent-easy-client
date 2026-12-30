@@ -500,7 +500,7 @@ export function toSessionSettings(
     'queue-stalled-enabled': bool('dont_count_slow_torrents'),
     'queue-stalled-minutes': Math.round(num('slow_torrent_inactive_timer', 60) / 60),
     'start-added-torrents': !(bool('add_stopped_enabled') || bool('start_paused_enabled')),
-    'trash-original-torrent-files': bool('auto_delete_mode'),
+    'trash-original-torrent-files': num('auto_delete_mode', 0) > 0,
     'blocklist-enabled': bool('ip_filter_enabled'),
     'blocklist-url': str('ip_filter_path'),
     'blocklist-size': 0,

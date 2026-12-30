@@ -59,7 +59,6 @@ export interface DaemonValues {
   altUploadSpeedLimit: number;
   altSpeedEnabled: boolean;
   startAddedTorrents: boolean;
-  sequentialDownloadDefault: boolean;
   trashOriginalTorrentFiles: boolean;
   incompleteDir: string;
   incompleteDirEnabled: boolean;
@@ -137,7 +136,8 @@ export const CONNECTION_KEYS: ReadonlySet<SettingKey> = new Set<SettingKey>([
  */
 export const DAEMON_KEYS: readonly DaemonKey[] = [
   // qBittorrent has one queue switch (the downloads' one stands for it) and
-  // no program to run when seeding ends: those two are not offered
+  // no program to run when seeding ends: those two are not offered. Nor has it
+  // a default for sequential download
   'downloadSpeedLimit',
   'downloadSpeedLimitEnabled',
   'uploadSpeedLimit',
@@ -146,7 +146,6 @@ export const DAEMON_KEYS: readonly DaemonKey[] = [
   'altUploadSpeedLimit',
   'altSpeedEnabled',
   'startAddedTorrents',
-  'sequentialDownloadDefault',
   'trashOriginalTorrentFiles',
   'incompleteDir',
   'incompleteDirEnabled',

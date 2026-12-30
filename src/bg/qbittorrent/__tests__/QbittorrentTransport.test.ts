@@ -709,6 +709,44 @@ describe('QbittorrentTransport — folders and free space', () => {
   });
 });
 
+describe('QbittorrentTransport — settings that qBittorrent keeps its own way', () => {
+  const session = async (transport: QbittorrentTransport) =>
+    (await transport.sendAction({ method: 'session-get' })).arguments;
+  const set = (transport: QbittorrentTransport, args: Record<string, unknown>) =>
+    transport.sendAction({ method: 'session-set', arguments: args });
+
+  it('reads the deletion of .torrent files, which is a number', async () => {
+    prefs.auto_delete_mode = 1;
+    expect((await session(make()))['trash-original-torrent-files']).toBe(true);
+    prefs.auto_delete_mode = 0;
+    expect((await session(make()))['trash-original-torrent-files']).toBe(false);
+  });
+
+  it('gives the port back when it is not random any more', async () => {
+    const transport = make();
+    prefs.listen_port = 51234;
+    await session(transport);
+    // What qBittorrent does with random_port: true
+    prefs.listen_port = 0;
+    expect((await session(transport))['peer-port']).toBe(51234);
+    await set(transport, { 'peer-port-random-on-start': false });
+    expect(prefs.listen_port).toBe(51234);
+  });
+
+  it('switches a speed limit on although it never had a value', async () => {
+    const transport = make();
+    prefs.up_limit = 0;
+    await session(transport);
+    await set(transport, { 'speed-limit-up-enabled': true });
+    expect(prefs.up_limit).toBeGreaterThan(0);
+  });
+
+  it('names the start of added torrents as every version does', async () => {
+    await set(make(), { 'start-added-torrents': false });
+    expect(prefs).toMatchObject({ add_stopped_enabled: true, start_paused_enabled: true });
+  });
+});
+
 describe('QbittorrentTransport — trackers of the list', () => {
   const poll = async (transport: QbittorrentTransport) =>
     (

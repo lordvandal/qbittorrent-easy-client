@@ -374,12 +374,9 @@ describe('settings page — the server tools', () => {
     expect(sent).toEqual([['peerPortRandomOnStart', true]]);
   });
 
-  it('sets the download order of new torrents', async () => {
-    const { sent } = await draw('/downloads');
-    await click(toggle('sequentialDownload'));
-    await save();
-
-    expect(sent).toEqual([['sequentialDownloadDefault', true]]);
+  it('offers no download order: qBittorrent has no default for it', async () => {
+    await draw('/downloads');
+    expect(screen.queryByRole('switch', { name: 'sequentialDownload' })).toBeNull();
   });
 
   it('takes the IP filter as a file on the server, with nothing to download', async () => {

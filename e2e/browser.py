@@ -1,5 +1,5 @@
 """The packaged add-on in a real Firefox, against the servers of servers.py."""
-import functools, http.cookiejar, http.server, json, os, pathlib, subprocess, sys, threading, time, traceback
+import functools, http.cookiejar, http.server, json, os, pathlib, re, subprocess, sys, threading, time, traceback
 import urllib.parse, urllib.request
 from selenium import webdriver
 from selenium.common.exceptions import NoSuchWindowException
@@ -641,6 +641,38 @@ def server_settings():
     api('app/setPreferences', json=json.dumps({'dl_limit': 0}))
 
 
+def every_number(path):
+    """Each number on the page one higher, read back after a reload, then put back"""
+    fields = lambda: [f for f in driver.find_elements(By.CSS_SELECTOR, '.page .row input:not([type=checkbox]):not([type=search])')
+                      if f.is_displayed() and re.fullmatch(r'\d+([.,]\d+)?', f.get_attribute('value') or '')]
+    names = lambda: [(f.get_attribute('name') or f.get_attribute('aria-label') or
+                      f.find_element(By.XPATH, './ancestor::*[contains(@class, "row")][1]').text.split('\n')[0]) for f in fields()]
+    read = lambda: [f.get_attribute('value') for f in fields()]
+    before, called = read(), names()
+
+    def write(values):
+        for field, value in zip(fields(), values):
+            field.send_keys(Keys.CONTROL, 'a')
+            field.send_keys(value)
+        ActionChains(driver).send_keys(Keys.TAB).perform()
+        settings_save()
+        time.sleep(3)
+        said = [e.text for e in driver.find_elements(By.CSS_SELECTOR, '.page [role=alert]') if e.text]
+        driver.get('about:blank')
+        driver.get(f'{PAGE}/options.html#{path}')
+        until('the settings', fields)
+        time.sleep(1.5)
+        return said
+
+    wanted = [str(int(v) + 1) if v.isdigit() else v[:-1] + ('1' if v[-1] != '1' else '2') for v in before]
+    said = write(wanted)
+    now = read()
+    bad = [f'{name}: {old} -> {want}, read {got}' for name, old, want, got in zip(called, before, wanted, now) if want != got]
+    print('    numbers:', len(before) - len(bad), 'kept', '| NOT kept: ' + '; '.join(bad) if bad or len(now) != len(before) else '', said or '')
+    write(before)
+    return bad
+
+
 def every_switch():
     def switches(path):
         driver.get('about:blank')
@@ -668,6 +700,8 @@ def every_switch():
             bad = [name for name in before if name in now and now[name] != (before[name] != turn)]
             print(f'  {path}, {"flipped" if turn else "back"}:', len(before) - len(bad), 'kept', '| NOT kept: ' + ', '.join(bad) if bad else '', problems or '')
             wrong += [f'{path} {name}' for name in bad]
+            if turn:
+                wrong += every_number(path)
     assert not wrong, wrong
 
 
