@@ -1,8 +1,9 @@
 name: End to end
 
 # The packaged add-on in a real Firefox, against real qBittorrent servers.
-# By hand, or on the e2e branch: it needs Docker and takes a few minutes
+# By hand, on the e2e branch, and for every Dependabot update before it is merged
 on:
+  workflow_call:
   workflow_dispatch:
     inputs:
       image:

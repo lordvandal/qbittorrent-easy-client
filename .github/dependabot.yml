@@ -6,6 +6,10 @@ updates:
     directory: /
     schedule:
       interval: daily
+    # Merged without a person (dependabot-approve-and-auto-merge.yml), so a new
+    # release gets a few days in which a bad or hijacked one is found out
+    cooldown:
+      default-days: 5
     open-pull-requests-limit: 5
     groups:
       # One PR per ecosystem area keeps the review load sane on a
@@ -53,3 +57,5 @@ updates:
     directory: /
     schedule:
       interval: daily
+    cooldown:
+      default-days: 5

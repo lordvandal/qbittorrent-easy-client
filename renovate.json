@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended"
-  ]
+  "extends": ["config:recommended"],
+  "description": "Off: Dependabot does the updates and merges them, and two bots opened the same pull requests twice",
+  "enabled": false
 }

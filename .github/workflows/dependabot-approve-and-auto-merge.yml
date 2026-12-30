@@ -1,56 +1,64 @@
 name: Dependabot Pull Request Approve and Merge
 
+# Every Dependabot update, major ones included, is approved and merged once the
+# CI build and the end-to-end test pass. When one fails, the pull request stays
+# open for a person.
+#
 # Not pull_request_target: since December 2, 2026 GitHub blocks it in public
 # repositories. On Dependabot's own branches pull_request gets the write access
-# asked for below, and nothing here checks out or runs the update's code.
-on: pull_request
+# asked for below.
+on:
+  pull_request:
+    # Assigning someone to the pull request runs this again
+    types: [opened, synchronize, reopened, assigned]
 
-permissions:
-  pull-requests: write
-  contents: write
-  actions: read
+permissions: {}
+
+concurrency:
+  group: dependabot-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
-  dependabot:
+  # Only Dependabot's pull requests, with nothing in them but its own signed
+  # commits: whoever pushes something else there gets no merge out of it
+  check:
+    if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    # Checking the actor will prevent your Action run failing on non-Dependabot
-    # PRs but also ensures that it only does work for Dependabot PRs.
-    if: ${{ github.actor == 'dependabot[bot]' }}
-    env:
-      PR_URL: ${{ github.event.pull_request.html_url }}
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    permissions:
+      pull-requests: read
     steps:
-      # Dependabot writes what it updates, and by how much, in its commit. Read
-      # from there, and only when every commit is its own and signed: anything
-      # else stops here, before the approval. (dependabot/fetch-metadata reads
-      # the same lines, but this repository only runs actions it has allowed.)
-      - name: Dependabot metadata
-        id: metadata
+      - name: Only Dependabot's own commits
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           COMMITS: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/commits
         run: |
           gh api "$COMMITS" > commits.json
           jq -e 'length > 0 and all(.[]; .author.login == "dependabot[bot]" and .commit.verification.verified)' commits.json
-          types=$(jq -r '.[].commit.message' commits.json | grep -oE 'version-update:semver-(major|minor|patch)' | sort -u)
-          echo "$types"
-          case "$types" in
-            # Major, or not said: a person decides
-            *major* | '') echo 'major=true' >> "$GITHUB_OUTPUT" ;;
-            *) echo 'major=false' >> "$GITHUB_OUTPUT" ;;
-          esac
 
-      # Here the PR gets approved. Needs "Allow GitHub Actions to create and
-      # approve pull requests" (Settings, Actions, General); the merge below
-      # does not depend on it.
-      - name: Approve a PR
-        continue-on-error: true
-        run: gh pr review --approve "$PR_URL"
+  # The update's code runs here, without write access
+  e2e:
+    needs: check
+    permissions:
+      contents: read
+    uses: ./.github/workflows/e2e.yml
 
+  # Nothing of the update runs here
+  merge:
+    needs: e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PR_URL: ${{ github.event.pull_request.html_url }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
       # main has no required checks, and without them `gh pr merge --auto`
       # merges at once, tests or no tests. So the tests are waited for here.
       - name: Wait for the CI build to pass
-        if: ${{ steps.metadata.outputs.major == 'false' }}
         env:
           RUNS: repos/${{ github.repository }}/actions/workflows/ci.yml/runs?event=pull_request&head_sha=${{ github.event.pull_request.head.sha }}
         run: |
@@ -66,8 +74,12 @@ jobs:
           echo '::error::the CI build did not finish in time'
           exit 1
 
-      # Finally, patch and minor updates are merged; a major one waits for a
-      # person. Only the commit that was tested: a later push starts over.
-      - name: Merge patch and minor updates
-        if: ${{ steps.metadata.outputs.major == 'false' }}
-        run: gh pr merge --squash --match-head-commit "${{ github.event.pull_request.head.sha }}" "$PR_URL"
+      # Needs "Allow GitHub Actions to create and approve pull requests"
+      # (Settings, Actions, General); the merge does not depend on it
+      - name: Approve
+        continue-on-error: true
+        run: gh pr review --approve "$PR_URL"
+
+      # Only the commit that was tested: a later push starts over
+      - name: Merge
+        run: gh pr merge --squash --delete-branch --match-head-commit "$HEAD_SHA" "$PR_URL"
