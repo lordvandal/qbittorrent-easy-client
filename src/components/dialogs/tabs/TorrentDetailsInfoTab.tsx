@@ -159,6 +159,15 @@ const TorrentDetailsInfoTab = observer(({ torrent, details }: TorrentDetailsInfo
                 (torrent.peersConnected != null ? ` (${torrent.peersConnected})` : '')
               }
             />
+            {torrent.availabilityStr && (
+              <Row label={getMessage('availability')} value={torrent.availabilityStr} />
+            )}
+            {torrent.popularity != null && torrent.popularity >= 0 && (
+              <Row label={getMessage('popularity')} value={torrent.popularity.toFixed(2)} />
+            )}
+            {torrent.timeActiveStr && (
+              <Row label={getMessage('timeActive')} value={torrent.timeActiveStr} />
+            )}
             {details && details.corruptEver > 0 && (
               <Row label={getMessage('DT_CORRUPT')} value={formatBytes(details.corruptEver)} />
             )}
@@ -209,6 +218,7 @@ const TorrentDetailsInfoTab = observer(({ torrent, details }: TorrentDetailsInfo
           )}
           <Row label={getMessage('primaryMimeType')} value={details?.primaryMimeType} />
           <Row label={getMessage('DT_CREATOR')} value={details?.creator} />
+          {torrent.category && <Row label={getMessage('category')} value={torrent.category} />}
           <Row label={getMessage('OV_COL_LABEL')} value={torrent.labelsStr} />
           {torrent.isPrivate && (
             <Row label={getMessage('DT_PRIVATE')} value={getMessage('optionYes')} />
@@ -216,6 +226,9 @@ const TorrentDetailsInfoTab = observer(({ torrent, details }: TorrentDetailsInfo
           <Row label={getMessage('DT_COMMENT')} value={details?.comment} wide />
           <Row label={getMessage('DT_WEBSEEDS')} value={details?.webseeds.join(', ')} wide />
           <Row label={getMessage('path')} value={torrent.directory} wide />
+          {torrent.contentPath && torrent.contentPath !== torrent.directory && (
+            <Row label={getMessage('contentPath')} value={torrent.contentPath} wide />
+          )}
           <Row label="Hash" value={torrent.hash} wide>
             {torrent.hash && <CopyHashButton hash={torrent.hash} />}
           </Row>

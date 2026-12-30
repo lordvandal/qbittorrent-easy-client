@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import QbittorrentTransport from '../QbittorrentTransport';
-import { hashToId, TR_STATUS } from '../mapping';
+import { hashToId, TR_STATUS, toPreferences, toSessionSettings } from '../mapping';
 import { magnetInfo, torrentInfoHash, findName } from '../infoHash';
 
 /**
@@ -70,6 +70,9 @@ let config: { authenticationRequired: boolean; login: string; password: string }
 let refuseAdd: boolean;
 /** Whether the server asks to sign in (the add-on's own setting is apart) */
 let serverWantsAuth: boolean;
+let sentAt: Map<number, Map<string, Record<string, unknown>>>;
+let ridCounter: number;
+let categories: Record<string, { name: string; savePath: string }>;
 
 function reply(status: number, body: unknown = ''): Response {
   if (status === 204) return new Response(null, { status });
@@ -108,12 +111,36 @@ function server(call: Call): Response {
       return reply(200);
     case 'transfer/info':
       return reply(200, { dl_info_speed: 1, up_info_speed: 2, dl_info_data: 30, up_info_data: 40 });
-    case 'sync/maindata':
+    case 'sync/maindata': {
+      // Like qBittorrent: everything on rid 0, then only what changed,
+      // field by field, and the hashes that left
+      const full = query.rid === '0' || !sentAt.has(Number(query.rid));
+      const before = full
+        ? new Map<string, Record<string, unknown>>()
+        : sentAt.get(Number(query.rid))!;
+      const now = new Map(torrents.map((t) => [t.hash, { ...t } as Record<string, unknown>]));
+      const delta: Record<string, Record<string, unknown>> = {};
+      for (const [hash, fields] of now) {
+        const old = before.get(hash);
+        const changed: Record<string, unknown> = {};
+        for (const [key, value] of Object.entries(fields)) {
+          if (key === 'hash') continue;
+          if (!old || JSON.stringify(old[key]) !== JSON.stringify(value)) changed[key] = value;
+        }
+        if (!old || Object.keys(changed).length) delta[hash] = changed;
+      }
+      const removed = [...before.keys()].filter((hash) => !now.has(hash));
+      const rid = ++ridCounter;
+      sentAt.set(rid, now);
       return reply(200, {
-        rid: Number(query.rid) + 1,
-        full_update: query.rid === '0',
+        rid,
+        full_update: full,
+        torrents: delta,
+        ...(removed.length ? { torrents_removed: removed } : {}),
+        categories: full ? categories : {},
         server_state: { free_space_on_disk: 1073741824, alltime_dl: 5, alltime_ul: 6 },
       });
+    }
     case 'torrents/info':
       return reply(200, query.hashes ? pick(query.hashes) : torrents);
     case 'torrents/files':
@@ -202,6 +229,10 @@ function server(call: Call): Response {
     case 'torrents/setUploadLimit':
     case 'torrents/setShareLimits':
     case 'torrents/toggleSequentialDownload':
+    case 'torrents/setCategory':
+    case 'torrents/toggleFirstLastPiecePrio':
+    case 'torrents/setSuperSeeding':
+    case 'torrents/setAutoManagement':
     case 'torrents/addTrackers':
     case 'torrents/removeTrackers':
       return webApiVersion < '2.11' && (path === 'torrents/start' || path === 'torrents/stop')
@@ -256,6 +287,9 @@ beforeEach(() => {
   config = { authenticationRequired: true, login: '', password: 'qbt_key' };
   refuseAdd = false;
   serverWantsAuth = true;
+  sentAt = new Map();
+  ridCounter = 0;
+  categories = {};
 });
 
 afterEach(() => {
@@ -267,7 +301,7 @@ describe('QbittorrentTransport — authentication', () => {
     await make().sendAction({ method: 'torrent-get', arguments: { fields: ['id'] } });
     expect(calls[0].headers.Authorization).toBe('Bearer qbt_key');
     expect(calls[0].credentials).toBe('omit');
-    expect(calls[0].path).toBe('torrents/info');
+    expect(calls[0].path).toBe('sync/maindata');
   });
 
   it('signs in with a username and password when the session is refused', async () => {
@@ -276,7 +310,7 @@ describe('QbittorrentTransport — authentication', () => {
       method: 'torrent-get',
       arguments: { fields: ['id'] },
     });
-    expect(paths()).toEqual(['torrents/info', 'auth/login', 'torrents/info']);
+    expect(paths()).toEqual(['sync/maindata', 'auth/login', 'sync/maindata']);
     expect(calls[2].credentials).toBe('include');
     expect((response.arguments.torrents as unknown[]).length).toBe(2);
   });
@@ -650,5 +684,196 @@ describe('QbittorrentTransport — folders and free space', () => {
     const response = await make().sendAction({ method: 'session-get' });
     fetchMock.mockImplementation(original!);
     expect(response.arguments['qbt-folders']).toEqual([{ name: 'films', path: '/data/films' }]);
+  });
+});
+
+describe('QbittorrentTransport — incremental sync', () => {
+  it('reads the list from sync/maindata, then only what changed', async () => {
+    const transport = make();
+    const first = await transport.sendAction({
+      method: 'torrent-get',
+      arguments: { fields: ['id'], ids: 'recently-active' },
+    });
+    expect((first.arguments.torrents as unknown[]).length).toBe(2);
+
+    torrents = [torrents[0], { ...torrents[1], dlspeed: 777 }];
+    const second = await transport.sendAction({
+      method: 'torrent-get',
+      arguments: { fields: ['id'], ids: 'recently-active' },
+    });
+    const changed = second.arguments.torrents as Record<string, unknown>[];
+    // Only the torrent that moved, whole: the delta is merged into the cache
+    expect(changed).toHaveLength(1);
+    expect(changed[0]).toMatchObject({ hashString: HASH_B, rateDownload: 777, totalSize: 2000 });
+    expect(second.arguments.removed).toEqual([]);
+    expect(calls.filter((c) => c.path === 'sync/maindata').map((c) => c.query.rid)).toEqual([
+      '0',
+      '1',
+    ]);
+    expect(paths()).not.toContain('torrents/info');
+  });
+
+  it('keeps for the list what a session poll saw change', async () => {
+    const transport = make();
+    await transport.sendAction({ method: 'torrent-get', arguments: { fields: ['id'] } });
+    torrents = [{ ...torrents[0], upspeed: 1 }, torrents[1]];
+    await transport.sendAction({ method: 'session-stats' });
+    const response = await transport.sendAction({
+      method: 'torrent-get',
+      arguments: { fields: ['id'], ids: 'recently-active' },
+    });
+    expect((response.arguments.torrents as Record<string, unknown>[])[0]).toMatchObject({
+      hashString: HASH_A,
+      rateUpload: 1,
+    });
+  });
+
+  it('passes on what qBittorrent has and Transmission does not', async () => {
+    torrents = [
+      torrent(HASH_A, {
+        state: 'forcedUP',
+        category: 'films',
+        auto_tmm: true,
+        f_l_piece_prio: true,
+        super_seeding: false,
+        force_start: true,
+        availability: 2.5,
+        time_active: 3600,
+        isPrivate: false,
+      }),
+    ];
+    const response = await make().sendAction({ method: 'torrent-get', arguments: {} });
+    expect((response.arguments.torrents as unknown[])[0]).toMatchObject({
+      qbState: 'forcedUP',
+      category: 'films',
+      autoTMM: true,
+      firstLastPiecePrio: true,
+      superSeeding: false,
+      forceStart: true,
+      availability: 2.5,
+      timeActive: 3600,
+      // 5.0's name wins over the old one
+      isPrivate: false,
+    });
+  });
+});
+
+describe("QbittorrentTransport — qBittorrent's own switches", () => {
+  const set = async (args: Record<string, unknown>) => {
+    const transport = make();
+    await transport.sendAction({ method: 'torrent-get', arguments: { fields: ['id'] } });
+    calls = [];
+    await transport.sendAction({ method: 'torrent-set', arguments: { ids: [HASH_A], ...args } });
+  };
+
+  it('sets the category through the group slot', async () => {
+    await set({ group: 'films' });
+    expect(last()).toMatchObject({
+      path: 'torrents/setCategory',
+      form: { hashes: HASH_A, category: 'films' },
+    });
+  });
+
+  it('toggles first and last pieces only where they differ', async () => {
+    await set({ 'qbt-firstLastPiecePrio': true });
+    expect(last()).toMatchObject({
+      path: 'torrents/toggleFirstLastPiecePrio',
+      form: { hashes: HASH_A },
+    });
+    await set({ 'qbt-firstLastPiecePrio': false });
+    expect(paths()).not.toContain('torrents/toggleFirstLastPiecePrio');
+  });
+
+  it('sets super seeding, automatic management and force start', async () => {
+    await set({ 'qbt-superSeeding': true, 'qbt-autoTMM': false, 'qbt-forceStart': true });
+    expect(calls.map((c) => [c.path, c.form])).toEqual([
+      ['torrents/setSuperSeeding', { hashes: HASH_A, value: 'true' }],
+      ['torrents/setAutoManagement', { hashes: HASH_A, enable: 'false' }],
+      ['torrents/setForceStart', { hashes: HASH_A, value: 'true' }],
+    ]);
+  });
+
+  it('sends the three share limits together, and keeps what it sent', async () => {
+    const transport = make();
+    await transport.sendAction({ method: 'torrent-get', arguments: { fields: ['id'] } });
+    calls = [];
+    await transport.sendAction({
+      method: 'torrent-set',
+      arguments: { ids: [HASH_A], seedRatioMode: 1, seedRatioLimit: 1.5, seedIdleMode: 0 },
+    });
+    await transport.sendAction({
+      method: 'torrent-set',
+      arguments: { ids: [HASH_A], 'qbt-seedingTimeLimit': 600 },
+    });
+    expect(calls.filter((c) => c.path === 'torrents/setShareLimits').map((c) => c.form)).toEqual([
+      { hashes: HASH_A, ratioLimit: '1.5', seedingTimeLimit: '-2', inactiveSeedingTimeLimit: '-2' },
+      // The ratio just set is not put back by the second change
+      {
+        hashes: HASH_A,
+        ratioLimit: '1.5',
+        seedingTimeLimit: '600',
+        inactiveSeedingTimeLimit: '-2',
+      },
+    ]);
+  });
+
+  it("adds with qBittorrent's options", async () => {
+    await make().sendAction({
+      method: 'torrent-add',
+      arguments: {
+        filename: `magnet:?xt=urn:btih:${'d'.repeat(40)}`,
+        'qbt-category': 'films',
+        'qbt-contentLayout': 'NoSubfolder',
+        'qbt-skipChecking': true,
+        'qbt-firstLastPiecePrio': true,
+        'qbt-addToTopOfQueue': true,
+      },
+    });
+    const form = calls.find((c) => c.path === 'torrents/add')?.body as FormData;
+    expect(form.get('category')).toBe('films');
+    expect(form.get('contentLayout')).toBe('NoSubfolder');
+    expect(form.get('skip_checking')).toBe('true');
+    expect(form.get('firstLastPiecePrio')).toBe('true');
+    expect(form.get('addToTopOfQueue')).toBe('true');
+  });
+});
+
+describe("mapping — qBittorrent's own settings", () => {
+  it('reads and writes the seeding time, the share action and the add defaults', () => {
+    const settings = toSessionSettings(
+      {
+        max_seeding_time: 120,
+        max_seeding_time_enabled: true,
+        max_ratio_act: 3,
+        auto_tmm_enabled: true,
+        torrent_content_layout: 'Subfolder',
+        add_to_top_of_queue: true,
+        max_active_torrents: 8,
+      },
+      { version: 'v5.1.2', altSpeedEnabled: false }
+    );
+    expect(settings).toMatchObject({
+      'qbt-seeding-time-limit': 120,
+      'qbt-seeding-time-limit-enabled': true,
+      'qbt-share-limit-action': 'removeWithFiles',
+      'qbt-auto-tmm': true,
+      'qbt-content-layout': 'Subfolder',
+      'qbt-add-to-top-of-queue': true,
+      'qbt-max-active-torrents': 8,
+    });
+    expect(
+      toPreferences({
+        'qbt-seeding-time-limit': 60,
+        'qbt-seeding-time-limit-enabled': false,
+        'qbt-share-limit-action': 'superSeeding',
+        'qbt-content-layout': 'Bogus',
+        'qbt-max-active-torrents': 4,
+      }).prefs
+    ).toEqual({
+      max_seeding_time: 60,
+      max_seeding_time_enabled: false,
+      max_ratio_act: 2,
+      max_active_torrents: 4,
+    });
   });
 });

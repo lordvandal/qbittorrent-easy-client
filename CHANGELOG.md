@@ -1,5 +1,35 @@
 # Changes
 
+## 0.3.0
+
+Closer to qBittorrent itself:
+
+- The list comes from qBittorrent's incremental sync (`sync/maindata`): after the first poll only what changed
+  travels, instead of the whole list every few seconds.
+- qBittorrent's states: Moving, Allocating, Checking resume data, Missing files, and "forced" when a torrent
+  was force-started.
+- qBittorrent's filters: Stalled, Checking, Moving and Errored beside the others, and every category, with
+  Uncategorized. "Paused" is called Stopped, as in qBittorrent 5.
+- Categories: set from the right-click menu (Extra, Category), chosen when adding, shown in the details window
+  and as a list column.
+- Labels are called Tags, as qBittorrent calls them.
+- Right-click menu: Force start is a switch, and qBittorrent's own switches are there: download first and last
+  pieces first, automatic torrent management, and super seeding for a complete torrent. The bandwidth
+  priority, which qBittorrent does not have, is gone from the menu, the add window and the columns.
+- Adding: category, content layout, skip hash check, first and last pieces first, add to top of queue, for
+  links and for .torrent files.
+- Details window: availability, popularity, time active and the content path; on the Limits tab, the seeding
+  time limit beside the ratio and the inactive seeding time.
+- New list columns: Category, Availability, Time active.
+- Settings:
+  - Seeding: the seeding time limit, and what happens at a limit (stop, remove, remove with the files, super
+    seeding).
+  - Downloads: add to top of queue, automatic torrent management by default, the content layout, and one queue
+    switch with the maximum of active downloads, seeds and torrents.
+  - Network: the IP filter is a file on the server (.dat, .p2p, .p2b); there is nothing to download.
+  - Scripts: the programs run when a torrent is added and when it finishes.
+  - The port check reports qBittorrent's connection status: connectable or firewalled.
+
 ## 0.2.0
 
 - Fixed: the details window failed on every tab (Info, Peers, Trackers, Limits) with an unexplained "Error".

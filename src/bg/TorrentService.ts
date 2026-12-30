@@ -74,6 +74,12 @@ export interface TorrentAddOptions {
   priorityNormal?: number[];
   labels?: string[];
   sequentialDownload?: boolean;
+  /** qBittorrent's add options */
+  category?: string;
+  contentLayout?: 'Original' | 'Subfolder' | 'NoSubfolder';
+  skipChecking?: boolean;
+  firstLastPiecePrio?: boolean;
+  addToTopOfQueue?: boolean;
 }
 
 /**
@@ -199,7 +205,31 @@ export type NormalizedTorrent = {
   labels: string[];
   bandwidthPriority: number;
   sequentialDownload?: boolean;
+} & QbTorrentFields;
+
+/** What qBittorrent tells of a torrent beyond Transmission's fields */
+export type QbTorrentFields = {
+  /** qBittorrent's own state name: stalledDL, forcedUP, moving, ... */
+  qbState?: string;
+  category?: string;
+  autoTMM?: boolean;
+  firstLastPiecePrio?: boolean;
+  superSeeding?: boolean;
+  forceStart?: boolean;
+  /** Distributed copies; -1 when not known */
+  availability?: number;
+  /** Seconds the torrent has been running */
+  timeActive?: number;
+  popularity?: number;
+  contentPath?: string;
+  /** Seconds to the next announce */
+  reannounceIn?: number;
+  /** Minutes; -2 the global limit, -1 none */
+  seedingTimeLimit?: number;
 };
+
+/** The qBittorrent switches a torrent has, set one at a time */
+export type TorrentOption = 'firstLastPiecePrio' | 'superSeeding' | 'autoTMM' | 'forceStart';
 
 /**
  * What this service needs from the store it syncs into.
@@ -764,6 +794,11 @@ class TorrentService {
         if (options.sequentialDownload !== undefined && transport.rpcVersion >= RPC_VERSION_4_1) {
           query.arguments['sequential_download'] = options.sequentialDownload;
         }
+        if (options.category !== undefined) query.arguments['qbt-category'] = options.category;
+        if (options.contentLayout) query.arguments['qbt-contentLayout'] = options.contentLayout;
+        if (options.skipChecking) query.arguments['qbt-skipChecking'] = true;
+        if (options.firstLastPiecePrio) query.arguments['qbt-firstLastPiecePrio'] = true;
+        if (options.addToTopOfQueue) query.arguments['qbt-addToTopOfQueue'] = true;
       }
       return query;
     }
@@ -1085,6 +1120,24 @@ class TorrentService {
           arguments: { ids, sequential_download: enabled },
         })
       )
+      .then(this.thenUpdateTorrents);
+  }
+
+  /** One of qBittorrent's per-torrent switches, on or off */
+  setTorrentOption(
+    ids: TorrentId[],
+    option: TorrentOption,
+    enabled: boolean
+  ): Promise<TransmissionResponse> {
+    return this.transport
+      .sendAction({ method: 'torrent-set', arguments: { ids, [`qbt-${option}`]: enabled } })
+      .then(this.thenUpdateTorrents);
+  }
+
+  /** Minutes; -2 follows the global limit, -1 seeds without a time limit */
+  setTorrentSeedingTimeLimit(ids: TorrentId[], minutes: number): Promise<TransmissionResponse> {
+    return this.transport
+      .sendAction({ method: 'torrent-set', arguments: { ids, 'qbt-seedingTimeLimit': minutes } })
       .then(this.thenUpdateTorrents);
   }
 

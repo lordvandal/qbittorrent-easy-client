@@ -8,6 +8,7 @@ import TorrentService, {
   type PeerData,
   type TorrentDetailData,
   type TorrentAddOptions,
+  type TorrentOption,
   type TorrentLimits,
 } from './TorrentService';
 import FileService, { type NormalizedFile } from './FileService';
@@ -236,6 +237,16 @@ class TransmissionClient {
   }
   setSequentialDownload(ids: TorrentId[], enabled: boolean): Promise<TransmissionResponse> {
     return this.torrentService.setSequentialDownload(ids, enabled);
+  }
+  setTorrentOption(
+    ids: TorrentId[],
+    option: TorrentOption,
+    enabled: boolean
+  ): Promise<TransmissionResponse> {
+    return this.torrentService.setTorrentOption(ids, option, enabled);
+  }
+  setTorrentSeedingTimeLimit(ids: TorrentId[], minutes: number): Promise<TransmissionResponse> {
+    return this.torrentService.setTorrentSeedingTimeLimit(ids, minutes);
   }
   reannounce(ids: TorrentId[]): Promise<TransmissionResponse> {
     return this.torrentService.reannounce(ids);

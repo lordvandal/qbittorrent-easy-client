@@ -69,7 +69,7 @@
     "message": "Arány"
   },
   "OV_COL_LABEL": {
-    "message": "Címke"
+    "message": "Címkék"
   },
   "OV_COL_DATE_ADDED": {
     "message": "Hozzáadva"
@@ -120,7 +120,7 @@
     "message": "Kész"
   },
   "OV_FL_PAUSED": {
-    "message": "Szüneteltetve"
+    "message": "Leállítva"
   },
   "OV_FL_QUEUED": {
     "message": "Sorban"
@@ -474,13 +474,13 @@
     "message": "Peerek maximális száma torrentenként"
   },
   "seedRatioLimited": {
-    "message": "Seedelés leállítása ennél az aránynál"
+    "message": "Ha az arány eléri"
   },
   "seedRatioLimit": {
     "message": "Seed arány korlát"
   },
   "idleSeedingLimitEnabled": {
-    "message": "Seedelés leállítása ennyi tétlenség után"
+    "message": "Ha az inaktív seedelési idő eléri"
   },
   "idleSeedingLimit": {
     "message": "Tétlenségi korlát"
@@ -522,7 +522,7 @@
     "message": "perc"
   },
   "OV_CAT_NO_LABEL": {
-    "message": "Nincs címke"
+    "message": "Címke nélkül"
   },
   "startAddedTorrents": {
     "message": "Hozzáadott torrentek elindítása"
@@ -609,13 +609,13 @@
     "message": "Szkript elérési útja"
   },
   "portTest": {
-    "message": "Port tesztelése"
+    "message": "Ellenőrzés"
   },
   "portOpen": {
-    "message": "A port nyitva van"
+    "message": "Elérhető"
   },
   "portClosed": {
-    "message": "A port zárva van"
+    "message": "Tűzfal mögött"
   },
   "portTesting": {
     "message": "Tesztelés..."
@@ -835,7 +835,7 @@
     "message": "Torrentek által használt"
   },
   "OV_CAT_PAUSED": {
-    "message": "Szüneteltetve"
+    "message": "Leállítva"
   },
   "torrentErrorNoData": {
     "message": "Nem található adat. Ellenőrizd, hogy a fájlokat tartalmazó meghajtó csatlakoztatva van-e, majd használd a(z) „Kényszerített újraellenőrzés” parancsot. Az újbóli letöltéshez az ellenőrzés után indítsd el a torrentet."
@@ -1722,5 +1722,155 @@
   },
   "openSettings": {
     "message": "Beállítások"
+  },
+  "OV_CAT_STALLED": {
+    "message": "Elakadt"
+  },
+  "OV_CAT_CHECKING": {
+    "message": "Ellenőrzés"
+  },
+  "OV_CAT_MOVING": {
+    "message": "Áthelyezés"
+  },
+  "OV_CAT_ERRORED": {
+    "message": "Hibás"
+  },
+  "noCategory": {
+    "message": "Kategória nélkül"
+  },
+  "category": {
+    "message": "Kategória"
+  },
+  "qbForced": {
+    "message": "kényszerített"
+  },
+  "qbMoving": {
+    "message": "Áthelyezés"
+  },
+  "qbAllocating": {
+    "message": "Helyfoglalás"
+  },
+  "qbCheckingResumeData": {
+    "message": "Folytatási adatok ellenőrzése"
+  },
+  "qbMissingFiles": {
+    "message": "Hiányzó fájlok"
+  },
+  "forceStart": {
+    "message": "Kényszerített indítás"
+  },
+  "firstLastPiecePrio": {
+    "message": "Első és utolsó darabok letöltése először"
+  },
+  "superSeeding": {
+    "message": "Szuper seed mód"
+  },
+  "autoTMM": {
+    "message": "Automatikus torrentkezelés"
+  },
+  "contentLayout": {
+    "message": "Tartalom elrendezése"
+  },
+  "contentLayoutOriginal": {
+    "message": "Eredeti"
+  },
+  "contentLayoutSubfolder": {
+    "message": "Almappa létrehozása"
+  },
+  "contentLayoutNoSubfolder": {
+    "message": "Ne legyen almappa"
+  },
+  "skipChecking": {
+    "message": "Hash-ellenőrzés kihagyása"
+  },
+  "addToTopOfQueue": {
+    "message": "A sor elejére"
+  },
+  "availability": {
+    "message": "Elérhetőség"
+  },
+  "timeActive": {
+    "message": "Aktív idő"
+  },
+  "popularity": {
+    "message": "Népszerűség"
+  },
+  "seedingTimeLimit": {
+    "message": "Seedelési időkorlát"
+  },
+  "minutesUnit": {
+    "message": "perc"
+  },
+  "limitGlobal": {
+    "message": "Globális korlát"
+  },
+  "limitNone": {
+    "message": "Nincs korlát"
+  },
+  "limitCustom": {
+    "message": "Egyéni"
+  },
+  "nextAnnounce": {
+    "message": "Következő bejelentés"
+  },
+  "contentPath": {
+    "message": "Tartalom útvonala"
+  },
+  "seedingTimeLimitEnabled": {
+    "message": "Ha a seedelési idő eléri"
+  },
+  "seedingTimeHint": {
+    "message": "A torrent teljes seedelési ideje"
+  },
+  "shareLimitAction": {
+    "message": "Ezután"
+  },
+  "shareLimitActionHint": {
+    "message": "Mit tegyen a qBittorrent, ha egy torrent eléri a fenti korlátok egyikét"
+  },
+  "shareActionStop": {
+    "message": "Torrent leállítása"
+  },
+  "shareActionRemove": {
+    "message": "Torrent eltávolítása"
+  },
+  "shareActionRemoveFiles": {
+    "message": "Torrent és fájljai eltávolítása"
+  },
+  "addToTopOfQueueHint": {
+    "message": "Az új torrentek a már várakozók elé kerülnek"
+  },
+  "autoTmmDefault": {
+    "message": "Alapértelmezés: automatikus torrentkezelés"
+  },
+  "autoTmmHint": {
+    "message": "A torrentek a kategóriájuk mappáját követik; a kategória módosítása áthelyezi a fájlokat"
+  },
+  "contentLayoutHint": {
+    "message": "Hogyan kerülnek az új torrent fájljai a mappájába"
+  },
+  "queueingEnabled": {
+    "message": "Torrentek sorba állítása"
+  },
+  "queueingHint": {
+    "message": "Egyszerre csak ennyi torrent fut, a többi vár"
+  },
+  "maxActiveTorrents": {
+    "message": "Max. aktív torrent"
+  },
+  "maxActiveTorrentsHint": {
+    "message": "Letöltések és seedek együtt"
+  },
+  "ipFilter": {
+    "message": "IP-szűrő"
+  },
+  "ipFilterEnable": {
+    "message": "IP-szűrő használata"
+  },
+  "ipFilterHint": {
+    "message": "Fájl a qBittorrent szerveren: .dat, .p2p vagy .p2b"
+  },
+  "ipFilterPath": {
+    "message": "Szűrőfájl"
   }
 }

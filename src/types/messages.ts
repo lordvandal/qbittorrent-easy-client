@@ -6,7 +6,7 @@
  */
 
 import type { TorrentId } from './index';
-import type { TorrentAddOptions } from '../bg/TorrentService';
+import type { TorrentAddOptions, TorrentOption } from '../bg/TorrentService';
 import type { SeedTimeRule } from './seedTimeLimit';
 import type { ServerConnection } from '../tools/serverUrl';
 
@@ -50,6 +50,7 @@ export type BgMessage =
   | ScriptTorrentDoneSeedingFilenameMessage
   | PortTestMessage
   | PreferredTransportsMessage
+  | QbChoiceMessage
   | GetTorrentDetailsMessage
   | SetTrackerListMessage
   // Bandwidth groups
@@ -58,6 +59,8 @@ export type BgMessage =
   | SetTorrentGroupMessage
   | SetSeedLimitsMessage
   | SetSequentialDownloadMessage
+  | SetTorrentOptionMessage
+  | SetTorrentSeedingTimeLimitMessage
   | GetSeedTimeTrackersMessage
   | PreviewSeedTimeRuleMessage;
 
@@ -148,7 +151,10 @@ type SpeedEnabledAction =
   | 'setAltSpeedTimeEnabled'
   | 'setScriptTorrentDoneEnabled'
   | 'setScriptTorrentAddedEnabled'
-  | 'setScriptTorrentDoneSeedingEnabled';
+  | 'setScriptTorrentDoneSeedingEnabled'
+  | 'setSeedingTimeLimitEnabled'
+  | 'setAutoTmmDefault'
+  | 'setAddToTopOfQueue';
 
 export interface SpeedEnabledMessage {
   action: SpeedEnabledAction;
@@ -177,7 +183,9 @@ type SessionNumberAction =
   | 'setQueueStalledMinutes'
   | 'setAltSpeedTimeBegin'
   | 'setAltSpeedTimeEnd'
-  | 'setAltSpeedTimeDay';
+  | 'setAltSpeedTimeDay'
+  | 'setSeedingTimeLimit'
+  | 'setMaxActiveTorrents';
 
 export interface SessionNumberMessage {
   action: SessionNumberAction;
@@ -187,6 +195,14 @@ export interface SessionNumberMessage {
 /** The protocols in order of preference, joined by commas: 'utp,tcp' */
 export interface PreferredTransportsMessage {
   action: 'setPreferredTransports';
+  value: string;
+}
+
+/** qBittorrent's choices kept as text: the share-limit action, the content layout */
+type QbChoiceAction = 'setShareLimitAction' | 'setContentLayoutDefault';
+
+export interface QbChoiceMessage {
+  action: QbChoiceAction;
   value: string;
 }
 
@@ -219,7 +235,15 @@ export interface SendFilesMessage {
 /** What the add dialog lets the user choose; anything left out is the daemon's default */
 export type SendFilesOptions = Pick<
   TorrentAddOptions,
-  'paused' | 'bandwidthPriority' | 'labels' | 'sequentialDownload'
+  | 'paused'
+  | 'bandwidthPriority'
+  | 'labels'
+  | 'sequentialDownload'
+  | 'category'
+  | 'contentLayout'
+  | 'skipChecking'
+  | 'firstLastPiecePrio'
+  | 'addToTopOfQueue'
 >;
 
 export interface GetFreeSpaceMessage {
@@ -369,6 +393,21 @@ export interface SetTorrentGroupMessage {
   ids: TorrentId[];
   /** The empty string removes the torrent from its group */
   group: string;
+}
+
+// qBittorrent's per-torrent switches
+export interface SetTorrentOptionMessage {
+  action: 'setTorrentOption';
+  ids: TorrentId[];
+  option: TorrentOption;
+  enabled: boolean;
+}
+
+export interface SetTorrentSeedingTimeLimitMessage {
+  action: 'setTorrentSeedingTimeLimit';
+  ids: TorrentId[];
+  /** Minutes; -2 the global limit, -1 none */
+  minutes: number;
 }
 
 // Sequential download (v4.1.0+, rpc 18)

@@ -8,9 +8,70 @@ import {
 import type { ITorrentStore } from './TorrentStore';
 import searchNormalize from '../tools/searchNormalize';
 
-const customLabels = ['ALL', 'DL', 'SEEDING', 'COMPL', 'ACTIVE', 'INACTIVE', 'PAUSED'] as const;
+// qBittorrent's own status filters, in its order
+const customLabels = [
+  'ALL',
+  'DL',
+  'SEEDING',
+  'COMPL',
+  'PAUSED',
+  'ACTIVE',
+  'INACTIVE',
+  'STALLED',
+  'CHECKING',
+  'MOVING',
+  'ERRORED',
+] as const;
 
 const NO_LABEL = 'NO_LABEL';
+
+/**
+ * A category filter is a built-in entry whose label starts with this, the
+ * category's name after it; the bare prefix is "no category". Categories and
+ * tags can share a name, and they are not the same filter.
+ */
+export const CATEGORY_PREFIX = 'CATEGORY:';
+
+const STALLED_STATES = ['stalledDL', 'stalledUP'];
+const CHECKING_STATES = ['checkingDL', 'checkingUP', 'checkingResumeData'];
+
+function matchesBuiltIn(torrent: ITorrentStore, label: string): boolean {
+  switch (label) {
+    case 'ALL':
+      return true;
+    case 'DL':
+      return torrent.isDownloading;
+    case 'SEEDING':
+      return torrent.isSeeding;
+    case 'COMPL':
+      return torrent.isCompleted;
+    case 'ACTIVE':
+      return torrent.isActive;
+    case 'INACTIVE':
+      return !torrent.isActive;
+    case 'PAUSED':
+      // Stopped by the user or by a seed limit; INACTIVE also holds
+      // running torrents that merely transfer nothing right now
+      return torrent.isStopped;
+    case 'STALLED':
+      return torrent.qbState ? STALLED_STATES.includes(torrent.qbState) : torrent.isStalled;
+    case 'CHECKING':
+      return torrent.qbState
+        ? CHECKING_STATES.includes(torrent.qbState)
+        : torrent.isChecking || torrent.isQueuedToCheckFiles;
+    case 'MOVING':
+      return torrent.qbState === 'moving';
+    case 'ERRORED':
+      return torrent.hasError;
+    case NO_LABEL:
+      return !torrent.labels || torrent.labels.length === 0;
+    default:
+      if (label.startsWith(CATEGORY_PREFIX)) {
+        return (torrent.category ?? '') === label.slice(CATEGORY_PREFIX.length);
+      }
+      return false;
+  }
+}
 
 const sortTorrents = createColumnSorter(torrentColumnMap, torrentSpecialHandlers);
 
@@ -48,6 +109,25 @@ const TorrentListStore = types
           }
         }
 
+        // qBittorrent's categories: every one the server has, and the ones
+        // torrents still carry; then "no category"
+        const categories = new Set<string>();
+        const client = rootStore.client as {
+          settings?: { serverFolders?: { name?: string }[] };
+        };
+        for (const folder of client.settings?.serverFolders ?? []) {
+          if (folder.name) categories.add(folder.name);
+        }
+        for (const torrent of rootStore.client.torrents.values()) {
+          if (torrent.category) categories.add(torrent.category);
+        }
+        if (categories.size > 0) {
+          for (const name of Array.from(categories).sort((a, b) => a.localeCompare(b))) {
+            result.push({ label: CATEGORY_PREFIX + name, custom: true });
+          }
+          result.push({ label: CATEGORY_PREFIX, custom: true });
+        }
+
         if (labelSet.size > 0) {
           // Add "No Label" filter
           result.push({ label: NO_LABEL, custom: true });
@@ -79,56 +159,7 @@ const TorrentListStore = types
         const result: ITorrentStore[] = [];
         for (const torrent of rootStore.client.torrents.values()) {
           if (filter.custom) {
-            switch (filter.label) {
-              case 'ALL': {
-                result.push(torrent);
-                break;
-              }
-              case 'DL': {
-                if (torrent.isDownloading) {
-                  result.push(torrent);
-                }
-                break;
-              }
-              case 'SEEDING': {
-                if (torrent.isSeeding) {
-                  result.push(torrent);
-                }
-                break;
-              }
-              case 'COMPL': {
-                if (torrent.isCompleted) {
-                  result.push(torrent);
-                }
-                break;
-              }
-              case 'ACTIVE': {
-                if (torrent.isActive) {
-                  result.push(torrent);
-                }
-                break;
-              }
-              case 'INACTIVE': {
-                if (!torrent.isActive) {
-                  result.push(torrent);
-                }
-                break;
-              }
-              case 'PAUSED': {
-                // Stopped by the user or by a seed limit; INACTIVE also holds
-                // running torrents that merely transfer nothing right now
-                if (torrent.isStopped) {
-                  result.push(torrent);
-                }
-                break;
-              }
-              case NO_LABEL: {
-                if (!torrent.labels || torrent.labels.length === 0) {
-                  result.push(torrent);
-                }
-                break;
-              }
-            }
+            if (matchesBuiltIn(torrent, filter.label)) result.push(torrent);
           } else {
             // Filter by torrent label
             if (torrent.labels && torrent.labels.includes(filter.label)) {

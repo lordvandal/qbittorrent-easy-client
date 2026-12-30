@@ -19,17 +19,23 @@ interface is that project's; what changed is the part that talks to the server.
 
 ## What it does
 
-- **The torrent list**: progress, speeds, ratio, time left, state, size, seeds and peers, sorted and filtered
-- **Labels** are qBittorrent's tags
-- **Start, stop, force start, recheck, reannounce, move and rename** one torrent or a selection
+- **The torrent list**: progress, speeds, ratio, time left, state, size, seeds and peers, category,
+  availability, sorted and filtered by qBittorrent's states (stalled, checking, moving, errored, ...), by
+  category and by tag. It follows qBittorrent's incremental sync, so only what changed travels.
+- **Categories and tags**, set from the right-click menu or when adding
+- **Start, stop, force start, recheck, reannounce, move and rename** one torrent or a selection; first and
+  last pieces first, sequential download, automatic torrent management and super seeding
 - **Remove** with or without the data. Nothing is ever removed on its own.
 - **Details of a torrent**: general information, files in their folders (include, exclude, priority),
-  peers, trackers (edit the list), its own speed limits and seeding limits
+  peers, trackers (edit the list), its own speed limits and its three share limits (ratio, seeding time,
+  inactive seeding time)
 - **Add torrents**: right-click a link, a magnet or a download button; paste links; drop `.torrent` files on the
-  popup. With options: folder, labels, start stopped, sequential download.
+  popup. With options: folder, category, tags, start stopped, content layout, skip hash check, sequential
+  download, first and last pieces first, add to top of queue.
 - **Speed limits** in one click, the alternative limits and a switch between them
 - **Notifications** when a download completes, and when free disk space runs low
-- **Server settings**: folders, queue, connections, ports, seeding limits, scheduler
+- **Server settings**: folders, adding defaults, queue, connections, ports, IP filter, share limits and what
+  happens at them, scheduler, programs to run
 
 ## Connect to your server
 
@@ -53,8 +59,8 @@ The connection can be changed later in the settings, under **Connection**.
   else, so the protection can stay on.
 - **Download folders** come from qBittorrent's categories, next to any you add in the settings.
 - **What qBittorrent does not have**: a "low" file priority (low counts as normal), per-path free space (the
-  free space shown is that of the default save path), and the blocklist update (qBittorrent reloads its IP
-  filter itself).
+  free space shown is that of the default save path), and a bandwidth priority per torrent. Its IP filter is a
+  file on the server, which it reloads itself.
 - **Speed limits are in KiB/s**, as in qBittorrent: a limit set here shows the same number there. Sizes and
   speeds show in KiB/MiB/GiB, or in kB/MB/GB if you choose so in the settings.
 

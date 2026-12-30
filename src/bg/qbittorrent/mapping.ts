@@ -65,7 +65,18 @@ export interface QbTorrent {
   seq_dl: boolean;
   force_start: boolean;
   private?: boolean;
+  /** qBittorrent 5.0 renamed it */
+  isPrivate?: boolean;
   has_metadata?: boolean;
+  auto_tmm?: boolean;
+  f_l_piece_prio?: boolean;
+  super_seeding?: boolean;
+  /** Distributed copies in the swarm; -1 when not known */
+  availability?: number;
+  popularity?: number;
+  content_path?: string;
+  /** Seconds to the next announce */
+  reannounce?: number;
   dl_limit: number;
   up_limit: number;
   amount_left?: number;
@@ -172,13 +183,26 @@ export function toTransmissionTorrent(t: QbTorrent): Record<string, unknown> {
     ...errorOf(t.state),
     uploadRatio: t.ratio,
     isStalled: t.state === 'stalledDL' || t.state === 'stalledUP',
-    isPrivate: t.private ?? false,
+    isPrivate: t.isPrivate ?? t.private ?? false,
     // Transmission's "finished": done and stopped because a limit was reached
     isFinished: stopped && t.progress >= 1,
     metadataPercentComplete:
       t.has_metadata === false || t.state === 'metaDL' || t.state === 'forcedMetaDL' ? 0 : 1,
     labels: splitTags(t.tags),
-    category: t.category,
+    // qBittorrent's own fields: its state names, the category and the
+    // per-torrent switches Transmission does not have
+    qbState: t.state,
+    category: t.category ?? '',
+    autoTMM: t.auto_tmm ?? false,
+    firstLastPiecePrio: t.f_l_piece_prio ?? false,
+    superSeeding: t.super_seeding ?? false,
+    forceStart: t.force_start ?? false,
+    availability: typeof t.availability === 'number' ? t.availability : -1,
+    timeActive: t.time_active ?? 0,
+    popularity: typeof t.popularity === 'number' ? t.popularity : -1,
+    contentPath: t.content_path ?? '',
+    reannounceIn: t.reannounce ?? 0,
+    seedingTimeLimit: t.seeding_time_limit ?? -2,
     bandwidthPriority: 0,
     sequential_download: t.seq_dl,
     // The swarm counts the tracker scraped. Transmission gives one entry per
@@ -361,6 +385,9 @@ export function toServerFolders(
   return folders.sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** qBittorrent's max_ratio_act, by index: what happens at a share limit */
+export const SHARE_LIMIT_ACTIONS = ['stop', 'remove', 'superSeeding', 'removeWithFiles'];
+
 export function toSessionSettings(
   prefs: Record<string, unknown>,
   extra: {
@@ -432,6 +459,13 @@ export function toSessionSettings(
     'script-torrent-added-enabled': bool('autorun_on_torrent_added_enabled'),
     'script-torrent-added-filename': str('autorun_on_torrent_added_program'),
     'default-trackers': bool('add_trackers_enabled') ? str('add_trackers') : '',
+    'qbt-seeding-time-limit': num('max_seeding_time', 1440),
+    'qbt-seeding-time-limit-enabled': bool('max_seeding_time_enabled'),
+    'qbt-share-limit-action': SHARE_LIMIT_ACTIONS[num('max_ratio_act')] ?? 'stop',
+    'qbt-auto-tmm': bool('auto_tmm_enabled'),
+    'qbt-content-layout': str('torrent_content_layout') || 'Original',
+    'qbt-add-to-top-of-queue': bool('add_to_top_of_queue'),
+    'qbt-max-active-torrents': num('max_active_torrents', 5),
     units: {
       'speed-units': ['KiB/s', 'MiB/s', 'GiB/s', 'TiB/s'],
       'speed-bytes': SPEED_UNIT,
@@ -522,6 +556,22 @@ export function toPreferences(args: Record<string, unknown>): {
     prefs.add_trackers = list;
     prefs.add_trackers_enabled = list.trim() !== '';
   }
+  if (has('qbt-seeding-time-limit')) prefs.max_seeding_time = n('qbt-seeding-time-limit');
+  if (has('qbt-seeding-time-limit-enabled'))
+    prefs.max_seeding_time_enabled = b('qbt-seeding-time-limit-enabled');
+  if (has('qbt-share-limit-action')) {
+    const index = SHARE_LIMIT_ACTIONS.indexOf(String(args['qbt-share-limit-action']));
+    if (index !== -1) prefs.max_ratio_act = index;
+  }
+  if (has('qbt-auto-tmm')) prefs.auto_tmm_enabled = b('qbt-auto-tmm');
+  if (has('qbt-content-layout')) {
+    const layout = String(args['qbt-content-layout']);
+    if (['Original', 'Subfolder', 'NoSubfolder'].includes(layout)) {
+      prefs.torrent_content_layout = layout;
+    }
+  }
+  if (has('qbt-add-to-top-of-queue')) prefs.add_to_top_of_queue = b('qbt-add-to-top-of-queue');
+  if (has('qbt-max-active-torrents')) prefs.max_active_torrents = n('qbt-max-active-torrents');
   for (const key of Object.keys(prefs)) if (prefs[key] === undefined) delete prefs[key];
   return {
     prefs,

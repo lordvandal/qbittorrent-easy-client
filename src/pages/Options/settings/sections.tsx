@@ -411,6 +411,24 @@ export const SECTIONS: SectionDef[] = [
                   ),
                 ]
               : []),
+            toggle('addToTopOfQueue', 'addToTopOfQueue', 'addToTopOfQueueHint'),
+            toggle('autoTmmDefault', 'autoTmmDefault', 'autoTmmHint'),
+            {
+              label: 'contentLayout',
+              hint: 'contentLayoutHint',
+              keys: ['contentLayoutDefault'],
+              grouped: true,
+              control: (
+                <ChoiceField
+                  name="contentLayoutDefault"
+                  options={[
+                    { value: 'Original', label: 'contentLayoutOriginal' },
+                    { value: 'Subfolder', label: 'contentLayoutSubfolder' },
+                    { value: 'NoSubfolder', label: 'contentLayoutNoSubfolder' },
+                  ]}
+                />
+              ),
+            },
             toggle('trashOriginalTorrentFiles', 'trashOriginalTorrentFiles', 'trashHint'),
           ],
         },
@@ -431,9 +449,16 @@ export const SECTIONS: SectionDef[] = [
         {
           title: 'queueSettings',
           icon: 'stack',
+          // qBittorrent queues downloads, uploads and all torrents under one switch
           rows: [
-            limit(draft, 'downloadQueueEnabled', 'downloadQueueSize', 'downloadQueueHint'),
-            limit(draft, 'seedQueueEnabled', 'seedQueueSize', 'seedQueueHint'),
+            toggle('downloadQueueEnabled', 'queueingEnabled', 'queueingHint'),
+            ...(draft.value('downloadQueueEnabled')
+              ? [
+                  number('downloadQueueSize', 'downloadQueueSize', 'downloadQueueHint'),
+                  number('seedQueueSize', 'seedQueueSize', 'seedQueueHint'),
+                  number('maxActiveTorrents', 'maxActiveTorrents', 'maxActiveTorrentsHint'),
+                ]
+              : []),
             limit(
               draft,
               'queueStalledEnabled',
@@ -471,7 +496,31 @@ export const SECTIONS: SectionDef[] = [
           icon: 'gauge',
           rows: [
             limit(draft, 'seedRatioLimited', 'seedRatioLimit', 'ratioHint'),
+            limit(
+              draft,
+              'seedingTimeLimitEnabled',
+              'seedingTimeLimit',
+              'seedingTimeHint',
+              msg('minutes')
+            ),
             limit(draft, 'idleSeedingLimitEnabled', 'idleSeedingLimit', 'idleHint', msg('minutes')),
+            {
+              label: 'shareLimitAction',
+              hint: 'shareLimitActionHint',
+              keys: ['shareLimitAction'],
+              grouped: true,
+              control: (
+                <ChoiceField
+                  name="shareLimitAction"
+                  options={[
+                    { value: 'stop', label: 'shareActionStop' },
+                    { value: 'remove', label: 'shareActionRemove' },
+                    { value: 'removeWithFiles', label: 'shareActionRemoveFiles' },
+                    { value: 'superSeeding', label: 'superSeeding' },
+                  ]}
+                />
+              ),
+            },
           ],
         });
       }
@@ -540,12 +589,12 @@ export const SECTIONS: SectionDef[] = [
         ],
       },
       {
-        title: 'blocklist',
+        title: 'ipFilter',
         icon: 'ban',
         rows: [
           {
-            label: 'blocklistEnable',
-            hint: 'blocklistHint',
+            label: 'ipFilterEnable',
+            hint: 'ipFilterHint',
             keys: ['blocklistEnabled', 'blocklistUrl'],
             control: <BlocklistField />,
           },
@@ -624,11 +673,8 @@ export const SECTIONS: SectionDef[] = [
     title: 'scriptSettings',
     daemon: true,
     panels: (draft) => {
-      const done = script(draft, 'scriptTorrentDone');
-      // The two other events need Transmission 4.0+ (rpc 17)
-      const rows = draft.settings?.features.scriptTorrentAdded
-        ? [script(draft, 'scriptTorrentAdded'), done, script(draft, 'scriptTorrentDoneSeeding')]
-        : [done];
+      // qBittorrent runs a program when a torrent is added and when it finishes
+      const rows = [script(draft, 'scriptTorrentAdded'), script(draft, 'scriptTorrentDone')];
       return [{ title: 'panelRunProgram', icon: 'code', rows }];
     },
   },

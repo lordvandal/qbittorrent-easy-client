@@ -84,6 +84,13 @@ const SettingsStore = types
     altSpeedTimeDay: types.optional(types.number, 127),
     scriptTorrentDoneEnabled: types.optional(types.boolean, false),
     scriptTorrentDoneFilename: types.optional(types.string, ''),
+    seedingTimeLimit: types.optional(types.number, 1440),
+    seedingTimeLimitEnabled: types.optional(types.boolean, false),
+    shareLimitAction: types.optional(types.string, 'stop'),
+    autoTmmDefault: types.optional(types.boolean, false),
+    contentLayoutDefault: types.optional(types.string, 'Original'),
+    addToTopOfQueue: types.optional(types.boolean, false),
+    maxActiveTorrents: types.optional(types.number, 5),
     scriptTorrentAddedEnabled: types.optional(types.boolean, false),
     scriptTorrentAddedFilename: types.optional(types.string, ''),
     scriptTorrentDoneSeedingEnabled: types.optional(types.boolean, false),
@@ -428,6 +435,13 @@ const ClientStore = types
           ...exceptionLog()
         ) as Promise<boolean>;
       },
+      setSeedingTimeLimit: createSetting<number>('setSeedingTimeLimit'),
+      setSeedingTimeLimitEnabled: createSetting<boolean>('setSeedingTimeLimitEnabled'),
+      setShareLimitAction: createSetting<string>('setShareLimitAction'),
+      setAutoTmmDefault: createSetting<boolean>('setAutoTmmDefault'),
+      setContentLayoutDefault: createSetting<string>('setContentLayoutDefault'),
+      setAddToTopOfQueue: createSetting<boolean>('setAddToTopOfQueue'),
+      setMaxActiveTorrents: createSetting<number>('setMaxActiveTorrents'),
       setPeerLimitGlobal: createSetting<number>('setPeerLimitGlobal'),
       setPeerLimitPerTorrent: createSetting<number>('setPeerLimitPerTorrent'),
       setSeedRatioLimit: createSetting<number>('setSeedRatioLimit'),
@@ -561,6 +575,20 @@ const ClientStore = types
       },
       setSequentialDownload(ids: number[], enabled: boolean): Promise<unknown> {
         return callApi({ action: 'setSequentialDownload', ids: stableIds(ids), enabled })
+          .then(...exceptionLog())
+          .then(thenSyncClient);
+      },
+      setTorrentOption(
+        ids: (number | string)[],
+        option: 'firstLastPiecePrio' | 'superSeeding' | 'autoTMM' | 'forceStart',
+        enabled: boolean
+      ): Promise<unknown> {
+        return callApi({ action: 'setTorrentOption', ids: stableIds(ids), option, enabled })
+          .then(...exceptionLog())
+          .then(thenSyncClient);
+      },
+      setTorrentSeedingTimeLimit(ids: (number | string)[], minutes: number): Promise<unknown> {
+        return callApi({ action: 'setTorrentSeedingTimeLimit', ids: stableIds(ids), minutes })
           .then(...exceptionLog())
           .then(thenSyncClient);
       },

@@ -95,6 +95,13 @@ export interface DaemonValues {
   scriptTorrentDoneEnabled: boolean;
   scriptTorrentDoneSeedingFilename: string;
   scriptTorrentDoneSeedingEnabled: boolean;
+  seedingTimeLimit: number;
+  seedingTimeLimitEnabled: boolean;
+  shareLimitAction: string;
+  autoTmmDefault: boolean;
+  contentLayoutDefault: string;
+  addToTopOfQueue: boolean;
+  maxActiveTorrents: number;
 }
 
 export interface SettingValues extends ConfigValues, DaemonValues {
@@ -126,6 +133,8 @@ export const CONNECTION_KEYS: ReadonlySet<SettingKey> = new Set<SettingKey>([
  * switch that puts it to use, so the daemon never runs on the old one.
  */
 export const DAEMON_KEYS: readonly DaemonKey[] = [
+  // qBittorrent has one queue switch (the downloads' one stands for it) and
+  // no program to run when seeding ends: those two are not offered
   'downloadSpeedLimit',
   'downloadSpeedLimitEnabled',
   'uploadSpeedLimit',
@@ -142,7 +151,6 @@ export const DAEMON_KEYS: readonly DaemonKey[] = [
   'downloadQueueSize',
   'downloadQueueEnabled',
   'seedQueueSize',
-  'seedQueueEnabled',
   'queueStalledMinutes',
   'queueStalledEnabled',
   'defaultTrackers',
@@ -171,8 +179,13 @@ export const DAEMON_KEYS: readonly DaemonKey[] = [
   'scriptTorrentAddedEnabled',
   'scriptTorrentDoneFilename',
   'scriptTorrentDoneEnabled',
-  'scriptTorrentDoneSeedingFilename',
-  'scriptTorrentDoneSeedingEnabled',
+  'seedingTimeLimit',
+  'seedingTimeLimitEnabled',
+  'shareLimitAction',
+  'autoTmmDefault',
+  'contentLayoutDefault',
+  'addToTopOfQueue',
+  'maxActiveTorrents',
 ];
 
 const DAEMON_KEY_SET: ReadonlySet<SettingKey> = new Set<SettingKey>(DAEMON_KEYS);
@@ -216,7 +229,10 @@ export const NUMBERS = {
   peerLimitGlobal: whole(65535, 10),
   peerLimitPerTorrent: whole(65535, 10),
   downloadQueueSize: whole(9999, 1, 'downloadQueueEnabled'),
-  seedQueueSize: whole(9999, 1, 'seedQueueEnabled'),
+  // qBittorrent has one queue switch for all three: the downloads' one
+  seedQueueSize: whole(9999, 1, 'downloadQueueEnabled'),
+  maxActiveTorrents: whole(9999, 1, 'downloadQueueEnabled'),
+  seedingTimeLimit: whole(YEAR_IN_MINUTES, 5, 'seedingTimeLimitEnabled'),
   queueStalledMinutes: whole(YEAR_IN_MINUTES, 5, 'queueStalledEnabled'),
   idleSeedingLimit: whole(YEAR_IN_MINUTES, 5, 'idleSeedingLimitEnabled'),
   // 0 is a real value here: stop seeding at once

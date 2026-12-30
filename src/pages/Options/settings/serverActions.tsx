@@ -1,9 +1,9 @@
-import React, { useState, type ReactNode } from 'react';
+import React, { useState } from 'react';
 import { observer } from 'mobx-react';
 import useRootStore from '../../../hooks/useRootStore';
 import { useDraft } from './draftContext';
 import { NumberField, SwitchField, TextField } from './fields';
-import { getLocale, getMessage } from '../../../tools/i18n';
+import { getMessage } from '../../../tools/i18n';
 import type { IClientStore } from '../../../stores/ClientStore';
 
 const msg = (key: string): string => getMessage(key);
@@ -33,17 +33,6 @@ async function testPort(client: IClientStore): Promise<PortResult[]> {
   const both = client.settings?.features.portTestIpProtocol;
   return Promise.all(both ? [run('IPv4'), run('IPv6')] : [run('')]);
 }
-
-interface StatusProps {
-  ok?: ReactNode;
-  error?: string;
-}
-
-const Status = ({ ok, error }: StatusProps) => (
-  <span role="status" className={error ? 'status bad' : 'status ok'}>
-    {error || ok}
-  </span>
-);
 
 /**
  * Both actions below make the daemon use what it has stored, not what is on
@@ -111,52 +100,21 @@ export const PeerPortField = observer(() => {
   );
 });
 
+/**
+ * qBittorrent's IP filter: a file on the server (.dat, .p2p or .p2b) that it
+ * reloads by itself when the path or the switch changes.
+ */
 export const BlocklistField = observer(() => {
-  const client = useRootStore().client;
   const draft = useDraft();
-  const [updating, setUpdating] = useState(false);
-  const [error, setError] = useState('');
-  const unsaved = draft.isChanged('blocklistUrl') || draft.isChanged('blocklistEnabled');
-
-  const update = async () => {
-    if (!client) return;
-    setUpdating(true);
-    setError('');
-    try {
-      await client.blocklistUpdate();
-    } catch (err) {
-      setError(describe(err as Error));
-    } finally {
-      setUpdating(false);
-    }
-  };
-
   return (
     <>
       <SwitchField name="blocklistEnabled" />
       {draft.value('blocklistEnabled') && (
-        <>
-          <TextField
-            name="blocklistUrl"
-            label={msg('blocklistUrl')}
-            placeholder="https://…"
-            end={
-              <button
-                type="button"
-                className="end"
-                disabled={updating || unsaved}
-                title={unsaved ? msg('saveFirst') : undefined}
-                onClick={update}
-              >
-                {updating ? '…' : msg('update')}
-              </button>
-            }
-          />
-          <Status
-            ok={`${msg('blocklistRules')}: ${(draft.settings?.blocklistSize ?? 0).toLocaleString(getLocale())}`}
-            error={error}
-          />
-        </>
+        <TextField
+          name="blocklistUrl"
+          label={msg('ipFilterPath')}
+          placeholder="/config/ipfilter.dat"
+        />
       )}
     </>
   );

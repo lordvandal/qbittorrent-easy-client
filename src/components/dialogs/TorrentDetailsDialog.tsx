@@ -18,7 +18,7 @@ import { getMessage } from '../../tools/i18n';
 
 interface RootStore {
   client: {
-    settings: { features: { trackerList: boolean } } | null;
+    settings: { features: { trackerList: boolean; categories?: boolean } } | null;
     getPeers: (id: number) => Promise<PeerData[]>;
     getTorrentDetails: (id: number) => Promise<TorrentDetailData>;
     setTrackerList: (ids: TorrentId[], trackerList: string) => Promise<void>;
@@ -30,6 +30,7 @@ interface RootStore {
       seedIdleLimit: number
     ) => Promise<void>;
     setTorrentLimits: (ids: TorrentId[], limits: SpeedLimits) => Promise<void>;
+    setTorrentSeedingTimeLimit: (ids: TorrentId[], minutes: number) => Promise<void>;
   };
   config: {
     detailPeerWidths: Record<string, number>;
@@ -59,7 +60,18 @@ const SPEED_KEYS = [
 ] as const;
 const SEED_KEYS = ['seedRatioMode', 'seedRatioLimit', 'seedIdleMode', 'seedIdleLimit'] as const;
 
+/** qBittorrent's third share limit: how long a torrent seeds at most */
+const SEED_TIME_KEYS = ['seedTimeMode', 'seedTimeLimit'] as const;
+
 type SpeedLimits = Pick<TorrentLimits, (typeof SPEED_KEYS)[number]>;
+
+/** qBittorrent's minutes (-2 global, -1 none) as a mode and a value */
+function seedTimeOf(minutes: number | undefined): { seedTimeMode: number; seedTimeLimit: number } {
+  const value = minutes ?? -2;
+  if (value === -2) return { seedTimeMode: 0, seedTimeLimit: 0 };
+  if (value < 0) return { seedTimeMode: 2, seedTimeLimit: 0 };
+  return { seedTimeMode: 1, seedTimeLimit: value };
+}
 
 const pick = <K extends keyof TorrentLimits>(
   source: TorrentLimits,
@@ -71,6 +83,8 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
   const torrent = dialogStore.torrent;
   const handleClose = useDialogClose(dialogStore);
   const rootStore = useRootStore() as unknown as RootStore;
+  // qBittorrent: a seeding time limit beside the ratio and the idle time
+  const hasSeedTime = Boolean(rootStore.client?.settings?.features.categories);
   const [activeTab, setActiveTab] = useState<TabId>('info');
   const [peers, setPeers] = useState<PeerData[]>([]);
   const [peersLoading, setPeersLoading] = useState(false);
@@ -159,6 +173,7 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
             const current: TorrentLimits = {
               ...pick(data, SPEED_KEYS),
               ...pick(data, SEED_KEYS),
+              ...(hasSeedTime ? seedTimeOf(dialogStore.torrent?.seedingTimeLimit) : {}),
             };
             setSavedTrackers(data.trackerList);
             setTrackerListText(data.trackerList);
@@ -176,7 +191,7 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
         }
       );
     },
-    [torrentId, rootStore.client]
+    [torrentId, rootStore.client, hasSeedTime, dialogStore]
   );
 
   useEffect(() => {
@@ -222,17 +237,33 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
       const part = pick(limits, SPEED_KEYS);
       requests.push(client.setTorrentLimits(writeIds, part).then(remember(part)));
     }
+    // qBittorrent sets its share limits together: the seeding time goes after
+    // the other two, or the later request could put back the older value
+    let seedRequest: Promise<unknown> = Promise.resolve();
     if (changed(SEED_KEYS)) {
       const part = pick(limits, SEED_KEYS);
+      seedRequest = client
+        .setSeedLimits(
+          writeIds,
+          part.seedRatioMode,
+          part.seedRatioLimit,
+          part.seedIdleMode,
+          part.seedIdleLimit
+        )
+        .then(remember(part));
+      requests.push(seedRequest);
+    }
+    if (hasSeedTime && changed(SEED_TIME_KEYS)) {
+      const part = pick(limits, SEED_TIME_KEYS);
+      const minutes =
+        part.seedTimeMode === 0
+          ? -2
+          : part.seedTimeMode === 2
+            ? -1
+            : Math.max(0, Math.trunc(part.seedTimeLimit ?? 0));
       requests.push(
-        client
-          .setSeedLimits(
-            writeIds,
-            part.seedRatioMode,
-            part.seedRatioLimit,
-            part.seedIdleMode,
-            part.seedIdleLimit
-          )
+        seedRequest
+          .then(() => client.setTorrentSeedingTimeLimit(writeIds, minutes))
           .then(remember(part))
       );
     }
@@ -275,7 +306,7 @@ const TorrentDetailsDialog = observer(({ dialogStore }: TorrentDetailsDialogProp
     };
   } else if (activeTab === 'limits' && limits) {
     form = {
-      dirty: changed(SPEED_KEYS) || changed(SEED_KEYS),
+      dirty: changed(SPEED_KEYS) || changed(SEED_KEYS) || changed(SEED_TIME_KEYS),
       undo: () => setLimits(savedLimits),
       apply: handleApplyLimits,
     };

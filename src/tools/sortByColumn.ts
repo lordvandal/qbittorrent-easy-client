@@ -88,6 +88,7 @@ export const torrentColumnMap: ColumnMap = {
   status: 'statusCode',
   label: 'labelsStr',
   priority: 'bandwidthPriority',
+  timeActive: 'timeActive',
   // The cell shows activeSeeds/activePeers; without this entry the comparator
   // read an undefined property and the column silently refused to sort
   seeds_peers: 'activeSeeds',

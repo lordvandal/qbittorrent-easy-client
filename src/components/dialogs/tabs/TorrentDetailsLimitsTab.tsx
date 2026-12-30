@@ -22,6 +22,9 @@ export interface TorrentLimits {
   seedRatioLimit: number;
   seedIdleMode: number;
   seedIdleLimit: number;
+  /** qBittorrent only: how long it seeds at most, in minutes */
+  seedTimeMode?: number;
+  seedTimeLimit?: number;
 }
 
 /** Follow the settings of the server, a value of its own, or never stop */
@@ -76,8 +79,8 @@ const TorrentDetailsLimitsTab = ({
 
   const seedRow = (
     label: string,
-    mode: 'seedRatioMode' | 'seedIdleMode',
-    limit: 'seedRatioLimit' | 'seedIdleLimit',
+    mode: 'seedRatioMode' | 'seedIdleMode' | 'seedTimeMode',
+    limit: 'seedRatioLimit' | 'seedIdleLimit' | 'seedTimeLimit',
     step: string,
     unit: string
   ) => (
@@ -85,7 +88,7 @@ const TorrentDetailsLimitsTab = ({
       <span className="name">{label}</span>
       <select
         aria-label={label}
-        value={values[mode]}
+        value={values[mode] ?? 0}
         onChange={(e) => onChange({ [mode]: Number(e.target.value) })}
       >
         {MODES.map(([value, key]) => (
@@ -99,7 +102,7 @@ const TorrentDetailsLimitsTab = ({
         step={step}
         label={label}
         disabled={values[mode] !== CUSTOM_MODE}
-        value={values[limit]}
+        value={values[limit] ?? 0}
         onChange={(value) => onChange({ [limit]: value })}
       />
       <span className="unit">{unit}</span>
@@ -141,6 +144,14 @@ const TorrentDetailsLimitsTab = ({
       <section>
         <h3>{getMessage('optSeeding')}</h3>
         {seedRow(getMessage('seedRatioLimited'), 'seedRatioMode', 'seedRatioLimit', '0.1', '')}
+        {values.seedTimeMode !== undefined &&
+          seedRow(
+            getMessage('seedingTimeLimitEnabled'),
+            'seedTimeMode',
+            'seedTimeLimit',
+            '1',
+            getMessage('minutes')
+          )}
         {seedRow(
           getMessage('idleSeedingLimitEnabled'),
           'seedIdleMode',

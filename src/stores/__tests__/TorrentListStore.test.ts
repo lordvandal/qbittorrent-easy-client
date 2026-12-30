@@ -93,9 +93,13 @@ describe('TorrentListStore', () => {
         'DL',
         'SEEDING',
         'COMPL',
+        'PAUSED',
         'ACTIVE',
         'INACTIVE',
-        'PAUSED',
+        'STALLED',
+        'CHECKING',
+        'MOVING',
+        'ERRORED',
       ]);
       expect(filters.every((f) => f.custom)).toBe(true);
     });
@@ -334,5 +338,34 @@ describe('TorrentListStore — isNarrowed', () => {
     ['what the settings hide', { hideSeedingTorrents: true, hideFinishedTorrents: true }, false],
   ])('with %s', (_name, config, expected) => {
     expect(createRoot(config).torrentList.isNarrowed).toBe(expected);
+  });
+});
+
+describe("TorrentListStore — qBittorrent's filters", () => {
+  const list = (label: string) =>
+    createRoot({ selectedLabel: { label, custom: true } }, [
+      makeTorrent({ id: 1, qbState: 'stalledDL', category: 'films' }),
+      makeTorrent({ id: 2, qbState: 'checkingUP', statusCode: 2 }),
+      makeTorrent({ id: 3, qbState: 'moving', category: 'tv' }),
+      makeTorrent({ id: 4, qbState: 'error', errorCode: 3, statusCode: 0 }),
+    ]).torrentList.filteredTorrents.map((torrent) => torrent.id);
+
+  it.each([
+    ['STALLED', [1]],
+    ['CHECKING', [2]],
+    ['MOVING', [3]],
+    ['ERRORED', [4]],
+    ['CATEGORY:films', [1]],
+    ['CATEGORY:', [2, 4]],
+  ])('%s', (label, ids) => {
+    expect(list(label)).toEqual(ids);
+  });
+
+  it('offers every category the torrents have, then "no category"', () => {
+    const labels = createRoot({}, [
+      makeTorrent({ id: 1, category: 'tv' }),
+      makeTorrent({ id: 2, category: 'films' }),
+    ]).torrentList.filters.map((filter) => filter.label);
+    expect(labels.slice(-3)).toEqual(['CATEGORY:films', 'CATEGORY:tv', 'CATEGORY:']);
   });
 });

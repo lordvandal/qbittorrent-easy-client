@@ -197,6 +197,23 @@ export const SETTING_DESCRIPTORS = {
   },
   setUploadSpeedLimitEnabled: { rpcKey: 'speed-limit-up-enabled', type: 'boolean', arg: 'enabled' },
   setUtpEnabled: { rpcKey: 'utp-enabled', type: 'boolean', arg: 'enabled' },
+  // qBittorrent's own settings: the transport reads these keys
+  setSeedingTimeLimit: {
+    rpcKey: 'qbt-seeding-time-limit',
+    type: 'number',
+    arg: 'value',
+    enables: 'qbt-seeding-time-limit-enabled',
+  },
+  setSeedingTimeLimitEnabled: {
+    rpcKey: 'qbt-seeding-time-limit-enabled',
+    type: 'boolean',
+    arg: 'enabled',
+  },
+  setShareLimitAction: { rpcKey: 'qbt-share-limit-action', type: 'string', arg: 'value' },
+  setAutoTmmDefault: { rpcKey: 'qbt-auto-tmm', type: 'boolean', arg: 'enabled' },
+  setContentLayoutDefault: { rpcKey: 'qbt-content-layout', type: 'string', arg: 'value' },
+  setAddToTopOfQueue: { rpcKey: 'qbt-add-to-top-of-queue', type: 'boolean', arg: 'enabled' },
+  setMaxActiveTorrents: { rpcKey: 'qbt-max-active-torrents', type: 'number', arg: 'value' },
 } satisfies Record<string, SettingDescriptor>;
 
 /**

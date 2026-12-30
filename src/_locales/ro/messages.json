@@ -69,7 +69,7 @@
     "message": "Raport"
   },
   "OV_COL_LABEL": {
-    "message": "Etichetă"
+    "message": "Etichete"
   },
   "OV_COL_DATE_ADDED": {
     "message": "Adăugat"
@@ -120,7 +120,7 @@
     "message": "Terminat"
   },
   "OV_FL_PAUSED": {
-    "message": "Pauză"
+    "message": "Oprit"
   },
   "OV_FL_QUEUED": {
     "message": "În coadă"
@@ -474,13 +474,13 @@
     "message": "Număr maxim de peers per torrent"
   },
   "seedRatioLimited": {
-    "message": "Oprește seedingul la raportul"
+    "message": "Când raportul ajunge la"
   },
   "seedRatioLimit": {
     "message": "Limită raport seeding"
   },
   "idleSeedingLimitEnabled": {
-    "message": "Oprește seedingul dacă e inactiv timp de"
+    "message": "Când timpul de seeding inactiv ajunge la"
   },
   "idleSeedingLimit": {
     "message": "Limită de inactivitate"
@@ -522,7 +522,7 @@
     "message": "min"
   },
   "OV_CAT_NO_LABEL": {
-    "message": "Fără etichetă"
+    "message": "Fără etichete"
   },
   "startAddedTorrents": {
     "message": "Pornește torrentele adăugate"
@@ -609,13 +609,13 @@
     "message": "Calea scriptului"
   },
   "portTest": {
-    "message": "Testează portul"
+    "message": "Verifică"
   },
   "portOpen": {
-    "message": "Portul este deschis"
+    "message": "Accesibil"
   },
   "portClosed": {
-    "message": "Portul este închis"
+    "message": "Blocat de firewall"
   },
   "portTesting": {
     "message": "Se testează..."
@@ -835,7 +835,7 @@
     "message": "Folosite de torrente"
   },
   "OV_CAT_PAUSED": {
-    "message": "Pauză"
+    "message": "Oprite"
   },
   "torrentErrorNoData": {
     "message": "Nu s-au găsit date. Verificați dacă unitatea cu fișierele este conectată, apoi folosiți „Reverificare forțată”. Pentru a descărca din nou, porniți torrentul după verificare."
@@ -1722,5 +1722,155 @@
   },
   "openSettings": {
     "message": "Setări"
+  },
+  "OV_CAT_STALLED": {
+    "message": "Blocate"
+  },
+  "OV_CAT_CHECKING": {
+    "message": "În verificare"
+  },
+  "OV_CAT_MOVING": {
+    "message": "În mutare"
+  },
+  "OV_CAT_ERRORED": {
+    "message": "Cu erori"
+  },
+  "noCategory": {
+    "message": "Fără categorie"
+  },
+  "category": {
+    "message": "Categorie"
+  },
+  "qbForced": {
+    "message": "forțat"
+  },
+  "qbMoving": {
+    "message": "Se mută"
+  },
+  "qbAllocating": {
+    "message": "Alocare spațiu"
+  },
+  "qbCheckingResumeData": {
+    "message": "Verificare date de reluare"
+  },
+  "qbMissingFiles": {
+    "message": "Fișiere lipsă"
+  },
+  "forceStart": {
+    "message": "Pornire forțată"
+  },
+  "firstLastPiecePrio": {
+    "message": "Descarcă întâi prima și ultima bucată"
+  },
+  "superSeeding": {
+    "message": "Mod super seeding"
+  },
+  "autoTMM": {
+    "message": "Gestionare automată a torrentului"
+  },
+  "contentLayout": {
+    "message": "Structura conținutului"
+  },
+  "contentLayoutOriginal": {
+    "message": "Originală"
+  },
+  "contentLayoutSubfolder": {
+    "message": "Creează subfolder"
+  },
+  "contentLayoutNoSubfolder": {
+    "message": "Fără subfolder"
+  },
+  "skipChecking": {
+    "message": "Sari peste verificarea hash"
+  },
+  "addToTopOfQueue": {
+    "message": "Adaugă la începutul cozii"
+  },
+  "availability": {
+    "message": "Disponibilitate"
+  },
+  "timeActive": {
+    "message": "Timp activ"
+  },
+  "popularity": {
+    "message": "Popularitate"
+  },
+  "seedingTimeLimit": {
+    "message": "Limită timp de seeding"
+  },
+  "minutesUnit": {
+    "message": "min"
+  },
+  "limitGlobal": {
+    "message": "Limita globală"
+  },
+  "limitNone": {
+    "message": "Fără limită"
+  },
+  "limitCustom": {
+    "message": "Personalizat"
+  },
+  "nextAnnounce": {
+    "message": "Următorul announce"
+  },
+  "contentPath": {
+    "message": "Calea conținutului"
+  },
+  "seedingTimeLimitEnabled": {
+    "message": "Când timpul de seeding ajunge la"
+  },
+  "seedingTimeHint": {
+    "message": "Timpul total de seeding al torrentului"
+  },
+  "shareLimitAction": {
+    "message": "Apoi"
+  },
+  "shareLimitActionHint": {
+    "message": "Ce face qBittorrent când un torrent atinge una dintre limitele de mai sus"
+  },
+  "shareActionStop": {
+    "message": "Oprește torrentul"
+  },
+  "shareActionRemove": {
+    "message": "Elimină torrentul"
+  },
+  "shareActionRemoveFiles": {
+    "message": "Elimină torrentul și fișierele"
+  },
+  "addToTopOfQueueHint": {
+    "message": "Torrentele noi trec înaintea celor care așteaptă deja"
+  },
+  "autoTmmDefault": {
+    "message": "Gestionare automată implicit"
+  },
+  "autoTmmHint": {
+    "message": "Torrentele urmează folderul categoriei; schimbarea categoriei mută fișierele"
+  },
+  "contentLayoutHint": {
+    "message": "Cum sunt așezate fișierele unui torrent nou în folder"
+  },
+  "queueingEnabled": {
+    "message": "Coadă de torrente"
+  },
+  "queueingHint": {
+    "message": "Rulează doar atâtea torrente simultan; celelalte așteaptă"
+  },
+  "maxActiveTorrents": {
+    "message": "Număr maxim de torrente active"
+  },
+  "maxActiveTorrentsHint": {
+    "message": "Descărcări și seed-uri împreună"
+  },
+  "ipFilter": {
+    "message": "Filtru IP"
+  },
+  "ipFilterEnable": {
+    "message": "Folosește un filtru IP"
+  },
+  "ipFilterHint": {
+    "message": "Un fișier pe serverul qBittorrent: .dat, .p2p sau .p2b"
+  },
+  "ipFilterPath": {
+    "message": "Fișier filtru"
   }
 }

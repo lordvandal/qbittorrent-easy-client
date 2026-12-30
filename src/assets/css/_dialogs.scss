@@ -199,6 +199,19 @@ $z-dialog: 2000;
     align-items: end;
     margin-top: 10px;
   }
+
+  // A switch takes the whole row: its label is a sentence, not a field name
+  .dialog-check {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+
+    input {
+      margin: 0;
+    }
+  }
 }
 
 // Drag & drop layer

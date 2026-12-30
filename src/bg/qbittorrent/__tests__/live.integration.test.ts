@@ -43,6 +43,13 @@ describe.skipIf(!url || !files.length)(
       >[];
 
     const added: { id: number; hashString: string; name: string }[] = [];
+    /** A call the add-on does not make itself, to set up and clean up */
+    const fetchApi = (path: string, form: Record<string, string>) =>
+      fetch(`${(url ?? '').replace(/\/$/, '')}/api/v2/${path}`, {
+        method: 'POST',
+        headers: process.env.QBT_KEY ? { Authorization: `Bearer ${process.env.QBT_KEY}` } : {},
+        body: new URLSearchParams(form),
+      });
 
     it('reads the session', async () => {
       const session = (await send('session-get')).arguments;
@@ -171,6 +178,24 @@ describe.skipIf(!url || !files.length)(
       expect((torrent.fileStats as { wanted: boolean }[])[0].wanted).toBe(false);
       expect(String(torrent.trackerList)).toContain('127.0.0.1:11');
       expect(torrent.sequential_download).toBe(true);
+    });
+
+    it("sets qBittorrent's own: category, switches, seeding time", async () => {
+      const id = added[0].id;
+      await fetchApi('torrents/createCategory', { category: 'easy-client-test', savePath: '' });
+      await send('session-get');
+      await send('torrent-set', { ids: [id], group: 'easy-client-test' });
+      await send('torrent-set', { ids: [id], 'qbt-firstLastPiecePrio': true });
+      await send('torrent-set', { ids: [id], 'qbt-seedingTimeLimit': 90 });
+      await wait(1500);
+      // The list comes from the incremental sync: the changes must be in it
+      const torrent = (await list()).find((t) => t.hashString === added[0].hashString);
+      expect(torrent?.category).toBe('easy-client-test');
+      expect(torrent?.firstLastPiecePrio).toBe(true);
+      expect(torrent?.seedingTimeLimit).toBe(90);
+      expect(torrent?.seedRatioLimit).toBe(1.5);
+      await send('torrent-set', { ids: [id], group: '', 'qbt-firstLastPiecePrio': false });
+      await fetchApi('torrents/removeCategories', { categories: 'easy-client-test' });
     });
 
     it('renames a torrent', async () => {

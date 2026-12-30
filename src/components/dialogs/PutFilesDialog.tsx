@@ -12,6 +12,8 @@ import { MAX_FETCH_SIZE, TORRENT_ADD_FAILED } from '../../constants';
 import type { Folder } from '../../types/bg';
 import withoutEllipsis from '../../tools/withoutEllipsis';
 import { getMessage } from '../../tools/i18n';
+import AddOptions, { readAddOptions } from './AddOptions';
+import type { SendFilesOptions } from '../../types/messages';
 
 interface PutFilesDialogStore {
   close: () => void;
@@ -45,6 +47,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
   const handleSubmit = useCallback(
     (e?: FormEvent<HTMLFormElement>) => {
       let directory: string | undefined = undefined;
+      let options: SendFilesOptions | undefined = undefined;
       if (e) {
         e.preventDefault();
         const form = e.currentTarget;
@@ -54,6 +57,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
           const choice = readDirectoryChoice(directorySelect.value, folders);
           if (choice.kind === 'path') directory = choice.path;
         }
+        options = readAddOptions(form);
       }
 
       // Same size cap as the tab-fetch path: oversized files would be read
@@ -94,8 +98,11 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
       // let the popup document unload mid-transfer, which revokes the URLs and
       // silently loses the add
       setSending(true);
-      client
-        .sendFiles(urls, directory)
+      // No options, no third argument: the server's defaults decide
+      const request = options
+        ? client.sendFiles(urls, directory, options)
+        : client.sendFiles(urls, directory);
+      request
         .then(
           () => {
             revokeAll();
@@ -151,6 +158,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
             {subject}
           </p>
           {directorySelect}
+          {hasDirectorySelect && <AddOptions />}
         </div>
         <div className="dialog-foot">
           <button type="button" onClick={handleClose}>

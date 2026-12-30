@@ -219,6 +219,26 @@
     &[data-image='PAUSED'] {
       background-image: url('../img/pause.svg');
     }
+
+    &[data-image='STALLED'] {
+      background-image: url('../img/c_stalled.svg');
+    }
+
+    &[data-image='CHECKING'] {
+      background-image: url('../img/c_check.svg');
+    }
+
+    &[data-image='MOVING'] {
+      background-image: url('../img/c_move.svg');
+    }
+
+    &[data-image='ERRORED'] {
+      background-image: url('../img/c_error.svg');
+    }
+
+    &[data-image='CATEGORY'] {
+      background-image: url('../img/c_category.svg');
+    }
   }
 
   > span:last-child {

@@ -212,6 +212,24 @@ const torrentColumnRenderers: Record<string, ColumnRenderer> = {
     </td>
   ),
 
+  category: ({ torrent }) => (
+    <td key="category" className="category">
+      <div title={torrent.category}>{torrent.category}</div>
+    </td>
+  ),
+
+  availability: ({ torrent }) => (
+    <td key="availability" className="availability">
+      <div>{torrent.availabilityStr}</div>
+    </td>
+  ),
+
+  timeActive: ({ torrent }) => (
+    <td key="timeActive" className="timeActive">
+      <div>{torrent.timeActiveStr}</div>
+    </td>
+  ),
+
   priority: ({ torrent }) => (
     <td key="priority" className="priority">
       <div title={torrent.bandwidthPriorityStr}>{torrent.bandwidthPriorityStr}</div>

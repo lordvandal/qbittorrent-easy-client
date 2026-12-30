@@ -128,14 +128,20 @@ class QbittorrentTransport implements RpcTransport {
   private torrents = new Map<string, QbTorrent>();
   private hashById = new Map<number, string>();
   /** The ids of the last list sent, to report what was removed since */
-  private lastIds = new Set<number>();
 
   private loginPromise: Promise<void> | null = null;
   private webApiVersion: string | null = null;
 
-  /** /sync/maindata is incremental: its rid and the server state built from it */
+  /** /sync/maindata is incremental: its rid and what was built from it */
   private syncRid = 0;
   private serverState: Record<string, unknown> = {};
+  private categories: Record<string, { name?: string; savePath?: string }> = {};
+  /** Whether the cache holds a full list yet */
+  private synced = false;
+  private syncing: Promise<void> | null = null;
+  /** Torrents changed or removed since the list was last read */
+  private changed = new Set<string>();
+  private gone = new Set<string>();
 
   /**
    * qBittorrent has no switch for a speed limit, only a value where 0 means
@@ -300,7 +306,7 @@ class QbittorrentTransport implements RpcTransport {
   private async fetchList(hashes?: string[]): Promise<QbTorrent[]> {
     const query = hashes ? { hashes: hashes.join('|') } : undefined;
     const list = await this.json<QbTorrent[]>('torrents/info', { query });
-    this.remember(list, !hashes);
+    this.remember(list, false);
     return list;
   }
 
@@ -315,7 +321,7 @@ class QbittorrentTransport implements RpcTransport {
       );
     let hashes = resolve();
     if (hashes.some((hash) => !hash)) {
-      await this.fetchList();
+      await this.sync();
       hashes = resolve();
     }
     return hashes.filter((hash): hash is string => Boolean(hash));
@@ -327,15 +333,70 @@ class QbittorrentTransport implements RpcTransport {
     return hashes.join('|');
   }
 
-  private async serverStateNow(): Promise<Record<string, unknown>> {
+  /**
+   * One step of qBittorrent's incremental sync (/sync/maindata): it answers
+   * only what changed since the last step, field by field. The list, the
+   * server state and the categories all come from it, so a poll of a long
+   * list moves a few hundred bytes instead of the whole list each time.
+   *
+   * Whatever one step reports is kept until the list is read (`changed`,
+   * `gone`): a step taken for the session or the free space must not swallow
+   * the changes the next poll of the list has to show.
+   */
+  private async sync(): Promise<void> {
+    if (!this.syncing) {
+      this.syncing = this.syncStep().finally(() => {
+        this.syncing = null;
+      });
+    }
+    return this.syncing;
+  }
+
+  private async syncStep(): Promise<void> {
     const data = await this.json<{
       rid: number;
       full_update?: boolean;
+      torrents?: Record<string, Partial<QbTorrent>>;
+      torrents_removed?: string[];
+      categories?: Record<string, { name?: string; savePath?: string }>;
+      categories_removed?: string[];
       server_state?: Record<string, unknown>;
     }>('sync/maindata', { query: { rid: String(this.syncRid) } });
-    if (data.full_update) this.serverState = {};
+
+    if (data.full_update) {
+      for (const hash of this.torrents.keys()) {
+        if (!data.torrents?.[hash]) this.gone.add(hash);
+      }
+      this.torrents.clear();
+      this.hashById.clear();
+      this.serverState = {};
+      this.categories = {};
+      this.synced = true;
+    }
+    for (const [hash, fields] of Object.entries(data.torrents ?? {})) {
+      const previous = data.full_update ? undefined : this.torrents.get(hash);
+      const torrent = { ...(previous ?? {}), ...fields, hash } as QbTorrent;
+      this.torrents.set(hash, torrent);
+      this.hashById.set(hashToId(hash), hash);
+      this.changed.add(hash);
+      this.gone.delete(hash);
+    }
+    for (const hash of data.torrents_removed ?? []) {
+      this.torrents.delete(hash);
+      this.hashById.delete(hashToId(hash));
+      this.changed.delete(hash);
+      this.gone.add(hash);
+    }
+    for (const [name, category] of Object.entries(data.categories ?? {})) {
+      this.categories[name] = { ...(this.categories[name] ?? {}), ...category };
+    }
+    for (const name of data.categories_removed ?? []) delete this.categories[name];
     Object.assign(this.serverState, data.server_state ?? {});
     this.syncRid = data.rid;
+  }
+
+  private async serverStateNow(): Promise<Record<string, unknown>> {
+    await this.sync();
     return this.serverState;
   }
 
@@ -415,33 +476,36 @@ class QbittorrentTransport implements RpcTransport {
     const recently = args.ids === 'recently-active';
     const explicit = Array.isArray(args.ids) || typeof args.ids === 'number';
 
-    let list: QbTorrent[];
     if (explicit) {
       const hashes = await this.hashesOf(args.ids);
-      list = hashes.length ? await this.fetchList(hashes) : [];
-    } else {
-      list = await this.fetchList();
-    }
-
-    const torrents = list.map((torrent) => toTransmissionTorrent(torrent));
-
-    if (explicit) {
+      const list = hashes.length ? await this.fetchList(hashes) : [];
+      const torrents = list.map((torrent) => toTransmissionTorrent(torrent));
       await Promise.all(
         list.map((torrent, index) => this.addDetails(torrent, torrents[index], fields))
       );
       return { torrents };
     }
 
-    if (recently) {
-      // qBittorrent has no "recently active" list: the full one is sent, with
-      // the torrents that left since the last one
-      const ids = new Set(torrents.map((torrent) => torrent.id as number));
-      const removed = [...this.lastIds].filter((id) => !ids.has(id));
-      this.lastIds = ids;
+    const wasSynced = this.synced;
+    await this.sync();
+
+    if (recently && wasSynced) {
+      // Only what moved since the last read, and what left
+      const torrents = [...this.changed]
+        .map((hash) => this.torrents.get(hash))
+        .filter((torrent): torrent is QbTorrent => Boolean(torrent))
+        .map((torrent) => toTransmissionTorrent(torrent));
+      const removed = [...this.gone].map((hash) => hashToId(hash));
+      this.changed.clear();
+      this.gone.clear();
       return { torrents, removed };
     }
-    this.lastIds = new Set(torrents.map((torrent) => torrent.id as number));
-    return { torrents };
+
+    this.changed.clear();
+    const removed = [...this.gone].map((hash) => hashToId(hash));
+    this.gone.clear();
+    const torrents = [...this.torrents.values()].map((torrent) => toTransmissionTorrent(torrent));
+    return recently ? { torrents, removed } : { torrents };
   }
 
   /** What a torrent's own endpoints add to its list entry, when asked for */
@@ -635,7 +699,11 @@ class QbittorrentTransport implements RpcTransport {
       jobs.push(this.api('torrents/setUploadLimit', { form: { hashes, limit: String(limit) } }));
     }
 
-    if ('seedRatioMode' in args || 'seedIdleMode' in args) {
+    // qBittorrent sets its three share limits together: the ones not asked
+    // for are sent as they are, and kept here, so a second change made before
+    // the next poll does not put the first one back
+    const timeLimit = args['qbt-seedingTimeLimit'];
+    if ('seedRatioMode' in args || 'seedIdleMode' in args || typeof timeLimit === 'number') {
       const fromMode = (mode: unknown, value: unknown) =>
         Number(mode) === 0 ? -2 : Number(mode) === 2 ? -1 : Math.max(0, Number(value ?? 0));
       for (const hash of hashList) {
@@ -648,12 +716,21 @@ class QbittorrentTransport implements RpcTransport {
           'seedIdleMode' in args
             ? fromMode(args.seedIdleMode, args.seedIdleLimit)
             : (torrent?.inactive_seeding_time_limit ?? -2);
+        const time =
+          typeof timeLimit === 'number'
+            ? Math.max(-2, Math.trunc(timeLimit))
+            : (torrent?.seeding_time_limit ?? -2);
+        if (torrent) {
+          torrent.ratio_limit = ratio;
+          torrent.inactive_seeding_time_limit = idle;
+          torrent.seeding_time_limit = time;
+        }
         jobs.push(
           this.api('torrents/setShareLimits', {
             form: {
               hashes: hash,
               ratioLimit: String(ratio),
-              seedingTimeLimit: String(torrent?.seeding_time_limit ?? -2),
+              seedingTimeLimit: String(time),
               inactiveSeedingTimeLimit: String(idle),
             },
           })
@@ -661,6 +738,42 @@ class QbittorrentTransport implements RpcTransport {
       }
     }
 
+    // The add-on's "group" slot carries the category: qBittorrent has no
+    // bandwidth groups, and a category is what a torrent belongs to there
+    const category = typeof args.group === 'string' ? args.group : args['qbt-category'];
+    if (typeof category === 'string') {
+      jobs.push(this.api('torrents/setCategory', { form: { hashes, category } }));
+    }
+
+    const flip = (wanted: unknown, field: keyof QbTorrent, path: string) => {
+      if (typeof wanted !== 'boolean') return;
+      const toggle = hashList.filter(
+        (hash) => Boolean(this.torrents.get(hash)?.[field]) !== wanted
+      );
+      if (toggle.length) jobs.push(this.api(path, { form: { hashes: toggle.join('|') } }));
+    };
+    flip(args['qbt-firstLastPiecePrio'], 'f_l_piece_prio', 'torrents/toggleFirstLastPiecePrio');
+    if (typeof args['qbt-superSeeding'] === 'boolean') {
+      jobs.push(
+        this.api('torrents/setSuperSeeding', {
+          form: { hashes, value: String(args['qbt-superSeeding']) },
+        })
+      );
+    }
+    if (typeof args['qbt-autoTMM'] === 'boolean') {
+      jobs.push(
+        this.api('torrents/setAutoManagement', {
+          form: { hashes, enable: String(args['qbt-autoTMM']) },
+        })
+      );
+    }
+    if (typeof args['qbt-forceStart'] === 'boolean') {
+      jobs.push(
+        this.api('torrents/setForceStart', {
+          form: { hashes, value: String(args['qbt-forceStart']) },
+        })
+      );
+    }
     const sequential = args.sequential_download ?? args.sequentialDownload;
     if (typeof sequential === 'boolean') {
       const toggle = hashList.filter((hash) => this.torrents.get(hash)?.seq_dl !== sequential);
@@ -784,6 +897,15 @@ class QbittorrentTransport implements RpcTransport {
       form.append('tags', (args.labels as string[]).join(','));
     }
     if (args.sequential_download === true) form.append('sequentialDownload', 'true');
+    if (typeof args['qbt-category'] === 'string' && args['qbt-category']) {
+      form.append('category', args['qbt-category']);
+    }
+    if (typeof args['qbt-contentLayout'] === 'string') {
+      form.append('contentLayout', args['qbt-contentLayout']);
+    }
+    if (args['qbt-skipChecking'] === true) form.append('skip_checking', 'true');
+    if (args['qbt-firstLastPiecePrio'] === true) form.append('firstLastPiecePrio', 'true');
+    if (args['qbt-addToTopOfQueue'] === true) form.append('addToTopOfQueue', 'true');
     if (typeof args.cookies === 'string' && args.cookies) form.append('cookie', args.cookies);
 
     const text = await this.api('torrents/add', { body: form });

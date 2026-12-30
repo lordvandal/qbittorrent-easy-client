@@ -1741,5 +1741,155 @@
   },
   "openSettings": {
     "message": "Settings"
+  },
+  "OV_CAT_STALLED": {
+    "message": "Stalled"
+  },
+  "OV_CAT_CHECKING": {
+    "message": "Checking"
+  },
+  "OV_CAT_MOVING": {
+    "message": "Moving"
+  },
+  "OV_CAT_ERRORED": {
+    "message": "Errored"
+  },
+  "noCategory": {
+    "message": "Uncategorized"
+  },
+  "category": {
+    "message": "Category"
+  },
+  "qbForced": {
+    "message": "forced"
+  },
+  "qbMoving": {
+    "message": "Moving"
+  },
+  "qbAllocating": {
+    "message": "Allocating"
+  },
+  "qbCheckingResumeData": {
+    "message": "Checking resume data"
+  },
+  "qbMissingFiles": {
+    "message": "Missing files"
+  },
+  "forceStart": {
+    "message": "Force start"
+  },
+  "firstLastPiecePrio": {
+    "message": "Download first and last pieces first"
+  },
+  "superSeeding": {
+    "message": "Super seeding mode"
+  },
+  "autoTMM": {
+    "message": "Automatic torrent management"
+  },
+  "contentLayout": {
+    "message": "Content layout"
+  },
+  "contentLayoutOriginal": {
+    "message": "Original"
+  },
+  "contentLayoutSubfolder": {
+    "message": "Create subfolder"
+  },
+  "contentLayoutNoSubfolder": {
+    "message": "Don't create subfolder"
+  },
+  "skipChecking": {
+    "message": "Skip hash check"
+  },
+  "addToTopOfQueue": {
+    "message": "Add to top of queue"
+  },
+  "availability": {
+    "message": "Availability"
+  },
+  "timeActive": {
+    "message": "Time active"
+  },
+  "popularity": {
+    "message": "Popularity"
+  },
+  "seedingTimeLimit": {
+    "message": "Seeding time limit"
+  },
+  "minutesUnit": {
+    "message": "min"
+  },
+  "limitGlobal": {
+    "message": "Global limit"
+  },
+  "limitNone": {
+    "message": "No limit"
+  },
+  "limitCustom": {
+    "message": "Custom"
+  },
+  "nextAnnounce": {
+    "message": "Next announce"
+  },
+  "contentPath": {
+    "message": "Content path"
+  },
+  "seedingTimeLimitEnabled": {
+    "message": "When seeding time reaches"
+  },
+  "seedingTimeHint": {
+    "message": "The total time the torrent has been seeding"
+  },
+  "shareLimitAction": {
+    "message": "Then"
+  },
+  "shareLimitActionHint": {
+    "message": "What qBittorrent does when a torrent reaches one of the limits above"
+  },
+  "shareActionStop": {
+    "message": "Stop torrent"
+  },
+  "shareActionRemove": {
+    "message": "Remove torrent"
+  },
+  "shareActionRemoveFiles": {
+    "message": "Remove torrent and its files"
+  },
+  "addToTopOfQueueHint": {
+    "message": "New torrents go before the ones already waiting"
+  },
+  "autoTmmDefault": {
+    "message": "Automatic torrent management by default"
+  },
+  "autoTmmHint": {
+    "message": "Torrents follow their category's folder; changing the category moves the files"
+  },
+  "contentLayoutHint": {
+    "message": "How the files of a new torrent are laid out in its folder"
+  },
+  "queueingEnabled": {
+    "message": "Torrent queueing"
+  },
+  "queueingHint": {
+    "message": "Only so many torrents run at once; the others wait"
+  },
+  "maxActiveTorrents": {
+    "message": "Max active torrents"
+  },
+  "maxActiveTorrentsHint": {
+    "message": "Downloads and seeds together"
+  },
+  "ipFilter": {
+    "message": "IP filter"
+  },
+  "ipFilterEnable": {
+    "message": "Use an IP filter"
+  },
+  "ipFilterHint": {
+    "message": "A file on the qBittorrent server: .dat, .p2p or .p2b"
+  },
+  "ipFilterPath": {
+    "message": "Filter file"
   }
 }

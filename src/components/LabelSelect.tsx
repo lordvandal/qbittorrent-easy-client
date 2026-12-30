@@ -3,6 +3,7 @@ import { observer } from 'mobx-react';
 import Select, { Option } from 'rc-select';
 import useRootStore from '../hooks/useRootStore';
 import { getMessage } from '../tools/i18n';
+import { CATEGORY_PREFIX } from '../stores/TorrentListStore';
 
 const LabelSelect = observer(() => {
   const rootStore = useRootStore();
@@ -38,8 +39,12 @@ const LabelSelect = observer(() => {
   const options = filters.map(({ label, custom: isCustom }) => {
     const id = JSON.stringify({ label, custom: isCustom });
 
+    const isCategory = isCustom && label.startsWith(CATEGORY_PREFIX);
     let text: string;
-    if (isCustom) {
+    if (isCategory) {
+      // A category by its own name; the bare prefix is "no category"
+      text = label.slice(CATEGORY_PREFIX.length) || getMessage('noCategory');
+    } else if (isCustom) {
       // Falling back to the raw label matters for the ghost entry above: a
       // built-in persisted by another build has no translation here, and an
       // untranslated entry rendered as an empty line — the very blankness this
@@ -54,7 +59,7 @@ const LabelSelect = observer(() => {
     // null for every built-in entry.
     let image: React.ReactNode = null;
     if (isCustom) {
-      image = <span className="image" data-image={label} />;
+      image = <span className="image" data-image={isCategory ? 'CATEGORY' : label} />;
     }
 
     if (selectedLabel.id === id) {

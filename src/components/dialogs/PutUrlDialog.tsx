@@ -6,10 +6,9 @@ import Dialog from './Dialog';
 import DirectorySelect, { readDirectoryChoice } from '../DirectorySelect';
 import useRootStore from '../../hooks/useRootStore';
 import showError from '../../tools/showError';
-import parseLabels from '../../tools/parseLabels';
+import AddOptions, { readAddOptions } from './AddOptions';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import { TORRENT_ADD_FAILED } from '../../constants';
-import type { SendFilesOptions } from '../../types/messages';
 import withoutEllipsis from '../../tools/withoutEllipsis';
 import { getMessage } from '../../tools/i18n';
 import { findTorrentLinksInText } from '../../tools/magnet';
@@ -27,41 +26,11 @@ interface PutUrlDialogProps {
   dialogStore: PutUrlDialogStore;
 }
 
-/**
- * Read the add options off the form. Only a choice the user actually made is
- * sent: an untouched field leaves the daemon's own default in charge (its
- * "start added torrents" setting, normal priority, no labels).
- */
-function readOptions(form: HTMLFormElement): SendFilesOptions | undefined {
-  const options: SendFilesOptions = {};
-
-  const startMode = (form.elements.namedItem('startMode') as HTMLSelectElement | null)?.value;
-  if (startMode === 'start') options.paused = false;
-  else if (startMode === 'paused') options.paused = true;
-
-  const priority = Number(
-    (form.elements.namedItem('bandwidthPriority') as HTMLSelectElement | null)?.value
-  );
-  if (priority === 1 || priority === -1) options.bandwidthPriority = priority;
-
-  const sequential = (form.elements.namedItem('sequentialDownload') as HTMLSelectElement | null)
-    ?.value;
-  if (sequential) options.sequentialDownload = sequential === 'yes';
-
-  const labelsInput = form.elements.namedItem('labels') as HTMLInputElement | null;
-  const labels = labelsInput ? parseLabels(labelsInput.value) : [];
-  if (labels.length) options.labels = labels;
-
-  return Object.keys(options).length ? options : undefined;
-}
-
 const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
   const rootStore = useRootStore();
   const config = rootStore?.config;
   const client = rootStore?.client;
   const handleClose = useDialogClose(dialogStore);
-  const canAddLabels = Boolean(client?.settings?.features.addLabels);
-  const canDownloadInOrder = Boolean(client?.settings?.features.sequentialDownload);
   // Memoised: a fresh [] per render would rebuild the handlers below each time
   const serverFolders = rootStore?.client?.settings?.serverFolders;
   const folders = useMemo(
@@ -100,7 +69,7 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
         if (choice.kind === 'path') directory = choice.path;
       }
 
-      client?.sendFiles(urls, directory, readOptions(form)).catch((err) => {
+      client?.sendFiles(urls, directory, readAddOptions(form)).catch((err) => {
         // The background already notified this one
         if (err?.code === TORRENT_ADD_FAILED) return;
         showError(getMessage('OV_FL_ERROR') || 'Failed to add torrent', err);
@@ -125,43 +94,7 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
             defaultDirectory={client?.settings?.downloadDir}
           />
           {/* Folded, so the dialog stays as small as a field and two buttons */}
-          <details className="add-options">
-            <summary>{getMessage('options')}</summary>
-            <div className="add-options-grid">
-              <label className="dialog-field">
-                <span>{getMessage('addStartMode')}</span>
-                <select name="startMode" defaultValue="">
-                  <option value="">{getMessage('serverDefault')}</option>
-                  <option value="start">{getMessage('startNow')}</option>
-                  <option value="paused">{getMessage('OV_FL_PAUSED')}</option>
-                </select>
-              </label>
-              <label className="dialog-field">
-                <span>{getMessage('FI_COL_PRIO')}</span>
-                <select name="bandwidthPriority" defaultValue="0">
-                  <option value="1">{getMessage('MF_HIGH')}</option>
-                  <option value="0">{getMessage('MF_NORMAL')}</option>
-                  <option value="-1">{getMessage('MF_LOW')}</option>
-                </select>
-              </label>
-              {canDownloadInOrder && (
-                <label className="dialog-field">
-                  <span>{getMessage('sequentialDownload')}</span>
-                  <select name="sequentialDownload" defaultValue="">
-                    <option value="">{getMessage('serverDefault')}</option>
-                    <option value="yes">{getMessage('optionYes')}</option>
-                    <option value="no">{getMessage('optionNo')}</option>
-                  </select>
-                </label>
-              )}
-              {canAddLabels && (
-                <label className="dialog-field">
-                  <span>{getMessage('OV_COL_LABEL')}</span>
-                  <input type="text" name="labels" />
-                </label>
-              )}
-            </div>
-          </details>
+          <AddOptions />
         </div>
         <div className="dialog-foot">
           <button type="button" onClick={handleClose}>

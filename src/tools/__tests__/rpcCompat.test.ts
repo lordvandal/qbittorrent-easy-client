@@ -58,9 +58,12 @@ describe('getRpcFeatures', () => {
     expect(getRpcFeatures(RPC_VERSION_4).addLabels).toBe(true);
   });
 
-  it('enables everything at rpc 18, but the groups qBittorrent does not have', () => {
-    const { groups, ...rest } = getRpcFeatures(RPC_VERSION_4_1);
+  it('enables everything at rpc 18, but the groups and priority qBittorrent does not have', () => {
+    const { groups, bandwidthPriority, portTestIpProtocol, ...rest } =
+      getRpcFeatures(RPC_VERSION_4_1);
     expect(groups).toBe(false);
+    expect(bandwidthPriority).toBe(false);
+    expect(portTestIpProtocol).toBe(false);
     expect(Object.values(rest).every((v) => v === true)).toBe(true);
   });
 });

@@ -77,6 +77,40 @@ const GroupSubMenu = ({ loadGroups, onPick }: GroupSubMenuProps) => {
   );
 };
 
+interface CategorySubMenuProps {
+  categories: string[];
+  current: string | undefined;
+  onPick: (category: string) => void;
+}
+
+/**
+ * qBittorrent's categories, from the server's own list: the torrent belongs to
+ * one or to none. With automatic torrent management on, qBittorrent moves the
+ * data to the category's folder, as its own interface does.
+ */
+const CategorySubMenu = ({ categories, current, onPick }: CategorySubMenuProps) => (
+  <ContextMenu.Sub>
+    <ContextMenu.SubTrigger className="context-menu-item context-menu-subtrigger">
+      {getMessage('category')}
+      <span className="context-menu-arrow">&#9656;</span>
+    </ContextMenu.SubTrigger>
+    <ContextMenu.Portal>
+      <ContextMenu.SubContent className="context-menu">
+        <ContextMenu.Item className="context-menu-item" onSelect={() => onPick('')}>
+          {(current === '' ? '✓ ' : '') + getMessage('noCategory')}
+        </ContextMenu.Item>
+        {categories.map((name) => (
+          <ContextMenu.Item key={name} className="context-menu-item" onSelect={() => onPick(name)}>
+            {(current === name ? '✓ ' : '') + name}
+          </ContextMenu.Item>
+        ))}
+      </ContextMenu.SubContent>
+    </ContextMenu.Portal>
+  </ContextMenu.Sub>
+);
+
+type TorrentOption = 'firstLastPiecePrio' | 'superSeeding' | 'autoTMM' | 'forceStart';
+
 const TorrentContextMenu = observer(({ children, torrentId }: TorrentContextMenuProps) => {
   const rootStore = useRootStore();
   const torrentListStore = rootStore?.torrentList;
@@ -100,6 +134,12 @@ interface Torrent {
   labelsStr: string;
   actions: string[];
   sequentialDownload?: boolean;
+  category?: string;
+  forceStart?: boolean;
+  firstLastPiecePrio?: boolean;
+  superSeeding?: boolean;
+  autoTMM?: boolean;
+  isCompleted?: boolean;
 }
 
 const TorrentMenuContent = observer(() => {
@@ -125,6 +165,30 @@ const TorrentMenuContent = observer(() => {
       });
     }
   });
+
+  const features = client.settings?.features;
+  const isQb = Boolean(features?.categories);
+  // The category list: the server's, and any a selected torrent still has
+  const categories = Array.from(
+    new Set([
+      ...((client.settings?.serverFolders ?? []) as { name?: string }[])
+        .map((folder) => folder.name ?? '')
+        .filter(Boolean),
+      ...(firstTorrent?.category ? [firstTorrent.category] : []),
+    ])
+  ).sort((a, b) => a.localeCompare(b));
+
+  const toggle = (option: TorrentOption, label: string) => {
+    const on = Boolean(firstTorrent?.[option]);
+    return (
+      <ContextMenu.Item
+        className="context-menu-item"
+        onSelect={() => report(client.setTorrentOption(selectedIds, option, !on))}
+      >
+        {(on ? '✓ ' : '') + getMessage(label)}
+      </ContextMenu.Item>
+    );
+  };
 
   const handleStart = () => {
     report(client.torrentsStart(selectedIds));
@@ -261,11 +325,13 @@ const TorrentMenuContent = observer(() => {
           {getMessage('ML_START')}
         </ContextMenu.Item>
       )}
-      {actions.includes('forcestart') && (
-        <ContextMenu.Item className="context-menu-item" onSelect={handleForceStart}>
-          {getMessage('startNow')}
-        </ContextMenu.Item>
-      )}
+      {isQb
+        ? toggle('forceStart', 'forceStart')
+        : actions.includes('forcestart') && (
+            <ContextMenu.Item className="context-menu-item" onSelect={handleForceStart}>
+              {getMessage('startNow')}
+            </ContextMenu.Item>
+          )}
       {actions.includes('stop') && (
         <ContextMenu.Item className="context-menu-item" onSelect={handleStop}>
           {getMessage('ML_STOP')}
@@ -350,6 +416,13 @@ const TorrentMenuContent = observer(() => {
                 loadGroups={() => client.getGroups()}
               />
             )}
+            {isQb && (
+              <CategorySubMenu
+                categories={categories}
+                current={selectedIds.length === 1 ? (firstTorrent?.category ?? '') : undefined}
+                onPick={(category) => report(client.setTorrentGroup(selectedIds, category))}
+              />
+            )}
             {client.settings?.features.sequentialDownload && (
               <ContextMenu.Item
                 className="context-menu-item"
@@ -362,6 +435,10 @@ const TorrentMenuContent = observer(() => {
                 {(firstTorrent?.sequentialDownload ? '✓ ' : '') + getMessage('sequentialDownload')}
               </ContextMenu.Item>
             )}
+            {isQb && toggle('firstLastPiecePrio', 'firstLastPiecePrio')}
+            {isQb && toggle('autoTMM', 'autoTMM')}
+            {/* Only a complete torrent can super-seed */}
+            {isQb && firstTorrent?.isCompleted && toggle('superSeeding', 'superSeeding')}
           </ContextMenu.SubContent>
         </ContextMenu.Portal>
       </ContextMenu.Sub>
@@ -389,34 +466,37 @@ const TorrentMenuContent = observer(() => {
         </ContextMenu.Portal>
       </ContextMenu.Sub>
 
-      <ContextMenu.Sub>
-        <ContextMenu.SubTrigger className="context-menu-item context-menu-subtrigger">
-          {getMessage('FI_COL_PRIO')}
-          <span className="context-menu-arrow">&#9656;</span>
-        </ContextMenu.SubTrigger>
-        <ContextMenu.Portal>
-          <ContextMenu.SubContent className="context-menu">
-            <ContextMenu.Item
-              className="context-menu-item"
-              onSelect={() => report(client.setBandwidthPriority(selectedIds, 1))}
-            >
-              {getMessage('MF_HIGH')}
-            </ContextMenu.Item>
-            <ContextMenu.Item
-              className="context-menu-item"
-              onSelect={() => report(client.setBandwidthPriority(selectedIds, 0))}
-            >
-              {getMessage('MF_NORMAL')}
-            </ContextMenu.Item>
-            <ContextMenu.Item
-              className="context-menu-item"
-              onSelect={() => report(client.setBandwidthPriority(selectedIds, -1))}
-            >
-              {getMessage('MF_LOW')}
-            </ContextMenu.Item>
-          </ContextMenu.SubContent>
-        </ContextMenu.Portal>
-      </ContextMenu.Sub>
+      {/* Transmission's bandwidth priority: qBittorrent has none */}
+      {features?.bandwidthPriority !== false && (
+        <ContextMenu.Sub>
+          <ContextMenu.SubTrigger className="context-menu-item context-menu-subtrigger">
+            {getMessage('FI_COL_PRIO')}
+            <span className="context-menu-arrow">&#9656;</span>
+          </ContextMenu.SubTrigger>
+          <ContextMenu.Portal>
+            <ContextMenu.SubContent className="context-menu">
+              <ContextMenu.Item
+                className="context-menu-item"
+                onSelect={() => report(client.setBandwidthPriority(selectedIds, 1))}
+              >
+                {getMessage('MF_HIGH')}
+              </ContextMenu.Item>
+              <ContextMenu.Item
+                className="context-menu-item"
+                onSelect={() => report(client.setBandwidthPriority(selectedIds, 0))}
+              >
+                {getMessage('MF_NORMAL')}
+              </ContextMenu.Item>
+              <ContextMenu.Item
+                className="context-menu-item"
+                onSelect={() => report(client.setBandwidthPriority(selectedIds, -1))}
+              >
+                {getMessage('MF_LOW')}
+              </ContextMenu.Item>
+            </ContextMenu.SubContent>
+          </ContextMenu.Portal>
+        </ContextMenu.Sub>
+      )}
 
       {selectedIds.length === 1 && (
         <>

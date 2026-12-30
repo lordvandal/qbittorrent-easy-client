@@ -1,4 +1,31 @@
-import type { NormalizedTorrent } from './TorrentService';
+import type { NormalizedTorrent, QbTorrentFields } from './TorrentService';
+
+/** qBittorrent's own fields, passed on when the transport gave them */
+function qbFields(torrent: Record<string, unknown>): QbTorrentFields {
+  const result: QbTorrentFields = {};
+  const str = (key: keyof QbTorrentFields) => {
+    if (typeof torrent[key] === 'string') (result as Record<string, unknown>)[key] = torrent[key];
+  };
+  const num = (key: keyof QbTorrentFields) => {
+    if (typeof torrent[key] === 'number') (result as Record<string, unknown>)[key] = torrent[key];
+  };
+  const bool = (key: keyof QbTorrentFields) => {
+    if (typeof torrent[key] === 'boolean') (result as Record<string, unknown>)[key] = torrent[key];
+  };
+  str('qbState');
+  str('category');
+  str('contentPath');
+  bool('autoTMM');
+  bool('firstLastPiecePrio');
+  bool('superSeeding');
+  bool('forceStart');
+  num('availability');
+  num('timeActive');
+  num('popularity');
+  num('reannounceIn');
+  num('seedingTimeLimit');
+  return result;
+}
 
 /**
  * One torrent as the daemon reports it, turned into the shape the stores
@@ -112,5 +139,6 @@ export function normalizeTorrent(torrent: Record<string, unknown>): NormalizedTo
     labels,
     bandwidthPriority,
     sequentialDownload,
+    ...qbFields(torrent),
   };
 }

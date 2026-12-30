@@ -1,6 +1,7 @@
 import { types } from 'mobx-state-tree';
 import { speedToStr, formatBytes } from '../tools/format';
 import getEta from '../tools/getEta';
+import formatDuration from '../tools/formatDuration';
 import translateTorrentError from '../tools/torrentError';
 import { getLocale, getMessage } from '../tools/i18n';
 import type { TorrentSnapshot } from '../types/stores';
@@ -52,6 +53,19 @@ export class Torrent {
   readonly labels: readonly string[];
   readonly bandwidthPriority: number;
   readonly sequentialDownload: boolean | undefined;
+  /** qBittorrent's state name; empty when the daemon gave none */
+  readonly qbState: string;
+  readonly category: string;
+  readonly autoTMM: boolean;
+  readonly firstLastPiecePrio: boolean;
+  readonly superSeeding: boolean;
+  readonly forceStart: boolean;
+  readonly availability: number;
+  readonly timeActive: number;
+  readonly popularity: number;
+  readonly contentPath: string;
+  readonly reannounceIn: number;
+  readonly seedingTimeLimit: number;
 
   constructor(data: TorrentSnapshot) {
     this.id = data.id;
@@ -91,6 +105,48 @@ export class Torrent {
     this.labels = data.labels ?? [];
     this.bandwidthPriority = data.bandwidthPriority ?? 0;
     this.sequentialDownload = data.sequentialDownload;
+    this.qbState = data.qbState ?? '';
+    this.category = data.category ?? '';
+    this.autoTMM = data.autoTMM ?? false;
+    this.firstLastPiecePrio = data.firstLastPiecePrio ?? false;
+    this.superSeeding = data.superSeeding ?? false;
+    this.forceStart = data.forceStart ?? false;
+    this.availability = data.availability ?? -1;
+    this.timeActive = data.timeActive ?? 0;
+    this.popularity = data.popularity ?? -1;
+    this.contentPath = data.contentPath ?? '';
+    this.reannounceIn = data.reannounceIn ?? 0;
+    this.seedingTimeLimit = data.seedingTimeLimit ?? -2;
+  }
+
+  /** Distributed copies, as qBittorrent's "Availability" column shows them */
+  get availabilityStr(): string {
+    return this.availability >= 0 ? this.availability.toFixed(3) : '';
+  }
+
+  get timeActiveStr(): string {
+    return this.timeActive > 0 ? formatDuration(this.timeActive) : '';
+  }
+
+  /** States qBittorrent has and Transmission does not */
+  private get qbStateText(): string | null {
+    switch (this.qbState) {
+      case 'forcedDL':
+      case 'forcedMetaDL':
+        return `${getMessage('OV_FL_DOWNLOADING')} (${getMessage('qbForced')})`;
+      case 'forcedUP':
+        return `${getMessage('OV_FL_SEEDING')} (${getMessage('qbForced')})`;
+      case 'moving':
+        return getMessage('qbMoving');
+      case 'allocating':
+        return getMessage('qbAllocating');
+      case 'checkingResumeData':
+        return getMessage('qbCheckingResumeData');
+      case 'missingFiles':
+        return getMessage('qbMissingFiles');
+      default:
+        return null;
+    }
   }
 
   get remaining(): number {
@@ -229,6 +285,8 @@ export class Torrent {
   }
 
   get stateText(): string {
+    const qb = this.qbStateText;
+    if (qb) return qb;
     // Metadata progress for magnets, but only while the torrent is
     // actually downloading: a stopped, queued or verify-waiting magnet
     // used to read "Downloading" although nothing was being fetched

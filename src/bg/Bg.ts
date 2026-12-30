@@ -424,6 +424,18 @@ class Bg {
         );
         break;
       }
+      case 'setTorrentOption': {
+        promise = this.whenReady().then(() =>
+          this.requireClient().setTorrentOption(message.ids, message.option, message.enabled)
+        );
+        break;
+      }
+      case 'setTorrentSeedingTimeLimit': {
+        promise = this.whenReady().then(() =>
+          this.requireClient().setTorrentSeedingTimeLimit(message.ids, message.minutes)
+        );
+        break;
+      }
       case 'getTorrentDetails': {
         promise = this.whenReady().then(() => this.requireClient().getTorrentDetails(message.id));
         break;

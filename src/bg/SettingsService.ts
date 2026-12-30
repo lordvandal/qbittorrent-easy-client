@@ -61,6 +61,14 @@ export interface NormalizedSettings {
   altSpeedTimeDay: number;
   scriptTorrentDoneEnabled: boolean;
   scriptTorrentDoneFilename: string;
+  // qBittorrent's own
+  seedingTimeLimit: number;
+  seedingTimeLimitEnabled: boolean;
+  shareLimitAction: string;
+  autoTmmDefault: boolean;
+  contentLayoutDefault: string;
+  addToTopOfQueue: boolean;
+  maxActiveTorrents: number;
   // v4.0.0+ fields
   scriptTorrentAddedEnabled?: boolean;
   scriptTorrentAddedFilename?: string;
@@ -397,6 +405,13 @@ class SettingsService {
       altSpeedTimeDay: readKey<number>(settings, 'alt-speed-time-day', 127),
       scriptTorrentDoneEnabled: readKey<boolean>(settings, 'script-torrent-done-enabled', false),
       scriptTorrentDoneFilename: readKey<string>(settings, 'script-torrent-done-filename', ''),
+      seedingTimeLimit: readKey<number>(settings, 'qbt-seeding-time-limit', 1440),
+      seedingTimeLimitEnabled: readKey<boolean>(settings, 'qbt-seeding-time-limit-enabled', false),
+      shareLimitAction: readKey<string>(settings, 'qbt-share-limit-action', 'stop'),
+      autoTmmDefault: readKey<boolean>(settings, 'qbt-auto-tmm', false),
+      contentLayoutDefault: readKey<string>(settings, 'qbt-content-layout', 'Original'),
+      addToTopOfQueue: readKey<boolean>(settings, 'qbt-add-to-top-of-queue', false),
+      maxActiveTorrents: readKey<number>(settings, 'qbt-max-active-torrents', 5),
       // v4.0.0+ fields (optional, undefined on older versions)
       scriptTorrentAddedEnabled:
         readKey<boolean | undefined>(settings, 'script-torrent-added-enabled', undefined) ??

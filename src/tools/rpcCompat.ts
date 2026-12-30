@@ -22,6 +22,10 @@ export interface RpcFeatures {
   /** torrent-add accepts labels one version after torrent-set did */
   addLabels: boolean;
   groups: boolean;
+  /** qBittorrent: categories, its torrent switches and share limits */
+  categories: boolean;
+  /** Transmission's per-torrent bandwidth priority; qBittorrent has none */
+  bandwidthPriority: boolean;
   defaultTrackers: boolean;
   trackerList: boolean;
   scriptTorrentAdded: boolean;
@@ -40,12 +44,15 @@ export function getRpcFeatures(rpcVersion: number): RpcFeatures {
     // qBittorrent has no bandwidth groups: its global and alternative limits
     // are on the Speed page instead
     groups: false,
+    categories: rpcVersion > 0,
+    bandwidthPriority: false,
     defaultTrackers: rpcVersion >= RPC_VERSION_4,
     trackerList: rpcVersion >= RPC_VERSION_4,
     scriptTorrentAdded: rpcVersion >= RPC_VERSION_4,
     extendedFileInfo: rpcVersion >= RPC_VERSION_4,
     sequentialDownload: rpcVersion >= RPC_VERSION_4_1,
-    portTestIpProtocol: rpcVersion >= RPC_VERSION_4_1,
+    // qBittorrent reports one connection status, not one per protocol
+    portTestIpProtocol: false,
     preferredTransports: rpcVersion >= RPC_VERSION_4_1,
   };
 }

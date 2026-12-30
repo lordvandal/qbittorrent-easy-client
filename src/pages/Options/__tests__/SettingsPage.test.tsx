@@ -293,8 +293,9 @@ describe('settings page — while the server is away', () => {
     expect(screen.queryByText('bandwidthGroups')).toBeNull();
     expect(client.getGroups).not.toHaveBeenCalled();
 
+    // qBittorrent's two programs: when a torrent is added, when it finishes
     await click(screen.getByRole('link', { name: 'scriptSettings' }));
-    expect(screen.getAllByRole('switch')).toHaveLength(1);
+    expect(screen.getAllByRole('switch')).toHaveLength(2);
     await click(screen.getByRole('link', { name: 'navDownloads' }));
     expect(screen.queryByText('defaultTrackers')).toBeNull();
     expect(screen.queryByText('sequentialDownload')).toBeNull();
@@ -381,11 +382,11 @@ describe('settings page — the server tools', () => {
     expect(sent).toEqual([['sequentialDownloadDefault', true]]);
   });
 
-  it('updates the blocklist and shows how many rules it holds', async () => {
+  it('takes the IP filter as a file on the server, with nothing to download', async () => {
     const { client } = await draw('/network');
-    expect(screen.getByText('blocklistRules: 12')).toBeInTheDocument();
-    await click(button('update'));
-    expect(client.blocklistUpdate).toHaveBeenCalled();
+    expect(screen.getByLabelText(/ipFilterPath/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'update' })).toBeNull();
+    expect(client.blocklistUpdate).not.toHaveBeenCalled();
   });
 
   it('edits the days as the bits the daemon keeps', async () => {

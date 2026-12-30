@@ -41,6 +41,19 @@ export interface TorrentSnapshot {
   labels?: readonly string[];
   bandwidthPriority?: number;
   sequentialDownload?: boolean;
+  // qBittorrent's own fields
+  qbState?: string;
+  category?: string;
+  autoTMM?: boolean;
+  firstLastPiecePrio?: boolean;
+  superSeeding?: boolean;
+  forceStart?: boolean;
+  availability?: number;
+  timeActive?: number;
+  popularity?: number;
+  contentPath?: string;
+  reannounceIn?: number;
+  seedingTimeLimit?: number;
 }
 
 // Torrent store views (computed properties)
@@ -81,6 +94,8 @@ export interface TorrentViews {
   readonly isActive: boolean;
   readonly labelsStr: string;
   readonly bandwidthPriorityStr: string;
+  readonly availabilityStr: string;
+  readonly timeActiveStr: string;
   readonly hash: string | null;
 }
 

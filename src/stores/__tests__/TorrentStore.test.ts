@@ -389,3 +389,29 @@ describe('TorrentStore — display sentinels', () => {
     expect(torrent.stateText).toContain(key);
   });
 });
+
+describe("stateText — qBittorrent's own states", () => {
+  it.each([
+    ['forcedDL', 4, 'OV_FL_DOWNLOADING (qbForced)'],
+    ['forcedUP', 6, 'OV_FL_SEEDING (qbForced)'],
+    ['moving', 4, 'qbMoving'],
+    ['allocating', 4, 'qbAllocating'],
+    ['checkingResumeData', 2, 'qbCheckingResumeData'],
+    ['missingFiles', 0, 'qbMissingFiles'],
+  ])('names %s as qBittorrent does', (qbState, statusCode, text) => {
+    expect(createTorrent({ qbState, statusCode }).stateText).toBe(text);
+  });
+
+  it('keeps the usual names for the states both clients have', () => {
+    expect(createTorrent({ qbState: 'stalledDL', statusCode: 4, isStalled: true }).stateText).toBe(
+      'OV_FL_DOWNLOADING (OV_FL_STALLED)'
+    );
+  });
+
+  it('shows availability and time active', () => {
+    const torrent = createTorrent({ availability: 1.23456, timeActive: 90061 });
+    expect(torrent.availabilityStr).toBe('1.235');
+    expect(torrent.timeActiveStr).toMatch(/^1\D+ 1\D+$/);
+    expect(createTorrent({}).availabilityStr).toBe('');
+  });
+});
