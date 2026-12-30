@@ -880,6 +880,9 @@ def https_behind_a_proxy():
     try:
         through_https()
     finally:
+        print('  add-on:', find('body').text[-300:].replace('\n', ' | '))
+        log = (ROOT / 'a/qBittorrent/logs/qbittorrent.log').read_text()
+        print('  qBittorrent said:', '\n    '.join([l for l in log.split('\n') if 'WebUI:' in l or 'WebAPI login' in l][-6:]))
         connect(SERVER, 'admin', 'e2e-password')
         open_list()
 

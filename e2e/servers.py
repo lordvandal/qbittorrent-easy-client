@@ -172,6 +172,8 @@ def main():
             raise SystemExit(f'no answer on {port}')
     call = lambda path: urllib.request.urlopen(f'http://127.0.0.1:8081/api/v2/{path}').read().decode()
     print('qBittorrent', call('app/version'), 'Web API', call('app/webapiVersion'))
+    subprocess.run(['curl', '-fsS', '--data-urlencode', 'json={"queueing_enabled":false}',
+                    'http://127.0.0.1:8081/api/v2/app/setPreferences'], check=True)
     for name in ('first', 'second', 'ctx', 'file', 'slow'):
         subprocess.run(['curl', '-fsS', '-F', f'torrents=@{ROOT}/{name}.torrent', '-F', 'savepath=/data',
                         '-F', 'stopped=false', 'http://127.0.0.1:8081/api/v2/torrents/add'], check=True)
