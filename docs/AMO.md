@@ -40,8 +40,14 @@ the site once.
    - secrets `FIREFOX_JWT_ISSUER` and `FIREFOX_JWT_SECRET`, from
      <https://addons.mozilla.org/developers/addon/api/key/>;
    - variable `DEPLOY_FIREFOX` = `true`.
-3. Tag and push: `git tag v0.2.0 && git push origin v0.2.0`. The release workflow checks, builds, lints the
+3. Tag and push: `git tag v0.3.0 && git push origin v0.3.0`. The release workflow checks, builds, lints the
    package, and uploads it with its source.
+4. Then it updates the listing from `docs/amo` (`builder/amoListing.js`): summary, description, icon,
+   screenshots with captions (the new ones go up before the old ones are deleted), and the release notes of the
+   version, taken from its section of `CHANGELOG.md`. `node builder/amoListing.js --version 0.3.0 --dry-run`
+   shows what it would send.
+
+The screenshots are 1280×800, taken from the Chrome build against a pretend server with sample data.
 
 ---
 
@@ -49,33 +55,8 @@ the site once.
 
 **Name:** qBittorrent Easy Client
 
-**Summary** (250 characters at most):
-
-> Manage your qBittorrent server from Firefox: the torrent list, its details, files, peers and trackers, speed
-> and seeding limits, and torrents added from any page with a right-click.
-
-**Description:**
-
-> A full client for the qBittorrent Web UI in a popup or a tab, ported from Transmission Easy Client.
->
-> **Follow your downloads**: progress, speeds, ratio, time left, state; search, sort on any column, filter by
-> state and by tag. A notification when a download completes, and when disk space runs low.
->
-> **Add torrents**: right-click a link, a magnet or a download button; paste several links at once; drop
-> .torrent files on the popup. Choose the folder, tags, start stopped, sequential download. Sites that need an
-> account work, with your session.
->
-> **Manage a torrent**: start, stop, force start, recheck, reannounce, move, rename, remove with or without the
-> data. Its files in their folders, with include, exclude and priority. Its peers and trackers, and edit the
-> tracker list. Its own speed and seeding limits.
->
-> **Control the server**: speed limits in one click, alternative limits, and the main settings: folders, queue,
-> connections, ports, seeding limits, scheduler.
->
-> Works with plain http:// servers on your network and with servers behind a reverse proxy. Signs in with the Web
-> UI username and password, or with an API key (qBittorrent 5.2+).
->
-> Nothing is collected. Not made or endorsed by the qBittorrent project.
+**Summary, description, icon, screenshots:** `docs/amo/listing.json` and the images beside it. The release
+workflow sends them; to change the listing, change them there.
 
 **Categories:** Download Management
 

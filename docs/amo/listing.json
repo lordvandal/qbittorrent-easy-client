@@ -1,0 +1,14 @@
+{
+  "summary": "Manage your qBittorrent server from Firefox: the torrent list with qBittorrent's states, categories and tags, details, files, peers and trackers, speed and share limits, and torrents added from any page with a right-click.",
+  "description": "A full client for the qBittorrent Web UI in a popup or a tab, ported from Transmission Easy Client.\n\n**Follow your downloads**: progress, speeds, ratio, time left, availability and qBittorrent's own states (stalled, forced, moving, checking, missing files). Filter by state, by category and by tag; search and sort on any column. The list follows qBittorrent's incremental sync, so only what changed travels. A notification when a download completes, and when disk space runs low.\n\n**Add torrents**: right-click a link, a magnet or a download button; paste several links at once; drop .torrent files on the popup. Choose the folder, the category, tags, start stopped, content layout, skip hash check, sequential download, first and last pieces first, add to top of queue. Sites that need an account work, with your session.\n\n**Manage a torrent**: start, stop, force start, recheck, reannounce, move, rename, set its category and tags, remove with or without the data. Switch sequential download, first and last pieces first, automatic torrent management and super seeding. Its files in their folders, with include, exclude and priority. Its peers and trackers, and edit the tracker list. Its own speed limits and its three share limits: ratio, seeding time, inactive seeding time.\n\n**Control the server**: speed limits in one click, alternative limits, and the main settings: folders, adding defaults, queue, connections, ports, IP filter, share limits and what happens at them, scheduler, programs to run.\n\nWorks with plain http:// servers on your network and with servers behind a reverse proxy. Signs in with the Web UI username and password, or with an API key (qBittorrent 5.2+). qBittorrent 4.x and 5.x.\n\nNothing is collected. Not made or endorsed by the qBittorrent project.",
+  "icon": "icon-128.png",
+  "screenshots": [
+    { "file": "screenshot-1-list.png", "caption": "The torrent list, with the speed graph" },
+    { "file": "screenshot-2-filters.png", "caption": "qBittorrent's filters: states, categories and tags" },
+    { "file": "screenshot-3-menu.png", "caption": "Category, first and last pieces first, automatic management, from the right-click menu" },
+    { "file": "screenshot-4-details.png", "caption": "The details of a torrent: transfer, availability, dates, content" },
+    { "file": "screenshot-5-add.png", "caption": "Adding a torrent with qBittorrent's options" },
+    { "file": "screenshot-6-seeding.png", "caption": "Server settings: share limits and what happens at them" },
+    { "file": "screenshot-7-dark.png", "caption": "The dark theme" }
+  ]
+}
