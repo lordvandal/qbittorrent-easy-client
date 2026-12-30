@@ -172,6 +172,26 @@ describe('SettingsDraft — saving', () => {
     expect(draft.saved).toBe(false);
   });
 
+  it('keeps a value put back while it was saving', async () => {
+    const { draft, client, daemon } = setup();
+    let finish!: () => void;
+    client.setStartAddedTorrents.mockReturnValueOnce(
+      new Promise<void>((resolve) => (finish = resolve))
+    );
+    draft.set('startAddedTorrents', false);
+    const saving = draft.save();
+    // The store still has the old value, so this looks like no change at all
+    draft.set('startAddedTorrents', true);
+    runInAction(() => {
+      daemon.settings!.startAddedTorrents = false;
+    });
+    finish();
+    await saving;
+
+    expect(draft.value('startAddedTorrents')).toBe(true);
+    expect(draft.changedKeys).toEqual(['startAddedTorrents']);
+  });
+
   it('keeps an edit made while it was saving', async () => {
     const { draft, client } = setup();
     let finish!: () => void;

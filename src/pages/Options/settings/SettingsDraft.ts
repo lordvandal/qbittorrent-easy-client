@@ -144,8 +144,9 @@ export default class SettingsDraft {
 
   private edit(key: SettingKey, value: unknown): void {
     this.edits.set(key, value);
-    // Typed back to what is stored: there is nothing left to save
-    if (!this.isChanged(key)) this.edits.delete(key);
+    // Typed back to what is stored: there is nothing left to save. Not while a
+    // save is running, which is about to store something else
+    if (!this.saving && !this.isChanged(key)) this.edits.delete(key);
     this.saved = false;
     this.error = '';
   }

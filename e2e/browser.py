@@ -210,6 +210,8 @@ def share_limit():
 
 
 def settings_save():
+    # Greyed out while the save before it is running
+    until('the Save button', lambda: find('.page > :last-child .button.primary').is_enabled())
     find('.page > :last-child .button.primary').click()
 
 

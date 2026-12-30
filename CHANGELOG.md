@@ -28,6 +28,7 @@ Fixed:
 - Settings of the server: "Trash original .torrent files" always showed as off, "Random port at startup" could not
   be switched off again, and a speed limit switched on without a number stayed off. "Sequential download" is gone
   from there: qBittorrent has no such default, and the switch did nothing.
+- A setting put back while the save before it was still running was lost without a word.
 - qBittorrent 4.x: the setting "Start added torrents" was not saved.
 - The add-on's tab was titled "Transmission Easy Client".
 - A tracker problem could disappear from the list until the tracker answered again, once the details of the
