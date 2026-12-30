@@ -2,6 +2,7 @@
 import functools, http.cookiejar, http.server, json, os, pathlib, sys, threading, time, traceback
 import urllib.parse, urllib.request
 from selenium import webdriver
+from selenium.common.exceptions import NoSuchWindowException
 from selenium.webdriver import ActionChains, Keys
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import Select
@@ -70,11 +71,22 @@ def text(words, tag='*'):
 
 
 def on_addon():
+    # A page moving to the add-on's process changes its handle: skip the stale one
     for handle in driver.window_handles:
-        driver.switch_to.window(handle)
-        if driver.current_url.startswith(PAGE):
-            return True
+        try:
+            driver.switch_to.window(handle)
+            if driver.current_url.startswith(PAGE):
+                return True
+        except NoSuchWindowException:
+            pass
     return False
+
+
+def tabs():
+    with driver.context('chrome'):
+        return driver.execute_script('''return [...Services.wm.getEnumerator("navigator:browser")].flatMap(w =>
+          [...w.gBrowser.tabs].map(t => t.linkedBrowser.currentURI.spec + " " + t.linkedBrowser.remoteType)
+            .concat([...w.document.querySelectorAll("dialog, .dialogFrame, notification, panel[panelopen]")].map(d => d.id + d.className)))''')
 
 
 def first_run():
@@ -117,6 +129,8 @@ def click_magnet(name):
 
 def magnet_to_window():
     click_magnet('first')
+    time.sleep(4)
+    print('  tabs:', tabs())
     until('the add window', on_addon)
     value = until('the link in it', lambda: find('input[name=url]').get_attribute('value'))
     assert value.startswith('magnet:?xt=urn:btih:' + HASHES['first']), value
@@ -185,6 +199,8 @@ def magnet_at_once():
     settings_save()
     time.sleep(1)
     click_magnet('second')
+    time.sleep(4)
+    print('  tabs:', tabs())
     until('the torrent on the server', lambda: torrent('second'))
     until('back on the page', lambda: any(
         driver.switch_to.window(h) or driver.current_url.startswith('http://127.0.0.1:9000') for h in driver.window_handles))
