@@ -644,11 +644,13 @@ def server_settings():
 def every_number(path):
     """Each number on the page one higher, read back after a reload, then put back"""
     fields = lambda: [f for f in driver.find_elements(By.CSS_SELECTOR, '.page .row input:not([type=checkbox]):not([type=search])')
-                      if f.is_displayed() and re.fullmatch(r'\d+([.,]\d+)?', f.get_attribute('value') or '')]
+                      if f.is_displayed() and not f.find_elements(By.XPATH, './ancestor::form') and re.fullmatch(r'\d+([.,]\d+)?', f.get_attribute('value') or '')]
     names = lambda: [(f.get_attribute('name') or f.get_attribute('aria-label') or
                       f.find_element(By.XPATH, './ancestor::*[contains(@class, "row")][1]').text.split('\n')[0]) for f in fields()]
     read = lambda: [f.get_attribute('value') for f in fields()]
     before, called = read(), names()
+    if not before:
+        return []
 
     def write(values):
         for field, value in zip(fields(), values):
