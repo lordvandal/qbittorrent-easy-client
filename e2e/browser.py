@@ -688,6 +688,9 @@ def every_switch():
             found[row.find_element(By.CSS_SELECTOR, '.text').text.split('\n')[0]] = box
         return found
 
+    # The schedule, once on, sets the alternative limits by the clock: all day, or the result depends on the hour
+    api('app/setPreferences', json=json.dumps({'schedule_from_hour': 0, 'schedule_from_min': 0, 'schedule_to_hour': 23,
+                                               'schedule_to_min': 59, 'scheduler_days': 0}))
     wrong = []
     for path in ('/downloads', '/seeding', '/network', '/speed', '/scripts'):
         before = {name: box.is_selected() for name, box in switches(path).items()}
