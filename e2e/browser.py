@@ -641,6 +641,36 @@ def server_settings():
     api('app/setPreferences', json=json.dumps({'dl_limit': 0}))
 
 
+def every_switch():
+    def switches(path):
+        driver.get('about:blank')
+        driver.get(f'{PAGE}/options.html#{path}')
+        until('the settings', lambda: driver.find_elements(By.CSS_SELECTOR, 'input[role=switch]'))
+        time.sleep(1.5)
+        found = {}
+        for box in driver.find_elements(By.CSS_SELECTOR, '.page input[role=switch]'):
+            row = box.find_element(By.XPATH, './ancestor::*[contains(concat(" ", @class, " "), " row ")][1]')
+            found[row.find_element(By.CSS_SELECTOR, '.text').text.split('\n')[0]] = box
+        return found
+
+    wrong = []
+    for path in ('/downloads', '/seeding', '/network', '/speed', '/scripts'):
+        before = {name: box.is_selected() for name, box in switches(path).items()}
+        for turn in (True, False):
+            boxes = switches(path)
+            for name in before:
+                if name in boxes and boxes[name].is_selected() != (before[name] != turn):
+                    driver.execute_script('arguments[0].click()', boxes[name])
+            settings_save()
+            time.sleep(3)
+            problems = [e.text for e in driver.find_elements(By.CSS_SELECTOR, '.page [role=alert]') if e.text]
+            now = {name: box.is_selected() for name, box in switches(path).items()}
+            bad = [name for name in before if name in now and now[name] != (before[name] != turn)]
+            print(f'  {path}, {"flipped" if turn else "back"}:', len(before) - len(bad), 'kept', '| NOT kept: ' + ', '.join(bad) if bad else '', problems or '')
+            wrong += [f'{path} {name}' for name in bad]
+    assert not wrong, wrong
+
+
 def firefox_menu(target, label):
     """Right-click in the page, then Firefox's own menu"""
     ActionChains(driver).context_click(target).perform()
@@ -813,7 +843,8 @@ def ban_peer():
     print('  banned:', banned)
     assert banned in peer
     text('Banned: ' + banned)
-    assert not driver.find_elements(By.CSS_SELECTOR, '.peer-ban'), 'it left the list'
+    left = [row.text.split('\n')[-1] for row in driver.find_elements(By.CSS_SELECTOR, '.peer-list-table tbody td:first-child')]
+    assert banned not in left, left
     api('app/setPreferences', json=json.dumps({'banned_IPs': ''}))
 
 
@@ -966,7 +997,7 @@ def backup():
 
 STEPS = [first_run, magnet_registered, magnet_to_window, list_shows_it, share_limit, global_share_limit,
          add_rule, magnet_at_once, rule_was_followed, filters, shared_files, upload_file, start_and_stop,
-         its_settings, its_files, its_trackers, server_settings, page_torrents, search, rss, right_click,
+         its_settings, its_files, its_trackers, server_settings, every_switch, page_torrents, search, rss, right_click,
          save_file_and_comment, peers, ban_peer, remove_for_good, tidy_search_and_rss, speed_shortcut, sidebar,
          shortcuts, two_servers, https_behind_a_proxy, remove_server, backup, languages]
 if os.environ.get('E2E_STEPS'):

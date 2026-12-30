@@ -25,6 +25,7 @@ Fixed:
 
 - An https address pasted into the settings without a port kept the old port, 8080, and did not connect. It now
   means port 443.
+- qBittorrent 4.x: the setting "Start added torrents" was not saved.
 - The add-on's tab was titled "Transmission Easy Client".
 - A tracker problem could disappear from the list until the tracker answered again, once the details of the
   torrent had been opened.

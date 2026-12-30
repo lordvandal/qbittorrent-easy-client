@@ -583,7 +583,11 @@ export function toPreferences(args: Record<string, unknown>): {
   if (has('queue-stalled-enabled')) prefs.dont_count_slow_torrents = b('queue-stalled-enabled');
   if (has('queue-stalled-minutes'))
     prefs.slow_torrent_inactive_timer = n('queue-stalled-minutes') * 60;
-  if (has('start-added-torrents')) prefs.add_stopped_enabled = !b('start-added-torrents');
+  if (has('start-added-torrents')) {
+    prefs.add_stopped_enabled = !b('start-added-torrents');
+    // Its name before 5.0; each version passes over the other's
+    prefs.start_paused_enabled = !b('start-added-torrents');
+  }
   if (has('trash-original-torrent-files'))
     prefs.auto_delete_mode = b('trash-original-torrent-files') ? 1 : 0;
   if (has('blocklist-enabled')) prefs.ip_filter_enabled = b('blocklist-enabled');

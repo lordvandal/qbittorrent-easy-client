@@ -1131,6 +1131,14 @@ div.loading {
   &.asking {
     color: var(--error-color);
   }
+
+  // The question, and under it the address it is about
+  &.asking {
+    display: block;
+    max-width: 100%;
+    white-space: normal;
+    text-align: start;
+  }
 }
 
 .peer-add {
