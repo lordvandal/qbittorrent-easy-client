@@ -82,9 +82,10 @@ def main():
     docker('run', '-d', '--name', 'tracker', '--network', 'e2e', '-v', f'{here}/tracker.py:/tracker.py:ro',
            'python:3-alpine', 'python', '/tracker.py')
     for name, port in (('a', 8080), ('b', 8081)):
+        (ROOT / f'downloads-{name}').mkdir()
         docker('run', '-d', '--name', f'qbt-{name}', '--network', 'e2e', '-p', f'{port}:{port}', '-e', f'PUID={os.getuid()}',
                '-e', f'PGID={os.getgid()}', '-e', f'WEBUI_PORT={port}', '-v', f'{ROOT / name}:/config',
-               *(['-v', f'{ROOT}/data:/data'] if name == 'b' else []), IMAGE)
+               '-v', f'{ROOT}/downloads-{name}:/downloads', '-v', f'{ROOT}/data:/data', IMAGE)
     for port in (8080, 8081):
         for _ in range(60):
             try:

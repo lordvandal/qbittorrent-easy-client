@@ -265,6 +265,7 @@ for step in STEPS:
     except Exception:
         failed.append(step.__name__)
         traceback.print_exc(file=sys.stdout)
+        print('  server:', [(t['name'], t['state'], t['progress'], t['num_seeds'], t['save_path']) for t in api('torrents/info')])
         driver.save_screenshot(str(SHOTS / f'FAILED-{step.__name__}.png'))
         print('  at', driver.current_url, '\n  page:', driver.execute_script('return document.body.innerText')[:1500], flush=True)
 driver.quit()
