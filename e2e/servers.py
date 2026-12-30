@@ -133,7 +133,7 @@ def https_proxy():
     openssl('x509', '-req', '-in', 'site.csr', '-CA', 'ca.crt', '-CAkey', 'ca.key', '-CAcreateserial', '-days', '30',
             '-extfile', 'site.ext', '-out', 'site.crt')
     (tls / 'default.conf').write_text(PROXY)
-    docker('run', '-d', '--name', 'proxy', '--network', 'e2e', '-p', '443:443', '-v', f'{tls}:/tls:ro',
+    docker('run', '-d', '--name', 'proxy', '--restart', 'on-failure:5', '--network', 'e2e', '-p', '443:443', '-v', f'{tls}:/tls:ro',
            '-v', f'{tls}/default.conf:/etc/nginx/conf.d/default.conf:ro', 'nginx:alpine')
 
 
@@ -162,7 +162,6 @@ def main():
         docker('run', '-d', '--name', f'qbt-{name}', '--network', 'e2e', '-p', f'{port}:{port}', '-e', f'PUID={os.getuid()}',
                '-e', f'PGID={os.getgid()}', '-e', f'WEBUI_PORT={port}', '-v', f'{ROOT / name}:/config',
                '-v', f'{ROOT}/downloads-{name}:/downloads', '-v', f'{ROOT}/data:/data', IMAGE)
-    https_proxy()
     for port in (8080, 8081):
         for _ in range(60):
             try:
@@ -172,6 +171,8 @@ def main():
                 time.sleep(1)
         else:
             raise SystemExit(f'no answer on {port}')
+    # After them: nginx gives up at once on a name it cannot find
+    https_proxy()
     call = lambda path: urllib.request.urlopen(f'http://127.0.0.1:8081/api/v2/{path}').read().decode()
     print('qBittorrent', call('app/version'), 'Web API', call('app/webapiVersion'))
     subprocess.run(['curl', '-fsS', '--data-urlencode', 'json={"queueing_enabled":false}',
