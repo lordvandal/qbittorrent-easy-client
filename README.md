@@ -103,6 +103,10 @@ adds torrents, works them, and removes them again (never their data). It runs on
 QBT_URL=http://localhost:8080 QBT_KEY=qbt_yourkey QBT_TORRENTS=/path/a.torrent,/path/b.torrent QBT_SAVE=/path/with/their/data npx vitest run live.integration
 ```
 
+The **End to end** workflow does this against two servers in Docker, then works the packaged add-on in a real
+Firefox: first setup, a clicked magnet, the choice of files, limits, languages (`e2e/`). Run it by hand from the
+Actions tab before a release.
+
 ## Languages
 
 Every language qBittorrent is translated into. The add-on follows the browser's language; another one can be chosen
