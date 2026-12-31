@@ -351,7 +351,8 @@ def page_torrents():
     text('Torrents on this page', 'h2')
     rows = until('the links', lambda: driver.find_elements(By.CSS_SELECTOR, '.page-links li'))
     print('  links:', [r.text for r in rows])
-    assert [r.text for r in rows] == ['first', 'second', 'ctx', 'Third one']
+    # With what is here already told apart
+    assert [r.text for r in rows] == ['first\n✓ 100%', 'second\n✓ 100%', 'ctx', 'Third one']
     find('.page-links').find_element(By.XPATH, './/li[contains(., "Third one")]//input').click()
     driver.save_screenshot(str(SHOTS / 'page.png'))
     find('.dialog-foot button[type=submit]').click()
@@ -491,9 +492,9 @@ def two_servers():
     print('  servers:', [o.text for o in select.options])
     print('  rows on Seeder:', find('#root').text[:200].replace('\n', ' | '))
     here = lambda name: driver.find_elements(By.XPATH, f'//*[@id="root"]//*[text()="{name}"]')
-    until('its list', lambda: here('second') and not here('gone'))
+    until('its list', lambda: here('second') and not here('renamed'))
     select.select_by_visible_text('127.0.0.1')
-    until('the first server again', lambda: here('gone'))
+    until('the first server again', lambda: here('renamed'))
     driver.save_screenshot(str(SHOTS / 'switched.png'))
     # With a server to choose the bar is at its fullest: the popup is 800 wide, and no wider
     layout = lambda name: driver.execute_async_script('chrome.storage.local.set({layout: arguments[0]}, arguments[1])', name)
@@ -1214,6 +1215,7 @@ def marks_on_a_page():
     panel.find_element(By.CSS_SELECTOR, '.add-form button[type=submit]').click()
     settings_save()
     time.sleep(1)
+    print('  registered:', driver.execute_async_script('chrome.scripting.getRegisteredContentScripts({}, r => arguments[0](JSON.stringify(r) + (chrome.runtime.lastError || {message: ""}).message))'))
     driver.close()
     driver.switch_to.window(page)
     # The page that was open already, then after a reload
