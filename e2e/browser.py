@@ -1325,6 +1325,9 @@ cookie = next(iter(jar))
 API = tuple(int(n) for n in api('app/webapiVersion').split('.')) if isinstance(api('app/webapiVersion'), str) else (int(api('app/webapiVersion')),)
 print('Web API', API)
 api('app/setPreferences', json=json.dumps({'queueing_enabled': False}))
+if DESKTOP and not torrent('first'):
+    # The other steps were left out: open_list waits for it
+    add_file('first', savepath='/data', skip_checking='true')
 driver.install_addon(sys.argv[1], temporary=True)
 time.sleep(2)
 failed = []
