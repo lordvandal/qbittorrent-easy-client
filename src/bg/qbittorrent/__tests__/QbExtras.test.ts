@@ -61,6 +61,114 @@ describe('files other torrents use too', () => {
   });
 });
 
+describe('torrents that seed the same files', () => {
+  const sized = (letter: string, content: string, size: number) =>
+    ({ ...torrent(letter, content), total_size: size }) as QbTorrent;
+  const groups = async (torrents: QbTorrent[], files: Record<string, [string, number][]> = {}) => {
+    const callJson = vi.fn((_path: string, { query }: { query: { hash: string } }) =>
+      Promise.resolve(files[query.hash[0]].map(([name, size]) => ({ name, size })))
+    );
+    const refresh = () => Promise.resolve();
+    const knownTorrents = () => torrents;
+    const qb = new QbExtras({
+      callJson,
+      refresh,
+      knownTorrents,
+    } as unknown as QbittorrentTransport);
+    const found = (await qb.run({ kind: 'fileGroups' })) as { hashes: string[]; used: number }[];
+    return {
+      asked: callJson.mock.calls.length,
+      found: found.map(({ hashes, used }) => [
+        hashes
+          .map((one) => one[0])
+          .sort()
+          .join(''),
+        used,
+      ]),
+    };
+  };
+
+  it('takes the same place and size for the same files, without asking', async () => {
+    const { found, asked } = await groups([
+      sized('a', '/data/Film', 9),
+      sized('c', '/data/Film 2', 9),
+      sized('b', '/data/Film', 9),
+    ]);
+    expect(found).toEqual([['ab', 9]]);
+    expect(asked).toBe(0);
+  });
+
+  it('compares files where the sizes differ, and counts each once', async () => {
+    const { found } = await groups(
+      [sized('a', '/data/Show', 3), sized('b', '/data/Show/1', 1), sized('c', '/data/Show', 4)],
+      {
+        a: [
+          ['Show/1', 1],
+          ['Show/2', 2],
+        ],
+        b: [['Show/1', 1]],
+        c: [['Show/3', 4]],
+      }
+    );
+    expect(found).toEqual([['ab', 3]]);
+  });
+
+  it('joins two groups that a third torrent has files of', async () => {
+    const { found } = await groups(
+      [sized('a', '/data/S', 1), sized('b', '/data/S', 2), sized('c', '/data/S', 3)],
+      {
+        a: [['S/1', 1]],
+        b: [['S/2', 2]],
+        c: [
+          ['S/1', 1],
+          ['S/2', 2],
+        ],
+      }
+    );
+    expect(found).toEqual([['abc', 3]]);
+  });
+});
+
+describe('a new address for a tracker', () => {
+  const replace = async (find: string, replacement: string, fail = '') => {
+    const call = vi.fn((_path: string, { form }: { form: Record<string, string> }) =>
+      form.hash === fail ? Promise.reject(new Error('Conflict')) : Promise.resolve('')
+    );
+    const qb = new QbExtras({
+      call,
+      refresh: () => Promise.resolve(),
+      trackersOf: () => [
+        ['https://t.org/k1/announce', ['a', 'b']],
+        ['https://t.org/k2/announce', ['c']],
+      ],
+    } as unknown as QbittorrentTransport);
+    const answer = await qb.run({ kind: 'replaceTracker', host: 't.org', find, replacement });
+    return { answer, forms: call.mock.calls.map(([, { form }]) => [form.hash, form.newUrl]) };
+  };
+
+  it('changes a part of every address, and only where it is', async () => {
+    expect(await replace('t.org', 'new.org')).toEqual({
+      answer: { changed: 3, failed: 0 },
+      forms: [
+        ['a', 'https://new.org/k1/announce'],
+        ['b', 'https://new.org/k1/announce'],
+        ['c', 'https://new.org/k2/announce'],
+      ],
+    });
+    expect((await replace('k2', 'k3')).forms).toEqual([['c', 'https://t.org/k3/announce']]);
+  });
+
+  it('goes on after one that could not be changed', async () => {
+    const { answer } = await replace('t.org', 'new.org', 'b');
+    expect(answer).toEqual({ changed: 2, failed: 1, error: 'Conflict' });
+  });
+
+  it('changes nothing for an address that is none', async () => {
+    await expect(replace('https://', 'htp//')).rejects.toThrow('htp//t.org');
+    expect((await replace('', 'x')).forms).toEqual([]);
+  });
+});
+
 describe('installing a search plugin', () => {
   const install = (lists: object[][], log: object[]) => {
     const call = vi.fn(() => Promise.resolve(''));

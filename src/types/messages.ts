@@ -262,6 +262,7 @@ export type SendFilesOptions = Pick<
   | 'useRules'
   | 'downloader'
   | 'quiet'
+  | 'spaceKnown'
 >;
 
 export interface GetFreeSpaceMessage {

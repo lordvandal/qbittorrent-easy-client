@@ -696,3 +696,53 @@ export const CategoriesEditor = observer(() => {
     </>
   );
 });
+
+/** The sites whose pages show which of their torrents are here already */
+export const MarkSitesEditor = observer(() => {
+  const draft = useDraft();
+  const sites = draft.value('markSites');
+  const [text, setText] = useState('');
+  const [error, setError] = useState('');
+
+  const add = () => {
+    const site = parseTrackerHost(text)?.replace(/^www\./, '');
+    if (!site) return setError(msg('addRuleInvalidSite'));
+    if (!sites.includes(site)) draft.set('markSites', [...sites, site]);
+    setText('');
+  };
+
+  return (
+    <>
+      {sites.length === 0 && <Empty>{msg('seedTimeNone')}</Empty>}
+      <ul>
+        {sites.map((site) => (
+          <Item key={site} title={site}>
+            <ToolButton
+              icon="trash"
+              name={msg('removeItem', site)}
+              onClick={() =>
+                draft.set(
+                  'markSites',
+                  sites.filter((other) => other !== site)
+                )
+              }
+            />
+          </Item>
+        ))}
+      </ul>
+      <AddForm error={error} onSubmit={add}>
+        <AddField
+          wide
+          required
+          label={msg('addRuleSite')}
+          placeholder="example.org"
+          value={text}
+          onChange={(value) => {
+            setText(value);
+            setError('');
+          }}
+        />
+      </AddForm>
+    </>
+  );
+});

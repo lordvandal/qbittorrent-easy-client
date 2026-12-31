@@ -17,6 +17,7 @@ const dialogComponents = {
   pageLinks: React.lazy(() => import('./PageLinksDialog')),
   search: React.lazy(() => import('./SearchDialog')),
   rss: React.lazy(() => import('./RssDialog')),
+  overview: React.lazy(() => import('./OverviewDialog')),
   comment: React.lazy(() => import('./CommentDialog')),
 };
 

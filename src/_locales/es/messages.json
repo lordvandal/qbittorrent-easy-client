@@ -2187,5 +2187,88 @@
   },
   "searchNotInstalled": {
     "message": "El complemento no se instaló. Comprueba su dirección y que el servidor pueda acceder a ella y tenga Python."
+  },
+  "overview": {
+    "message": "Resumen"
+  },
+  "torrentsCount": {
+    "message": "Torrents"
+  },
+  "trackerReplace": {
+    "message": "Reemplazar dirección"
+  },
+  "trackerFind": {
+    "message": "Parte de la dirección que se reemplaza"
+  },
+  "trackerReplacement": {
+    "message": "Texto nuevo"
+  },
+  "trackerReplaced": {
+    "message": "Torrents modificados: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "Archivos compartidos"
+  },
+  "sharedSpace": {
+    "message": "En el disco: $used$ en lugar de $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "Ningún torrent comparte archivos con otro."
+  },
+  "cleanup": {
+    "message": "Limpieza"
+  },
+  "cleanupHint": {
+    "message": "Busca torrents que cumplan alguna de estas condiciones. No se elimina nada hasta que lo marque y lo confirme."
+  },
+  "cleanupRatio": {
+    "message": "Ratio de al menos"
+  },
+  "cleanupDays": {
+    "message": "Completado hace al menos estos días"
+  },
+  "noSpaceLeft": {
+    "message": "Puede que no quepa: necesita $need$ y hay $free$ libres donde está la carpeta predeterminada.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "Vistas guardadas"
+  },
+  "viewSave": {
+    "message": "Guardar esta vista como…"
+  },
+  "markSites": {
+    "message": "Marcar los torrents que ya tiene"
+  },
+  "markSitesHint": {
+    "message": "Solo en las páginas de estos sitios. Un sitio de la lista puede ver cuáles de sus torrents tiene."
+  },
+  "markThisSite": {
+    "message": "Marcar los torrents que tiene en $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -22,6 +22,7 @@ import PageLinksDialogStore from './PageLinksDialogStore';
 import SearchDialogStore from './SearchDialogStore';
 import RssDialogStore from './RssDialogStore';
 import CommentDialogStore from './CommentDialogStore';
+import OverviewDialogStore from './OverviewDialogStore';
 import mobxApplyPatchLine from '../tools/mobxApplyPatchLine';
 
 const promiseLimit = require('promise-limit');
@@ -72,7 +73,8 @@ const RootStore = types
         PageLinksDialogStore,
         SearchDialogStore,
         RssDialogStore,
-        CommentDialogStore
+        CommentDialogStore,
+        OverviewDialogStore
       )
     ),
   })

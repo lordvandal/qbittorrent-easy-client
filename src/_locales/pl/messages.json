@@ -2168,5 +2168,88 @@
   },
   "searchNotInstalled": {
     "message": "Wtyczka nie została zainstalowana. Sprawdź jej adres oraz czy serwer ma do niego dostęp i ma Pythona."
+  },
+  "overview": {
+    "message": "Przegląd"
+  },
+  "torrentsCount": {
+    "message": "Torrenty"
+  },
+  "trackerReplace": {
+    "message": "Zamień adres"
+  },
+  "trackerFind": {
+    "message": "Zamieniana część adresu"
+  },
+  "trackerReplacement": {
+    "message": "Nowy tekst"
+  },
+  "trackerReplaced": {
+    "message": "Zmienione torrenty: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "Wspólne pliki"
+  },
+  "sharedSpace": {
+    "message": "Na dysku: $used$ zamiast $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "Żadne torrenty nie mają wspólnych plików."
+  },
+  "cleanup": {
+    "message": "Porządki"
+  },
+  "cleanupHint": {
+    "message": "Znajduje torrenty spełniające choć jeden z warunków. Nic nie zostanie usunięte, dopóki tego nie zaznaczysz i nie potwierdzisz."
+  },
+  "cleanupRatio": {
+    "message": "Współczynnik co najmniej"
+  },
+  "cleanupDays": {
+    "message": "Ukończono co najmniej tyle dni temu"
+  },
+  "noSpaceLeft": {
+    "message": "Może się nie zmieścić: potrzeba $need$, a wolne jest $free$ tam, gdzie leży folder domyślny.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "Zapisane widoki"
+  },
+  "viewSave": {
+    "message": "Zapisz ten widok jako…"
+  },
+  "markSites": {
+    "message": "Oznaczaj torrenty, które już masz"
+  },
+  "markSitesHint": {
+    "message": "Tylko na stronach tych witryn. Witryna z listy może zobaczyć, które z jej torrentów masz."
+  },
+  "markThisSite": {
+    "message": "Oznaczaj posiadane torrenty na $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

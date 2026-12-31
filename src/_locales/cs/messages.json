@@ -2168,5 +2168,88 @@
   },
   "searchNotInstalled": {
     "message": "Zásuvný modul se nenainstaloval. Zkontrolujte jeho adresu a zda na ni server dosáhne a má Python."
+  },
+  "overview": {
+    "message": "Přehled"
+  },
+  "torrentsCount": {
+    "message": "Torrenty"
+  },
+  "trackerReplace": {
+    "message": "Nahradit adresu"
+  },
+  "trackerFind": {
+    "message": "Část adresy k nahrazení"
+  },
+  "trackerReplacement": {
+    "message": "Nový text"
+  },
+  "trackerReplaced": {
+    "message": "Změněné torrenty: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "Sdílené soubory"
+  },
+  "sharedSpace": {
+    "message": "Na disku: $used$ místo $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "Žádné torrenty nemají společné soubory."
+  },
+  "cleanup": {
+    "message": "Úklid"
+  },
+  "cleanupHint": {
+    "message": "Najde torrenty, které splňují některou z podmínek. Nic se neodebere, dokud to neoznačíte a nepotvrdíte."
+  },
+  "cleanupRatio": {
+    "message": "Poměr alespoň"
+  },
+  "cleanupDays": {
+    "message": "Dokončeno nejméně před tolika dny"
+  },
+  "noSpaceLeft": {
+    "message": "Možná se nevejde: potřebuje $need$ a na disku s výchozí složkou je volných $free$.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "Uložené pohledy"
+  },
+  "viewSave": {
+    "message": "Uložit tento pohled jako…"
+  },
+  "markSites": {
+    "message": "Označovat torrenty, které už máte"
+  },
+  "markSitesHint": {
+    "message": "Jen na stránkách těchto webů. Uvedený web může poznat, které z jeho torrentů máte."
+  },
+  "markThisSite": {
+    "message": "Označovat torrenty, které máte, na $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

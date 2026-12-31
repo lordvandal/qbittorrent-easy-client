@@ -12,6 +12,8 @@ const PutUrlDialogStore = types.compose(
     pageUrl: types.optional(types.string, ''),
     /** The search plugin that found it, and fetches it */
     downloader: types.optional(types.string, ''),
+    /** In bytes, when the search told it */
+    size: types.optional(types.number, 0),
     /** Start with what is in the clipboard */
     paste: types.optional(types.boolean, false),
   })

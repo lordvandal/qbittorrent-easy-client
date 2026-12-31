@@ -21,6 +21,8 @@ const config = {
     tabUrlFetch: './src/tabUrlFetch',
     // Context-menu capture for JS download buttons (see ContextMenu.onCapture)
     ctxTarget: './src/ctxTarget',
+    // On the sites the user listed (see bg/pageMarks)
+    markPage: './src/markPage',
     tabCapture: './src/tabCapture',
     tabCaptureMain: './src/tabCaptureMain',
   },

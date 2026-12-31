@@ -17,6 +17,7 @@ export const SERVER_KEYS = [
   'folders',
   'addRules',
   'seedTimeLimits',
+  'views',
 ] as const satisfies readonly (keyof ServerProfile)[];
 
 export const NEW_SERVER: ServerProfile = {
@@ -31,6 +32,7 @@ export const NEW_SERVER: ServerProfile = {
   folders: [],
   addRules: [],
   seedTimeLimits: [],
+  views: [],
 };
 
 /** The part of the settings that is the server's, copied out of them */

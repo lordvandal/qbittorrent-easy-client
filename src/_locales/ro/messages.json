@@ -2168,5 +2168,88 @@
   },
   "searchNotInstalled": {
     "message": "Modulul nu a fost instalat. Verifică adresa și dacă serverul o poate accesa și are Python."
+  },
+  "overview": {
+    "message": "Privire de ansamblu"
+  },
+  "torrentsCount": {
+    "message": "Torrente"
+  },
+  "trackerReplace": {
+    "message": "Înlocuiește adresa"
+  },
+  "trackerFind": {
+    "message": "Partea din adresă care se înlocuiește"
+  },
+  "trackerReplacement": {
+    "message": "Text nou"
+  },
+  "trackerReplaced": {
+    "message": "Torrente modificate: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "Fișiere comune"
+  },
+  "sharedSpace": {
+    "message": "Pe disc: $used$ în loc de $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "Niciun torrent nu are fișiere comune cu altul."
+  },
+  "cleanup": {
+    "message": "Curățenie"
+  },
+  "cleanupHint": {
+    "message": "Găsește torrentele care îndeplinesc cel puțin una dintre condiții. Nu se elimină nimic până nu bifezi și nu confirmi."
+  },
+  "cleanupRatio": {
+    "message": "Raport de cel puțin"
+  },
+  "cleanupDays": {
+    "message": "Finalizat de cel puțin atâtea zile"
+  },
+  "noSpaceLeft": {
+    "message": "S-ar putea să nu încapă: are nevoie de $need$, iar pe discul cu dosarul implicit sunt liberi $free$.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "Vizualizări salvate"
+  },
+  "viewSave": {
+    "message": "Salvează această vizualizare ca…"
+  },
+  "markSites": {
+    "message": "Marchează torrentele pe care le ai deja"
+  },
+  "markSitesHint": {
+    "message": "Doar în paginile acestor site-uri. Un site din listă poate vedea ce torrente de-ale lui ai."
+  },
+  "markThisSite": {
+    "message": "Marchează pe $site$ torrentele pe care le ai",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

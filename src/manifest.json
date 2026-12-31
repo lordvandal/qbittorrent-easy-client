@@ -1,77 +1,68 @@
 {
-    "manifest_version": 3,
-    "minimum_chrome_version": "111",
-    "action": {
-        "default_icon": {
-            "16": "assets/icons/icon_16.png",
-            "24": "assets/icons/icon_24.png",
-            "32": "assets/icons/icon_32.png"
-        },
-        "default_popup": "index.html#popup",
-        "default_title": "__MSG_appName__"
+  "manifest_version": 3,
+  "minimum_chrome_version": "111",
+  "action": {
+    "default_icon": {
+      "16": "assets/icons/icon_16.png",
+      "24": "assets/icons/icon_24.png",
+      "32": "assets/icons/icon_32.png"
     },
-    "background": {
-        "service_worker": "bg.js"
+    "default_popup": "index.html#popup",
+    "default_title": "__MSG_appName__"
+  },
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "icons": {
+    "16": "assets/icons/icon_16.png",
+    "48": "assets/icons/icon_48.png",
+    "128": "assets/icons/icon_128.png"
+  },
+  "permissions": [
+    "storage",
+    "notifications",
+    "contextMenus",
+    "scripting",
+    "alarms",
+    "declarativeNetRequestWithHostAccess",
+    "webRequest"
+  ],
+  "optional_permissions": ["clipboardRead"],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+1"
+      }
     },
-    "icons": {
-        "16": "assets/icons/icon_16.png",
-        "48": "assets/icons/icon_48.png",
-        "128": "assets/icons/icon_128.png"
+    "add-clipboard": {
+      "suggested_key": {
+        "default": "Alt+Shift+3"
+      },
+      "description": "__MSG_shortcutPaste__"
     },
-    "permissions": [
-        "storage",
-        "notifications",
-        "contextMenus",
-        "scripting",
-        "alarms",
-        "declarativeNetRequestWithHostAccess",
-        "webRequest"
-    ],
-    "optional_permissions": [
-        "clipboardRead"
-    ],
-    "commands": {
-        "_execute_action": {
-            "suggested_key": {
-                "default": "Alt+Shift+1"
-            }
-        },
-        "add-clipboard": {
-            "suggested_key": {
-                "default": "Alt+Shift+3"
-            },
-            "description": "__MSG_shortcutPaste__"
-        },
-        "toggle-alt-speed": {
-            "suggested_key": {
-                "default": "Alt+Shift+4"
-            },
-            "description": "__MSG_shortcutSpeed__"
-        }
-    },
-    "host_permissions": [
-        "http://*/*",
-        "https://*/*"
-    ],
-    "name": "__MSG_appName__",
-    "description": "__MSG_appDesc__",
-    "default_locale": "en",
-    "options_ui": {
-        "page": "options.html",
-        "open_in_tab": true
-    },
-    "version": "0.5.1",
-    "content_scripts": [
-        {
-            "matches": [
-                "<all_urls>"
-            ],
-            "js": [
-                "ctxTarget.js"
-            ],
-            "run_at": "document_start",
-            "all_frames": true
-        }
-    ],
-    "homepage_url": "https://github.com/lordvandal/qbittorrent-easy-client"
+    "toggle-alt-speed": {
+      "suggested_key": {
+        "default": "Alt+Shift+4"
+      },
+      "description": "__MSG_shortcutSpeed__"
+    }
+  },
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "name": "__MSG_appName__",
+  "description": "__MSG_appDesc__",
+  "default_locale": "en",
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "version": "0.5.1",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["ctxTarget.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "homepage_url": "https://github.com/lordvandal/qbittorrent-easy-client"
 }

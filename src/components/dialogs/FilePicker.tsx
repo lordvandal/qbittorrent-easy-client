@@ -16,13 +16,15 @@ interface FilePickerProps {
   load: (source: string) => Promise<TorrentPreview>;
   /** The files left out, and how many there are; null while there is no choice */
   onChange: (choice: { filesUnwanted: number[]; fileCount: number } | null) => void;
+  /** What the chosen files take, once they are known */
+  onSize?: (size: number) => void;
 }
 
 /**
  * The files of a torrent before it is added, to leave some out. Fetched only
  * when asked for: a magnet's come from other peers and can take a while.
  */
-const FilePicker = ({ source, load, onChange }: FilePickerProps) => {
+const FilePicker = ({ source, load, onChange, onSize }: FilePickerProps) => {
   const [files, setFiles] = useState<PreviewFiles | null>(null);
   const [unwanted, setUnwanted] = useState<ReadonlySet<number>>(new Set());
   const [state, setState] = useState<'idle' | 'loading' | 'failed'>('idle');
@@ -39,6 +41,7 @@ const FilePicker = ({ source, load, onChange }: FilePickerProps) => {
 
   const choose = (list: PreviewFiles, next: ReadonlySet<number>) => {
     setUnwanted(next);
+    onSize?.(list.reduce((sum, file, i) => (next.has(i) ? sum : sum + file.size), 0));
     onChange(
       next.size ? { filesUnwanted: [...next].sort((a, b) => a - b), fileCount: list.length } : null
     );

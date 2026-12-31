@@ -16,6 +16,7 @@ import FilePicker from './FilePicker';
 import { listTorrentFiles } from '../../tools/infoHash';
 import AddOptions, { readAddOptions } from './AddOptions';
 import AddRuleNote from './AddRuleNote';
+import SpaceNote, { isTooBig } from './SpaceNote';
 import { findAddRule, originHosts } from '../../tools/addRules';
 import type { AddRule } from '../../types/addRule';
 import type { SendFilesOptions } from '../../types/messages';
@@ -29,6 +30,17 @@ interface PutFilesDialogStore {
 
 interface PutFilesDialogProps {
   dialogStore: PutFilesDialogStore;
+}
+
+async function sizeOfFiles(files: readonly File[]): Promise<number> {
+  const sizes = await Promise.all(
+    files.map(async (file) => {
+      if (file.size > MAX_FETCH_SIZE) return 0;
+      const listed = listTorrentFiles(new Uint8Array(await file.arrayBuffer()));
+      return listed?.files.reduce((sum, { size }) => sum + size, 0) ?? 0;
+    })
+  ).catch(() => [0]);
+  return sizes.reduce((sum, size) => sum + size, 0);
 }
 
 const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
@@ -48,7 +60,17 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
   const autoSubmittedRef = useRef(false);
   const [sending, setSending] = useState(false);
   const choice = useRef<Pick<SendFilesOptions, 'filesUnwanted' | 'fileCount'> | null>(null);
-  const handleClose = useDialogClose(dialogStore);
+  const [size, setSize] = useState(0);
+  const doesNotFit = useRef(false);
+  // With no folder to choose the files go at once, unless they do not fit
+  const [held, setHeld] = useState(false);
+  const [weighing, setWeighing] = useState(true);
+  const cancelled = useRef(false);
+  const close = useDialogClose(dialogStore);
+  const handleClose = () => {
+    cancelled.current = true;
+    close();
+  };
   const addRules = config?.addRules;
   // The one rule all the files fall under fills in the fields. Undefined while
   // they are read, null when there is none, or not the same one for all
@@ -91,6 +113,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
           options = { ...options, ...choice.current };
         }
       }
+      if (doesNotFit.current) options = { ...options, spaceKnown: true };
       if (byRules || (!e && addRules?.length)) options = { ...options, useRules: true };
 
       // Same size cap as the tab-fetch path: oversized files would be read
@@ -162,14 +185,23 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
   // twice under StrictMode, preserving refs across the remount, and a second
   // submit here uploads the same torrents again.
   useEffect(() => {
-    if (!hasDirectorySelect && !autoSubmittedRef.current) {
-      autoSubmittedRef.current = true;
-      handleSubmit();
-    }
+    if (autoSubmittedRef.current) return;
+    autoSubmittedRef.current = true;
+    const weigh = async () => {
+      const total = await sizeOfFiles(dialogStore.files);
+      setSize(total);
+      const tooBig = !hasDirectorySelect && (await isTooBig(client, total));
+      setWeighing(false);
+      if (hasDirectorySelect || cancelled.current) return;
+      if (tooBig) setHeld(true);
+      else handleSubmit();
+    };
+    void weigh();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const { files } = dialogStore;
+  const asks = hasDirectorySelect || held;
   const subject =
     files.length === 1
       ? stripBidiControls(files[0].name)
@@ -193,7 +225,13 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
           <p className="dialog-subject" title={subject}>
             {subject}
           </p>
-          {hasDirectorySelect && files.length === 1 && (
+          <SpaceNote
+            size={size}
+            onKnown={(short) => {
+              doesNotFit.current = short;
+            }}
+          />
+          {asks && files.length === 1 && (
             <FilePicker
               source={files[0].name}
               load={async () => {
@@ -204,6 +242,7 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
               onChange={(value) => {
                 choice.current = value;
               }}
+              onSize={setSize}
             />
           )}
           {hasDirectorySelect && (
@@ -216,7 +255,12 @@ const PutFilesDialog = observer(({ dialogStore }: PutFilesDialogProps) => {
           <button type="button" onClick={handleClose}>
             {getMessage('DLG_BTN_CANCEL')}
           </button>
-          <button type="submit" className="primary" disabled={sending} data-autofocus>
+          <button
+            type="submit"
+            className="primary"
+            disabled={sending || (weighing && !hasDirectorySelect)}
+            data-autofocus
+          >
             {sending ? '...' : getMessage('add')}
           </button>
         </div>

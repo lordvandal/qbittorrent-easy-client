@@ -157,6 +157,7 @@ const SearchDialog = observer(({ dialogStore }: SearchDialogProps) => {
       url: magnet ?? result.url,
       pageUrl: page,
       downloader: magnet ? '' : result.engine,
+      size: Math.max(0, result.size),
     });
   };
 

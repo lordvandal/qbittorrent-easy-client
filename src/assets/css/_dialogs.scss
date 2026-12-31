@@ -1157,3 +1157,116 @@ div.loading {
     resize: vertical;
   }
 }
+
+// ===========================================
+// Overview: trackers, shared files, cleanup
+// ===========================================
+
+.space-note {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--error-color);
+  border-radius: $radius-sm;
+}
+
+.overview {
+  p {
+    margin: 0;
+  }
+
+  .number {
+    text-align: end;
+  }
+
+  th button,
+  .link {
+    @include button-base;
+    display: inline;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+  }
+
+  .link {
+    max-width: 100%;
+    @include text-ellipsis;
+    color: var(--state-download-text);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .tracker-form {
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: $radius-sm;
+
+    .buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+  }
+
+  .cleanup-rules {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px 16px;
+
+    .dialog-check {
+      height: 32px;
+    }
+
+    .dialog-field {
+      flex: 1 1 180px;
+    }
+  }
+
+  .cleanup-list .size {
+    min-width: 62px;
+    text-align: end;
+  }
+
+  .file-groups {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      padding: 8px 0;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      strong {
+        flex: 1;
+        min-width: 0;
+        @include text-ellipsis;
+      }
+    }
+
+    ul {
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    ul li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, max-content));
+      gap: 4px 16px;
+      padding: 3px 0;
+      padding-inline-start: 12px;
+      color: var(--text-secondary);
+    }
+  }
+}

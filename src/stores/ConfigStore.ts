@@ -13,7 +13,7 @@ import { storageSet } from '../tools/chromeStorage';
 import getLogger from '../tools/getLogger';
 import { buildServerUrl } from '../tools/serverUrl';
 import type { AddRuleStart } from '../types/addRule';
-import type { ServerProfile } from '../types/servers';
+import type { SavedView, ServerProfile } from '../types/servers';
 import { BG_UPDATE_INTERVAL, UI_UPDATE_INTERVAL } from '../constants';
 
 const logger = getLogger('ConfigStore');
@@ -139,6 +139,13 @@ const AddRuleStore = types.model('AddRuleStore', {
   start: types.enumeration<AddRuleStart>('AddRuleStart', ['', 'start', 'paused']),
 });
 
+const SavedViewStore = types.model('SavedViewStore', {
+  name: types.string,
+  filters: types.array(types.model({ label: types.string, custom: types.boolean })),
+  search: types.string,
+  sort: types.model({ by: types.string, direction: types.number }),
+});
+
 const SelectedLabelStore = types
   .model('SelectedLabelStore', {
     label: types.string,
@@ -208,6 +215,11 @@ const ConfigStore = types
     seedTimeLimits: types.array(SeedTimeRuleStore),
 
     addRules: types.array(AddRuleStore),
+
+    views: types.array(SavedViewStore),
+
+    /** Hosts of the sites whose pages show which torrents are here already */
+    markSites: types.array(types.string),
 
     /**
      * Every server, once there are several; empty with a single one. The one
@@ -373,6 +385,36 @@ const ConfigStore = types
         self.selectedLabel = cast({ ...selectedLabel });
         self.extraFilters = cast(extraFilters);
         return storageSet({ selectedLabel, extraFilters });
+      },
+      /** The list as it is now, under a name; one of that name is replaced */
+      saveView(name: string) {
+        const { selectedLabel, extraFilters, searchQuery, torrentsSort } = self;
+        const view: SavedView = {
+          name,
+          filters: [selectedLabel, ...extraFilters].map(({ label, custom }) => ({ label, custom })),
+          search: searchQuery,
+          sort: { by: torrentsSort.by, direction: torrentsSort.direction },
+        };
+        const others = getSnapshot(self.views).filter((other) => other.name !== name);
+        const views = [...others, view].sort((a, b) => a.name.localeCompare(b.name));
+        self.views = cast(views as never);
+        return storageSet({ views });
+      },
+      removeView(name: string) {
+        const views = getSnapshot(self.views).filter((other) => other.name !== name);
+        self.views = cast(views as never);
+        return storageSet({ views });
+      },
+      applyView({ filters, search, sort }: SavedView) {
+        const [selectedLabel = { label: 'ALL', custom: true }, ...extraFilters] = filters.map(
+          ({ label, custom }) => ({ label, custom })
+        );
+        const torrentsSort = { by: sort.by, direction: sort.direction };
+        self.selectedLabel = cast({ ...selectedLabel });
+        self.extraFilters = cast(extraFilters);
+        self.searchQuery = search;
+        self.torrentsSort = cast(torrentsSort);
+        return storageSet({ selectedLabel, extraFilters, torrentsSort });
       },
       setOptions(obj: Record<string, unknown>) {
         Object.assign(self, obj);

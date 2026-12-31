@@ -11,6 +11,8 @@ import { readPageLinks, type PageLink, type PageLinks } from '../../tools/pageLi
 import searchNormalize from '../../tools/searchNormalize';
 import stripBidiControls from '../../tools/stripBidiControls';
 import { getMessage } from '../../tools/i18n';
+import qbRequest from '../../tools/qbRequest';
+import { announceHost, hostMatches } from '../../tools/seedTimeRules';
 import type { Folder } from '../../types/bg';
 
 /** Added a few at a time: a tracker blocks who asks for fifty files at once */
@@ -38,6 +40,26 @@ const PageLinksDialog = observer(({ dialogStore }: PageLinksDialogProps) => {
   useEffect(() => {
     readPageLinks(dialogStore.tabId).then(setPage, (err: Error) => setError(err.message));
   }, [dialogStore]);
+
+  // The ones that are here already, by their place in the list
+  const [owned, setOwned] = useState<ReadonlyMap<string, number>>(new Map());
+  useEffect(() => {
+    if (!page?.links.length) return;
+    const links = page.links.map(({ url, name }) => ({ href: url, text: name }));
+    qbRequest('findOwned', { links, pageUrl: page.pageUrl }).then(
+      (found) =>
+        setOwned(new Map(found.map(({ index, progress }) => [page.links[index].url, progress]))),
+      // Without the marks the list is as good
+      () => {}
+    );
+  }, [page]);
+
+  const site = announceHost(page?.pageUrl ?? '')?.replace(/^www\./, '');
+  const marked = config?.markSites.find((other) => site && hostMatches(site, other));
+  const markSite = (on: boolean) => {
+    const others = config?.markSites.filter((other) => other !== marked) ?? [];
+    void config?.setOptions({ markSites: on && site ? [...others, site] : others });
+  };
 
   const serverFolders = client?.settings?.serverFolders;
   const folders = useMemo(
@@ -143,7 +165,15 @@ const PageLinksDialog = observer(({ dialogStore }: PageLinksDialogProps) => {
                             onChange={(e) => choose([link], e.target.checked)}
                           />
                           <span title={`${name}\n${link.url.slice(0, 200)}`}>{name}</span>
-                          {outcome === 'added' && <span className="size">✓</span>}
+                          {outcome === 'added' ? (
+                            <span className="size">✓</span>
+                          ) : (
+                            owned.has(link.url) && (
+                              <span className="size owned" title="qBittorrent">
+                                ✓ {Math.floor((owned.get(link.url) ?? 0) * 100)}%
+                              </span>
+                            )
+                          )}
                         </label>
                         {outcome && outcome !== 'added' && (
                           <p className="problem">{outcome.error}</p>
@@ -153,6 +183,16 @@ const PageLinksDialog = observer(({ dialogStore }: PageLinksDialogProps) => {
                   })}
                 </ul>
               </div>
+              {site && (
+                <label className="dialog-check" title={getMessage('markSitesHint')}>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(marked)}
+                    onChange={(e) => markSite(e.target.checked)}
+                  />
+                  <span>{getMessage('markThisSite', marked ?? site)}</span>
+                </label>
+              )}
               <AddRuleNote several={(config?.addRules.length ?? 0) > 0} />
               <DirectorySelect
                 folders={folders}

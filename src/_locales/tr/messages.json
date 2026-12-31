@@ -2168,5 +2168,88 @@
   },
   "searchNotInstalled": {
     "message": "Eklenti yüklenmedi. Adresini, sunucunun ona erişebildiğini ve Python bulunduğunu denetleyin."
+  },
+  "overview": {
+    "message": "Genel bakış"
+  },
+  "torrentsCount": {
+    "message": "Torrentler"
+  },
+  "trackerReplace": {
+    "message": "Adresi değiştir"
+  },
+  "trackerFind": {
+    "message": "Adresin değiştirilecek kısmı"
+  },
+  "trackerReplacement": {
+    "message": "Yeni metin"
+  },
+  "trackerReplaced": {
+    "message": "Değiştirilen torrentler: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "Ortak dosyalar"
+  },
+  "sharedSpace": {
+    "message": "Diskte: $listed$ yerine $used$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "Dosyaları ortak olan torrent yok."
+  },
+  "cleanup": {
+    "message": "Temizlik"
+  },
+  "cleanupHint": {
+    "message": "Koşullardan en az birine uyan torrentleri bulur. Siz işaretleyip onaylamadan hiçbir şey kaldırılmaz."
+  },
+  "cleanupRatio": {
+    "message": "Oran en az"
+  },
+  "cleanupDays": {
+    "message": "En az bu kadar gün önce tamamlandı"
+  },
+  "noSpaceLeft": {
+    "message": "Sığmayabilir: $need$ gerekiyor, varsayılan klasörün bulunduğu yerde $free$ boş.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "Kayıtlı görünümler"
+  },
+  "viewSave": {
+    "message": "Bu görünümü farklı kaydet…"
+  },
+  "markSites": {
+    "message": "Zaten sahip olduğunuz torrentleri işaretle"
+  },
+  "markSitesHint": {
+    "message": "Yalnızca bu sitelerin sayfalarında. Listedeki bir site, torrentlerinden hangilerine sahip olduğunuzu görebilir."
+  },
+  "markThisSite": {
+    "message": "Sahip olduğunuz torrentleri şurada işaretle: $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

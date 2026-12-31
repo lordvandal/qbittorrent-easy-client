@@ -2168,5 +2168,88 @@
   },
   "searchNotInstalled": {
     "message": "Das Plugin wurde nicht installiert. Prüfen Sie die Adresse und ob der Server sie erreicht und Python hat."
+  },
+  "overview": {
+    "message": "Übersicht"
+  },
+  "torrentsCount": {
+    "message": "Torrents"
+  },
+  "trackerReplace": {
+    "message": "Adresse ersetzen"
+  },
+  "trackerFind": {
+    "message": "Zu ersetzender Teil der Adresse"
+  },
+  "trackerReplacement": {
+    "message": "Neuer Text"
+  },
+  "trackerReplaced": {
+    "message": "Geänderte Torrents: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "Gemeinsame Dateien"
+  },
+  "sharedSpace": {
+    "message": "Auf der Festplatte: $used$ statt $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "Keine Torrents mit gemeinsamen Dateien."
+  },
+  "cleanup": {
+    "message": "Aufräumen"
+  },
+  "cleanupHint": {
+    "message": "Findet Torrents, auf die mindestens eine Bedingung zutrifft. Entfernt wird erst, was Sie markieren und bestätigen."
+  },
+  "cleanupRatio": {
+    "message": "Verhältnis mindestens"
+  },
+  "cleanupDays": {
+    "message": "Vor mindestens so vielen Tagen abgeschlossen"
+  },
+  "noSpaceLeft": {
+    "message": "Passt vielleicht nicht: $need$ werden gebraucht, $free$ sind dort frei, wo der Standardordner liegt.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "Gespeicherte Ansichten"
+  },
+  "viewSave": {
+    "message": "Diese Ansicht speichern als…"
+  },
+  "markSites": {
+    "message": "Bereits vorhandene Torrents markieren"
+  },
+  "markSitesHint": {
+    "message": "Nur auf den Seiten dieser Websites. Eine eingetragene Website kann sehen, welche ihrer Torrents Sie haben."
+  },
+  "markThisSite": {
+    "message": "Vorhandene Torrents auf $site$ markieren",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

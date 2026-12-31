@@ -1040,6 +1040,193 @@ def backup():
     driver.save_screenshot(str(SHOTS / 'dark.png'))
 
 
+def open_overview(tab=None):
+    open_list()
+    find('.btn.overview').click()
+    if tab:
+        text(tab, 'button').click()
+    return shown('.overview')
+
+
+def cell_text(host):
+    row = until(host, lambda: next(r for r in driver.find_elements(By.CSS_SELECTOR, '.overview tbody tr') if r.text.split('\n')[0].split(' ')[0] == host))
+    return row, [c.text for c in row.find_elements(By.CSS_SELECTOR, 'td')]
+
+
+def overview_trackers():
+    for name in ('pair-a', 'pair-b'):
+        add_file(name, savepath='/data', skip_checking='true')
+    time.sleep(7)
+    open_overview()
+    row, cells = cell_text('tracker')
+    here = [t for t in api('torrents/info')]
+    print('  tracker:', cells, '| other-tracker:', cell_text('other-tracker')[1])
+    driver.save_screenshot(str(SHOTS / 'overview-trackers.png'))
+    # A new key for all torrents of a tracker
+    row, before = cell_text('other-tracker')
+    row.find_element(By.CSS_SELECTOR, 'td:last-child button').click()
+    fields = until('the form', lambda: driver.find_elements(By.CSS_SELECTOR, '.tracker-form input'))
+    assert fields[0].get_attribute('value').startswith('http://other-tracker:6969/'), fields[0].get_attribute('value')
+    write(fields[0], '/key/')
+    write(fields[1], '/newkey/')
+    find('.tracker-form button[type=submit]').click()
+    trackers = lambda: [t['url'] for t in api('torrents/trackers?hash=' + HASHES['pair-b']) if t['url'].startswith('http')]
+    until('the new address on the server', lambda: trackers() == ['http://other-tracker:6969/newkey/announce'])
+    text('Torrents changed: 1')
+    # What is no address changes nothing
+    row, _ = cell_text('other-tracker')
+    row.find_element(By.CSS_SELECTOR, 'td:last-child button').click()
+    fields = until('the form', lambda: driver.find_elements(By.CSS_SELECTOR, '.tracker-form input'))
+    write(fields[0], 'http://')
+    write(fields[1], 'nothing')
+    find('.tracker-form button[type=submit]').click()
+    until('the refusal', lambda: driver.find_elements(By.CSS_SELECTOR, '.overview > .problem'))
+    assert trackers() == ['http://other-tracker:6969/newkey/announce']
+    # Its name leads to its torrents
+    row, _ = cell_text('other-tracker')
+    row.find_element(By.CSS_SELECTOR, '.link').click()
+    rows = lambda name: driver.find_elements(By.XPATH, f'//*[@id="root"]//*[text()="{name}"]')
+    until('only its torrents', lambda: rows('pair-a') and not rows('first'))
+    find('.rc-select').click()
+    until('the filters', lambda: next(o for o in driver.find_elements(By.CSS_SELECTOR, '.rc-select-item-option') if o.text.split('\n')[0] == 'All')).click()
+
+
+def overview_shared():
+    open_overview('Shared files')
+    group = until('the pair', lambda: next(g for g in driver.find_elements(By.CSS_SELECTOR, '.file-groups > li') if 'pair-a' in g.text))
+    print('  ', find('.overview [role=status]').text, '|', group.text.replace('\n', ' | '))
+    assert len(group.find_elements(By.CSS_SELECTOR, 'ul li')) == 2 and '2.9 MiB' in group.text
+    driver.save_screenshot(str(SHOTS / 'overview-shared.png'))
+    group.find_element(By.CSS_SELECTOR, '.head button').click()
+    until('the question', lambda: driver.find_elements(By.CSS_SELECTOR, '[role=alertdialog]'))
+    time.sleep(1.5)
+    assert not driver.find_elements(By.CSS_SELECTOR, '.shared-files'), 'both go: nobody loses a file'
+    find('[role=alertdialog] .dialog-foot button').click()
+    assert torrent('pair-a') and torrent('pair-b')
+
+
+def overview_cleanup():
+    if not torrent('gone'):
+        add_file('gone', savepath='/data', skip_checking='true')
+    open_overview('Cleanup')
+    listed = lambda: [e.text.split('\n')[0] for e in driver.find_elements(By.CSS_SELECTOR, '.cleanup-list li')]
+    if API >= (2, 11, 7):
+        until('the one its tracker disowned', lambda: 'gone' in listed(), 60)
+        assert 'pair-a' not in listed(), listed()
+    fields = driver.find_elements(By.CSS_SELECTOR, '.cleanup-rules input[type=text]')
+    write(fields[0], '1000')
+    assert 'pair-a' not in listed()
+    write(fields[1], '0')
+    until('the completed ones', lambda: 'pair-a' in listed())
+    print('  found:', listed())
+    foot = driver.find_elements(By.CSS_SELECTOR, '.dialog-foot button')
+    assert not any(b.is_enabled() for b in foot), 'nothing ticked, nothing to remove'
+    for name in ('pair-b', 'gone'):
+        next(e for e in driver.find_elements(By.CSS_SELECTOR, '.cleanup-list li') if e.text.split('\n')[0].startswith(name if name != 'pair-b' else 'pair-a')).find_element(By.CSS_SELECTOR, 'input').click()
+    driver.save_screenshot(str(SHOTS / 'overview-cleanup.png'))
+    foot[1].click()
+    until('the warning about shared files', lambda: driver.find_elements(By.CSS_SELECTOR, '.shared-files'))
+    assert torrent('gone') and torrent('pair-a'), 'not before it is confirmed'
+    text('Keep the files', 'button').click()
+    until('them gone', lambda: not torrent('gone') and bool(torrent('pair-a')) != bool(torrent('pair-b')))
+    assert (ROOT / 'data/pair-a/film.bin').exists() and (ROOT / 'data/gone/old.bin').exists()
+
+
+def does_not_fit():
+    """300 GiB: more than the machine has"""
+    free = api('sync/maindata?rid=0')['server_state']['free_space_on_disk'] / 1024 ** 3
+    assert free < 300, free
+    open_list()
+    driver.find_element(By.CSS_SELECTOR, 'input[type=file]').send_keys(str(ROOT / 'huge.torrent'))
+    note = shown('.space-note')
+    print('  ', note.text)
+    assert '300 GiB' in note.text
+    driver.save_screenshot(str(SHOTS / 'does-not-fit.png'))
+    find('.dialog-foot button').click()
+    time.sleep(1.5)
+    assert not torrent('huge')
+    # One that does says nothing
+    driver.find_element(By.CSS_SELECTOR, 'input[type=file]').send_keys(str(ROOT / 'live-one.torrent'))
+    time.sleep(3)
+    assert not driver.find_elements(By.CSS_SELECTOR, '.space-note')
+
+
+def saved_views():
+    open_list()
+    rows = lambda: [n for n in ('first', 'second', 'file') if driver.find_elements(By.XPATH, f'//*[@id="root"]//*[text()="{n}"]')]
+    choose = lambda name: until(name, lambda: next(o for o in driver.find_elements(By.CSS_SELECTOR, '.rc-select-item-option') if o.text.split('\n')[0] == name)).click()
+    find('.rc-select').click()
+    choose('films')
+    ActionChains(driver).send_keys(Keys.ESCAPE).perform()
+    narrowed = until('fewer', lambda: rows() if rows() != ['first', 'second', 'file'] else None)
+    driver.execute_script('document.querySelector("th.name, th").click()')
+    find('.btn.views').click()
+    shown('.views-menu form input').send_keys('My films', Keys.ENTER)
+    find('.rc-select').click()
+    choose('All')
+    ActionChains(driver).send_keys(Keys.ESCAPE).perform()
+    until('all again', lambda: len(rows()) > len(narrowed))
+    open_list()
+    find('.btn.views').click()
+    driver.save_screenshot(str(SHOTS / 'views.png'))
+    text('My films', 'button').click()
+    until('the view', lambda: rows() == narrowed)
+    find('.btn.views').click()
+    find('.views-menu .remove').click()
+    until('it gone', lambda: not driver.find_elements(By.CSS_SELECTOR, '.views-menu .view'))
+    ActionChains(driver).send_keys(Keys.ESCAPE).perform()
+    find('.rc-select').click()
+    choose('All')
+
+
+def marks_on_a_page():
+    for name in ('by-page', 'Some.Long.Release.2024-GRP'):
+        if not torrent(name):
+            add_file(name, savepath='/data', skip_checking='true')
+    (ROOT / 'www/marks.html').write_text(f'''<title>marks</title><table>
+      <tr><td><a id="a" href="/t/1">Some Long Release 2024-GRP</a></td><td><a href="/dl/1.torrent">dl</a></td></tr>
+      <tr><td><a id="b" href="/details.html?id=7&hit=1">Another title</a></td></tr>
+      <tr><td><a id="c" href="magnet:?xt=urn:btih:{HASHES['first']}">the first</a></td></tr>
+      <tr><td><a id="d" href="magnet:?xt=urn:btih:{'d' * 40}">not here</a></td></tr></table>
+      <button onclick="document.querySelector('table').insertAdjacentHTML('beforeend', '<tr><td><a id=e href=/t/2>Some.Long.Release.2024-GRP</a></td></tr>')">more</button>''')
+    marked = lambda: {m.find_element(By.XPATH, './preceding-sibling::a[1]').get_attribute('id'): m.text for m in driver.find_elements(By.CSS_SELECTOR, '[data-qbt-mark]')}
+    go = lambda: (driver.get('about:blank'), driver.get('http://127.0.0.1:9000/marks.html'))
+    go()
+    time.sleep(3)
+    assert not marked(), 'a site not listed is left alone'
+    page = driver.current_window_handle
+    driver.switch_to.new_window('tab')
+    driver.get(f'{PAGE}/options.html#/ctx')
+    panel = text('Mark torrents you already have', 'h2').find_element(By.XPATH, './ancestor::section')
+    panel.find_element(By.CSS_SELECTOR, '.add-form input').send_keys('http://127.0.0.1:9000/browse')
+    panel.find_element(By.CSS_SELECTOR, '.add-form button[type=submit]').click()
+    settings_save()
+    time.sleep(1)
+    driver.close()
+    driver.switch_to.window(page)
+    # The page that was open already, then after a reload
+    wanted = {'a', 'c'} | ({'b'} if torrent('by-page').get('comment') else set())
+    print('  comment in the list:', torrent('by-page').get('comment'))
+    until('the marks', lambda: set(marked()) == wanted)
+    go()
+    until('them again', lambda: set(marked()) == wanted)
+    print('  marks:', marked())
+    find('button').click()
+    until('the row that came later', lambda: 'e' in marked())
+    driver.save_screenshot(str(SHOTS / 'marks.png'))
+    driver.get('http://localhost:9000/marks.html')
+    time.sleep(3)
+    assert not marked(), 'another host is another site'
+    driver.get(f'{PAGE}/options.html#/ctx')
+    panel = text('Mark torrents you already have', 'h2').find_element(By.XPATH, './ancestor::section')
+    panel.find_element(By.CSS_SELECTOR, 'li button').click()
+    settings_save()
+    time.sleep(1)
+    go()
+    time.sleep(3)
+    assert not marked(), 'taken off the list'
+
+
 def cloud():
     """Firefox's synced storage: saved there, read back over other settings, emptied"""
     def page():
@@ -1355,7 +1542,8 @@ def seeding_time():
 STEPS = [first_run, magnet_registered, magnet_to_window, list_shows_it, share_limit, global_share_limit,
          add_rule, magnet_at_once, rule_was_followed, filters, shared_files, upload_file, start_and_stop,
          its_settings, its_files, its_trackers, server_settings, every_switch, page_torrents, search, rss, right_click,
-         save_file_and_comment, peers, ban_peer, remove_for_good, tidy_search_and_rss, speed_shortcut, sidebar,
+         save_file_and_comment, peers, ban_peer, overview_trackers, overview_shared, overview_cleanup, does_not_fit,
+         saved_views, marks_on_a_page, remove_for_good, tidy_search_and_rss, speed_shortcut, sidebar,
          shortcuts, two_servers, https_behind_a_proxy, remove_server, backup, cloud, languages]
 ON_DESKTOP = [first_run, drop_files, drop_again, told_when_done, click_on_it, speed_toast, disk_space, seeding_time]
 if DESKTOP:
@@ -1370,7 +1558,7 @@ if os.environ.get('E2E_STEPS'):
     f'<p><a id="{n}" href="magnet:?xt=urn:btih:{HASHES[n]}&dn={n}&tr={urllib.parse.quote("http://tracker:6969/announce", safe="")}">{n}</a></p>'
     for n in ('first', 'second', 'ctx')) + '<p id="words">wanted words</p><p id="empty" style="height:60px"></p><p><b>Third one, in a list</b></p><ul><li><a href="/live-two.torrent" title="Third one">dl</a></li></ul>')
 (ROOT / 'www/live-two.torrent').write_bytes((ROOT / 'live-two.torrent').read_bytes())
-web = http.server.ThreadingHTTPServer(('127.0.0.1', 9000), functools.partial(
+web = http.server.ThreadingHTTPServer(('', 9000), functools.partial(
     http.server.SimpleHTTPRequestHandler, directory=str(ROOT / 'www')))
 threading.Thread(target=web.serve_forever, daemon=True).start()
 

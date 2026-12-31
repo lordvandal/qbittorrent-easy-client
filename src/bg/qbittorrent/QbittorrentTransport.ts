@@ -352,6 +352,20 @@ class QbittorrentTransport implements RpcTransport {
     return [...this.torrents.values()];
   }
 
+  private refreshedAt = 0;
+
+  /** Brings what is known up to date, unless it has just been */
+  async refresh(maxAge = 0): Promise<void> {
+    if (this.synced && Date.now() - this.refreshedAt < maxAge) return;
+    this.refreshedAt = Date.now();
+    await this.sync();
+  }
+
+  /** The announce addresses of a host, each with the torrents that have it */
+  trackersOf(host: string): [url: string, hashes: string[]][] {
+    return [...this.trackers].filter(([url]) => announceHost(url) === host);
+  }
+
   private async ensureWebApiVersion(): Promise<string> {
     if (!this.webApiVersion) {
       this.webApiVersion = (await this.api('app/webapiVersion')).trim();

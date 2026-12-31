@@ -2168,5 +2168,88 @@
   },
   "searchNotInstalled": {
     "message": "Το πρόσθετο δεν εγκαταστάθηκε. Ελέγξτε τη διεύθυνσή του και ότι ο διακομιστής έχει πρόσβαση σε αυτήν και διαθέτει Python."
+  },
+  "overview": {
+    "message": "Επισκόπηση"
+  },
+  "torrentsCount": {
+    "message": "Torrents"
+  },
+  "trackerReplace": {
+    "message": "Αντικατάσταση διεύθυνσης"
+  },
+  "trackerFind": {
+    "message": "Τμήμα της διεύθυνσης προς αντικατάσταση"
+  },
+  "trackerReplacement": {
+    "message": "Νέο κείμενο"
+  },
+  "trackerReplaced": {
+    "message": "Torrents που άλλαξαν: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "Κοινά αρχεία"
+  },
+  "sharedSpace": {
+    "message": "Στον δίσκο: $used$ αντί για $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "Κανένα torrent δεν έχει κοινά αρχεία με άλλο."
+  },
+  "cleanup": {
+    "message": "Εκκαθάριση"
+  },
+  "cleanupHint": {
+    "message": "Βρίσκει torrents που πληρούν τουλάχιστον έναν όρο. Τίποτα δεν αφαιρείται πριν το επιλέξετε και το επιβεβαιώσετε."
+  },
+  "cleanupRatio": {
+    "message": "Αναλογία τουλάχιστον"
+  },
+  "cleanupDays": {
+    "message": "Ολοκληρώθηκε πριν από τουλάχιστον τόσες ημέρες"
+  },
+  "noSpaceLeft": {
+    "message": "Ίσως δεν χωράει: χρειάζεται $need$ και υπάρχουν $free$ ελεύθερα εκεί όπου βρίσκεται ο προεπιλεγμένος φάκελος.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "Αποθηκευμένες προβολές"
+  },
+  "viewSave": {
+    "message": "Αποθήκευση αυτής της προβολής ως…"
+  },
+  "markSites": {
+    "message": "Επισήμανση torrents που έχετε ήδη"
+  },
+  "markSitesHint": {
+    "message": "Μόνο στις σελίδες αυτών των ιστοτόπων. Ένας ιστότοπος της λίστας μπορεί να δει ποια από τα torrents του έχετε."
+  },
+  "markThisSite": {
+    "message": "Επισήμανση των torrents που έχετε στο $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

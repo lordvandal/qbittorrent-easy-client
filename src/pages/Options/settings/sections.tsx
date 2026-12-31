@@ -17,6 +17,7 @@ import {
 } from './fields';
 import {
   AddRulesEditor,
+  MarkSitesEditor,
   CategoriesEditor,
   FoldersEditor,
   GroupsEditor,
@@ -404,6 +405,13 @@ export const SECTIONS: SectionDef[] = [
         icon: 'route',
         keys: ['addRules'],
         body: <AddRulesEditor />,
+      },
+      {
+        title: 'markSites',
+        hint: 'markSitesHint',
+        icon: 'check',
+        keys: ['markSites'],
+        body: <MarkSitesEditor />,
       },
       {
         title: 'magnetLinks',

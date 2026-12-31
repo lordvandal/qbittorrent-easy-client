@@ -2168,5 +2168,88 @@
   },
   "searchNotInstalled": {
     "message": "התוסף לא הותקן. יש לבדוק את הכתובת ושהשרת יכול להגיע אליה ומותקן בו Python."
+  },
+  "overview": {
+    "message": "סקירה"
+  },
+  "torrentsCount": {
+    "message": "טורנטים"
+  },
+  "trackerReplace": {
+    "message": "החלפת כתובת"
+  },
+  "trackerFind": {
+    "message": "החלק בכתובת שיוחלף"
+  },
+  "trackerReplacement": {
+    "message": "טקסט חדש"
+  },
+  "trackerReplaced": {
+    "message": "טורנטים ששונו: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "קבצים משותפים"
+  },
+  "sharedSpace": {
+    "message": "בדיסק: $used$ במקום $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "אין טורנטים עם קבצים משותפים."
+  },
+  "cleanup": {
+    "message": "ניקוי"
+  },
+  "cleanupHint": {
+    "message": "מאתר טורנטים שעונים על אחד התנאים לפחות. דבר לא יוסר עד שתסמנו ותאשרו."
+  },
+  "cleanupRatio": {
+    "message": "יחס של לפחות"
+  },
+  "cleanupDays": {
+    "message": "הושלם לפני לפחות מספר ימים זה"
+  },
+  "noSpaceLeft": {
+    "message": "ייתכן שאין מספיק מקום: נדרשים $need$, ופנויים $free$ במקום שבו נמצאת תיקיית ברירת המחדל.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "תצוגות שמורות"
+  },
+  "viewSave": {
+    "message": "שמירת תצוגה זו בשם…"
+  },
+  "markSites": {
+    "message": "סימון טורנטים שכבר יש לכם"
+  },
+  "markSitesHint": {
+    "message": "רק בדפים של אתרים אלה. אתר ברשימה יכול לראות אילו מהטורנטים שלו יש לכם."
+  },
+  "markThisSite": {
+    "message": "סימון הטורנטים שיש לכם ב-$site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

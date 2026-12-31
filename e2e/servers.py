@@ -47,7 +47,7 @@ FEED = """<?xml version="1.0"?><rss version="2.0"><channel><title>E2E feed</titl
 </channel></rss>"""
 
 
-def torrent(name, files, announce=TRACKER, twin_of=None, backup=None):
+def torrent(name, files, announce=TRACKER, twin_of=None, backup=None, comment=None):
     """Writes the data under data/ and the .torrent beside it; returns its hash.
 
     A twin has the files of another one: cross-seeding, with a hash of its own
@@ -75,7 +75,16 @@ def torrent(name, files, announce=TRACKER, twin_of=None, backup=None):
         info['source'] = 'elsewhere'
     for folder in (ROOT, ROOT / 'site'):
         (folder / f'{file}.torrent').write_bytes(bencode(
-            {'announce': announce, 'info': info, **({'announce-list': [[announce], [backup]]} if backup else {})}))
+            {'announce': announce, 'info': info, **({'announce-list': [[announce], [backup]]} if backup else {}),
+             **({'comment': comment} if comment else {})}))
+    return hashlib.sha1(bencode(info)).hexdigest()
+
+
+def huge(name, size):
+    """A torrent that says it is that large. Nobody has it, and nobody needs to"""
+    piece = 16 * 1024 ** 2
+    info = {'name': f'{name}.bin', 'piece length': piece, 'pieces': os.urandom(20 * -(-size // piece)), 'length': size}
+    (ROOT / f'{name}.torrent').write_bytes(bencode({'announce': TRACKER, 'info': info}))
     return hashlib.sha1(bencode(info)).hexdigest()
 
 
@@ -151,6 +160,12 @@ def main():
     hashes['from-feed'] = torrent('from-feed', [('episode.bin', 90_000)])
     hashes['gone'] = torrent('gone', [('old.bin', 90_000)], 'http://tracker:6969/gone/announce')
     hashes['second-twin'] = torrent('second-twin', big, 'http://other-tracker:6969/announce', twin_of='second')
+    # For the overview and for the marks on a site's pages
+    hashes['pair-a'] = torrent('pair-a', big)
+    hashes['pair-b'] = torrent('pair-b', big, 'http://other-tracker:6969/key/announce', twin_of='pair-a')
+    hashes['by-page'] = torrent('by-page', [('p.bin', 90_000)], comment='http://127.0.0.1:9000/details.html?id=7')
+    hashes['Some.Long.Release.2024-GRP'] = torrent('Some.Long.Release.2024-GRP', [('n.bin', 90_000)])
+    hashes['huge'] = huge('huge', 300 * 1024 ** 3)
     hashes['ctx'] = torrent('ctx', [('clicked.bin', 200_000)])
     hashes['file'] = torrent('file', [('chosen.bin', 200_000)])
     # For the test on a desktop: dropped on the window, watched to the end, seeded too long

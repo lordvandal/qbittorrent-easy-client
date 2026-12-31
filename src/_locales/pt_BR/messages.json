@@ -2187,5 +2187,88 @@
   },
   "searchNotInstalled": {
     "message": "O plugin não foi instalado. Verifique o endereço e se o servidor consegue acessá-lo e tem Python."
+  },
+  "overview": {
+    "message": "Visão geral"
+  },
+  "torrentsCount": {
+    "message": "Torrents"
+  },
+  "trackerReplace": {
+    "message": "Substituir endereço"
+  },
+  "trackerFind": {
+    "message": "Parte do endereço a substituir"
+  },
+  "trackerReplacement": {
+    "message": "Novo texto"
+  },
+  "trackerReplaced": {
+    "message": "Torrents alterados: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "Arquivos em comum"
+  },
+  "sharedSpace": {
+    "message": "No disco: $used$ em vez de $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "Nenhum torrent tem arquivos em comum com outro."
+  },
+  "cleanup": {
+    "message": "Limpeza"
+  },
+  "cleanupHint": {
+    "message": "Encontra torrents que atendem a pelo menos uma condição. Nada é removido até você marcar e confirmar."
+  },
+  "cleanupRatio": {
+    "message": "Proporção de pelo menos"
+  },
+  "cleanupDays": {
+    "message": "Concluído há pelo menos estes dias"
+  },
+  "noSpaceLeft": {
+    "message": "Pode não caber: são necessários $need$ e há $free$ livres onde fica a pasta padrão.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "Visualizações salvas"
+  },
+  "viewSave": {
+    "message": "Salvar esta visualização como…"
+  },
+  "markSites": {
+    "message": "Marcar os torrents que você já tem"
+  },
+  "markSitesHint": {
+    "message": "Somente nas páginas destes sites. Um site da lista pode ver quais dos torrents dele você tem."
+  },
+  "markThisSite": {
+    "message": "Marcar os torrents que você tem em $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

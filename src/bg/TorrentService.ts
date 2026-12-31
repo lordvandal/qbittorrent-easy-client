@@ -98,6 +98,8 @@ export interface TorrentAddOptions {
   downloader?: string;
   /** One of many: the page that adds them says how it went */
   quiet?: boolean;
+  /** The window has said that it does not fit: not told a second time */
+  spaceKnown?: boolean;
 }
 
 const SILENT: TorrentNotifier = {
@@ -334,6 +336,8 @@ interface TorrentServiceOptions {
   clientStore: TorrentStore;
   notifier: TorrentNotifier;
   getShowNotifications: () => boolean;
+  /** Told the hash of each torrent added without a word about the disk space */
+  onAdded?: (hash: string) => void;
   /** What torrents of certain sites or trackers are added with */
   getAddRules?: () => readonly AddRule[];
   /** Whether any visible column needs the (very heavy) trackerStats field */
@@ -347,6 +351,7 @@ class TorrentService {
   private clientStore: TorrentStore;
   private notifier: TorrentNotifier;
   private getShowNotifications: () => boolean;
+  private onAdded?: (hash: string) => void;
   private getNeedsTrackerStats: () => boolean;
   private getAddRules: () => readonly AddRule[];
   private isRetired: () => boolean;
@@ -374,6 +379,7 @@ class TorrentService {
     this.clientStore = options.clientStore;
     this.notifier = options.notifier;
     this.getShowNotifications = options.getShowNotifications;
+    this.onAdded = options.onAdded;
     this.getNeedsTrackerStats = options.getNeedsTrackerStats ?? (() => false);
     this.getAddRules = options.getAddRules ?? (() => []);
     this.isRetired = options.isRetired ?? (() => false);
@@ -868,11 +874,16 @@ class TorrentService {
     // Failure notification is owned by sendFile's catch — no handler here,
     // or every failed add would notify twice
     return this.sendFile(data, directory, options).then((response) => {
-      const args = response.arguments as Record<string, { id: number; name: string } | undefined>;
+      const args = response.arguments as Record<
+        string,
+        { id: number; name: string; hashString?: string } | undefined
+      >;
       const torrentAdded = args['torrent_added'] ?? args['torrent-added'];
       const torrentDuplicate = args['torrent_duplicate'] ?? args['torrent-duplicate'];
       if (torrentAdded) {
         notifier.torrentAddedNotify(torrentAdded);
+        const { hashString } = torrentAdded;
+        if (hashString && !chosenOptions?.spaceKnown) this.onAdded?.(hashString);
       }
       if (torrentDuplicate) {
         notifier.torrentIsExistsNotify(torrentDuplicate);

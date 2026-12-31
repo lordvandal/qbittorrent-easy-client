@@ -9,6 +9,7 @@ import showError from '../../tools/showError';
 import FilePicker from './FilePicker';
 import AddOptions, { readAddOptions } from './AddOptions';
 import AddRuleNote from './AddRuleNote';
+import SpaceNote from './SpaceNote';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import { TORRENT_ADD_FAILED } from '../../constants';
 import type { SendFilesOptions } from '../../types/messages';
@@ -29,6 +30,7 @@ interface PutUrlDialogStore {
   url?: string;
   pageUrl?: string;
   downloader?: string;
+  size?: number;
   paste?: boolean;
 }
 
@@ -58,6 +60,9 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
       if (text) setAddress((typed) => typed || text.trim());
     });
   }, [paste]);
+  // What it takes, when a search or its list of files has told
+  const [size, setSize] = useState(dialogStore.size ?? 0);
+  const doesNotFit = useRef(false);
   // Files can be chosen for one torrent at a time
   const links = findTorrentLinksInText(address.trim());
   const single = links.length > 1 ? '' : (links[0] ?? address.trim());
@@ -102,6 +107,7 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
         ...(pageUrl && { pageUrl }),
         ...(downloader && { downloader }),
         ...(byRules && { useRules: true }),
+        ...(doesNotFit.current && { spaceKnown: true }),
       };
       const all = Object.keys(extras).length ? { ...options, ...extras } : options;
       client?.sendFiles(urls, directory, all).catch((err) => {
@@ -130,6 +136,7 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
               onChange={(e) => {
                 setAddress(e.target.value);
                 choice.current = null;
+                setSize(0);
               }}
             />
           </label>
@@ -142,8 +149,15 @@ const PutUrlDialog = observer(({ dialogStore }: PutUrlDialogProps) => {
               onChange={(value) => {
                 choice.current = value;
               }}
+              onSize={setSize}
             />
           )}
+          <SpaceNote
+            size={size}
+            onKnown={(short) => {
+              doesNotFit.current = short;
+            }}
+          />
           <AddRuleNote rule={rule} several={byRules} />
           <DirectorySelect
             // Keyed: another rule, other values to start with

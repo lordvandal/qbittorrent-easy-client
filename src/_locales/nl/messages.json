@@ -2168,5 +2168,88 @@
   },
   "searchNotInstalled": {
     "message": "De plug-in is niet geïnstalleerd. Controleer het adres, en of de server het kan bereiken en Python heeft."
+  },
+  "overview": {
+    "message": "Overzicht"
+  },
+  "torrentsCount": {
+    "message": "Torrents"
+  },
+  "trackerReplace": {
+    "message": "Adres vervangen"
+  },
+  "trackerFind": {
+    "message": "Te vervangen deel van het adres"
+  },
+  "trackerReplacement": {
+    "message": "Nieuwe tekst"
+  },
+  "trackerReplaced": {
+    "message": "Gewijzigde torrents: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "Gedeelde bestanden"
+  },
+  "sharedSpace": {
+    "message": "Op de schijf: $used$ in plaats van $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "Geen torrents delen bestanden."
+  },
+  "cleanup": {
+    "message": "Opruimen"
+  },
+  "cleanupHint": {
+    "message": "Zoekt torrents die aan minstens één voorwaarde voldoen. Er wordt niets verwijderd tot u het aanvinkt en bevestigt."
+  },
+  "cleanupRatio": {
+    "message": "Ratio van minstens"
+  },
+  "cleanupDays": {
+    "message": "Minstens zoveel dagen geleden voltooid"
+  },
+  "noSpaceLeft": {
+    "message": "Past misschien niet: er is $need$ nodig en $free$ vrij waar de standaardmap staat.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "Opgeslagen weergaven"
+  },
+  "viewSave": {
+    "message": "Deze weergave opslaan als…"
+  },
+  "markSites": {
+    "message": "Torrents markeren die u al hebt"
+  },
+  "markSitesHint": {
+    "message": "Alleen op de pagina's van deze sites. Een site in de lijst kan zien welke van zijn torrents u hebt."
+  },
+  "markThisSite": {
+    "message": "Torrents die u hebt markeren op $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

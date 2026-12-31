@@ -2168,5 +2168,88 @@
   },
   "searchNotInstalled": {
     "message": "ไม่ได้ติดตั้งปลั๊กอิน ตรวจสอบที่อยู่ และตรวจสอบว่าเซิร์ฟเวอร์เข้าถึงได้และมี Python"
+  },
+  "overview": {
+    "message": "ภาพรวม"
+  },
+  "torrentsCount": {
+    "message": "ทอร์เรนต์"
+  },
+  "trackerReplace": {
+    "message": "แทนที่ที่อยู่"
+  },
+  "trackerFind": {
+    "message": "ส่วนของที่อยู่ที่จะแทนที่"
+  },
+  "trackerReplacement": {
+    "message": "ข้อความใหม่"
+  },
+  "trackerReplaced": {
+    "message": "ทอร์เรนต์ที่เปลี่ยน: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "ไฟล์ที่ใช้ร่วมกัน"
+  },
+  "sharedSpace": {
+    "message": "บนดิสก์: $used$ แทนที่จะเป็น $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "ไม่มีทอร์เรนต์ที่ใช้ไฟล์ร่วมกัน"
+  },
+  "cleanup": {
+    "message": "ล้างข้อมูล"
+  },
+  "cleanupHint": {
+    "message": "ค้นหาทอร์เรนต์ที่ตรงกับเงื่อนไขอย่างน้อยหนึ่งข้อ จะไม่ลบสิ่งใดจนกว่าคุณจะทำเครื่องหมายและยืนยัน"
+  },
+  "cleanupRatio": {
+    "message": "อัตราส่วนอย่างน้อย"
+  },
+  "cleanupDays": {
+    "message": "เสร็จสิ้นมาแล้วอย่างน้อยกี่วัน"
+  },
+  "noSpaceLeft": {
+    "message": "อาจมีพื้นที่ไม่พอ: ต้องใช้ $need$ แต่ดิสก์ของโฟลเดอร์เริ่มต้นว่าง $free$",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "มุมมองที่บันทึกไว้"
+  },
+  "viewSave": {
+    "message": "บันทึกมุมมองนี้เป็น…"
+  },
+  "markSites": {
+    "message": "ทำเครื่องหมายทอร์เรนต์ที่คุณมีอยู่แล้ว"
+  },
+  "markSitesHint": {
+    "message": "เฉพาะในหน้าของเว็บไซต์เหล่านี้ เว็บไซต์ในรายการสามารถเห็นได้ว่าคุณมีทอร์เรนต์ใดของเว็บไซต์นั้น"
+  },
+  "markThisSite": {
+    "message": "ทำเครื่องหมายทอร์เรนต์ที่คุณมีบน $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

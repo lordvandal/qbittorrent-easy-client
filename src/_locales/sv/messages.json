@@ -2168,5 +2168,88 @@
   },
   "searchNotInstalled": {
     "message": "Insticksmodulen installerades inte. Kontrollera adressen, och att servern når den och har Python."
+  },
+  "overview": {
+    "message": "Översikt"
+  },
+  "torrentsCount": {
+    "message": "Torrenter"
+  },
+  "trackerReplace": {
+    "message": "Ersätt adress"
+  },
+  "trackerFind": {
+    "message": "Del av adressen som ska ersättas"
+  },
+  "trackerReplacement": {
+    "message": "Ny text"
+  },
+  "trackerReplaced": {
+    "message": "Ändrade torrenter: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "Delade filer"
+  },
+  "sharedSpace": {
+    "message": "På disken: $used$ i stället för $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "Inga torrenter delar filer."
+  },
+  "cleanup": {
+    "message": "Rensning"
+  },
+  "cleanupHint": {
+    "message": "Hittar torrenter som uppfyller minst ett av villkoren. Inget tas bort förrän du kryssar i det och bekräftar."
+  },
+  "cleanupRatio": {
+    "message": "Kvot på minst"
+  },
+  "cleanupDays": {
+    "message": "Slutförd för minst så här många dagar sedan"
+  },
+  "noSpaceLeft": {
+    "message": "Den kanske inte får plats: den behöver $need$ och $free$ är ledigt där standardmappen finns.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "Sparade vyer"
+  },
+  "viewSave": {
+    "message": "Spara den här vyn som…"
+  },
+  "markSites": {
+    "message": "Markera torrenter som du redan har"
+  },
+  "markSitesHint": {
+    "message": "Endast på de här webbplatsernas sidor. En webbplats i listan kan se vilka av dess torrenter du har."
+  },
+  "markThisSite": {
+    "message": "Markera torrenter som du har på $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

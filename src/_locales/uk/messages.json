@@ -2168,5 +2168,88 @@
   },
   "searchNotInstalled": {
     "message": "Плагін не встановлено. Перевірте адресу, а також чи доступна вона серверу і чи є там Python."
+  },
+  "overview": {
+    "message": "Огляд"
+  },
+  "torrentsCount": {
+    "message": "Торенти"
+  },
+  "trackerReplace": {
+    "message": "Замінити адресу"
+  },
+  "trackerFind": {
+    "message": "Частина адреси, яку замінити"
+  },
+  "trackerReplacement": {
+    "message": "Новий текст"
+  },
+  "trackerReplaced": {
+    "message": "Змінено торентів: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "Спільні файли"
+  },
+  "sharedSpace": {
+    "message": "На диску: $used$ замість $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "Торентів зі спільними файлами немає."
+  },
+  "cleanup": {
+    "message": "Очищення"
+  },
+  "cleanupHint": {
+    "message": "Знаходить торенти, що відповідають хоча б одній умові. Нічого не буде вилучено, доки ви не позначите й не підтвердите."
+  },
+  "cleanupRatio": {
+    "message": "Рейтинг не менше"
+  },
+  "cleanupDays": {
+    "message": "Завершено щонайменше стільки днів тому"
+  },
+  "noSpaceLeft": {
+    "message": "Може не вміститися: потрібно $need$, а на диску з типовою папкою вільно $free$.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "Збережені подання"
+  },
+  "viewSave": {
+    "message": "Зберегти це подання як…"
+  },
+  "markSites": {
+    "message": "Позначати торенти, які у вас уже є"
+  },
+  "markSitesHint": {
+    "message": "Лише на сторінках цих сайтів. Сайт зі списку може побачити, які з його торентів у вас є."
+  },
+  "markThisSite": {
+    "message": "Позначати наявні торенти на $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

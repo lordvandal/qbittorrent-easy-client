@@ -46,6 +46,7 @@ export interface ConfigValues {
   putDefaultPathInContextMenu: boolean;
   selectDownloadCategoryAfterPutTorrentFromContextMenu: boolean;
   seedTimeLimits: SeedTimeRule[];
+  markSites: string[];
   addRules: AddRule[];
 }
 

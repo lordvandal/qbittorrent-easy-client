@@ -107,6 +107,7 @@ export default class SettingsDraft {
     if (key === 'addRules') {
       return (config?.addRules ?? []).map((rule) => ({ ...rule })) as SettingValues[K];
     }
+    if (key === 'markSites') return [...(config?.markSites ?? [])] as SettingValues[K];
     const source = isDaemonKey(key) ? this.settings : config;
     const value = (source as unknown as Partial<SettingValues> | undefined)?.[key];
     // A daemon older than 4.0 never reports its default trackers

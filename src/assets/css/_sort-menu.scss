@@ -90,3 +90,74 @@
     }
   }
 }
+
+// The saved views: the same list, with a name to give
+.views-menu .sort-list {
+  min-width: 240px;
+  max-height: 60vh;
+  overflow-y: auto;
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Not the toolbar's square cells
+  li {
+    display: flex;
+    width: auto;
+    height: auto;
+    margin: 0;
+  }
+
+  .view {
+    flex: 1;
+    min-width: 0;
+    max-width: 300px;
+    padding-inline: 14px 8px;
+    @include text-ellipsis;
+  }
+
+  .remove {
+    flex: none;
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+
+    &::before {
+      @include icon('../img/close.svg', 14px);
+    }
+  }
+
+  form {
+    display: flex;
+    gap: 6px;
+    padding: 6px 8px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 28px;
+    padding: 0 8px;
+    border: 1px solid var(--edge-color);
+    border-radius: $radius-sm;
+    background: var(--input-bg);
+    color: var(--text-color);
+    font: inherit;
+  }
+
+  .save {
+    flex: none;
+    width: auto;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--edge-color);
+    border-radius: $radius-sm;
+
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+}

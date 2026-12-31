@@ -22,6 +22,8 @@ import {
 } from '../protocol/settings';
 import { getLanguage, getMessage, loadLanguage } from '../tools/i18n';
 import { badgeColorOf } from '../tools/badgeColor';
+import updatePageMarks, { isMarkedPage } from './pageMarks';
+import type { PageAnchor } from '../tools/ownedTorrents';
 
 const logger = getLogger('background');
 
@@ -107,6 +109,11 @@ class Bg {
       autorun(() => {
         autorunLogger.info('daemon');
         this.daemon?.start();
+      });
+
+      autorun(() => {
+        const sites = this.bgStore.config?.markSites;
+        if (sites) void updatePageMarks(sites.slice());
       });
 
       autorun(() => {
@@ -260,6 +267,12 @@ class Bg {
     // full-page view legitimately run IN a tab (options_ui.open_in_tab), while
     // a content script reports the web page's own URL.
     const ownOrigin = chrome.runtime.getURL('');
+    // The one question a web page's script may ask, and only on the sites the
+    // user listed: which of these links lead to torrents that are here
+    if (sender.id === chrome.runtime.id && (message as { action: string }).action === 'markPage') {
+      const { links } = message as unknown as { links: unknown };
+      return this.respond(this.markPage(sender.url, links), response);
+    }
     // sender.url is required, not merely checked when present: a sender that
     // reports our extension id but no url would otherwise walk straight past
     // the boundary and read the daemon password.
@@ -519,6 +532,17 @@ class Bg {
     return this.respond(promise, response);
   };
 
+  private async markPage(pageUrl: string | undefined, links: unknown): Promise<unknown> {
+    await this.whenReady();
+    if (!pageUrl || !isMarkedPage(pageUrl, this.bgStore.config?.markSites ?? [])) return [];
+    if (!Array.isArray(links) || !this.bgStore.config?.hostname) return [];
+    const anchors = links.map((link): PageAnchor => {
+      const { href, text } = (link ?? {}) as Record<string, unknown>;
+      return { href: String(href ?? ''), text: String(text ?? '') };
+    });
+    return this.requireClient().qbRequest({ kind: 'findOwned', links: anchors, pageUrl });
+  }
+
   /** Answer one message once the promise settles, and keep the port open */
   private respond(promise: Promise<unknown>, response: (result: unknown) => void): boolean {
     promise
@@ -643,6 +667,15 @@ class Bg {
       notificationIcons.error,
       title,
       `${left}\n${stripBidiControls(path)}`
+    );
+  }
+
+  spaceShortNotify(name: string, needed: number, free: number): void {
+    showNotification(
+      'space-' + Date.now(),
+      notificationIcons.error,
+      stripBidiControls(name),
+      getMessage('noSpaceLeft', [formatBytes(needed), formatBytes(free)])
     );
   }
 

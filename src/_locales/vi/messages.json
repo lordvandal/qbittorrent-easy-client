@@ -2168,5 +2168,88 @@
   },
   "searchNotInstalled": {
     "message": "Plugin chưa được cài đặt. Hãy kiểm tra địa chỉ, và máy chủ có truy cập được và có Python không."
+  },
+  "overview": {
+    "message": "Tổng quan"
+  },
+  "torrentsCount": {
+    "message": "Torrent"
+  },
+  "trackerReplace": {
+    "message": "Thay địa chỉ"
+  },
+  "trackerFind": {
+    "message": "Phần địa chỉ cần thay"
+  },
+  "trackerReplacement": {
+    "message": "Văn bản mới"
+  },
+  "trackerReplaced": {
+    "message": "Số torrent đã đổi: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "Tệp dùng chung"
+  },
+  "sharedSpace": {
+    "message": "Trên đĩa: $used$ thay vì $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "Không có torrent nào dùng chung tệp."
+  },
+  "cleanup": {
+    "message": "Dọn dẹp"
+  },
+  "cleanupHint": {
+    "message": "Tìm các torrent thỏa ít nhất một điều kiện. Không có gì bị xóa cho đến khi bạn đánh dấu và xác nhận."
+  },
+  "cleanupRatio": {
+    "message": "Tỷ lệ ít nhất"
+  },
+  "cleanupDays": {
+    "message": "Hoàn thành cách đây ít nhất số ngày này"
+  },
+  "noSpaceLeft": {
+    "message": "Có thể không đủ chỗ: cần $need$, còn trống $free$ ở nơi có thư mục mặc định.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "Chế độ xem đã lưu"
+  },
+  "viewSave": {
+    "message": "Lưu chế độ xem này thành…"
+  },
+  "markSites": {
+    "message": "Đánh dấu các torrent bạn đã có"
+  },
+  "markSitesHint": {
+    "message": "Chỉ trên các trang của những trang web này. Trang web trong danh sách có thể thấy bạn có những torrent nào của họ."
+  },
+  "markThisSite": {
+    "message": "Đánh dấu các torrent bạn có trên $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

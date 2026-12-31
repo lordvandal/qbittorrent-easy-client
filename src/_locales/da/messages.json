@@ -2168,5 +2168,88 @@
   },
   "searchNotInstalled": {
     "message": "Udvidelsen blev ikke installeret. Kontrollér adressen, og at serveren kan nå den og har Python."
+  },
+  "overview": {
+    "message": "Oversigt"
+  },
+  "torrentsCount": {
+    "message": "Torrents"
+  },
+  "trackerReplace": {
+    "message": "Erstat adresse"
+  },
+  "trackerFind": {
+    "message": "Del af adressen, der skal erstattes"
+  },
+  "trackerReplacement": {
+    "message": "Ny tekst"
+  },
+  "trackerReplaced": {
+    "message": "Ændrede torrents: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "Fælles filer"
+  },
+  "sharedSpace": {
+    "message": "På disken: $used$ i stedet for $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "Ingen torrents deler filer."
+  },
+  "cleanup": {
+    "message": "Oprydning"
+  },
+  "cleanupHint": {
+    "message": "Finder torrents, der opfylder mindst én betingelse. Intet fjernes, før du markerer det og bekræfter."
+  },
+  "cleanupRatio": {
+    "message": "Forhold på mindst"
+  },
+  "cleanupDays": {
+    "message": "Fuldført for mindst så mange dage siden"
+  },
+  "noSpaceLeft": {
+    "message": "Der er måske ikke plads: den kræver $need$, og der er $free$ ledigt, hvor standardmappen ligger.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "Gemte visninger"
+  },
+  "viewSave": {
+    "message": "Gem denne visning som…"
+  },
+  "markSites": {
+    "message": "Markér torrents, du allerede har"
+  },
+  "markSitesHint": {
+    "message": "Kun på disse websteders sider. Et websted på listen kan se, hvilke af dets torrents du har."
+  },
+  "markThisSite": {
+    "message": "Markér torrents, du har, på $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

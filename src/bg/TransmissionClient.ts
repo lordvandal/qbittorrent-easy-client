@@ -19,6 +19,7 @@ import SettingsService, {
 } from './SettingsService';
 import SeedTimeLimitService, { type SeedTimeNotifier } from './SeedTimeLimitService';
 import DiskSpaceService, { type DiskSpaceNotifier } from './DiskSpaceService';
+import SpaceGuard from './SpaceGuard';
 import type { SeedTimeRule } from '../types/seedTimeLimit';
 import type { AddRule } from '../types/addRule';
 import QbExtras from './qbittorrent/QbExtras';
@@ -70,6 +71,7 @@ interface Bg {
   // straight through as the notifier, so a copy here was a second statement of
   // what TorrentService already declares.
   torrentCompleteNotify: TorrentNotifier['torrentCompleteNotify'];
+  spaceShortNotify: (name: string, needed: number, free: number) => void;
   torrentAddedNotify: TorrentNotifier['torrentAddedNotify'];
   torrentIsExistsNotify: TorrentNotifier['torrentIsExistsNotify'];
   torrentErrorNotify: TorrentNotifier['torrentErrorNotify'];
@@ -114,7 +116,18 @@ class TransmissionClient {
 
     this.extras = new QbExtras(this.transport);
 
+    const spaceGuard = new SpaceGuard({
+      getTorrent: async (hash) => {
+        await this.transport.refresh();
+        return this.transport.knownTorrents().find((torrent) => torrent.hash === hash);
+      },
+      getFreeSpace: async () => (await this.settingsService.getFreeSpace('')).sizeBytes,
+      getDefaultFolder: () => bgStore.client.settings?.downloadDir,
+      notify: (name, needed, free) => bg.spaceShortNotify(name, needed, free),
+    });
+
     this.torrentService = new TorrentService({
+      onAdded: (hash) => void spaceGuard.watch(hash),
       transport: this.transport,
       clientStore: bgStore.client,
       notifier: bg,

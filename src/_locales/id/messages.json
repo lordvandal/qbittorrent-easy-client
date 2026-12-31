@@ -2168,5 +2168,88 @@
   },
   "searchNotInstalled": {
     "message": "Plugin tidak terpasang. Periksa alamatnya, dan pastikan server dapat menjangkaunya serta memiliki Python."
+  },
+  "overview": {
+    "message": "Ikhtisar"
+  },
+  "torrentsCount": {
+    "message": "Torrent"
+  },
+  "trackerReplace": {
+    "message": "Ganti alamat"
+  },
+  "trackerFind": {
+    "message": "Bagian alamat yang diganti"
+  },
+  "trackerReplacement": {
+    "message": "Teks baru"
+  },
+  "trackerReplaced": {
+    "message": "Torrent yang diubah: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "Berkas bersama"
+  },
+  "sharedSpace": {
+    "message": "Di disk: $used$, bukan $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "Tidak ada torrent yang memakai berkas yang sama."
+  },
+  "cleanup": {
+    "message": "Pembersihan"
+  },
+  "cleanupHint": {
+    "message": "Mencari torrent yang memenuhi salah satu syarat ini. Tidak ada yang dihapus sebelum Anda mencentang dan mengonfirmasinya."
+  },
+  "cleanupRatio": {
+    "message": "Rasio minimal"
+  },
+  "cleanupDays": {
+    "message": "Selesai setidaknya sekian hari lalu"
+  },
+  "noSpaceLeft": {
+    "message": "Mungkin tidak muat: perlu $need$, sedangkan $free$ kosong di tempat folder bawaan berada.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "Tampilan tersimpan"
+  },
+  "viewSave": {
+    "message": "Simpan tampilan ini sebagai…"
+  },
+  "markSites": {
+    "message": "Tandai torrent yang sudah Anda miliki"
+  },
+  "markSitesHint": {
+    "message": "Hanya di halaman situs-situs ini. Situs dalam daftar dapat melihat torrent miliknya yang Anda punya."
+  },
+  "markThisSite": {
+    "message": "Tandai torrent yang Anda miliki di $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -2168,5 +2168,88 @@
   },
   "searchNotInstalled": {
     "message": "外掛程式未安裝。請檢查其位址，以及伺服器能否存取該位址並已安裝 Python。"
+  },
+  "overview": {
+    "message": "概覽"
+  },
+  "torrentsCount": {
+    "message": "Torrent"
+  },
+  "trackerReplace": {
+    "message": "取代位址"
+  },
+  "trackerFind": {
+    "message": "要取代的位址部分"
+  },
+  "trackerReplacement": {
+    "message": "新文字"
+  },
+  "trackerReplaced": {
+    "message": "已變更的 Torrent：$count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "共用檔案"
+  },
+  "sharedSpace": {
+    "message": "磁碟用量：$used$，而非 $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "沒有共用檔案的 Torrent。"
+  },
+  "cleanup": {
+    "message": "清理"
+  },
+  "cleanupHint": {
+    "message": "尋找符合任一條件的 Torrent。在您勾選並確認之前，不會移除任何內容。"
+  },
+  "cleanupRatio": {
+    "message": "分享率至少為"
+  },
+  "cleanupDays": {
+    "message": "至少在多少天前完成"
+  },
+  "noSpaceLeft": {
+    "message": "空間可能不足：需要 $need$，預設資料夾所在位置剩餘 $free$。",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "已儲存的檢視"
+  },
+  "viewSave": {
+    "message": "將此檢視另存為…"
+  },
+  "markSites": {
+    "message": "標記您已有的 Torrent"
+  },
+  "markSitesHint": {
+    "message": "僅在這些網站的頁面上。清單中的網站可以看到您擁有它的哪些 Torrent。"
+  },
+  "markThisSite": {
+    "message": "在 $site$ 上標記您已有的 Torrent",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

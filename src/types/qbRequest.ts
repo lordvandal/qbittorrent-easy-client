@@ -1,4 +1,5 @@
 import type { TorrentId } from './index';
+import type { OwnedLink, PageAnchor } from '../tools/ownedTorrents';
 
 /**
  * What the pages ask of qBittorrent beyond the torrent list: its search, its
@@ -30,6 +31,23 @@ export interface QbRequests {
   banPeer: { args: { peer: string }; answer: void };
   /** Names of the other torrents that use files of these */
   sharedFiles: { args: { ids: TorrentId[] }; answer: string[] };
+  /** Torrents that seed the same files, each group once */
+  fileGroups: { args: object; answer: FileGroup[] };
+  /** The addresses of a tracker, and how many torrents have each */
+  trackerUrls: { args: { host: string }; answer: { url: string; torrents: number }[] };
+  /** In every address of the tracker, a part of it for another */
+  replaceTracker: {
+    args: { host: string; find: string; replacement: string };
+    answer: { changed: number; failed: number; error?: string };
+  };
+  /** Which links of a page lead to torrents that are here already */
+  findOwned: { args: { links: PageAnchor[]; pageUrl: string }; answer: OwnedLink[] };
+}
+
+export interface FileGroup {
+  hashes: string[];
+  /** What the files take on the disk, each counted once */
+  used: number;
 }
 
 export type QbRequestKind = keyof QbRequests;

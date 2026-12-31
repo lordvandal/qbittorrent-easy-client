@@ -8,6 +8,7 @@ import useRootStore from '../../hooks/useRootStore';
 import isTextEntry from '../../tools/isTextEntry';
 import SearchBox from '../SearchBox';
 import SortMenu from '../SortMenu';
+import ViewsMenu from '../ViewsMenu';
 import LabelSelect from '../LabelSelect';
 import ServerSelect from './ServerSelect';
 import logo from '../../assets/icons/icon_128.png';
@@ -322,6 +323,15 @@ const Menu = observer(() => {
             type="button"
           />
         </li>
+        <li>
+          <button
+            onClick={() => rootStore?.createDialog({ type: 'overview' })}
+            title={getMessage('overview')}
+            aria-label={getMessage('overview')}
+            className="btn overview"
+            type="button"
+          />
+        </li>
         <li className="separate" />
         <li>
           <button
@@ -362,6 +372,9 @@ const Menu = observer(() => {
             <SortMenu />
           </li>
         )}
+        <li>
+          <ViewsMenu />
+        </li>
         <LabelSelect />
       </ul>
 

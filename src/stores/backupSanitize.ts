@@ -2,8 +2,9 @@ import ConfigStore, { configKeys } from './ConfigStore';
 import { destroy, getSnapshot } from 'mobx-state-tree';
 import { isSeedTimeRule } from '../tools/seedTimeRules';
 import { isAddRule } from '../tools/addRules';
+import { parseTrackerHost } from '../tools/seedTimeRules';
 import { NEW_SERVER, SERVER_KEYS } from '../tools/servers';
-import type { SavedServer } from '../types/servers';
+import type { SavedServer, SavedView } from '../types/servers';
 import { numberSpec, type SettingKey } from '../pages/Options/settings/settingKeys';
 
 /**
@@ -99,10 +100,32 @@ export function sanitizeRestoreConfig(config: Record<string, unknown>): {
     result[key] = value;
     if (key === 'seedTimeLimits') result[key] = restoreSeedTimeRules(value as unknown[]);
     if (key === 'addRules') result[key] = (value as unknown[]).filter(isAddRule);
+    if (key === 'views') result[key] = (value as unknown[]).filter(isView);
+    if (key === 'markSites') result[key] = (value as unknown[]).filter(isSite);
     if (key === 'servers') result[key] = restoreServers(value as unknown[]);
     if (typeof value === 'number') result[key] = withinLimits(key, value);
   }
   return { config: result, droppedKeys };
+}
+
+const isSite = (value: unknown): boolean =>
+  typeof value === 'string' && parseTrackerHost(value) === value;
+
+function isView(value: unknown): value is SavedView {
+  const { name, filters, search, sort } = (value ?? {}) as Partial<
+    Record<keyof SavedView, unknown>
+  >;
+  const { by, direction } = (sort ?? {}) as Record<string, unknown>;
+  return (
+    typeof name === 'string' &&
+    typeof search === 'string' &&
+    typeof by === 'string' &&
+    typeof direction === 'number' &&
+    Array.isArray(filters) &&
+    filters.every(
+      (filter) => typeof filter?.label === 'string' && typeof filter.custom === 'boolean'
+    )
+  );
 }
 
 const isPort = (value: unknown): boolean =>

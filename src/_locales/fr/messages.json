@@ -2187,5 +2187,88 @@
   },
   "searchNotInstalled": {
     "message": "Le greffon n’a pas été installé. Vérifiez son adresse, et que le serveur peut y accéder et dispose de Python."
+  },
+  "overview": {
+    "message": "Vue d’ensemble"
+  },
+  "torrentsCount": {
+    "message": "Torrents"
+  },
+  "trackerReplace": {
+    "message": "Remplacer l’adresse"
+  },
+  "trackerFind": {
+    "message": "Partie de l’adresse à remplacer"
+  },
+  "trackerReplacement": {
+    "message": "Nouveau texte"
+  },
+  "trackerReplaced": {
+    "message": "Torrents modifiés : $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "Fichiers communs"
+  },
+  "sharedSpace": {
+    "message": "Sur le disque : $used$ au lieu de $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "Aucun torrent n’a de fichiers en commun avec un autre."
+  },
+  "cleanup": {
+    "message": "Nettoyage"
+  },
+  "cleanupHint": {
+    "message": "Trouve les torrents qui remplissent au moins une condition. Rien n’est supprimé tant que vous ne l’avez pas coché et confirmé."
+  },
+  "cleanupRatio": {
+    "message": "Ratio d’au moins"
+  },
+  "cleanupDays": {
+    "message": "Terminé il y a au moins ce nombre de jours"
+  },
+  "noSpaceLeft": {
+    "message": "La place risque de manquer : il faut $need$, et $free$ sont libres là où se trouve le dossier par défaut.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "Vues enregistrées"
+  },
+  "viewSave": {
+    "message": "Enregistrer cette vue sous…"
+  },
+  "markSites": {
+    "message": "Marquer les torrents que vous avez déjà"
+  },
+  "markSitesHint": {
+    "message": "Uniquement sur les pages de ces sites. Un site de la liste peut voir lesquels de ses torrents vous avez."
+  },
+  "markThisSite": {
+    "message": "Marquer les torrents que vous avez sur $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

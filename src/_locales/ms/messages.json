@@ -2168,5 +2168,88 @@
   },
   "searchNotInstalled": {
     "message": "The plugin was not installed. Check its address, and that the server can reach it and has Python."
+  },
+  "overview": {
+    "message": "Gambaran keseluruhan"
+  },
+  "torrentsCount": {
+    "message": "Torrents"
+  },
+  "trackerReplace": {
+    "message": "Ganti alamat"
+  },
+  "trackerFind": {
+    "message": "Part of the address to replace"
+  },
+  "trackerReplacement": {
+    "message": "New text"
+  },
+  "trackerReplaced": {
+    "message": "Torrents changed: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "Fail dikongsi"
+  },
+  "sharedSpace": {
+    "message": "On the disk: $used$ instead of $listed$",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "No torrents share their files."
+  },
+  "cleanup": {
+    "message": "Pembersihan"
+  },
+  "cleanupHint": {
+    "message": "Finds torrents that meet any of these. Nothing is removed until you tick it and confirm."
+  },
+  "cleanupRatio": {
+    "message": "Ratio of at least"
+  },
+  "cleanupDays": {
+    "message": "Completed at least this many days ago"
+  },
+  "noSpaceLeft": {
+    "message": "It may not fit: it needs $need$, and $free$ is free where the default folder is.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "Paparan tersimpan"
+  },
+  "viewSave": {
+    "message": "Save this view as…"
+  },
+  "markSites": {
+    "message": "Mark torrents you already have"
+  },
+  "markSitesHint": {
+    "message": "On the pages of these sites only. A listed site can see which of its torrents you have."
+  },
+  "markThisSite": {
+    "message": "Mark the torrents you have on $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

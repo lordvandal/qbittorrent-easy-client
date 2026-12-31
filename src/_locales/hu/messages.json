@@ -2168,5 +2168,88 @@
   },
   "searchNotInstalled": {
     "message": "A modul nem települt. Ellenőrizd a címét, és hogy a szerver eléri-e, illetve van-e rajta Python."
+  },
+  "overview": {
+    "message": "Áttekintés"
+  },
+  "torrentsCount": {
+    "message": "Torrentek"
+  },
+  "trackerReplace": {
+    "message": "Cím cseréje"
+  },
+  "trackerFind": {
+    "message": "A cím lecserélendő része"
+  },
+  "trackerReplacement": {
+    "message": "Új szöveg"
+  },
+  "trackerReplaced": {
+    "message": "Módosított torrentek: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sharedTab": {
+    "message": "Közös fájlok"
+  },
+  "sharedSpace": {
+    "message": "A lemezen: $used$ a(z) $listed$ helyett",
+    "placeholders": {
+      "used": {
+        "content": "$1"
+      },
+      "listed": {
+        "content": "$2"
+      }
+    }
+  },
+  "sharedNone": {
+    "message": "Nincsenek közös fájlokat használó torrentek."
+  },
+  "cleanup": {
+    "message": "Takarítás"
+  },
+  "cleanupHint": {
+    "message": "Megkeresi azokat a torrenteket, amelyekre legalább az egyik feltétel igaz. Semmi sem törlődik, amíg be nem jelöli és meg nem erősíti."
+  },
+  "cleanupRatio": {
+    "message": "Arány legalább"
+  },
+  "cleanupDays": {
+    "message": "Legalább ennyi napja befejeződött"
+  },
+  "noSpaceLeft": {
+    "message": "Lehet, hogy nem fér el: $need$ kell hozzá, és $free$ szabad ott, ahol az alapértelmezett mappa van.",
+    "placeholders": {
+      "need": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      }
+    }
+  },
+  "views": {
+    "message": "Mentett nézetek"
+  },
+  "viewSave": {
+    "message": "A nézet mentése más néven…"
+  },
+  "markSites": {
+    "message": "A már meglévő torrentek megjelölése"
+  },
+  "markSitesHint": {
+    "message": "Csak ezeknek az oldalaknak a lapjain. A felsorolt oldal láthatja, mely torrentjei vannak meg Önnek."
+  },
+  "markThisSite": {
+    "message": "A meglévő torrentek megjelölése itt: $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
   }
 }

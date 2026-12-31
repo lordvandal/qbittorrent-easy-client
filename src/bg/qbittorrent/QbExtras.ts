@@ -2,7 +2,9 @@ import type QbittorrentTransport from './QbittorrentTransport';
 import type { QbFile, QbTorrent } from './mapping';
 import { arrayBufferToBase64 } from '../../tools/binaryConversion';
 import { getMessage } from '../../tools/i18n';
+import findOwned from '../../tools/ownedTorrents';
 import type {
+  FileGroup,
   QbRequest,
   QbRequestKind,
   QbRequests,
@@ -44,6 +46,22 @@ const RESULTS_PER_READ = 500;
 
 /** Torrents whose files are compared one by one before a removal, at most */
 const MAX_COMPARED = 60;
+
+/** Requests at once, when each torrent has to be asked about */
+const AT_ONCE = 6;
+
+/** A page full of links asks again as it grows */
+const OWNED_MAX_AGE = 5000;
+
+/** Does a job for each item, a few at a time */
+async function each<T>(items: readonly T[], job: (item: T) => Promise<void>): Promise<void> {
+  const queue = [...items];
+  await Promise.all(
+    Array.from({ length: Math.min(AT_ONCE, queue.length) }, async () => {
+      for (let item = queue.shift(); item !== undefined; item = queue.shift()) await job(item);
+    })
+  );
+}
 
 /** How long a plugin is waited for after qBittorrent was told to install it */
 const INSTALL_CHECKS = 10;
@@ -276,6 +294,21 @@ export default class QbExtras {
       await this.post('transfer/banPeers', { peers: peer });
     },
     sharedFiles: ({ ids }) => this.sharedFiles(ids),
+    fileGroups: () => this.fileGroups(),
+    findOwned: async ({ links, pageUrl }) => {
+      await this.transport.refresh(OWNED_MAX_AGE);
+      return findOwned(links, pageUrl, this.transport.knownTorrents());
+    },
+
+    // --------------------------------------------------------- Trackers
+    trackerUrls: async ({ host }) => {
+      await this.transport.refresh();
+      return this.transport
+        .trackersOf(host)
+        .map(([url, hashes]) => ({ url, torrents: hashes.length }))
+        .sort((a, b) => b.torrents - a.torrents);
+    },
+    replaceTracker: ({ host, find, replacement }) => this.replaceTracker(host, find, replacement),
   };
 
   /**
@@ -304,6 +337,97 @@ export default class QbExtras {
     throw new Error(
       [getMessage('searchNotInstalled'), ...said.map(({ message }) => message)].join('\n')
     );
+  }
+
+  /** Tells how many changed; one that could not does not stop the others */
+  private async replaceTracker(host: string, find: string, replacement: string) {
+    await this.transport.refresh();
+    const jobs = this.transport.trackersOf(host).flatMap(([url, hashes]) => {
+      const next = url.replace(find, () => replacement);
+      return find && next !== url ? hashes.map((hash) => ({ hash, url, next })) : [];
+    });
+    for (const { next } of jobs) {
+      // Checked before the first is changed: qBittorrent takes nearly anything
+      if (!URL.canParse(next) || !/^(?:https?|udp|wss?):$/.test(new URL(next).protocol)) {
+        throw new Error(`${getMessage('OV_FL_ERROR')}: ${next}`);
+      }
+    }
+    let changed = 0;
+    let error: string | undefined;
+    await each(jobs, async ({ hash, url, next }) => {
+      try {
+        // Until 5.1 the first was called origUrl
+        await this.post('torrents/editTracker', { hash, url, origUrl: url, newUrl: next });
+        changed++;
+      } catch (err) {
+        error ??= (err as Error).message;
+      }
+    });
+    await this.transport.refresh();
+    return { changed, failed: jobs.length - changed, ...(error !== undefined && { error }) };
+  }
+
+  /** Where each file of a torrent is, and its size */
+  private async filesOf(torrent: QbTorrent): Promise<Map<string, number>> {
+    const unfinished = torrent.progress < 1 && torrent.download_path;
+    const folder = slashes((unfinished && torrent.download_path) || torrent.save_path);
+    const list = await this.transport.callJson<QbFile[]>('torrents/files', {
+      query: { hash: torrent.hash },
+    });
+    return new Map(list.map((file) => [`${folder}/${slashes(file.name)}`, file.size]));
+  }
+
+  /**
+   * The torrents that seed the same files, in groups. The same place and the
+   * same size are the same files; only where the sizes differ, or one lies
+   * inside another's folder, are the files read and compared.
+   */
+  private async fileGroups(): Promise<FileGroup[]> {
+    await this.transport.refresh();
+    const placed = this.transport
+      .knownTorrents()
+      .map((torrent) => ({ torrent, place: slashes(torrent.content_path ?? '') }))
+      .filter(({ torrent, place }) => place && torrent.total_size > 0)
+      // With the slash, what is inside a folder comes right after it
+      .sort((a, b) => (`${a.place}/` < `${b.place}/` ? -1 : 1));
+
+    const near: (typeof placed)[] = [];
+    for (const item of placed) {
+      const last = near[near.length - 1];
+      if (last && overlaps(last[0].place, item.place)) last.push(item);
+      else near.push([item]);
+    }
+
+    const groups: FileGroup[] = [];
+    await each(
+      near.filter((items) => items.length > 1),
+      async (items) => {
+        const [{ torrent: first, place }] = items;
+        const same = items.every(
+          (item) => item.place === place && item.torrent.total_size === first.total_size
+        );
+        if (same) {
+          groups.push({ hashes: items.map(({ torrent }) => torrent.hash), used: first.total_size });
+          return;
+        }
+        // Torrents joined by any file they have in common
+        let joined: { hashes: string[]; files: Map<string, number> }[] = [];
+        for (const { torrent } of items) {
+          const own = await this.filesOf(torrent);
+          const met = joined.filter(({ files }) => [...own.keys()].some((file) => files.has(file)));
+          joined = joined.filter((group) => !met.includes(group));
+          joined.push({
+            hashes: [...met.flatMap(({ hashes }) => hashes), torrent.hash],
+            files: new Map([...met.flatMap(({ files }) => [...files]), ...own]),
+          });
+        }
+        for (const { hashes, files } of joined) {
+          if (hashes.length < 2) continue;
+          groups.push({ hashes, used: [...files.values()].reduce((sum, size) => sum + size, 0) });
+        }
+      }
+    );
+    return groups.sort((a, b) => b.used - a.used);
   }
 
   /**
@@ -336,12 +460,7 @@ export default class QbExtras {
     const files = new Map<string, Set<string>>();
     await Promise.all(
       involved.map(async (torrent) => {
-        const unfinished = torrent.progress < 1 && torrent.download_path;
-        const folder = slashes((unfinished && torrent.download_path) || torrent.save_path);
-        const list = await this.transport.callJson<QbFile[]>('torrents/files', {
-          query: { hash: torrent.hash },
-        });
-        files.set(torrent.hash, new Set(list.map((file) => `${folder}/${slashes(file.name)}`)));
+        files.set(torrent.hash, new Set((await this.filesOf(torrent)).keys()));
       })
     );
     const lost = new Set(pairs.flatMap(({ torrent }) => [...(files.get(torrent.hash) ?? [])]));
