@@ -190,10 +190,14 @@ def main():
     for name in ('first', 'second', 'ctx', 'file', 'slow', 'dropped-one', 'dropped-two', 'watched'):
         subprocess.run(['curl', '-fsS', '-F', f'torrents=@{ROOT}/{name}.torrent', '-F', 'savepath=/data',
                         '-F', 'stopped=false', 'http://127.0.0.1:8081/api/v2/torrents/add'], check=True)
-    time.sleep(8)
-    for entry in json.loads(call('torrents/info')):
-        print(entry['name'], entry['state'], entry['progress'])
-        assert entry['progress'] == 1, 'the seeder does not have the data'
+    for _ in range(60):
+        time.sleep(1)
+        entries = json.loads(call('torrents/info'))
+        if len(entries) == 8 and all(entry['progress'] == 1 for entry in entries):
+            break
+    else:
+        raise SystemExit(f'the seeder does not have the data: {[(e["name"], e["state"], e["progress"]) for e in entries]}')
+    print('seeding:', [entry['name'] for entry in entries])
 
 
 main()
