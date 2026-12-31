@@ -1638,7 +1638,9 @@ if magnet_to_window not in STEPS and not torrent('first'):
     if not DESKTOP:
         for name in ('second', 'file'):
             add_file(name, savepath='/data', skip_checking='true', category='films')
-driver.install_addon(sys.argv[1], temporary=True)
+# By its path: from install_addon Firefox gets a copy, which is gone once installed, and until some version after
+# 140 the pages' processes then find no script to load
+driver.execute('INSTALL_ADDON', {'path': os.path.abspath(sys.argv[1]), 'temporary': True})
 time.sleep(2)
 failed = []
 for step in STEPS:

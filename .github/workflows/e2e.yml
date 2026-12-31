@@ -58,8 +58,7 @@ jobs:
         if: ${{ !cancelled() && steps.servers.outcome == 'success' }}
         run: |
           python3 -m venv /tmp/venv && /tmp/venv/bin/pip -q install selenium
-          mkdir -p ~/e2e-tmp
-          TMPDIR=~/e2e-tmp /tmp/venv/bin/python e2e/browser.py /tmp/addon.zip
+          /tmp/venv/bin/python e2e/browser.py /tmp/addon.zip
 
       # Notifications, files dragged in, seeding times: with a screen, a window
       # manager and a notification service
