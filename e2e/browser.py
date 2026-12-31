@@ -1567,9 +1567,12 @@ cookie = next(iter(jar))
 API = tuple(int(n) for n in api('app/webapiVersion').split('.')) if isinstance(api('app/webapiVersion'), str) else (int(api('app/webapiVersion')),)
 print('Web API', API)
 api('app/setPreferences', json=json.dumps({'queueing_enabled': False}))
-if DESKTOP and not torrent('first'):
-    # The other steps were left out: open_list waits for it
+if magnet_to_window not in STEPS and not torrent('first'):
+    # The steps that bring them were left out, and the others count on them
     add_file('first', savepath='/data', skip_checking='true')
+    if not DESKTOP:
+        for name in ('second', 'file'):
+            add_file(name, savepath='/data', skip_checking='true', category='films')
 driver.install_addon(sys.argv[1], temporary=True)
 time.sleep(2)
 failed = []
