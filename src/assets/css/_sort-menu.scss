@@ -91,6 +91,11 @@
   }
 }
 
+// Over the dark bar of the modern layout, whose colours it takes
+.menu.modern .views-menu .sort-list {
+  background: var(--bar-bg);
+}
+
 // The saved views: the same list, with a name to give
 .views-menu .sort-list {
   min-width: 240px;

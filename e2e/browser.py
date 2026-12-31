@@ -495,6 +495,18 @@ def two_servers():
     select.select_by_visible_text('127.0.0.1')
     until('the first server again', lambda: here('gone'))
     driver.save_screenshot(str(SHOTS / 'switched.png'))
+    # With a server to choose the bar is at its fullest: the popup is 800 wide, and no wider
+    layout = lambda name: driver.execute_async_script('chrome.storage.local.set({layout: arguments[0]}, arguments[1])', name)
+    for name in ('modern', 'classic'):
+        layout(name)
+        driver.get('about:blank')
+        driver.get(f'{PAGE}/index.html#popup')
+        shown('.server-select select')
+        time.sleep(1)
+        outside = driver.execute_script('''return [...document.querySelectorAll(".menu > li")]
+          .filter(li => { const box = li.getBoundingClientRect(); return box.width && (box.right > 800 || box.left < 0); }).map(li => li.className + li.innerHTML.slice(0, 80))''')
+        driver.save_screenshot(str(SHOTS / f'popup-{name}.png'))
+        assert not outside, outside
 
 
 def item(label):
@@ -1468,6 +1480,17 @@ def disk_space():
     limits(1, 0, False)
 
 
+def told_it_does_not_fit():
+    """Added at once, with no window to say so"""
+    open_list()
+    forget_toasts()
+    (ROOT / 'www/huge.torrent').write_bytes((ROOT / 'huge.torrent').read_bytes())
+    driver.execute_script("chrome.runtime.sendMessage({action: 'sendFiles', urls: ['http://127.0.0.1:9000/huge.torrent']})")
+    until('it on the server', lambda: torrent('huge'))
+    toast('the notification', 'huge', 'It may not fit: it needs 300 GiB', seconds=60)
+    api('torrents/delete', hashes=HASHES['huge'], deleteFiles='true')
+
+
 def sign_in():
     until('the server', lambda: api('auth/login', username='admin', password='e2e-password') is not None and api('app/version'), 60)
 
@@ -1485,6 +1508,9 @@ def seeding_time():
         data = kept.read_bytes()
         changed = re.sub(rb'(12:seeding_time|13:finished_time|11:active_time)i\d+e', rb'\1i7300e', data)
         assert changed != data, 'no seeding time in it'
+        if name == 'seeded':
+            changed = re.sub(rb'(14:total_uploaded)i\d+e', rb'\1i135000e', changed)
+            changed = re.sub(rb'(16:total_downloaded)i\d+e', rb'\1i90000e', changed)
         kept.write_bytes(changed)
     subprocess.run(['docker', 'start', 'qbt-a'], check=True, capture_output=True)
     sign_in()
@@ -1545,7 +1571,21 @@ STEPS = [first_run, magnet_registered, magnet_to_window, list_shows_it, share_li
          save_file_and_comment, peers, ban_peer, overview_trackers, overview_shared, overview_cleanup, does_not_fit,
          saved_views, marks_on_a_page, remove_for_good, tidy_search_and_rss, speed_shortcut, sidebar,
          shortcuts, two_servers, https_behind_a_proxy, remove_server, backup, cloud, languages]
-ON_DESKTOP = [first_run, drop_files, drop_again, told_when_done, click_on_it, speed_toast, disk_space, seeding_time]
+def cleanup_by_ratio():
+    """Of the torrents seeding_time left, one has sent half as much again as it took"""
+    print('  ratios:', {t['name']: round(t['ratio'], 2) for t in api('torrents/info')})
+    assert 1.4 < torrent('seeded')['ratio'] < 1.6
+    open_overview('Cleanup')
+    listed = lambda: [e.text.split('\n')[0] for e in driver.find_elements(By.CSS_SELECTOR, '.cleanup-list li')]
+    field = find('.cleanup-rules input[type=text]')
+    write(field, '1.4')
+    until('the one', lambda: 'seeded' in listed())
+    assert 'second-tracker' not in listed() and 'first' not in listed(), listed()
+    write(field, '1,6')
+    until('none', lambda: 'seeded' not in listed())
+
+
+ON_DESKTOP = [first_run, drop_files, drop_again, told_when_done, click_on_it, speed_toast, disk_space, told_it_does_not_fit, seeding_time, cleanup_by_ratio]
 if DESKTOP:
     STEPS = ON_DESKTOP
 if os.environ.get('E2E_STEPS'):

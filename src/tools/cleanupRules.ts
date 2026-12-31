@@ -9,6 +9,7 @@ export interface CleanupRules {
 
 interface Candidate {
   trackerIssue?: string;
+  /** In thousandths, as the list keeps it */
   shared: number;
   uploaded: number;
   completedTime: number;
@@ -26,7 +27,8 @@ export default function isLeftover(torrent: Candidate, rules: CleanupRules, now:
   const { unregistered, ratio, days } = rules;
   if (unregistered && torrent.trackerIssue === 'unregistered') return true;
   if (ratio !== null) {
-    const own = torrent.shared === INFINITE && torrent.uploaded > 0 ? Infinity : torrent.shared;
+    const own =
+      torrent.shared === INFINITE && torrent.uploaded > 0 ? Infinity : torrent.shared / 1000;
     if (own >= ratio) return true;
   }
   return (

@@ -290,3 +290,31 @@ body.sidebar .menu {
 body.popup .menu:has(.server-select) .graph {
   visibility: hidden;
 }
+
+// Nor has the modern bar for all of it: the fields give way before a button does
+body.popup .menu.modern {
+  gap: 3px;
+
+  li.search.pinned {
+    flex: 0 1 160px;
+    min-width: 76px;
+  }
+
+  li.select {
+    flex: 0 1 140px;
+    min-width: 96px;
+  }
+
+  &:has(.server-select) {
+    padding-inline: 6px;
+    gap: 1px;
+
+    .logo {
+      display: none;
+    }
+
+    .server-select {
+      max-width: 92px;
+    }
+  }
+}

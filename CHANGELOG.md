@@ -1,5 +1,22 @@
 # Changes
 
+## 0.6.0
+
+New:
+
+- Overview, a button in the toolbar, with three tabs:
+  - Trackers: the torrents of each, their size, what they uploaded and their ratio. A tracker's address, or a part
+    of it such as a new key, can be replaced in all its torrents at once.
+  - Shared files: torrents that seed the same files (cross-seeding) shown together, with the space those files
+    really take.
+  - Cleanup: finds torrents that are not on their tracker any more, or past a ratio or an age you give. You tick
+    what goes; nothing is removed on its own.
+- A warning when a torrent may not fit on the disk: in the add window, or as a notification when it was added
+  without one.
+- Saved views: the filters, the search and the order of the list kept under a name.
+- On the sites you list (Context menu in the settings), links to torrents you already have get a mark. The window
+  with the torrents of a page shows it on every site.
+
 ## 0.5.1
 
 Fixed:

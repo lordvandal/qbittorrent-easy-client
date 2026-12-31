@@ -1232,6 +1232,25 @@ div.loading {
     text-align: end;
   }
 
+  // In a sidebar the name has a line of its own
+  @media (width <= 520px) {
+    .cleanup-list label {
+      flex-wrap: wrap;
+
+      > span:not(.size) {
+        flex-basis: calc(100% - 30px);
+      }
+    }
+
+    .file-groups ul li {
+      grid-template-columns: repeat(3, minmax(0, max-content));
+
+      .link {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
   .file-groups {
     margin: 0;
     padding: 0;

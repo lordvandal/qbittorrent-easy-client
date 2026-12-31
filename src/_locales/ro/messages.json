@@ -2111,7 +2111,7 @@
     "message": "Există deja o regulă pentru acest site."
   },
   "addRuleApplied": {
-    "message": "Completat după regula ta pentru $site$",
+    "message": "Completat după regula dumneavoastră pentru $site$",
     "placeholders": {
       "site": {
         "content": "$1"
@@ -2119,7 +2119,7 @@
     }
   },
   "addRuleEach": {
-    "message": "Ce lași nesetat urmează regulile tale, pentru fiecare torrent."
+    "message": "Ce lăsați nesetat urmează regulile dumneavoastră, pentru fiecare torrent."
   },
   "servers": {
     "message": "Servere"
@@ -2213,7 +2213,7 @@
     "message": "Curățenie"
   },
   "cleanupHint": {
-    "message": "Găsește torrentele care îndeplinesc cel puțin una dintre condiții. Nu se elimină nimic până nu bifezi și nu confirmi."
+    "message": "Găsește torrentele care îndeplinesc cel puțin una dintre condiții. Nu se elimină nimic până nu bifați și nu confirmați."
   },
   "cleanupRatio": {
     "message": "Raport de cel puțin"
@@ -2239,13 +2239,13 @@
     "message": "Salvează această vizualizare ca…"
   },
   "markSites": {
-    "message": "Marchează torrentele pe care le ai deja"
+    "message": "Marchează torrentele pe care le aveți deja"
   },
   "markSitesHint": {
-    "message": "Doar în paginile acestor site-uri. Un site din listă poate vedea ce torrente de-ale lui ai."
+    "message": "Doar în paginile acestor site-uri. Un site din listă poate vedea ce torrente de-ale lui aveți."
   },
   "markThisSite": {
-    "message": "Marchează pe $site$ torrentele pe care le ai",
+    "message": "Marchează pe $site$ torrentele pe care le aveți",
     "placeholders": {
       "site": {
         "content": "$1"

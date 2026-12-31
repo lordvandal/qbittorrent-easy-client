@@ -92,6 +92,8 @@ workflow sends them; to change the listing, change them there.
 >   expects when the add-on downloads a .torrent the user chose to add from it (src/tools/browserRequest.ts).
 > - scripting: inherited from the original. Catches the torrent behind a download button the user
 >   right-clicked, in that tab only (src/tools/captureTorrentFromTab.ts). Reads the links of the page when the
->   user asks for its torrents (src/tools/pageLinks.ts).
+>   user asks for its torrents (src/tools/pageLinks.ts). On the sites the user lists in the settings, and on no
+>   others, registers src/markPage.ts, which marks links to torrents the user's server already has. The links are
+>   compared inside the add-on and go nowhere else (src/bg/pageMarks.ts).
 >
 > To test without a qBittorrent of your own, qbittorrent-nox runs locally with its Web UI on port 8080.

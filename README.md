@@ -35,13 +35,18 @@ interface is that project's; what changed is the part that talks to the server.
   files on the popup; or list every torrent a page links to and tick the ones you want. Choose which files to download. With options: folder, speed limits, category, tags, start stopped, content layout, skip hash check, sequential
   download, first and last pieces first, add to top of queue.
 - **Rules by site or tracker**: the category, tags, folder and start mode a torrent from there is added with
+- **Overview**: torrents, size, upload and ratio by tracker, with a tracker's address replaced in all of them at once;
+  torrents that share files, with the space they really take; and a cleanup that finds what is not on its tracker
+  any more or past a ratio or an age
+- **Saved views**: filters, search and order under a name
+- **Marks on the sites you choose** next to the torrents you already have
 - **Search** with qBittorrent's search plugins, also from text selected on a page
 - **RSS**: qBittorrent's feeds and download rules
 - **Several servers**, with a switch in the toolbar
 - **In the popup, in a tab, or in Firefox's sidebar**, with [keyboard shortcuts](#keyboard-shortcuts)
 - **Save** a torrent's `.torrent` file, edit its comment, add peers and ban one
 - **Speed limits** in one click, the alternative limits and a switch between them
-- **Notifications** when a download completes, and when free disk space runs low
+- **Notifications** when a download completes, when free disk space runs low, and when an added torrent may not fit
 - **Server settings**: folders, adding defaults, queue, connections, ports, IP filter, share limits and what
   happens at them, scheduler, programs to run
 - **61 languages**, see [Languages](#languages)

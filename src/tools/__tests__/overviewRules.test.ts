@@ -33,7 +33,7 @@ describe('commonStart', () => {
 
 describe('isLeftover', () => {
   const now = 1_000_000_000;
-  const torrent = { shared: 1, uploaded: 5, completedTime: now - 10 * 86400 };
+  const torrent = { shared: 1000, uploaded: 5, completedTime: now - 10 * 86400 };
   const none = { unregistered: false, ratio: null, days: null };
 
   it('finds nothing without a rule', () => {
