@@ -231,7 +231,12 @@ export function toTransmissionTorrent(t: QbTorrent): Record<string, unknown> {
     // The swarm counts the tracker scraped. Transmission gives one entry per
     // tracker; the add-on takes the largest, so a single one is enough.
     trackerStats: [{ seederCount: seedsSwarm, leecherCount: peersSwarm }],
-    trackers: t.tracker ? [{ announce: t.tracker }] : [],
+    // All of them: `tracker` is only the one in use, and empty while none answers
+    trackers: t.tracker_hosts?.length
+      ? t.tracker_hosts.map((host) => ({ announce: `http://${host}` }))
+      : t.tracker
+        ? [{ announce: t.tracker }]
+        : [],
     secondsSeeding: t.seeding_time ?? 0,
     seedRatioLimit: t.ratio_limit >= 0 ? t.ratio_limit : 0,
     seedRatioMode: ratioModeOf(t.ratio_limit),

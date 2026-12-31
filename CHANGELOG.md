@@ -7,6 +7,9 @@ Fixed:
 - The low disk space notification, and the orange and red of the free space at the bottom of the window, never
   came: they waited for the size of the disk, which qBittorrent does not tell. The two limits are now amounts of
   free space, 10 and 2 GiB unless changed (Notifications in the settings).
+- A rule that stops seeding after a time only looked at the tracker in use. It now covers every tracker of a
+  torrent, and works while the tracker does not answer (qBittorrent 5.0 and earlier).
+- With such a rule on, a torrent removed or changed just as the rule was checked could stay in the list as it was.
 
 ## 0.5.0
 

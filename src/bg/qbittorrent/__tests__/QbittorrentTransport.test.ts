@@ -765,6 +765,40 @@ describe('QbittorrentTransport — trackers of the list', () => {
     expect(list.map((entry) => entry.trackerHosts)).toEqual([['one.org', 'two.net'], ['two.net']]);
   });
 
+  it('names all of them to the seeding rules, the one in use or not', async () => {
+    announces = {
+      'https://one.org/announce?key=x': [HASH_A],
+      'udp://two.net:6969/announce': [HASH_A],
+    };
+    torrents = [torrent(HASH_A, { tracker: '' })];
+    const { arguments: answer } = await make().sendAction({
+      method: 'torrent-get',
+      arguments: { fields: ['hashString', 'trackers'] },
+    });
+    expect((answer.torrents as Record<string, unknown>[])[0].trackers).toEqual([
+      { announce: 'http://one.org' },
+      { announce: 'http://two.net' },
+    ]);
+  });
+
+  it('leaves the list what changed while something else read all torrents', async () => {
+    torrents = [torrent(HASH_A), torrent(HASH_B)];
+    const transport = make();
+    await poll(transport);
+    torrents = [torrent(HASH_A, { name: 'renamed' })];
+    // As a seeding rule does, between two polls
+    await transport.sendAction({
+      method: 'torrent-get',
+      arguments: { fields: ['hashString'] },
+    });
+    const { arguments: answer } = await transport.sendAction({
+      method: 'torrent-get',
+      arguments: { fields: ['id'], ids: 'recently-active' },
+    });
+    expect(answer.torrents).toMatchObject([{ name: 'renamed' }]);
+    expect(answer.removed).toHaveLength(1);
+  });
+
   it('learns which ones their tracker does not know, and shows it with the next poll', async () => {
     trackerMessage = 'Unregistered torrent';
     torrents = [torrent(HASH_A, { has_tracker_error: true }), torrent(HASH_B)];

@@ -665,9 +665,13 @@ class QbittorrentTransport implements RpcTransport {
       return { torrents, removed };
     }
 
-    this.changed.clear();
     const removed = [...this.gone].map((hash) => hashToId(hash));
-    this.gone.clear();
+    // Kept when it is not the list that asks: a seeding rule reads all torrents
+    // too, and what it swallowed never reached the screen
+    if (recently) {
+      this.changed.clear();
+      this.gone.clear();
+    }
     const torrents = [...this.torrents.values()].map((torrent) => toTransmissionTorrent(torrent));
     return recently ? { torrents, removed } : { torrents };
   }

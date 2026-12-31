@@ -47,7 +47,7 @@ FEED = """<?xml version="1.0"?><rss version="2.0"><channel><title>E2E feed</titl
 </channel></rss>"""
 
 
-def torrent(name, files, announce=TRACKER, twin_of=None):
+def torrent(name, files, announce=TRACKER, twin_of=None, backup=None):
     """Writes the data under data/ and the .torrent beside it; returns its hash.
 
     A twin has the files of another one: cross-seeding, with a hash of its own
@@ -74,7 +74,8 @@ def torrent(name, files, announce=TRACKER, twin_of=None):
     if twin_of:
         info['source'] = 'elsewhere'
     for folder in (ROOT, ROOT / 'site'):
-        (folder / f'{file}.torrent').write_bytes(bencode({'announce': announce, 'info': info}))
+        (folder / f'{file}.torrent').write_bytes(bencode(
+            {'announce': announce, 'info': info, **({'announce-list': [[announce], [backup]]} if backup else {})}))
     return hashlib.sha1(bencode(info)).hexdigest()
 
 
@@ -157,6 +158,7 @@ def main():
         hashes[name] = torrent(name, [(f'{name}.bin', 200_000)])
     hashes['watched'] = torrent('watched', [('watched.bin', 3_000_000)])
     hashes['seeded'] = torrent('seeded', [('seeded.bin', 90_000)], 'http://seed-rule:6969/announce')
+    hashes['second-tracker'] = torrent('second-tracker', [('two.bin', 90_000)], backup='http://seed-rule:6969/announce')
     hashes['newer'] = torrent('newer', [('newer.bin', 90_000)], 'http://seed-rule:6969/announce')
     hashes['slow'] = torrent('slow', [('slow.bin', 40_000_000)])
     (ROOT / 'hashes.json').write_text(json.dumps(hashes))

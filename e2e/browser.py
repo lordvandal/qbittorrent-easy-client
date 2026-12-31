@@ -1286,22 +1286,23 @@ def sign_in():
 
 
 def seeding_time():
-    """A rule of one hour: one torrent has seeded two, another a moment"""
+    """A rule of one hour: two torrents have seeded two, another a moment"""
     global cookie
-    for name in ('seeded', 'newer'):
+    for name in ('seeded', 'second-tracker', 'newer'):
         add_file(name, savepath='/data', skip_checking='true')
         until('it seeds', lambda: torrent(name)['state'] in ('stalledUP', 'uploading'))
     # Two hours take two hours: what qBittorrent remembers of it is written while it is not running
     subprocess.run(['docker', 'stop', '-t', '60', 'qbt-a'], check=True, capture_output=True)
-    kept = ROOT / f'a/qBittorrent/BT_backup/{HASHES["seeded"]}.fastresume'
-    data = kept.read_bytes()
-    changed = re.sub(rb'(12:seeding_time|13:finished_time|11:active_time)i\d+e', rb'\1i7300e', data)
-    assert changed != data, 'no seeding time in it'
-    kept.write_bytes(changed)
+    for name in ('seeded', 'second-tracker'):
+        kept = ROOT / f'a/qBittorrent/BT_backup/{HASHES[name]}.fastresume'
+        data = kept.read_bytes()
+        changed = re.sub(rb'(12:seeding_time|13:finished_time|11:active_time)i\d+e', rb'\1i7300e', data)
+        assert changed != data, 'no seeding time in it'
+        kept.write_bytes(changed)
     subprocess.run(['docker', 'start', 'qbt-a'], check=True, capture_output=True)
     sign_in()
     cookie = next(iter(jar))
-    until('both seed again', lambda: all(torrent(n)['state'] in ('stalledUP', 'uploading') for n in ('seeded', 'newer')), 60)
+    until('all seed again', lambda: all(torrent(n)['state'] in ('stalledUP', 'uploading') for n in ('seeded', 'second-tracker', 'newer')), 60)
     print('  seconds seeded:', torrent('seeded')['seeding_time'], torrent('newer')['seeding_time'])
     assert torrent('seeded')['seeding_time'] >= 7200 > 3600 > torrent('newer')['seeding_time']
 
@@ -1317,7 +1318,7 @@ def seeding_time():
     panel.find_element(By.CSS_SELECTOR, '.add-form button[type=submit]').click()
     asked = until('the question', lambda: driver.switch_to.alert)
     print('  asked:', asked.text)
-    assert ': 1.' in asked.text, asked.text
+    assert ': 2.' in asked.text, asked.text
     asked.accept()
     until('the rule', lambda: 'seed-rule' in panel.find_element(By.CSS_SELECTOR, 'ul').text)
     settings_save()
@@ -1326,8 +1327,8 @@ def seeding_time():
     driver.get('about:blank')
     stopped = lambda name: torrent(name)['state'] in ('stoppedUP', 'pausedUP')
     # By the background alone, at its next look
-    until('the one past its time stopped', lambda: stopped('seeded'), 100)
-    toast('the notification', 'Seeding stopped: time limit reached', 'seeded')
+    until('those past their time stopped', lambda: stopped('seeded') and stopped('second-tracker'), 100)
+    toast('the notification', 'Seeding stopped: time limit reached', 'seeded', 'second-tracker')
     assert not any('newer' in t['text'] for t in toasts())
     assert not stopped('newer'), 'the other one goes on'
     others = [t['name'] for t in api('torrents/info') if t['state'] in ('stoppedUP', 'pausedUP')]
