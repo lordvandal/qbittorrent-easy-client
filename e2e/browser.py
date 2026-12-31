@@ -1040,6 +1040,51 @@ def backup():
     driver.save_screenshot(str(SHOTS / 'dark.png'))
 
 
+def cloud():
+    """Firefox's synced storage: saved there, read back over other settings, emptied"""
+    def page():
+        driver.get('about:blank')
+        driver.get(f'{PAGE}/options.html#/backup')
+        return until('the texts', lambda: driver.find_elements(By.CSS_SELECTOR, 'textarea'))
+
+    def press_button(key):
+        words = json.loads((pathlib.Path(__file__).parent / '../src/_locales/en/messages.json').read_text())[key]['message']
+        until(words, lambda: text(words, 'button').is_enabled())
+        text(words, 'button').click()
+
+    def yes():
+        time.sleep(0.5)
+        for _ in range(3):
+            try:
+                driver.switch_to.alert.accept()
+                time.sleep(0.5)
+            except Exception:
+                return
+
+    areas = page()
+    before = json.loads(until('the settings', lambda: areas[0].get_attribute('value')))
+    press_button('optSaveInCloud')
+    time.sleep(2)
+    driver.get(f'{PAGE}/options.html#/display')
+    other = 'light' if before.get('theme') != 'light' else 'dark'
+    driver.execute_async_script('chrome.storage.local.set({theme: arguments[0]}, arguments[1])', other)
+    areas = page()
+    until('the change', lambda: json.loads(areas[0].get_attribute('value') or '{}').get('theme') == other)
+    press_button('optGetFromCloud')
+    kept = json.loads(until('what was saved', lambda: areas[1].get_attribute('value')))
+    different = {k for k in before if before[k] != kept.get(k)}
+    print('  keys saved:', len(kept), '| different:', different or 'none')
+    assert not different, different
+    press_button('toRestore')
+    yes()
+    time.sleep(1)
+    areas = page()
+    until('the first settings again', lambda: json.loads(areas[0].get_attribute('value') or '{}').get('theme') == before.get('theme'))
+    press_button('optClearCloudStorage')
+    yes()
+    until('nothing left', lambda: driver.execute_async_script('chrome.storage.sync.get(null, arguments[0])') == {})
+
+
 # --- on a desktop: a real notification service (dunst) and a real pointer (xdotool)
 def toasts():
     """What the notification service was asked to show, from the script it runs for each"""
@@ -1099,10 +1144,15 @@ def drag_in(*names, drop=True):
         source.kill()
 
 
-def submit_drop():
-    submit = until('the add window', lambda: driver.find_elements(By.CSS_SELECTOR, '.dialog-foot button[type=submit]'))
+def submit_drop(must_ask=False):
+    """With no folder to choose from, the files are added at once"""
+    time.sleep(2)
+    submit = driver.find_elements(By.CSS_SELECTOR, '.dialog-foot button[type=submit]')
+    print('  asked first:', bool(submit))
+    assert submit or not must_ask
     screen('dropped')
-    submit[0].click()
+    if submit:
+        submit[0].click()
 
 
 def drop_files():
@@ -1119,11 +1169,14 @@ def drop_files():
 
 
 def drop_again():
-    """One already there; and one taken back out of the window"""
+    """One already there, with the add window; and one taken back out of the window"""
+    if 'chosen' not in api('torrents/categories'):
+        api('torrents/createCategory', category='chosen', savePath='/downloads/chosen')
     open_list()
+    time.sleep(7)
     forget_toasts()
     assert drag_in('dropped-one.torrent')
-    submit_drop()
+    submit_drop(must_ask=True)
     toast('that it is there', 'Torrent was added before')
     drag_in('live-one.torrent', drop=False)
     time.sleep(1)
@@ -1302,7 +1355,7 @@ STEPS = [first_run, magnet_registered, magnet_to_window, list_shows_it, share_li
          add_rule, magnet_at_once, rule_was_followed, filters, shared_files, upload_file, start_and_stop,
          its_settings, its_files, its_trackers, server_settings, every_switch, page_torrents, search, rss, right_click,
          save_file_and_comment, peers, ban_peer, remove_for_good, tidy_search_and_rss, speed_shortcut, sidebar,
-         shortcuts, two_servers, https_behind_a_proxy, remove_server, backup, languages]
+         shortcuts, two_servers, https_behind_a_proxy, remove_server, backup, cloud, languages]
 ON_DESKTOP = [first_run, drop_files, drop_again, told_when_done, click_on_it, speed_toast, disk_space, seeding_time]
 if DESKTOP:
     STEPS = ON_DESKTOP
