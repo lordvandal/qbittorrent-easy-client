@@ -1221,6 +1221,29 @@ def marks_on_a_page():
     # The page that was open already, then after a reload
     wanted = {'a', 'c'} | ({'b'} if torrent('by-page').get('comment') else set())
     print('  comment in the list:', torrent('by-page').get('comment'))
+    time.sleep(4)
+    print('  DEBUG open page:', marked())
+    go()
+    time.sleep(4)
+    print('  DEBUG reloaded:', marked())
+    driver.switch_to.new_window('tab')
+    driver.get(f'{PAGE}/options.html#/ctx')
+    print('  DEBUG inside:', driver.execute_async_script('''const done = arguments[0];
+      chrome.tabs.query({url: "*://127.0.0.1/*"}, tabs => {
+        const out = [JSON.stringify(tabs.map(t => [t.id, t.url, t.discarded]))];
+        const target = {tabId: tabs[0].id};
+        chrome.scripting.executeScript({target, files: ["markPage.js"]}, r => {
+          out.push("file " + JSON.stringify(r) + (chrome.runtime.lastError || {}).message);
+          chrome.scripting.executeScript({target, func: async () => {
+            const say = [String(window.__qbtMarks), document.links.length];
+            try { say.push(JSON.stringify(await new Promise(r => chrome.runtime.sendMessage({action: "markPage", links: [...document.links].map(a => ({href: a.href, text: a.textContent}))}, x => r([x, (chrome.runtime.lastError || {}).message]))))); } catch (e) { say.push("threw " + e); }
+            return say; }}, r => { out.push("func " + JSON.stringify(r) + (chrome.runtime.lastError || {}).message); done(out); });
+        });
+      });'''))
+    with driver.context('chrome'):
+        print('  DEBUG console:', driver.execute_script('return Services.console.getMessageArray().slice(-25).map(m => String(m.message || m).slice(0, 300)).filter(m => /moz-ext|markPage|bg.js|rror/i.test(m))'))
+    driver.close()
+    driver.switch_to.window(page)
     until('the marks', lambda: set(marked()) == wanted)
     go()
     until('them again', lambda: set(marked()) == wanted)
