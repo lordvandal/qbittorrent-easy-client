@@ -634,9 +634,9 @@ class Bg {
     showNotification('seedtime-' + Date.now(), icon, title, message);
   }
 
-  diskSpaceNotify({ level, path, available, percent }: DiskSpaceWarning): void {
+  diskSpaceNotify({ level, path, available }: DiskSpaceWarning): void {
     const title = getMessage(level === 'critical' ? 'diskSpaceCritical' : 'diskSpaceLow');
-    const left = `${getMessage('freeSpace')}: ${formatBytes(available)} (${percent.toFixed(1)}%)`;
+    const left = `${getMessage('freeSpace')}: ${formatBytes(available)}`;
     // An id per level: reusing one would update the old notification in silence
     showNotification(
       'disk-' + level,

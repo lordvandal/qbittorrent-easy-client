@@ -172,14 +172,14 @@ describe('sanitizeRestoreConfig — numbers', () => {
     const { config, droppedKeys } = sanitizeRestoreConfig({
       uiUpdateInterval: 0,
       backgroundUpdateInterval: 10 * 24 * 3600 * 1000,
-      diskLowPercent: 150,
-      diskCriticalPercent: 2,
+      diskLowGib: 5e6,
+      diskCriticalGib: 2,
     });
     expect(config).toEqual({
       uiUpdateInterval: 100,
       backgroundUpdateInterval: 1440 * 60000,
-      diskLowPercent: 99,
-      diskCriticalPercent: 2,
+      diskLowGib: 1048576,
+      diskCriticalGib: 2,
     });
     expect(droppedKeys).toEqual([]);
   });

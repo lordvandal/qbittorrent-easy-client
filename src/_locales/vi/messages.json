@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "Dung lượng đĩa"
   },
-  "diskSpaceHint": {
-    "message": "Tỷ lệ dung lượng trống mà dưới mức đó sẽ cảnh báo"
-  },
   "diskSpaceLow": {
     "message": "Sắp hết dung lượng đĩa"
   },

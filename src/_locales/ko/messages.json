@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "여유 공간"
   },
-  "diskSpaceHint": {
-    "message": "The share of free space under which to warn"
-  },
   "diskSpaceLow": {
     "message": "디스크 공간 부족"
   },

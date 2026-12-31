@@ -60,6 +60,15 @@ jobs:
           python3 -m venv /tmp/venv && /tmp/venv/bin/pip -q install selenium
           /tmp/venv/bin/python e2e/browser.py /tmp/addon.zip
 
+      # Notifications, files dragged in, seeding times: with a screen, a window
+      # manager and a notification service
+      - name: The add-on on a desktop
+        if: ${{ !cancelled() && steps.servers.outcome == 'success' }}
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y --no-install-recommends xvfb dbus dunst xdotool openbox imagemagick python3-gi gir1.2-gtk-3.0 > /dev/null
+          bash e2e/desktop.sh /tmp/venv/bin/python /tmp/addon.zip
+
       - name: Server logs
         if: failure()
         run: docker logs qbt-a | tail -40; docker logs qbt-b | tail -40

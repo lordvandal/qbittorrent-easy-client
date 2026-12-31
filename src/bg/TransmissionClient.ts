@@ -44,8 +44,8 @@ interface BgStore {
     seedTimeLimits: readonly SeedTimeRule[];
     addRules: readonly AddRule[];
     diskSpaceNotification: boolean;
-    diskLowPercent: number;
-    diskCriticalPercent: number;
+    diskLowGib: number;
+    diskCriticalGib: number;
   };
   /**
    * Derived from the services' own contracts rather than restated. This class

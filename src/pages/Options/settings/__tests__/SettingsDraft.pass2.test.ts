@@ -71,8 +71,8 @@ describe('SettingsDraft — numbers', () => {
     draft.setText('uiUpdateInterval', '3600');
     draft.setText('queueStalledMinutes', String(365 * 24 * 60));
     expect(draft.blocked).toBe(false);
-    draft.setText('diskLowPercent', '100');
-    expect(draft.problem('diskLowPercent')).not.toBe('');
+    draft.setText('diskLowGib', '1048577');
+    expect(draft.problem('diskLowGib')).not.toBe('');
   });
 
   it('follows a value the daemon changed while nothing is typed', () => {

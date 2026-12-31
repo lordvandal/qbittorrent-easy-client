@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "Boş sahə"
   },
-  "diskSpaceHint": {
-    "message": "The share of free space under which to warn"
-  },
   "diskSpaceLow": {
     "message": "Diskdə az yer qalıb"
   },

@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "Espaço livre"
   },
-  "diskSpaceHint": {
-    "message": "A parcela de espaço livre abaixo da qual avisar"
-  },
   "diskSpaceLow": {
     "message": "Pouco espaço em disco"
   },

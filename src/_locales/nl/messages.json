@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "Schijfruimte"
   },
-  "diskSpaceHint": {
-    "message": "Het aandeel vrije ruimte waaronder wordt gewaarschuwd"
-  },
   "diskSpaceLow": {
     "message": "Weinig schijfruimte"
   },

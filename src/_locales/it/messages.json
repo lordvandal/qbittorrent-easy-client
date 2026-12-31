@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "Spazio su disco"
   },
-  "diskSpaceHint": {
-    "message": "La quota di spazio libero sotto la quale avvisare"
-  },
   "diskSpaceLow": {
     "message": "Spazio su disco insufficiente"
   },

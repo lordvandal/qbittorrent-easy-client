@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "Ruang disk"
   },
-  "diskSpaceHint": {
-    "message": "Persentase ruang kosong yang memicu peringatan"
-  },
   "diskSpaceLow": {
     "message": "Ruang disk menipis"
   },

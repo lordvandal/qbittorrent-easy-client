@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "Speicherplatz"
   },
-  "diskSpaceHint": {
-    "message": "Anteil an freiem Speicher, unter dem gewarnt wird"
-  },
   "diskSpaceLow": {
     "message": "Wenig Speicherplatz"
   },

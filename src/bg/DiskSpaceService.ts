@@ -1,6 +1,6 @@
 import getLogger from '../tools/getLogger';
 import { storageGet, storageRemove, storageSet } from '../tools/chromeStorage';
-import { diskSpaceLevel, type DiskSpaceLevel, type DiskSpaceLimits } from '../tools/diskSpace';
+import { GIB, diskSpaceLevel, type DiskSpaceLevel, type DiskSpaceLimits } from '../tools/diskSpace';
 import { DISK_SPACE_CHECK_INTERVAL } from '../constants';
 
 const logger = getLogger('DiskSpace');
@@ -24,7 +24,6 @@ export interface DiskSpaceWarning {
   level: DiskSpaceLevel;
   path: string;
   available: number;
-  percent: number;
 }
 
 export interface DiskSpaceNotifier {
@@ -36,7 +35,7 @@ interface DiskSpaceOptions {
   url: string;
   getConfig: () => DiskSpaceLimits & { diskSpaceNotification: boolean };
   getDownloadDir: () => string | undefined;
-  getFreeSpace: (path: string) => Promise<{ sizeBytes: number; totalSize?: number }>;
+  getFreeSpace: (path: string) => Promise<{ sizeBytes: number }>;
   notifier: DiskSpaceNotifier;
 }
 
@@ -58,14 +57,14 @@ class DiskSpaceService {
 
   check(): Promise<void> {
     if (this.running) return this.running;
-    const { diskSpaceNotification, diskLowPercent, diskCriticalPercent } = this.options.getConfig();
+    const { diskSpaceNotification, diskLowGib, diskCriticalGib } = this.options.getConfig();
     if (!diskSpaceNotification) return this.forget();
     this.forgotten = false;
 
     const path = this.options.getDownloadDir();
     if (!path) return Promise.resolve();
 
-    const limits = { diskLowPercent, diskCriticalPercent };
+    const limits = { diskLowGib, diskCriticalGib };
     // Limits or a folder just changed are applied now, not one interval later
     const signature = JSON.stringify([limits, path]);
     if (signature === this.lastLimits && Date.now() - this.lastCheck < DISK_SPACE_CHECK_INTERVAL) {
@@ -95,28 +94,26 @@ class DiskSpaceService {
 
   private async compare(path: string, limits: DiskSpaceLimits): Promise<void> {
     const { url, getFreeSpace, notifier } = this.options;
-    const [{ sizeBytes, totalSize }, data] = await Promise.all([
+    const [{ sizeBytes }, data] = await Promise.all([
       getFreeSpace(path),
       storageGet<Record<string, Notified | undefined>>(NOTIFIED_KEY),
     ]);
-    if (!totalSize) return;
 
     const last = data[NOTIFIED_KEY];
     const notified = last?.url === url && last.path === path ? last.level : undefined;
-    const percent = (sizeBytes / totalSize) * 100;
-    const level = diskSpaceLevel(sizeBytes, totalSize, limits);
+    const level = diskSpaceLevel(sizeBytes, limits);
 
     if (!level) {
-      const highest = Math.max(limits.diskLowPercent, limits.diskCriticalPercent);
-      if (notified && percent >= highest * RECOVERY) await storageRemove(NOTIFIED_KEY);
+      const highest = Math.max(limits.diskLowGib, limits.diskCriticalGib);
+      if (notified && sizeBytes >= highest * GIB * RECOVERY) await storageRemove(NOTIFIED_KEY);
       return;
     }
     if (notified === level || notified === 'critical') return;
 
     // Remembered first: failing to would mean a warning at every check
     await storageSet({ [NOTIFIED_KEY]: { url, path, level } satisfies Notified });
-    logger.info(`Disk space ${level}: ${percent.toFixed(1)}% left`);
-    notifier.diskSpaceNotify({ level, path, available: sizeBytes, percent });
+    logger.info(`Disk space ${level}: ${sizeBytes} bytes left`);
+    notifier.diskSpaceNotify({ level, path, available: sizeBytes });
   }
 }
 

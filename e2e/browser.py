@@ -50,7 +50,10 @@ def until(what, check, seconds=30):
 
 # --- the browser
 options = webdriver.FirefoxOptions()
-options.add_argument('-headless')
+# With a screen (e2e/desktop.sh) the steps are those that need one
+DESKTOP = bool(os.environ.get('E2E_DESKTOP'))
+if not DESKTOP:
+    options.add_argument('-headless')
 options.add_argument('--width=1280')
 options.add_argument('--height=900')
 options.set_preference('extensions.webextensions.uuids', json.dumps({ADDON: UUID}))
@@ -1037,13 +1040,276 @@ def backup():
     driver.save_screenshot(str(SHOTS / 'dark.png'))
 
 
+# --- on a desktop: a real notification service (dunst) and a real pointer (xdotool)
+def toasts():
+    """What the notification service was asked to show, from the script it runs for each"""
+    log = ROOT / 'toasts.log'
+    return [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
+
+
+def forget_toasts():
+    (ROOT / 'toasts.log').write_text('')
+    subprocess.run(['dunstctl', 'close-all'], check=True)
+
+
+def toast(what, *words, seconds=30):
+    found = until(what, lambda: next((t for t in toasts() if all(w in t['title'] + '\n' + t['text'] for w in words)), None), seconds)
+    print('  shown:', found)
+    return found
+
+
+def x(*args):
+    return subprocess.run(['xdotool', *map(str, args)], check=True, capture_output=True, text=True).stdout.strip()
+
+
+def screen(name):
+    subprocess.run(['import', '-window', 'root', str(SHOTS / f'{name}.png')], check=True)
+
+
+def drag_in(*names, drop=True):
+    """Files taken from another window and let go over the add-on's, as from a file manager"""
+    source = subprocess.Popen(['/usr/bin/python3', str(pathlib.Path(__file__).parent / 'drag_source.py'),
+                               *[str(ROOT / name) for name in names]])
+    try:
+        window = until('the other window', lambda: x('search', '--onlyvisible', '--name', '^E2E files$').split('\n')[0])
+        x('windowmove', window, 1350, 200)
+        x('windowraise', window)
+        time.sleep(1)
+        box = dict(line.split('=') for line in x('getwindowgeometry', '--shell', window).split('\n'))
+        left, top = int(box['X']) + 40, int(box['Y']) + 40
+        x('mousemove', left, top)
+        x('mousedown', 1)
+        for step in range(1, 30):
+            x('mousemove', left - step * 25, top + step * 8)
+            time.sleep(0.04)
+        for step in range(10):
+            # Kept moving over the page: it takes its cue from that
+            x('mousemove', 600 + step % 2 * 5, 440)
+            time.sleep(0.05)
+        layer = driver.find_elements(By.CSS_SELECTOR, '.drop_layer')
+        print('  over the page:', bool(layer))
+        screen('drag-over')
+        if not drop:
+            x('mousemove', left, top)
+            time.sleep(0.3)
+        x('mouseup', 1)
+        return bool(layer)
+    finally:
+        time.sleep(1)
+        source.kill()
+
+
+def submit_drop():
+    submit = until('the add window', lambda: driver.find_elements(By.CSS_SELECTOR, '.dialog-foot button[type=submit]'))
+    screen('dropped')
+    submit[0].click()
+
+
+def drop_files():
+    open_list()
+    forget_toasts()
+    assert drag_in('dropped-one.torrent', 'dropped-two.torrent'), 'the page did not show that it takes them'
+    submit_drop()
+    for name in ('dropped-one', 'dropped-two'):
+        until(f'{name} on the server', lambda: torrent(name))
+        toast('the notification', name, 'Torrent was added!')
+    screen('toasts')
+    for name in ('dropped-one', 'dropped-two'):
+        until('the download', lambda: torrent(name)['progress'] == 1, 90)
+
+
+def drop_again():
+    """One already there; and one taken back out of the window"""
+    open_list()
+    forget_toasts()
+    assert drag_in('dropped-one.torrent')
+    submit_drop()
+    toast('that it is there', 'Torrent was added before')
+    drag_in('live-one.torrent', drop=False)
+    time.sleep(1)
+    assert not driver.find_elements(By.CSS_SELECTOR, '.drop_layer, .dialog-foot'), 'left as it was'
+    assert driver.current_url.startswith(PAGE)
+
+
+def number_field(label):
+    row = text(label, 'label').find_element(By.XPATH, './ancestor::*[contains(concat(" ", @class, " "), " row ")][1]')
+    return row.find_element(By.CSS_SELECTOR, 'input:not([type=checkbox])')
+
+
+def write(field, value):
+    field.send_keys(Keys.CONTROL, 'a')
+    field.send_keys(value, Keys.TAB)
+
+
+def told_when_done():
+    """Every page of the add-on closed: only its background can notice"""
+    driver.get('about:blank')
+    driver.get(f'{PAGE}/options.html#/notify')
+    write(number_field('Background refresh interval'), '1')
+    settings_save()
+    time.sleep(1)
+    add_file('watched', dlLimit=2048)
+    open_list()
+    text('watched')
+    time.sleep(7)
+    driver.get('about:blank')
+    forget_toasts()
+    assert torrent('watched')['progress'] < 1
+    api('torrents/setDownloadLimit', hashes=HASHES['watched'], limit=0)
+    until('the download', lambda: torrent('watched')['progress'] == 1, 90)
+    toast('the notification', 'watched', 'Status', seconds=100)
+    time.sleep(1)
+    screen('done')
+
+
+def click_on_it():
+    known = set(driver.window_handles)
+    window = x('search', '--onlyvisible', '--class', 'dunst').split('\n')[0]
+    box = dict(line.split('=') for line in x('getwindowgeometry', '--shell', window).split('\n'))
+    x('mousemove', int(box['X']) + int(box['WIDTH']) // 2, int(box['Y']) + 25, 'click', 1)
+
+    def opened():
+        if set(driver.window_handles) - known:
+            return 'a tab'
+        with driver.context('chrome'):
+            return driver.execute_script("""
+              const panel = [...document.querySelectorAll("panel")].find(p => p.state === "open" && p.querySelector("browser[src^='moz-extension'], .webextension-popup-browser"));
+              return panel ? "the popup" : null""")
+    print('  the click opened', until('the list', opened))
+    time.sleep(2)
+    screen('clicked')
+    x('key', 'Escape')
+    time.sleep(1)
+    for handle in set(driver.window_handles) - known:
+        driver.switch_to.window(handle)
+        driver.close()
+    driver.switch_to.window(next(iter(known)))
+
+
+def speed_toast():
+    page = on_links()
+    forget_toasts()
+    for said in ('Yes', 'No') if not api('transfer/speedLimitsMode') else ('No', 'Yes'):
+        press(Keys.ALT, Keys.SHIFT, '4')
+        toast('the notification', 'Temporary Speed Limits', said)
+    driver.switch_to.window(page)
+
+
+def disk_space():
+    free = api('sync/maindata?rid=0')['server_state']['free_space_on_disk'] / 1024 ** 3
+    print(f'  free: {free:.1f} GiB')
+
+    def limits(low, critical, on):
+        driver.get('about:blank')
+        driver.get(f'{PAGE}/options.html#/notify')
+        write(number_field('Low disk space'), str(low))
+        write(number_field('Disk almost full'), str(critical))
+        label = text('Notify when space runs out', 'label')
+        box = label.find_element(By.XPATH, './ancestor::*[contains(concat(" ", @class, " "), " row ")][1]').find_element(By.CSS_SELECTOR, 'input[role=switch]')
+        if box.is_selected() != on:
+            label.click()
+        if find('.page > :last-child .button.primary').is_enabled():
+            settings_save()
+        time.sleep(1)
+        open_list()
+        return shown('button.space.disk')
+
+    forget_toasts()
+    bar = limits(1, 0, True)
+    time.sleep(8)
+    assert not toasts() and 'low' not in bar.get_attribute('class').split(), toasts()
+    limits(int(free) + 20, 0, True)
+    toast('the warning', 'Low disk space', 'Free space')
+    until('it in orange', lambda: 'low' in find('button.space.disk').get_attribute('class').split())
+    screen('disk')
+    limits(int(free) + 40, int(free) + 20, True)
+    toast('the second one', 'Disk almost full', 'Free space')
+    until('it in red', lambda: 'critical' in find('button.space.disk').get_attribute('class').split())
+    limits(1, 0, False)
+
+
+def sign_in():
+    until('the server', lambda: api('auth/login', username='admin', password='e2e-password') is not None and api('app/version'), 60)
+
+
+def seeding_time():
+    """A rule of one hour: one torrent has seeded two, another a moment"""
+    global cookie
+    for name in ('seeded', 'newer'):
+        add_file(name, savepath='/data', skip_checking='true')
+        until('it seeds', lambda: torrent(name)['state'] in ('stalledUP', 'uploading'))
+    # Two hours take two hours: what qBittorrent remembers of it is written while it is not running
+    subprocess.run(['docker', 'stop', '-t', '60', 'qbt-a'], check=True, capture_output=True)
+    kept = ROOT / f'a/qBittorrent/BT_backup/{HASHES["seeded"]}.fastresume'
+    data = kept.read_bytes()
+    changed = re.sub(rb'(12:seeding_time|13:finished_time|11:active_time)i\d+e', rb'\1i7300e', data)
+    assert changed != data, 'no seeding time in it'
+    kept.write_bytes(changed)
+    subprocess.run(['docker', 'start', 'qbt-a'], check=True, capture_output=True)
+    sign_in()
+    cookie = next(iter(jar))
+    until('both seed again', lambda: all(torrent(n)['state'] in ('stalledUP', 'uploading') for n in ('seeded', 'newer')), 60)
+    print('  seconds seeded:', torrent('seeded')['seeding_time'], torrent('newer')['seeding_time'])
+    assert torrent('seeded')['seeding_time'] >= 7200 > 3600 > torrent('newer')['seeding_time']
+
+    forget_toasts()
+    driver.get('about:blank')
+    driver.get(f'{PAGE}/options.html#/seeding')
+    panel = text('Stop seeding after a time, by tracker', 'h2').find_element(By.XPATH, './ancestor::section')
+    fields = panel.find_elements(By.CSS_SELECTOR, '.add-form input')
+    offered = until('its tracker offered', lambda: [o.get_attribute('value') for o in panel.find_elements(By.CSS_SELECTOR, 'datalist option')])
+    assert 'seed-rule' in offered, offered
+    fields[0].send_keys('seed-rule')
+    write(fields[1], '1')
+    panel.find_element(By.CSS_SELECTOR, '.add-form button[type=submit]').click()
+    asked = until('the question', lambda: driver.switch_to.alert)
+    print('  asked:', asked.text)
+    assert ': 1.' in asked.text, asked.text
+    asked.accept()
+    until('the rule', lambda: 'seed-rule' in panel.find_element(By.CSS_SELECTOR, 'ul').text)
+    settings_save()
+    time.sleep(1)
+    driver.save_screenshot(str(SHOTS / 'seeding.png'))
+    driver.get('about:blank')
+    stopped = lambda name: torrent(name)['state'] in ('stoppedUP', 'pausedUP')
+    # By the background alone, at its next look
+    until('the one past its time stopped', lambda: stopped('seeded'), 100)
+    toast('the notification', 'Seeding stopped: time limit reached', 'seeded')
+    assert not any('newer' in t['text'] for t in toasts())
+    assert not stopped('newer'), 'the other one goes on'
+    others = [t['name'] for t in api('torrents/info') if t['state'] in ('stoppedUP', 'pausedUP')]
+    print('  stopped on the server:', others)
+
+    # Started again by hand, it is left alone, even by a check made at once
+    open_list()
+    do('seeded', 'Start')
+    is_now('running', 'seeded', lambda t: t['state'] in ('stalledUP', 'uploading'))
+    forget_toasts()
+    for _ in range(2):
+        driver.get('about:blank')
+        driver.get(f'{PAGE}/options.html#/seeding')
+        until('its switch', lambda: driver.find_elements(By.CSS_SELECTOR, 'input[aria-label="seed-rule"]'))
+        driver.execute_script('arguments[0].click()', find('input[aria-label="seed-rule"]'))
+        time.sleep(1.5)
+        settings_save()
+        time.sleep(1)
+    open_list()
+    time.sleep(15)
+    assert not stopped('seeded') and not toasts(), toasts()
+
+
 STEPS = [first_run, magnet_registered, magnet_to_window, list_shows_it, share_limit, global_share_limit,
          add_rule, magnet_at_once, rule_was_followed, filters, shared_files, upload_file, start_and_stop,
          its_settings, its_files, its_trackers, server_settings, every_switch, page_torrents, search, rss, right_click,
          save_file_and_comment, peers, ban_peer, remove_for_good, tidy_search_and_rss, speed_shortcut, sidebar,
          shortcuts, two_servers, https_behind_a_proxy, remove_server, backup, languages]
+ON_DESKTOP = [first_run, drop_files, drop_again, told_when_done, click_on_it, speed_toast, disk_space, seeding_time]
+if DESKTOP:
+    STEPS = ON_DESKTOP
 if os.environ.get('E2E_STEPS'):
-    STEPS = [globals()[name] for name in os.environ['E2E_STEPS'].split()]
+    # Those of this run, of the two there are
+    asked = [globals()[name] for name in os.environ['E2E_STEPS'].split()]
+    STEPS = [step for step in asked if step in STEPS or not DESKTOP and step not in ON_DESKTOP]
 
 (ROOT / 'www').mkdir(exist_ok=True)
 (ROOT / 'www/links.html').write_text('<title>links</title>' + ''.join(
@@ -1072,6 +1338,9 @@ for step in STEPS:
         traceback.print_exc(file=sys.stdout)
         print('  server:', [(t['name'], t['state'], t['progress'], t['num_seeds'], t['save_path']) for t in api('torrents/info')])
         driver.save_screenshot(str(SHOTS / f'FAILED-{step.__name__}.png'))
+        if DESKTOP:
+            screen(f'FAILED-{step.__name__}-screen')
+            print('  toasts:', toasts())
         print('  at', driver.current_url, '\n  page:', driver.execute_script('return document.body.innerText')[:1500], flush=True)
 driver.quit()
 print('FAILED: ' + ', '.join(failed) if failed else 'all passed')

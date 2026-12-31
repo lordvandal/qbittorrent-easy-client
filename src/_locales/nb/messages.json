@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "Diskplass"
   },
-  "diskSpaceHint": {
-    "message": "Andelen ledig plass som utløser et varsel"
-  },
   "diskSpaceLow": {
     "message": "Lite diskplass"
   },

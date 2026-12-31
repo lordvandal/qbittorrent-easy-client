@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "Spațiu pe disc"
   },
-  "diskSpaceHint": {
-    "message": "Procentul de spațiu liber sub care se afișează un avertisment"
-  },
   "diskSpaceLow": {
     "message": "Spațiu redus pe disc"
   },

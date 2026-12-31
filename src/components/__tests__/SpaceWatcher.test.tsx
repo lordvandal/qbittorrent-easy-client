@@ -53,7 +53,7 @@ beforeEach(() => {
     fetchDownloadDirs: vi.fn(),
   };
   store.spaceWatcher = watcher;
-  store.config = { diskLowPercent: 5, diskCriticalPercent: 1 };
+  store.config = { diskLowGib: 5, diskCriticalGib: 1 };
 });
 
 const draw = () => render(<SpaceWatcher />);
@@ -160,8 +160,8 @@ describe('SpaceWatcher — what it shows', () => {
 
     cleanup();
     watcher.downloadDirs = [
-      { path: '/a', availableStr: '40 GB', available: 40, total: 1000 },
-      { path: '/b', availableStr: '1 GB', available: 1, total: 1000 },
+      { path: '/a', availableStr: '4 GB', available: 4 * 1024 ** 3 },
+      { path: '/b', availableStr: '1 MB', available: 1024 ** 2 },
     ];
     draw();
     expect(readout()).toHaveClass('critical');
@@ -169,19 +169,19 @@ describe('SpaceWatcher — what it shows', () => {
   });
 
   it('follows the limits chosen in the settings', () => {
-    watcher.downloadDirs = [{ path: '/a', availableStr: '40 GB', available: 40, total: 1000 }];
+    watcher.downloadDirs = [{ path: '/a', availableStr: '4 GB', available: 4 * 1024 ** 3 }];
     draw();
     expect(readout()).toHaveClass('low');
 
     cleanup();
-    store.config = { diskLowPercent: 3, diskCriticalPercent: 1 };
+    store.config = { diskLowGib: 3, diskCriticalGib: 1 };
     draw();
     expect(readout()).not.toHaveClass('low');
   });
 
   it('does not colour the dash of a failed request', () => {
     watcher.state = 'error';
-    watcher.downloadDirs = [{ path: '/a', availableStr: '1 GB', available: 1, total: 1000 }];
+    watcher.downloadDirs = [{ path: '/a', availableStr: '1 MB', available: 1024 ** 2 }];
     draw();
     expect(readout()).not.toHaveClass('critical');
   });

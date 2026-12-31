@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "Místo na disku"
   },
-  "diskSpaceHint": {
-    "message": "Podíl volného místa, pod kterým přijde upozornění"
-  },
   "diskSpaceLow": {
     "message": "Málo místa na disku"
   },

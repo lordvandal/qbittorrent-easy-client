@@ -333,11 +333,10 @@ export const SECTIONS: SectionDef[] = [
       },
       {
         title: 'diskSpace',
-        hint: 'diskSpaceHint',
         icon: 'disk',
         rows: [
-          number('diskLowPercent', 'diskSpaceLow', 'diskLowHint', '%'),
-          number('diskCriticalPercent', 'diskSpaceCritical', 'diskCriticalHint', '%'),
+          number('diskLowGib', 'diskSpaceLow', 'diskLowHint', 'GiB'),
+          number('diskCriticalGib', 'diskSpaceCritical', 'diskCriticalHint', 'GiB'),
           toggle('diskSpaceNotification', 'diskSpaceNotification', 'diskSpaceNotificationHint'),
         ],
       },

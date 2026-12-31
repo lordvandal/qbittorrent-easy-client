@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "Espai lliure"
   },
-  "diskSpaceHint": {
-    "message": "The share of free space under which to warn"
-  },
   "diskSpaceLow": {
     "message": "Queda poc espai al disc"
   },

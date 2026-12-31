@@ -1458,9 +1458,6 @@
   "diskSpace": {
     "message": "Espace disque"
   },
-  "diskSpaceHint": {
-    "message": "La part de place libre sous laquelle prévenir"
-  },
   "diskSpaceLow": {
     "message": "Espace disque faible"
   },

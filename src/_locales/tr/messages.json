@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "Disk alanı"
   },
-  "diskSpaceHint": {
-    "message": "Altına düşüldüğünde uyarı verilecek boş alan oranı"
-  },
   "diskSpaceLow": {
     "message": "Disk alanı az"
   },

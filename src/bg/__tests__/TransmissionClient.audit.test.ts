@@ -112,8 +112,8 @@ function createConfig() {
     needsTrackerStats: false,
     seedTimeLimits: [RULE],
     diskSpaceNotification: true,
-    diskLowPercent: 10,
-    diskCriticalPercent: 5,
+    diskLowGib: 10,
+    diskCriticalGib: 5,
   };
 }
 

@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "Diskutrymme"
   },
-  "diskSpaceHint": {
-    "message": "Andelen ledigt utrymme som utlöser en varning"
-  },
   "diskSpaceLow": {
     "message": "Ont om diskutrymme"
   },

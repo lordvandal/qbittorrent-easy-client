@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "Слободан простор"
   },
-  "diskSpaceHint": {
-    "message": "The share of free space under which to warn"
-  },
   "diskSpaceLow": {
     "message": "Мало простора на диску"
   },

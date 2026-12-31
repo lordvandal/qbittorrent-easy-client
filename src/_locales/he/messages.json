@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "שטח דיסק"
   },
-  "diskSpaceHint": {
-    "message": "שיעור המקום הפנוי שמתחתיו תוצג אזהרה"
-  },
   "diskSpaceLow": {
     "message": "מעט מקום פנוי בדיסק"
   },

@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "Miejsce na dysku"
   },
-  "diskSpaceHint": {
-    "message": "Odsetek wolnego miejsca, poniżej którego pojawia się ostrzeżenie"
-  },
   "diskSpaceLow": {
     "message": "Mało miejsca na dysku"
   },

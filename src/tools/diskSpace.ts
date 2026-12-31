@@ -1,22 +1,21 @@
 export type DiskSpaceLevel = 'low' | 'critical';
 
-/** In percent of the disk; 0 turns a level off */
+/**
+ * In GiB; 0 turns a level off. Not a share of the disk: qBittorrent tells what
+ * is free on it, never how large it is.
+ */
 export interface DiskSpaceLimits {
-  diskLowPercent: number;
-  diskCriticalPercent: number;
+  diskLowGib: number;
+  diskCriticalGib: number;
 }
 
-/**
- * How short of space a disk is. Undefined as well when the server does not give
- * its size, before Transmission 4.0: there is nothing to judge by then.
- */
+export const GIB = 1024 ** 3;
+
+/** How short of space a disk is, from the bytes left on it */
 export function diskSpaceLevel(
   available: number,
-  total: number | undefined,
-  { diskLowPercent, diskCriticalPercent }: DiskSpaceLimits
+  { diskLowGib, diskCriticalGib }: DiskSpaceLimits
 ): DiskSpaceLevel | undefined {
-  if (!total) return undefined;
-  const percent = (available / total) * 100;
-  if (percent < diskCriticalPercent) return 'critical';
-  return percent < diskLowPercent ? 'low' : undefined;
+  if (available < diskCriticalGib * GIB) return 'critical';
+  return available < diskLowGib * GIB ? 'low' : undefined;
 }

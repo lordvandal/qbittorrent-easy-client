@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "Lemezterület"
   },
-  "diskSpaceHint": {
-    "message": "A szabad hely aránya, amely alatt figyelmeztetés jelenik meg"
-  },
   "diskSpaceLow": {
     "message": "Kevés a szabad lemezterület"
   },

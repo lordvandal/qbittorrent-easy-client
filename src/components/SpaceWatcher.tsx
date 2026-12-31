@@ -40,7 +40,7 @@ const SpaceWatcher = observer(() => {
   const levels =
     state === 'error' || !config
       ? []
-      : downloadDirs.map((dir) => diskSpaceLevel(dir.available, dir.total, config));
+      : downloadDirs.map((dir) => diskSpaceLevel(dir.available, config));
   const level = (['critical', 'low'] as const).find((name) => levels.includes(name));
 
   // Only before the first answer: it polls every minute, and the bar would jump

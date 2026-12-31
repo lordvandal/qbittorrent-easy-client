@@ -191,9 +191,9 @@ const ConfigStore = types
     badgeColor: types.optional(types.string, '217,48,37,1'),
 
     showFreeSpace: types.optional(types.boolean, true),
-    /** In percent of the disk; 0 turns a level off */
-    diskLowPercent: types.optional(types.number, 5),
-    diskCriticalPercent: types.optional(types.number, 1),
+    /** In GiB: qBittorrent tells what is free, not the size of the disk. 0 turns a level off */
+    diskLowGib: types.optional(types.number, 10),
+    diskCriticalGib: types.optional(types.number, 2),
     diskSpaceNotification: types.optional(types.boolean, false),
 
     searchQuery: types.optional(types.string, ''),

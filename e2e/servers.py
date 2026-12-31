@@ -152,6 +152,12 @@ def main():
     hashes['second-twin'] = torrent('second-twin', big, 'http://other-tracker:6969/announce', twin_of='second')
     hashes['ctx'] = torrent('ctx', [('clicked.bin', 200_000)])
     hashes['file'] = torrent('file', [('chosen.bin', 200_000)])
+    # For the test on a desktop: dropped on the window, watched to the end, seeded too long
+    for name in ('dropped-one', 'dropped-two'):
+        hashes[name] = torrent(name, [(f'{name}.bin', 200_000)])
+    hashes['watched'] = torrent('watched', [('watched.bin', 3_000_000)])
+    hashes['seeded'] = torrent('seeded', [('seeded.bin', 90_000)], 'http://seed-rule:6969/announce')
+    hashes['newer'] = torrent('newer', [('newer.bin', 90_000)], 'http://seed-rule:6969/announce')
     hashes['slow'] = torrent('slow', [('slow.bin', 40_000_000)])
     (ROOT / 'hashes.json').write_text(json.dumps(hashes))
     config('a', 8080, '')
@@ -181,7 +187,7 @@ def main():
     print('qBittorrent', call('app/version'), 'Web API', call('app/webapiVersion'))
     subprocess.run(['curl', '-fsS', '--data-urlencode', 'json={"queueing_enabled":false}',
                     'http://127.0.0.1:8081/api/v2/app/setPreferences'], check=True)
-    for name in ('first', 'second', 'ctx', 'file', 'slow'):
+    for name in ('first', 'second', 'ctx', 'file', 'slow', 'dropped-one', 'dropped-two', 'watched'):
         subprocess.run(['curl', '-fsS', '-F', f'torrents=@{ROOT}/{name}.torrent', '-F', 'savepath=/data',
                         '-F', 'stopped=false', 'http://127.0.0.1:8081/api/v2/torrents/add'], check=True)
     time.sleep(8)

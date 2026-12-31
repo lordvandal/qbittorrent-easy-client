@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "Თავისუფალი ადგილი"
   },
-  "diskSpaceHint": {
-    "message": "The share of free space under which to warn"
-  },
   "diskSpaceLow": {
     "message": "დისკზე ცოტა ადგილია"
   },

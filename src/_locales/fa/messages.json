@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "فضای خالی"
   },
-  "diskSpaceHint": {
-    "message": "The share of free space under which to warn"
-  },
   "diskSpaceLow": {
     "message": "فضای دیسک کم است"
   },

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import DiskSpaceService from '../DiskSpaceService';
 import { DISK_SPACE_CHECK_INTERVAL } from '../../constants';
+import { GIB } from '../../tools/diskSpace';
 
 /**
  * A warning is only useful while it is rare. The worker is restarted every few
@@ -8,8 +9,8 @@ import { DISK_SPACE_CHECK_INTERVAL } from '../../constants';
  */
 
 let storage: Record<string, unknown>;
-let config: { diskSpaceNotification: boolean; diskLowPercent: number; diskCriticalPercent: number };
-let space: { sizeBytes: number; totalSize?: number };
+let config: { diskSpaceNotification: boolean; diskLowGib: number; diskCriticalGib: number };
+let space: { sizeBytes: number };
 let dir: string | undefined;
 const getFreeSpace = vi.fn(async (_path: string) => space);
 const notify = vi.fn();
@@ -24,8 +25,8 @@ const build = (url = 'http://nas.local/rpc') =>
     notifier: { diskSpaceNotify: notify },
   });
 
-const checkWith = (percent: number, url?: string) => {
-  space = { sizeBytes: percent * 10, totalSize: 1000 };
+const checkWith = (gib: number, url?: string) => {
+  space = { sizeBytes: gib * GIB };
   return build(url).check();
 };
 const levels = () => notify.mock.calls.map(([warning]) => warning.level);
@@ -33,7 +34,7 @@ const levels = () => notify.mock.calls.map(([warning]) => warning.level);
 beforeEach(() => {
   vi.useFakeTimers();
   storage = {};
-  config = { diskSpaceNotification: true, diskLowPercent: 5, diskCriticalPercent: 1 };
+  config = { diskSpaceNotification: true, diskLowGib: 5, diskCriticalGib: 1 };
   dir = '/data';
   notify.mockClear();
   getFreeSpace.mockClear();
@@ -65,8 +66,7 @@ describe('DiskSpaceService', () => {
     expect(notify).toHaveBeenCalledExactlyOnceWith({
       level: 'low',
       path: '/data',
-      available: 40,
-      percent: 4,
+      available: 4 * GIB,
     });
   });
 
@@ -77,16 +77,16 @@ describe('DiskSpaceService', () => {
   });
 
   it('warns once per level, across restarts of the worker', async () => {
-    for (const percent of [4, 3, 0.5, 0.4, 2, 0.5]) await checkWith(percent);
+    for (const gib of [4, 3, 0.5, 0.4, 2, 0.5]) await checkWith(gib);
 
     expect(levels()).toEqual(['low', 'critical']);
   });
 
   it('does not warn again for a disk hovering around the limit', async () => {
-    for (const percent of [4.9, 5.1, 4.9]) await checkWith(percent);
+    for (const gib of [4.9, 5.1, 4.9]) await checkWith(gib);
     expect(levels()).toEqual(['low']);
 
-    for (const percent of [8, 4.9]) await checkWith(percent);
+    for (const gib of [8, 4.9]) await checkWith(gib);
     expect(levels()).toEqual(['low', 'low']);
   });
 
@@ -118,13 +118,13 @@ describe('DiskSpaceService', () => {
   });
 
   it('waits between two checks, unless the limits have changed', async () => {
-    space = { sizeBytes: 100, totalSize: 1000 };
+    space = { sizeBytes: 10 * GIB };
     const service = build();
     await service.check();
     await service.check();
     expect(getFreeSpace).toHaveBeenCalledTimes(1);
 
-    config.diskLowPercent = 20;
+    config.diskLowGib = 20;
     await service.check();
     expect(levels()).toEqual(['low']);
 
@@ -137,18 +137,17 @@ describe('DiskSpaceService', () => {
     const service = build();
     getFreeSpace.mockRejectedValueOnce(new Error('down'));
     await expect(service.check()).rejects.toThrow('down');
-    space = { sizeBytes: 40, totalSize: 1000 };
+    space = { sizeBytes: 4 * GIB };
     await service.check();
     expect(levels()).toEqual(['low']);
   });
 
-  it('keeps quiet when the size of the disk or the folder is not known', async () => {
+  it('keeps quiet when the folder is not known', async () => {
     space = { sizeBytes: 0 };
-    await build().check();
     dir = undefined;
     await build().check();
 
-    expect(getFreeSpace).toHaveBeenCalledTimes(1);
+    expect(getFreeSpace).not.toHaveBeenCalled();
     expect(notify).not.toHaveBeenCalled();
   });
 });

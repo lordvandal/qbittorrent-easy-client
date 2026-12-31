@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "空き容量"
   },
-  "diskSpaceHint": {
-    "message": "The share of free space under which to warn"
-  },
   "diskSpaceLow": {
     "message": "ディスクの空き容量が少なくなっています"
   },

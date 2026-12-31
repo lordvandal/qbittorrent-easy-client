@@ -1,25 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { diskSpaceLevel } from '../diskSpace';
+import { GIB, diskSpaceLevel } from '../diskSpace';
 
-const LIMITS = { diskLowPercent: 5, diskCriticalPercent: 1 };
+const LIMITS = { diskLowGib: 5, diskCriticalGib: 1 };
 
 describe('diskSpaceLevel', () => {
   it.each([
-    [50, undefined],
-    [49, 'low'],
-    [10, 'low'],
-    [9, 'critical'],
+    [5, undefined],
+    [4.9, 'low'],
+    [1, 'low'],
+    [0.9, 'critical'],
     [0, 'critical'],
-  ])('%i left of 1000 is %s', (available, level) => {
-    expect(diskSpaceLevel(available, 1000, LIMITS)).toBe(level);
-  });
-
-  it('says nothing when the size of the disk is not known', () => {
-    expect(diskSpaceLevel(1, undefined, LIMITS)).toBeUndefined();
+  ])('%d GiB left is %s', (available, level) => {
+    expect(diskSpaceLevel(available * GIB, LIMITS)).toBe(level);
   });
 
   it('never reaches a level set to 0, even on a full disk', () => {
-    expect(diskSpaceLevel(0, 1000, { ...LIMITS, diskCriticalPercent: 0 })).toBe('low');
-    expect(diskSpaceLevel(0, 1000, { diskLowPercent: 0, diskCriticalPercent: 0 })).toBeUndefined();
+    expect(diskSpaceLevel(0, { ...LIMITS, diskCriticalGib: 0 })).toBe('low');
+    expect(diskSpaceLevel(0, { diskLowGib: 0, diskCriticalGib: 0 })).toBeUndefined();
   });
 });

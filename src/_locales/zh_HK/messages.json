@@ -1441,9 +1441,6 @@
   "diskSpace": {
     "message": "磁碟空間"
   },
-  "diskSpaceHint": {
-    "message": "可用空間低於此比例時發出警告"
-  },
   "diskSpaceLow": {
     "message": "磁碟空間不足"
   },
